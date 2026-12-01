@@ -1,0 +1,360 @@
+{
+  "startedAt": "2026-11-14T13:19:59.227Z",
+  "endedAt": "2026-11-14T13:19:59.921Z",
+  "command": "node scripts/verify-acceptance-receipts.mjs",
+  "exitCode": 0,
+  "scope": "Read-only receipt and NFT-owner revalidation on existing local chain; no signing, sending, mining, seed or deployment",
+  "chainId": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "transactions": [
+    {
+      "hash": "0x890de282de963828e9071f8ca0646c2fd51da58eb1707788103f6b62df5a8f92",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 13,
+      "blockHash": "0x23b16b1273b597726853944bb74b489cce7976a45bb55459ef8d2ec01a2cfd00",
+      "function": "buyTicket",
+      "transfers": [
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "4"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "5"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "6"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "7"
+        }
+      ],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/afternoon/buy-four-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x6745c2cd49606beb281a0e0e814fbc02a9f288d25d99dc13bd21cad2f0ffba02",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 11,
+      "blockHash": "0xb697a211f02c018e0a62aaad2a2cc68b014dc6487edea7dbbda4a49884bcdebe",
+      "function": "createEvent",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/afternoon/create-event-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x426dc8ea7ae3c8f24bc363d0ecd88d74be573780dd9c6a6410b38882eabc4057",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 12,
+      "blockHash": "0x638ae19d3103cb5021643fe7236a3f6ea986104864037f0c6c5bca45c1c87401",
+      "function": "setCheckinStaff",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/afternoon/grant-staff-receipt.json"
+      ]
+    },
+    {
+      "hash": "0xa4512751caebe2efbcc4747d5c83a7c913478495c69daac081019a1613e85d7f",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 15,
+      "blockHash": "0xc8e25b4a8275e7bc51775ca89030495ad4199ce6bf5a405ed55d5fbbc23941c8",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-physical-checkin-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x4d94edb4651f34fecc43e66743ad5a61e93fa9eec6387f9b426f48776cfa1a0a",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 17,
+      "blockHash": "0x6585a1e3e2edb82affa8991143726de105bab8e746e03cf3d072bc335b463fe1",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-physical-checkin-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x0a27d9dc934a12106f9657087919789b81649acddf91cf912e6778bd168b14a4",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 19,
+      "blockHash": "0x8cc61726c90ef6711dd9fc629f5dd12b010cf830af8acb04a2b3221cc07528df",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-physical-checkin-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x9803c293e3966a643b00d57c52ca803f0d6e8e005cc9da18ab967e2640998bdd",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 21,
+      "blockHash": "0x9bee6f613460029426dcdbcde39b91054a0c6bd9a36e7c2762b624b4a6c6e827",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "case:CAM04",
+        "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-physical-checkin-receipt.json"
+      ]
+    },
+    {
+      "hash": "0xfb972219c7b65116b740a41be9998231616a3c0d4c468b00e45791ebb0c07ebe",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 9,
+      "blockHash": "0x17133acbce6435276e7c8a6a4fa93250c15bf53cd910996fa645fae1355ba4a5",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "case:CAM01",
+        "docs/evidence/manual-acceptance/real-extension/CAM01-physical-checkin-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x0bde938b067e8f77f90f6f54c15fc3f9bd82c90bf6734c4a53a687e5e058c38b",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 25,
+      "blockHash": "0x29d4f56f3cbb23802dfab2858f4115075613fabb011c1ef6362513086ebdb4b0",
+      "function": "buyTicket",
+      "transfers": [
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "8"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "9"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "10"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "11"
+        }
+      ],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/buy-four-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x10743d50612652a62ed17286b61fcd9490f99078e986d67057b91af867be8cad",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 23,
+      "blockHash": "0x61bcc801e3976eab1f5ea93bc5d90b3b99522a1a00f952b7cf88ccbd708a4993",
+      "function": "createEvent",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/create-event-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x0b4c4415932239f8cc567e1203443540ba8a356796ee640fa9c1c97f95e47c4f",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 24,
+      "blockHash": "0x25c6dfa1efcb2572de518bede493671407670fdda8f0689a5dcca64cc5c0ede2",
+      "function": "setCheckinStaff",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/grant-staff-receipt.json"
+      ]
+    },
+    {
+      "hash": "0xa0b2b80fa6fd195573d0b5027d1c7da9647a992020967f1d249aa761c20c4e7b",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 0,
+      "blockNumber": 27,
+      "blockHash": "0x5e71e2cbd7f8dffc3dc250906ea0038ba470f167385227712b852f64b0e02c5c",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "case:CAM05",
+        "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x6b97b03009d5e627970c229602ca1d9051c58d45fcf0b70dcfb599a27182fde0",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 27,
+      "blockHash": "0x5e71e2cbd7f8dffc3dc250906ea0038ba470f167385227712b852f64b0e02c5c",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "case:CAM05",
+        "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-receipt.json"
+      ]
+    },
+    {
+      "hash": "0xb5325327176a488a7b232e0383f77d4d95badd40842b674dea9d843edfaa67c0",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 2,
+      "blockHash": "0x71cbd83e16a123beda5fcf853ef18a402034295310243109d57ea29e0dfd979c",
+      "function": "createEvent",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "case:MM11",
+        "docs/evidence/manual-acceptance/real-extension/MM11-create-event-receipt.json"
+      ]
+    },
+    {
+      "hash": "0xd90de1b48ce3d88c5e5bf91657c5ff953e238d42d8150430534db0d43ee66675",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 4,
+      "blockHash": "0xe7d7282e83d8bdaf8be52b409e0abe412a2e0df63967e6707d865fdc7653ef96",
+      "function": "buyTicket",
+      "transfers": [
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "1"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "2"
+        },
+        {
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "tokenId": "3"
+        }
+      ],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "case:MM10",
+        "case:MM11",
+        "case:MM13",
+        "docs/evidence/manual-acceptance/real-extension/MM11-purchase-mint-receipt.json"
+      ]
+    },
+    {
+      "hash": "0xaa248eddd520f9d26af71fe11264bb4be0f43fc07382b5d86c67659101c182f4",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 0,
+      "blockNumber": 7,
+      "blockHash": "0x381a5261db38be2cdfa4b5e5d19b82b34f7b38b070b15a77a4d616f9f1bf41ef",
+      "function": "checkInWithProof",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "case:MM12",
+        "docs/evidence/manual-acceptance/real-extension/MM12-checkin-reverted-receipt.json"
+      ]
+    },
+    {
+      "hash": "0x232fc48fb2a2efe12e5cfa5c916bcd364a8e477639d2b759bb91761a2b9808ce",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "status": 1,
+      "blockNumber": 3,
+      "blockHash": "0xd536384d7e0e5ecb285a37330801474574c3c53b483b313c4794ef8bb0581872",
+      "function": "setCheckinStaff",
+      "transfers": [],
+      "storedReceiptStatusesMatched": true,
+      "referencedBy": [
+        "docs/evidence/manual-acceptance/real-extension/setup-grant-staff-receipt.json"
+      ]
+    }
+  ],
+  "storedReceiptCount": 17,
+  "mintTransfersOwnerMatched": 11,
+  "finalChainVerificationMatched": true,
+  "race": [
+    {
+      "hash": "0x6b97b03009d5e627970c229602ca1d9051c58d45fcf0b70dcfb599a27182fde0",
+      "status": 1,
+      "blockNumber": 27,
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "tokenId": "8",
+      "eventId": "3",
+      "signatureKeccak256": "0xb3edd348c214abd37819d5674827345056a52b47d91af4b687d6399f597f2cb8"
+    },
+    {
+      "hash": "0xa0b2b80fa6fd195573d0b5027d1c7da9647a992020967f1d249aa761c20c4e7b",
+      "status": 0,
+      "blockNumber": 27,
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "tokenId": "8",
+      "eventId": "3",
+      "signatureKeccak256": "0xb3edd348c214abd37819d5674827345056a52b47d91af4b687d6399f597f2cb8"
+    }
+  ],
+  "ticketCheckedInLogs": 1,
+  "manualHumanSignoff": "NOT TESTED",
+  "originalFinalChainFileUnmodified": true,
+  "passed": true
+}

@@ -1,0 +1,115 @@
+{
+  "scope": "V4 measurements rechecked in V5",
+  "samples": {
+    "before": 4174,
+    "beforeErrors": 0,
+    "after": 4174,
+    "afterErrors": 0
+  },
+  "files": [
+    {
+      "file": "docs/evidence/master-v4/baseline-measured10/load-baseline-measured10.json",
+      "sha256": "d47e0ed8386197d7cc6fa3f9ca6794dfe09fa44de08ef135842af485eeacd1b4",
+      "events": 10,
+      "levels": [
+        1,
+        5,
+        10,
+        25,
+        50
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 110
+    },
+    {
+      "file": "docs/evidence/master-v4/final-measured10/load-final-measured10.json",
+      "sha256": "f4fc285abef900536dd19459d750cdbf1252d63df12769d99fabddcef4664101",
+      "events": 10,
+      "levels": [
+        1,
+        5,
+        10,
+        25,
+        50
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 110
+    },
+    {
+      "file": "docs/evidence/master-v4/baseline-measured100/load-baseline-measured100.json",
+      "sha256": "4a74cc97f52f916c53e442f1c93e26bb0c1ea77b651971a1d41c2f9629c2d5d3",
+      "events": 100,
+      "levels": [
+        1,
+        5,
+        10
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 66
+    },
+    {
+      "file": "docs/evidence/master-v4/final-measured100/load-final-measured100.json",
+      "sha256": "5587c38b7927b42703181f78fea37dc8a68b5ced228c84b535412268bd72b330",
+      "events": 100,
+      "levels": [
+        1,
+        5,
+        10
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 66
+    },
+    {
+      "file": "docs/evidence/master-v4/baseline-load1000/load-baseline-load1000.json",
+      "sha256": "bfcdff2c0d923279ca23635129401cfe2b9c5a171e958f3531e04bb700dafe6f",
+      "events": 1000,
+      "levels": [
+        1,
+        10,
+        50
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 30
+    },
+    {
+      "file": "docs/evidence/master-v4/final-load1000/load-final-load1000.json",
+      "sha256": "13b5523476b51ac709cda958ae06a60335dfa45aad122190ff906090f636ca53",
+      "events": 1000,
+      "levels": [
+        1,
+        10,
+        50
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 30
+    },
+    {
+      "file": "docs/evidence/master-v4/baseline-measured10-p99/load-baseline-measured10-p99.json",
+      "sha256": "735a2b625721319b8c3a527c43f7fb2ebb1bf9a0817a72ade183b47bb13cb8c1",
+      "events": 10,
+      "levels": [
+        100
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 2
+    },
+    {
+      "file": "docs/evidence/master-v4/final-measured10-p99/load-final-measured10-p99.json",
+      "sha256": "9f3322584ad152a947e40828180d61a639cfdf0234fc71cd86c690f145bbf41b",
+      "events": 10,
+      "levels": [
+        100
+      ],
+      "warmups": 1,
+      "rounds": 2,
+      "rows": 2
+    }
+  ]
+}

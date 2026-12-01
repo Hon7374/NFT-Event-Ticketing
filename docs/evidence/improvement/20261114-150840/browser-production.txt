@@ -1,0 +1,31 @@
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts --built
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Signed QR countdown expires and owner can sign a fresh QR
+PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape
+PASS QR dialog restores invoker focus and supports backdrop dismissal
+PASS Check-in history errors are distinct from empty data and recover with retry
+PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket
+PASS Camera access failure leaves the manual QR workflow available
+PASS Pending check-in locks event/input and never reports success before a real receipt
+PASS Authorized staff verifies QR and commits a real on-chain check-in
+PASS UI rejects QR reuse after successful check-in
+PASS Dashboard statistics failures show retry and recover instead of endless loading
+PASS Event management statistics recover from errors without permanent ellipses
+PASS Dashboard displays confirmed data and withdraws real event revenue
+PASS Search batches rapid input into one real API request and preserves category filtering
+PASS Keyboard skip link bypasses repeated navigation and route title identifies the page
+PASS All required routes fit mobile 390px and tablet 768px viewports
+PASS A browser without MetaMask receives an actionable connection error
+PASS No uncaught browser JavaScript errors

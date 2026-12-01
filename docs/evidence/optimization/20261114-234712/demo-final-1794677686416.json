@@ -1,0 +1,14 @@
+{
+  "label": "demo-final",
+  "command": "npm run demo",
+  "cwd": "D:\\NFT-Event-Ticketing",
+  "startedAt": "2026-11-14T17:34:46.417Z",
+  "endedAt": "2026-11-14T17:34:46.853Z",
+  "exitCode": 0,
+  "log": "demo-final-1794677686416.txt",
+  "environment": {
+    "MONGOMS_SYSTEM_BINARY": "D:\\NFT-Event-Ticketing\\.cache\\mongodb\\mongod-x64-win32-8.0.17.exe",
+    "NFTICKET_EVIDENCE_DIR": "D:\\NFT-Event-Ticketing\\docs\\evidence\\optimization\\20261114-234712",
+    "NPM_CONFIG_CACHE": "D:/NFTicket-Optimization-Checks/npm-cache"
+  }
+}

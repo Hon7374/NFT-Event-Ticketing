@@ -1,0 +1,15 @@
+{
+  "command": "npm audit --json",
+  "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+  "startedAt": "2026-11-14T17:13:39.758224+00:00",
+  "endedAt": "2026-11-14T17:14:44.098955+00:00",
+  "exitCode": 1,
+  "vulnerabilities": {
+    "info": 0,
+    "low": 1,
+    "moderate": 9,
+    "high": 8,
+    "critical": 0,
+    "total": 18
+  }
+}

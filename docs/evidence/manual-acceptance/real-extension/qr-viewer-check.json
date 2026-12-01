@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-14T09:16:18.395Z",
+  "scope": "Temporary local phone viewer only, not physical camera acceptance or a ZIP build test",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "title": "QR quét camera — NFTicket local",
+  "status": "Đã kết nối. Đang chờ QR mới từ Codex.",
+  "runtimeErrors": [],
+  "passed": true
+}

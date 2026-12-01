@@ -1,0 +1,49 @@
+@startuml 07-sequence-buy
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+actor Buyer
+participant "React Web" as Web
+participant MetaMask as Wallet
+participant "Express API" as API
+participant "EventTicketNFT / EVM" as Chain
+database MongoDB as DB
+Buyer -> Web : Chọn sự kiện, số lượng và mua
+Web -> API : GET /api/events/:id
+API -> Chain : getEventDetails(id)
+API -> DB : Đọc metadata
+API --> Web : EventView (giá/supply/sold từ chain)
+opt Chưa có phiên hợp lệ
+  Web -> API : POST /api/auth/nonce
+  API --> Web : Nonce + message gắn deployment
+  Web -> Wallet : personal_sign(message)
+  Wallet --> Web : Chữ ký đăng nhập
+  Web -> API : POST /api/auth/verify
+  API -> DB : Consume nonce, tạo session
+  API --> Web : Cookie HttpOnly
+end
+Web -> Wallet : buyTicket(id, quantity), value = price * quantity
+alt Người dùng từ chối
+  Wallet --> Web : ACTION_REJECTED
+  Web --> Buyer : Thông báo từ chối
+else Gửi giao dịch
+  Wallet -> Chain : Giao dịch do buyer ký
+  Chain -> Chain : Kiểm tra sale/supply/exact ETH, safe mint
+  alt Revert
+    Chain --> Web : Receipt thất bại / lỗi
+    Web --> Buyer : Không báo mua thành công
+  else Receipt status 1
+    Chain --> Web : Receipt + TicketPurchased
+    Web -> API : POST /api/sync
+    API -> Chain : Đọc log đã xác nhận
+    API -> DB : Upsert log/cursor idempotent
+    Buyer -> Web : Mở Vé của tôi
+    Web -> API : GET /api/tickets/owner/:address
+    API -> Chain : balanceOf, tokenOfOwnerByIndex theo trang
+    API -> Chain : getTicketStatus từng vé
+    API -> Chain : getEventDetails gồm metadataURI cho mỗi event khác nhau
+    API -> DB : Đọc metadata theo scope, event và organizer
+    API --> Web : NFT thực thuộc ví
+    Web --> Buyer : Hiển thị vé và trạng thái
+  end
+end
+@enduml

@@ -1,0 +1,8 @@
+{
+  "apps/api/package.json": "8d886e384374d621cc63267590d1d7e5d87c80f1a506969504c6904eec19e2ba",
+  "apps/web/package.json": "db7c8de2374ec88ba082139109830f44a0a8c5e7b3faadfd9c2d7182f730989f",
+  "package-lock.json": "7496debd9dac1d7bbfa719621b1c5f4cb90fd5c6111b829695cfbe12d018718a",
+  "package.json": "881ba0ff774ddc005e7cef926e1cd4735c642d7164af6bd83afe78d51469b1bb",
+  "packages/contracts/package.json": "5986d08adadd278c49f04ea4a1f91198c95dc17260c8ec073d4ed427fd8bd8b4",
+  "packages/shared/package.json": "dc76481429a3768bff2c84a5921f46f867e4d7f44bf84983020307dc3ce3c243"
+}

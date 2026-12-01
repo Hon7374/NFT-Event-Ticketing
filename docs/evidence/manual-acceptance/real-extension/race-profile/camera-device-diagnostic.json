@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-14T09:34:32.315Z",
+  "scope": "Readiness diagnosis only; direct physical getUserMedia calls, no QR decode/acceptance PASS, no fake camera or media injection",
+  "physical": "ACER HD User Facing (04f2:b76f)",
+  "exactPhysical": {
+    "opened": false,
+    "errorName": "NotReadableError",
+    "errorMessage": "Device in use"
+  },
+  "appEquivalent": {
+    "opened": false,
+    "errorName": "NotReadableError",
+    "errorMessage": "Device in use"
+  }
+}

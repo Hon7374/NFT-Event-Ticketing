@@ -1,0 +1,71 @@
+{
+  "start": "2026-11-29T01:16:45.205Z",
+  "end": "2026-11-29T01:16:47.120Z",
+  "command": "node .local/qr-lifecycle.mjs",
+  "cwd": "D:\\NFTicket-V5.1-20261128\\candidate",
+  "exitCode": 0,
+  "runtime": {
+    "apps/web/src/lib/qrImage.ts": "4822b546abf63418b3e9a2f12c0144b70bf8e1aece0a9e8b2674523d69213a83",
+    "apps/web/src/components/QrCamera.tsx": "186ea18e1946d09f82802a576bf36f7e6627b1d844c053272161b4b81071cb99"
+  },
+  "camera": {
+    "source": "synthetic MediaStream with pixels from downloaded PNG",
+    "tokenId": "1",
+    "chainId": 31337,
+    "trackAfterDecode": "ended"
+  },
+  "cases": [
+    {
+      "w": 8193,
+      "h": 8,
+      "compressedBytes": 1344,
+      "decodeMilliseconds": 1.2000000178813934,
+      "reason": "Độ phân giải quá lớn. Cắt ảnh quanh mã QR (tối đa 24 megapixel, 8192 px mỗi chiều)."
+    },
+    {
+      "w": 5000,
+      "h": 5000,
+      "compressedBytes": 488662,
+      "decodeMilliseconds": 0.9000000059604645,
+      "reason": "Độ phân giải quá lớn. Cắt ảnh quanh mã QR (tối đa 24 megapixel, 8192 px mỗi chiều)."
+    }
+  ],
+  "timings": [
+    {
+      "mime": "image/png",
+      "width": 650,
+      "height": 650,
+      "encodedBytes": 45829,
+      "exportPngMs": 6.699999988079071,
+      "decodeMs": 15.399999976158142,
+      "tokenId": "1"
+    },
+    {
+      "mime": "image/jpeg",
+      "width": 650,
+      "height": 650,
+      "encodedBytes": 160051,
+      "exportPngMs": 8.800000011920929,
+      "decodeMs": 15.400000005960464,
+      "tokenId": "1"
+    },
+    {
+      "mime": "image/webp",
+      "width": 650,
+      "height": 650,
+      "encodedBytes": 45708,
+      "exportPngMs": 6.9000000059604645,
+      "decodeMs": 18.900000005960464,
+      "tokenId": "1"
+    },
+    {
+      "mime": "image/png",
+      "width": 4800,
+      "height": 4800,
+      "encodedBytes": 1477094,
+      "exportPngMs": 193,
+      "decodeMs": 309.90000000596046,
+      "tokenId": "1"
+    }
+  ]
+}

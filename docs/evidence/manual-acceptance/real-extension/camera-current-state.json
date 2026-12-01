@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-11-14T10:01:29.460Z",
+  "url": "http://localhost:5173/checkin",
+  "permission": "granted",
+  "error": null,
+  "videos": [
+    {
+      "width": 640,
+      "height": 480,
+      "tracks": [
+        {
+          "label": "ACER HD User Facing (04f2:b76f)",
+          "state": "live"
+        }
+      ]
+    }
+  ],
+  "qrFieldEmpty": true,
+  "scope": "Read-only observation, not a new acceptance PASS"
+}

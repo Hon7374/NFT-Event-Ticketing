@@ -1,0 +1,122 @@
+{
+  "checkedAt": "2026-11-14T10:23:19.298Z",
+  "scope": "Service/RPC readiness only; no MetaMask/camera PASS",
+  "webUrl": "http://localhost:5173",
+  "apiUrl": "http://localhost:4000",
+  "rpcUrl": "http://127.0.0.1:8545",
+  "chainId": 31337,
+  "deployment": {
+    "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "chainId": 31337,
+    "blockNumber": 1,
+    "blockHash": "0xc132e0659c9d151a9cb7a9a9f8ae62fe4c03274cfea457052886e1e64161b9b2",
+    "transactionHash": "0x3f5d89779fe00d90649adea0134700b86280474b2aaa97afbf9babb3a5f3f56a",
+    "genesisHash": "0x4a53e04d59e8c7d7b771b561756eb26dc65228e472e28a34aef91e98c91ce167",
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "name": "Hardhat Local — nghiệm thu",
+    "explorer": null,
+    "rpcUrl": "http://127.0.0.1:8545"
+  },
+  "health": {
+    "ready": true,
+    "mongo": true,
+    "blockchain": true,
+    "indexer": "ready"
+  },
+  "accounts": [
+    {
+      "index": 0,
+      "address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "balanceETH": "9999.994701065019211771",
+      "organizer": true
+    },
+    {
+      "index": 1,
+      "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "balanceETH": "9999.986601193505087976",
+      "organizer": false
+    },
+    {
+      "index": 2,
+      "address": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "balanceETH": "9999.998822957689419959",
+      "organizer": false
+    }
+  ],
+  "eventCount": 3,
+  "events": [
+    {
+      "eventId": "3",
+      "name": "NFTicket — Hai phiên check-in độc lập 14/11",
+      "status": "open"
+    },
+    {
+      "eventId": "2",
+      "name": "NFTicket — Camera vật lý buổi chiều 14/11",
+      "status": "closed"
+    },
+    {
+      "eventId": "1",
+      "name": "NFTicket — Nghiệm thu MetaMask thật 14/11",
+      "status": "closed"
+    }
+  ],
+  "existingSession": {
+    "session": "D:\\NFT-Event-Ticketing\\.local\\manual-acceptance\\20261114-094114",
+    "pid": 17004,
+    "mongoPath": "D:\\NFT-Event-Ticketing\\.local\\manual-acceptance\\20261114-094114\\mongo",
+    "localTestKeysFile": null
+  },
+  "extensionAutomation": {
+    "status": "READY_REAL_EXTENSION",
+    "browser": "147.0.7727.15",
+    "extensionVersion": "13.56.0.0",
+    "extensionId": "nkbihfbeogaeaoehlefnkodbefgpgknn",
+    "physicalCamera": "NOT AUTOMATED/NOT VERIFIED"
+  },
+  "userReported": {
+    "metamaskReady": false,
+    "metamaskReadinessReported": "Đã cài MetaMask trên Chrome; đang ở onboarding/welcome; chưa xác nhận tạo/mở khóa ví, import tài khoản local và chọn mạng 31337.",
+    "cameraAndSecondDisplayAvailable": true,
+    "provenance": "Explicit user answers in this conversation",
+    "browser": "Chrome",
+    "metamaskInstalled": true,
+    "metamaskVersion": "13.56.0.0 (installed manifest)",
+    "installationConfirmation": {
+      "recordedAt": "2026-11-14T03:12:25.749Z",
+      "source": "User supplied chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/home.html#/onboarding/welcome and confirmed installation; local Default profile manifest version 13.56.0.0."
+    },
+    "automatedTestProfile": {
+      "ready": true,
+      "browser": "Chromium 147.0.7727.15 (headed, isolated persistent profile)",
+      "extension": "Official installed MetaMask MV3 13.56.0.0, unchanged extension files",
+      "chainId": 31337,
+      "accountsReady": [
+        0,
+        1,
+        2
+      ],
+      "personalChromeDefaultProfileModified": false
+    },
+    "physicalPhoneDisplay": {
+      "confirmed": true,
+      "reportedAt": "2026-11-14T04:39:24.102Z",
+      "source": "User explicitly answered both: Đã mở trang mới, đang giữ điện thoại trước camera; QR trên điện thoại, tôi đang đưa trước camera laptop.",
+      "observedMobileDisplayRequest": {
+        "at": "2026-11-14T04:22:30.055Z",
+        "isMobile": true,
+        "deadline": 1794630219
+      },
+      "latestReadinessReports": [
+        "Đã thấy điện thoại trong khung camera",
+        "cả 2 (phone and laptop viewer connected)"
+      ],
+      "scope": "Operator held a real Android phone display before physical ACER camera; no synthesized video or QR injection."
+    },
+    "cameraPermissionUserReply": {
+      "answer": "có cho phép r",
+      "meaning": "User chose Allow, not Deny. CAM02 is supported by separate native Chromium permission UI automation, not a user Deny confirmation."
+    }
+  },
+  "manualCasesPassed": 19
+}

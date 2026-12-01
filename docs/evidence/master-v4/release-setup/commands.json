@@ -1,0 +1,32 @@
+[
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "install",
+    "command": "npm ci --no-audit --no-fund",
+    "startedAt": "2026-11-27T18:57:58.751479+00:00",
+    "endedAt": "2026-11-27T18:59:07.679233+00:00",
+    "seconds": 68.922,
+    "cwd": "D:\\NFTicket-V4-20261127\\release",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "install-185758.log",
+    "logSha256": "732e8c9b5e85fd527a18b72c7536e1026bf41dd1311e6dd318799b58c23d564a"
+  },
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "compile",
+    "command": "npm run compile",
+    "startedAt": "2026-11-27T18:59:07.680231+00:00",
+    "endedAt": "2026-11-27T18:59:10.897438+00:00",
+    "seconds": 3.219,
+    "cwd": "D:\\NFTicket-V4-20261127\\release",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "compile-185907.log",
+    "logSha256": "d973f029c1b5d27b4ae68e9bfeee7b0a18eff7304b4fbb7dc57ccce42d09aa90"
+  }
+]

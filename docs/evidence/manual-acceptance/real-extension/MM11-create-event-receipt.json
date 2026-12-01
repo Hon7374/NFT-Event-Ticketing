@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-11-14T03:47:03.721Z",
+  "source": "Actual MetaMask Extension transaction on local EVM",
+  "chainId": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "hash": "0xb5325327176a488a7b232e0383f77d4d95badd40842b674dea9d843edfaa67c0",
+  "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "valueWei": "0",
+  "receipt": {
+    "status": 1,
+    "blockNumber": 2,
+    "blockHash": "0x71cbd83e16a123beda5fcf853ef18a402034295310243109d57ea29e0dfd979c"
+  },
+  "logs": [
+    {
+      "event": "RoleGranted",
+      "args": {
+        "role": "0x6d45b95455e969048c2c44e5ee949211d1d39d3108deddf11374d5d7896a593f",
+        "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      }
+    },
+    {
+      "event": "RoleAdminChanged",
+      "args": {
+        "role": "0x5c87c60b7a5ef9b154c83b4116b1c29167f03280f8fc4641227866c21640b884",
+        "previousAdminRole": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "newAdminRole": "0x6d45b95455e969048c2c44e5ee949211d1d39d3108deddf11374d5d7896a593f"
+      }
+    },
+    {
+      "event": "EventCreated",
+      "args": {
+        "eventId": "1",
+        "organizer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "metadataURI": "http://localhost:4000/api/metadata/events/126c7381-a159-45e4-8668-89fa5e201490"
+      }
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "run": "20261124T005142Z",
+  "baselineGitRepository": "NOT PRESENT",
+  "baselineProtectedFiles": 762,
+  "currentSourceFiles": 157,
+  "currentEvidenceFiles": 691,
+  "changes": [
+    {
+      "path": "README.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "1c455c8bb0ae126ff86ad418cfd2365f7cbc14ab87600ba3103638cbce418589",
+      "currentSha256": "52c52ee06e8b70a81a1ababf894f9e68435655b12e560d816eb0f09577c9f218",
+      "reason": "Update package handoff commands and three archive description."
+    },
+    {
+      "path": "TASKS.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "7bce89df3bca8eaef3e5bea0bbb4dbb6c4c4e72c3f5ddda40ba8349ac2575903",
+      "currentSha256": "818f4635b45e85d4ad45e88309370c1b2c36d218d4eb372824d0486d5cad96a6",
+      "reason": "Record restoration scope and stage evidence."
+    },
+    {
+      "path": "apps/api/test/api.test.ts",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "fb433bf20912f175289290936eaaee7253241ee79547bf1d99df20b36a289fa1",
+      "currentSha256": "15eed436a5c921188f8fe4f35ceeef5dbfc581f33949f6a706cc5c350093af1f",
+      "reason": "Add five API regressions, strengthen Mongo recovery assertion, verify pagination/metadata/ownership. Move disruptive outage check to the suite end."
+    },
+    {
+      "path": "apps/web/package.json",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "6399fc82bc6db2ac381a4e08de0c4436a615ecb1184051663e2bf8088f5d00b8",
+      "currentSha256": "db7c8de2374ec88ba082139109830f44a0a8c5e7b3faadfd9c2d7182f730989f",
+      "reason": "Remove duplicate direct Zod dependency used through shared workspace."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "a75ecf8d9589692e58b0c3eae827d00f5d3c0136e3fc4fa274049416455c6cf8",
+      "currentSha256": "b2766f1d00fcf38fad7a32592dd530535d2283f0fe6b67209c559683e38848c4",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/DEMO_SCRIPT.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "379a32caa25ac949bbe9490308e561fb193c248517f5533dbd2d1317fc281a65",
+      "currentSha256": "7548883097dd5e91ee3a1b3e0d1a9d4a10ac03bbc1fbff12ff355e0bb969c13f",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/FINAL_REVIEW.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "b375e1fa33f7811a7bde4c0b75f2189b93160e0f354b95b5057d55270fb9f7df",
+      "currentSha256": "e2db06199aee851b831268b9cac7cd1d9a7d2f9a8778cf461d4a52a571bdba84",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/FINAL_TEST_REPORT.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "04297d865c775c5a85f69eb96d09a682efb811a91bfea57eb266704033bb60a6",
+      "currentSha256": "98ca6efffb6bc16fac8390cf1ae8dfcd0b5be4b9042dd1424b4352fe7257b446",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/MANUAL_ACCEPTANCE.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "6f039f6c2c58309df0c88d466c6dbb787c3324545aa6e6a07a0267b054485f67",
+      "currentSha256": "a7afe6c7484595726a70a2225d1ae458016db42ea8cfdeaf26b621513ddbee12",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/PACKAGING_REPORT.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "1a888f96f5483779a79f44a1bfbbcfb405dfe86fd31fd818a7aec327de9640a4",
+      "currentSha256": "ca6e57bcf860cec4fc48137d34d76285581622abb980adce01fd953662bd63b6",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/TEST_CASES.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "48288c2c6403df591acb3caa949e722e978adf8c329b4377c54a742a563a94b9",
+      "currentSha256": "b1dd2f7a4015ac1f8ba43d8f54cbb5cf11a2d7c57827b89cdc3c609562fec096",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/UML.md",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "5982fb7b308c555f6b6f7018857cb385696b82907f8c7700900842273259c91a",
+      "currentSha256": "d89c1d40c7a3e4edd6073fccd2d6fd9f7b1150481346694abef0038599695139",
+      "reason": "Document restored UML/code review."
+    },
+    {
+      "path": "docs/uml/png/01-usecase-overview.png",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "67400fff7cad68fce45d752dd32fe686a902e07550bde02becc5b237b59a901b",
+      "currentSha256": "d4a8ae38475f1736fc74635751b60cd3cf5066da6d5baad10fefe42a186ace9f",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/uml/png/07-sequence-buy.png",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "6ad8c9d261b41d6bab572d021ddd5c7bb0c093a2fcd39d3bc77986a0ea2fd020",
+      "currentSha256": "84bc8e3cb6cde72b22d9195e7cf735a8e09c195a7d58b8dac13969e184ff4682",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/uml/png/08-sequence-qr-checkin.png",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "bc31eb24a692f1ad744dd4c3aa3e4d1ec187b7ae9535cdeb82da8dc83d23ba69",
+      "currentSha256": "5f96d46d9cfd267d9f2e84b56660df2db5413d0e0ac2e3d3f4f3896980df2398",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/uml/png/09-component.png",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "fae66d00f848845ea2010fb81cdec42e61e8d7502f0d9131a937c2e1080c39da",
+      "currentSha256": "e300cbc96b7aa4246322624e04a4538c06a404c426c888d282a12301721d4fde",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/uml/render-result.json",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "2d2c8d3efbe2787f16898665b3769357d4d0cd3c098fd9c068b4387115f7e3d7",
+      "currentSha256": "36fb67f5cf428604113b3ce0cc796a757ba601cff76206c5e6a045271dda5307",
+      "reason": "Document current restoration work or validate current UML."
+    },
+    {
+      "path": "docs/uml/src/01-usecase-overview.puml",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "fa0322fba7c065c9b0c38e0502fa91770721a33ccf66dcf6526f2bcdf3228b90",
+      "currentSha256": "bc8f2af8765aa99585b43e216caaffc89c69343aa072493d32b22edfbbade110",
+      "reason": "Clarify implemented organizer access."
+    },
+    {
+      "path": "docs/uml/src/07-sequence-buy.puml",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "46dbac5dc25b655ec2fe990fbb6a09d310b73cace0ff6176d7171752ce050175",
+      "currentSha256": "485c90b89968be1bab4a001d0a89ff0d5b8d9ef725c69ced2f107b7baad74745",
+      "reason": "Match actual owner ticket pagination and API paths."
+    },
+    {
+      "path": "docs/uml/src/08-sequence-qr-checkin.puml",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "a46ec279c26c3ed2c07ac07453d32e2b5ade5da2d260af0511b46e03f1361fdb",
+      "currentSha256": "3d23bb446c53a58144c86c647502b25df45b0031b8c4f95cac5c4deec634f258",
+      "reason": "Match current ticket and check-in API paths."
+    },
+    {
+      "path": "docs/uml/src/09-component.puml",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "48917f6b3d1a1dc961abb620ec4b05d2ed09ec2974cf4cca0e965da5d87fb96b",
+      "currentSha256": "d06d62e96d58401fda6984bda049e5f1e979625a908c8f6fd4e924eef4d92f54",
+      "reason": "Align component dependencies."
+    },
+    {
+      "path": "docs/uml/svg/01-usecase-overview.svg",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "bf4a44dd8e4bbb9ad7094f64371f2c62725c6b537ea33e878fcd261e18d7f09d",
+      "currentSha256": "a2c664efd9f06092d9809ba40be307e1d31552eb26c5aa842dbc176644d2cd32",
+      "reason": "Render validated updated PlantUML."
+    },
+    {
+      "path": "docs/uml/svg/07-sequence-buy.svg",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "62f7bd5ebe92cd9079f303c9215027c70b973cde16094017405298918d213ac1",
+      "currentSha256": "7ae67f04a02527878d34a9885699c6b523277c92f965c205c28e2684e4acac95",
+      "reason": "Render validated updated PlantUML."
+    },
+    {
+      "path": "docs/uml/svg/08-sequence-qr-checkin.svg",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "3888801314c21f1cdfd5b893d0ab2d81c6ab052380888914d3df77a7b9b34645",
+      "currentSha256": "d4bdac08f693c077f32607f22e77e8df5adaf483c981bb8f46de4597912be703",
+      "reason": "Render validated updated PlantUML."
+    },
+    {
+      "path": "docs/uml/svg/09-component.svg",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "627ad5de49992601b527f52a92015a4d9e7d5db61cd7bcd4d0b554281bf35100",
+      "currentSha256": "5771f920dc3cf7d75538eff6f6f782717af96bcc457fc2876ab4b65fe4b4c1d2",
+      "reason": "Render validated updated PlantUML."
+    },
+    {
+      "path": "package-lock.json",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "f55d97aedab5b6de5d45581df0ae16c052f4f54ad90596292a8c2aa09be437e4",
+      "currentSha256": "7496debd9dac1d7bbfa719621b1c5f4cb90fd5c6111b829695cfbe12d018718a",
+      "reason": "Regenerate workspace lockfile after removing the direct web Zod dependency."
+    },
+    {
+      "path": "package.json",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "aca591837379a2169c623aabd598dc6c5b36e37d8755d25d7ead4aa08c3131ac",
+      "currentSha256": "881ba0ff774ddc005e7cef926e1cd4735c642d7164af6bd83afe78d51469b1bb",
+      "reason": "Route submission commands to tested three archive handoff tool."
+    },
+    {
+      "path": "scripts/package-submission.ps1",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "7a8db99b382dc7fd90a1e3e329d402f3a021e6ab8a0490645949b4631e9a016e",
+      "currentSha256": "1e518aa1f76846d986da4f8cfaa5451a25b5f8b05828c022590e1f23232a9c9c",
+      "reason": "Route wrapper to the three archive handoff pipeline."
+    },
+    {
+      "path": "scripts/release_test.py",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "7f0ab2bb393b3613ab1b96a9e6714a33b2aa413aa1daaa7168db744fc35d0d27",
+      "currentSha256": "52cf3c6f8ce46518ff24f8b89427af68ec898862a775746a7614341d323c9195",
+      "reason": "Test DEMO payload and cross archive links."
+    },
+    {
+      "path": "scripts/verify-submission.ps1",
+      "area": "source",
+      "change": "updated",
+      "baselineSha256": "c227c3339a78169e0dfa5176d616b3b09317822e1158e01aa4e7b3732966e750",
+      "currentSha256": "c5c7b1d6d4708fdd2e8fff270cb1ce3adb0765d6164a2414becb5f47030908e5",
+      "reason": "Route verification wrapper to the three archive verifier."
+    }
+  ],
+  "addedSourceFiles": [
+    "docs/DEMO_README.md",
+    "docs/FINAL_RESTORATION_TEST_REPORT.md",
+    "scripts/handoff.py",
+    "scripts/handoff_check.py",
+    "scripts/verify-demo.mjs"
+  ],
+  "addedEvidenceFiles": [
+    "docs/evidence/restoration/20261124T005142Z/baseline-sha256.json",
+    "docs/evidence/restoration/20261124T005142Z/latest.json",
+    "docs/evidence/restoration/20261124T005142Z/prior-archive-inventory.json",
+    "docs/evidence/restoration/20261124T005142Z/scope-change.json",
+    "docs/evidence/restoration/20261124T005142Z/uml/commands.json",
+    "docs/evidence/restoration/20261124T005142Z/uml/uml.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/api-014630.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/api.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/01-home.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/02-event-list.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/03-event-detail.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/04-wallet-connected-eip1193.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/05-create-event.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/06-admin-dashboard-loaded.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/07-purchase.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/08-nft-mint-confirmed.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/09-owned-nfts.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/10-valid-signed-qr.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/11-checkin-scanner-manual.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/12-checkin-confirmed.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/13-duplicate-checkin-rejected.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/14-transaction-history.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/15-revenue-statistics.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/19-purchase-pending.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/20-checkin-pending.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-dev.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/build.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/commands.json",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/compile-014613.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/compile.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/contract-014628.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/contract.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/demo.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/dependencies-014626.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/dependencies.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/frontend.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/hardhat-plugins-014627.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/hardhat-plugins.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/install.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/lint-014625.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/lint.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/preflight-unit.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit-015423.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit-020024.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit-020102.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/typecheck-014615.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/typecheck.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/api.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/01-home.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/02-event-list.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/03-event-detail.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/04-wallet-connected-eip1193.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/05-create-event.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/06-admin-dashboard-loaded.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/07-purchase.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/08-nft-mint-confirmed.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/09-owned-nfts.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/10-valid-signed-qr.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/11-checkin-scanner-manual.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/12-checkin-confirmed.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/13-duplicate-checkin-rejected.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/14-transaction-history.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/15-revenue-statistics.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/19-purchase-pending.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/20-checkin-pending.png",
+    "docs/evidence/restoration/20261124T005142Z/workspace/browser-dev.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/build.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/commands.json",
+    "docs/evidence/restoration/20261124T005142Z/workspace/compile.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/contract.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/demo.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/frontend.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/install.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/lint.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/preflight-unit.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/release-unit.log",
+    "docs/evidence/restoration/20261124T005142Z/workspace/typecheck.log",
+    "docs/evidence/restoration/latest.json"
+  ],
+  "removedProtectedFiles": [],
+  "noMongoOrChainReset": true,
+  "originalMongoReset": false,
+  "originalBlockchainReset": false,
+  "isolatedMongoAndEvmUsed": true,
+  "historicalEvidenceModified": false,
+  "historicalEvidenceHashMismatches": []
+}

@@ -1,0 +1,26 @@
+{
+  "command": "node --import tsx .local/improvement-native-qr.mjs",
+  "startedAt": "2026-11-14T15:34:05.441Z",
+  "endedAt": "2026-11-14T15:34:19.952Z",
+  "exitCode": 0,
+  "status": "PASS",
+  "scope": "Actual installed MetaMask Extension on existing isolated test profile, production-built NFTicket at localhost:5177; not personal Google Chrome",
+  "nativeProviderObservation": "Existing MetaMask request method wrapped only to count eth_signTypedData_v4; all calls forwarded unchanged to the real extension, no bridge or Node signer",
+  "rapidClicks": 8,
+  "firstPendingSigningRequests": 1,
+  "actualMetaMaskRejectedThenApproved": true,
+  "retrySigningRequests": 1,
+  "recoveredSigner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "chainId": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "tokenId": "3",
+  "signatureKeccak256": "0x60794ddd9c1484af992a2aaf002d3df26321189bf6870d8241487ee068070233",
+  "walletSecretsAccessed": false,
+  "transactionsSent": 0,
+  "cameraRerun": false,
+  "humanSignoff": "NOT TESTED",
+  "screenshots": [
+    "native-metamask-single-pending.png",
+    "native-metamask-retry-signed.png"
+  ]
+}

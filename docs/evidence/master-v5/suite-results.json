@@ -1,0 +1,23 @@
+{
+  "suites": {
+    "contract": 32,
+    "api": 40,
+    "frontend": 6,
+    "preflight": 2,
+    "release": 7,
+    "browserDev": 34,
+    "browserBuilt": 34
+  },
+  "total": 155,
+  "source": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+  "demo": {
+    "deploy": true,
+    "gracefulExitCode": 0,
+    "restartEvents": 3,
+    "apiReady": true,
+    "preflightPassed": 4,
+    "demoEvents": 3,
+    "visibleCardsInBuiltWeb": 3,
+    "pageTitle": "Trang chủ | NFTicket"
+  }
+}

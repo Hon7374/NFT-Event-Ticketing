@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-14T12:10:23.633Z",
+  "sourceFilesChecked": 80,
+  "sourceHashesUnchanged": true,
+  "historicalReportBodiesPreserved": true,
+  "reportPaths": [
+    "docs/MANUAL_ACCEPTANCE.md",
+    "docs/FINAL_TEST_REPORT.md",
+    "docs/FINAL_REVIEW.md",
+    "TASKS.md"
+  ],
+  "finalZipSha256": "6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861",
+  "zipRepackaged": false,
+  "noNewManualPasses": true
+}

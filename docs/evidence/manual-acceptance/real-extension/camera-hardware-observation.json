@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-11-14T04:01:55.686Z",
+  "fakeDeviceFlags": false,
+  "method": "Actual getUserMedia invoked by NFTicket html5-qrcode; browser permission denied then granted through CDP; no stub or synthetic camera",
+  "devices": [
+    {
+      "kind": "audioinput",
+      "label": ""
+    },
+    {
+      "kind": "videoinput",
+      "label": "ACER HD User Facing (04f2:b76f)"
+    },
+    {
+      "kind": "videoinput",
+      "label": "Camera (NVIDIA Broadcast)"
+    },
+    {
+      "kind": "audiooutput",
+      "label": ""
+    }
+  ],
+  "videos": []
+}

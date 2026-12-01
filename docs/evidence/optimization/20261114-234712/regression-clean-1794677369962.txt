@@ -1,0 +1,300 @@
+
+> nfticket@1.0.0 verify:record
+> node scripts/checks.mjs
+
+
+> nfticket@1.0.0 compile
+> npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts
+
+
+> @nfticket/contracts@1.0.0 compile
+> hardhat build
+
+No contracts to compile
+ABI synchronized to @nfticket/shared
+
+> nfticket@1.0.0 typecheck
+> tsc --noEmit -p packages/shared && npm run typecheck -w @nfticket/contracts && npm run typecheck -w @nfticket/api && npm run typecheck -w @nfticket/web && tsc --noEmit -p scripts
+
+
+> @nfticket/contracts@1.0.0 typecheck
+> tsc --noEmit
+
+
+> @nfticket/api@1.0.0 typecheck
+> tsc --noEmit
+
+
+> @nfticket/web@1.0.0 typecheck
+> tsc --noEmit
+
+
+> nfticket@1.0.0 lint
+> eslint .
+
+
+> @nfticket/contracts@1.0.0 test
+> hardhat test mocha
+
+No contracts to compile
+
+Running Mocha tests
+
+
+  EventTicketNFT — real EVM admission and payments
+    √ advertises ERC165, ERC721, metadata and enumeration interfaces (47ms)
+    √ rejects NFT transfer and approval by an unapproved third party
+    √ keeps revenue isolated between organizers and events
+    √ blocks reentrancy from the event organizer while withdrawing revenue
+    √ authorized organizer creates an event with validated schedule
+    √ rejects event creation by an unauthorized wallet
+    √ rejects invalid event date ordering and zero supply
+    √ mints the exact quantity to the buyer and exposes ownership/URI
+    √ rejects underpayment and overpayment atomically
+    √ rejects overselling
+    √ rejects zero or unbounded batch quantities
+    √ rejects purchase before sale starts
+    √ rejects purchase after sale ends
+    √ only the corresponding organizer can pause sales or assign staff
+    √ checks in a valid signed proof and increments nonce
+    √ rejects a second check-in with the same ticket
+    √ rejects a forged owner signature
+    √ rejects an expired QR
+    √ rejects proofs with excessive lifetime
+    √ rejects an old nonce after owner invalidates a proof
+    √ rejects unauthorized staff and revoked staff
+    √ rejects old-owner proof after transfer, including transfer back
+    √ rejects an old-owner signature using a current nonce
+    √ rejects a proof for the wrong event and a nonexistent token
+    √ binds signatures to chainId and contract address
+    √ rejects check-in outside the admission window
+    √ allows only one of two competing admission transactions
+    √ locks used tickets against transfer
+    √ rejects unauthorized revenue withdrawal
+    √ withdraws once without changing cumulative revenue
+    √ restores revenue balance if the recipient rejects ETH
+    √ blocks reentrancy through the ERC721 receiver callback
+
+
+  32 passing (244ms)
+
+
+
+> @nfticket/api@1.0.0 test
+> tsx --test test/*.test.ts
+
+▶ Express + real MongoDB + real Hardhat EVM
+  ✔ checks health/config without exposing private RPC configuration (129.7945ms)
+  ✔ requires a wallet session for protected data and metadata writes (11.3675ms)
+  ✔ rejects a forged auth signature and consumes valid nonces once (130.5855ms)
+  ✔ atomically rejects parallel reuse of a login nonce (69.6695ms)
+  ✔ rejects expired login nonces even before Mongo TTL cleanup (33.6241ms)
+  ✔ rejects login challenges belonging to a different deployment scope (35.2737ms)
+  ✔ rejects untrusted origins and malformed inputs (83.9157ms)
+  ✔ uses current on-chain organizer permissions on every protected write (474.6212ms)
+  ✔ creates metadata, confirms EventCreated, and publishes the real event (627.0824ms)
+  ✔ does not allow another authenticated wallet to edit event metadata or read revenue (177.8461ms)
+  ✔ purchases real NFTs and reads ownership and exact revenue from chain (416.8167ms)
+  ✔ synchronizes chain events idempotently, including concurrent sync calls (168.3106ms)
+  ✔ validates a signed QR but does not mark a ticket used without a chain transaction (311.2322ms)
+  ✔ rejects wrong chain, expired proof, forged signature and unauthorized staff (359.1996ms)
+  ✔ records check-in only after a real confirmed staff transaction and rejects replay (810.2025ms)
+  ✔ invalidates old proofs after an NFT transfer (360.4156ms)
+  ✔ updates allowed metadata and revokes sessions on logout (260.6757ms)
+  ✔ rebuilds confirmed projections after an EVM reorg without duplicating or losing metadata (592.5159ms)
+  ✔ rejects malformed QR JSON/schema without consuming any ticket (45.7794ms)
+JsonRpcProvider failed to detect network and cannot start up; retry in 1s (perhaps the URL is wrong or the node is not started)
+  ✔ bounds RPC requests when an HTTP endpoint accepts but never responds (5024.3852ms)
+  ✔ returns fast 503 during a real MongoDB outage and recovers without losing records (1615.3732ms)
+  ✔ paginates the unfiltered chain list without losing fallback metadata or totals (481.1267ms)
+  ✔ applies metadata and authority filters before slicing a page (200.1167ms)
+✔ Express + real MongoDB + real Hardhat EVM (14496.446ms)
+▶ EventService list uses a consistent block timestamp
+  ✔ reads the chain clock only once per listing and shares it across all events (1.3177ms)
+  ✔ reads only the requested ID range and returns an empty page beyond the end (0.3489ms)
+  ✔ shares event views within an owner response without caching ownership across requests (0.3016ms)
+✔ EventService list uses a consistent block timestamp (2.6335ms)
+ℹ tests 26
+ℹ suites 2
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15663.5462
+
+> @nfticket/web@1.0.0 test:unit
+> tsx --test test/*.test.ts
+
+✔ camera permission denial explains how to recover (0.6859ms)
+✔ missing camera is distinguished from denied permissions (0.197ms)
+✔ busy camera retains manual JSON fallback (0.1338ms)
+✔ unknown camera error always explains the manual fallback (0.0789ms)
+✔ metadata validation errors are not mislabeled as QR errors (2.1877ms)
+✔ proof schema failures retain the actionable QR explanation (0.9746ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 472.6737
+
+> nfticket@1.0.0 demo:check:test
+> node --test scripts/demo-preflight.test.mjs
+
+▶ demo preflight read-only smoke checks
+  ✔ accepts healthy local services with the deployed contract (16.5989ms)
+  ✔ rejects mismatched chain ID and missing bytecode (1.5015ms)
+✔ demo preflight read-only smoke checks (18.692ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.1025
+
+> nfticket@1.0.0 test:release
+> python -m unittest discover -s scripts -p release_test.py
+
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.042s
+
+OK
+
+> nfticket@1.0.0 build
+> npm run compile && npm run build -w @nfticket/api && npm run build -w @nfticket/web
+
+
+> nfticket@1.0.0 compile
+> npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts
+
+
+> @nfticket/contracts@1.0.0 compile
+> hardhat build
+
+No contracts to compile
+ABI synchronized to @nfticket/shared
+
+> @nfticket/api@1.0.0 build
+> tsup
+
+CLI Building entry: src/server.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: D:\NFTicket-Optimization-Checks\20261114-234712\source\apps\api\tsup.config.ts
+CLI Target: node22
+CLI Cleaning output folder
+ESM Build start
+ESM dist\server.js     67.56 KB
+ESM dist\server.js.map 127.99 KB
+ESM ⚡️ Build success in 54ms
+
+> @nfticket/web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2023 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.94 kB │ gzip:   0.51 kB
+dist/assets/index-BBN2HtMZ.css             35.70 kB │ gzip:   8.88 kB
+dist/assets/plus-DkeNq-TQ.js                0.14 kB │ gzip:   0.14 kB
+dist/assets/x-kZlP5gI2.js                   0.14 kB │ gzip:   0.14 kB
+dist/assets/arrow-left-BkGfMsWI.js          0.15 kB │ gzip:   0.15 kB
+dist/assets/clock-3-Cw--hljk.js             0.15 kB │ gzip:   0.15 kB
+dist/assets/scan-line-BugEgDD0.js           0.32 kB │ gzip:   0.21 kB
+dist/assets/useRemote-v-LORPeV.js           0.71 kB │ gzip:   0.41 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js    0.72 kB │ gzip:   0.42 kB
+dist/assets/useTransaction-Bt4r3HZ3.js      1.39 kB │ gzip:   0.78 kB
+dist/assets/MetadataForm-DnWt2EII.js        1.96 kB │ gzip:   0.86 kB
+dist/assets/CreateEvent-BepDzwCK.js         5.03 kB │ gzip:   2.20 kB
+dist/assets/EventDetail-dKpXZfyS.js         5.60 kB │ gzip:   2.23 kB
+dist/assets/Events-UgafgyXL.js              7.92 kB │ gzip:   3.11 kB
+dist/assets/Checkin-CV1LHNJJ.js            10.08 kB │ gzip:   4.08 kB
+dist/assets/Admin-CQlF7DNK.js              10.64 kB │ gzip:   3.88 kB
+dist/assets/MyTickets-DogazyXq.js          23.58 kB │ gzip:   9.07 kB
+dist/assets/index-rENN4z4Z.js              53.04 kB │ gzip:  16.00 kB
+dist/assets/validation-B1Z5_ZCb.js         84.97 kB │ gzip:  24.22 kB
+dist/assets/react-CpKrJVcN.js             256.41 kB │ gzip:  81.32 kB
+dist/assets/ethereum-Ca47Fz-D.js          257.73 kB │ gzip:  95.33 kB
+dist/assets/esm-D50HxYsg.js               368.44 kB │ gzip: 108.02 kB
+
+✓ built in 353ms
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Signed QR countdown expires and owner can sign a fresh QR
+PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape
+PASS QR dialog restores invoker focus and supports backdrop dismissal
+PASS Check-in history errors are distinct from empty data and recover with retry
+PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket
+PASS Camera access failure leaves the manual QR workflow available
+PASS Pending check-in locks event/input and never reports success before a real receipt
+PASS Authorized staff verifies QR and commits a real on-chain check-in
+PASS UI rejects QR reuse after successful check-in
+PASS Dashboard statistics failures show retry and recover instead of endless loading
+PASS Event management statistics recover from errors without permanent ellipses
+PASS Dashboard displays confirmed data and withdraws real event revenue
+PASS Search batches rapid input into one real API request and preserves category filtering
+PASS Keyboard skip link bypasses repeated navigation and route title identifies the page
+PASS All required routes fit mobile 390px and tablet 768px viewports
+PASS A browser without MetaMask receives an actionable connection error
+PASS No uncaught browser JavaScript errors
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts --built --evidence --performance=after
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Signed QR countdown expires and owner can sign a fresh QR
+PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape
+PASS QR dialog restores invoker focus and supports backdrop dismissal
+PASS Check-in history errors are distinct from empty data and recover with retry
+PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket
+PASS Camera access failure leaves the manual QR workflow available
+PASS Pending check-in locks event/input and never reports success before a real receipt
+PASS Authorized staff verifies QR and commits a real on-chain check-in
+PASS UI rejects QR reuse after successful check-in
+PASS Dashboard statistics failures show retry and recover instead of endless loading
+PASS Event management statistics recover from errors without permanent ellipses
+PASS Dashboard displays confirmed data and withdraws real event revenue
+PASS Search batches rapid input into one real API request and preserves category filtering
+PASS Keyboard skip link bypasses repeated navigation and route title identifies the page
+PASS All required routes fit mobile 390px and tablet 768px viewports
+PASS A browser without MetaMask receives an actionable connection error
+PASS No uncaught browser JavaScript errors
+MEASURE after: 1,1,1,1,1 search requests; initial script bytes 219903
+
+> nfticket@1.0.0 demo:check
+> node scripts/demo-preflight.mjs
+
+PASS  Backend + MongoDB + Blockchain ready: Health ready
+PASS  Cấu hình hợp đồng: Chain 31337; contract 0x5FbDB2315678afecb367f032d93F642f64180aa3
+PASS  Frontend sẵn sàng: Trang Web trả HTML
+PASS  Hardhat Local + contract bytecode: Chain 31337; contract bytecode hiện diện
+NFTicket local preflight: READY (read-only).

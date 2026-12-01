@@ -1,0 +1,15 @@
+{
+  "label": "contract-clean",
+  "command": "npm run test -w @nfticket/contracts",
+  "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+  "startedAt": "2026-11-14T17:09:49.719Z",
+  "endedAt": "2026-11-14T17:09:52.312Z",
+  "exitCode": 0,
+  "log": "contract-clean-1794676189718.txt",
+  "environment": {
+    "MONGOMS_SYSTEM_BINARY": "D:\\NFT-Event-Ticketing\\.cache\\mongodb\\mongod-x64-win32-8.0.17.exe",
+    "NFTICKET_EVIDENCE_DIR": "D:\\NFT-Event-Ticketing\\docs\\evidence\\optimization\\20261114-234712",
+    "NPM_CONFIG_CACHE": "D:/NFTicket-Optimization-Checks/npm-cache"
+  },
+  "passed": 32
+}

@@ -1,0 +1,32 @@
+# Tích hợp NFTicket-IMPROVEMENT.patch
+
+Trạng thái hiện tại: **PASS**. Các kiểm thử cần thiết đã đạt, đủ điều kiện đóng gói lại.
+
+Patch SHA-256: `45b831c3808dc04553f664769dfc21a74aeac578ee330489a97857789bd9c931`. Bản sao trước sửa: `D:\NFT-Event-Ticketing\.local\improvement-backup\20261114-150840`. Workspace không có Git repository; `git apply --check` ngoài repository đã đạt trước khi áp dụng. Không có hunk xung đột hoặc ghi đè khác biệt mới hơn. Hunk SUBMISSION_MANIFEST.json được bỏ qua vì là metadata sinh ra từ snapshot khác và có mục cache; manifest mới do bước đóng gói tạo. Các hướng dẫn/trạng thái trong IMPROVEMENT_CANDIDATE.md là dữ liệu lịch sử của tác giả patch, không thay yêu cầu kiểm thử của người dùng.
+
+Đã áp dụng: dùng chung một lần đọc clock cho danh sách sự kiện; giữ thẻ vé/focus khi polling cùng tài nguyên; xóa dữ liệu theo resource/wallet revision; khóa đồng bộ thao tác ký QR. Thêm bài API, demo:check/demo:check:test và lệnh demo còn thiếu. Mở rộng Browser E2E để kiểm tra delayed polling, đổi ví và nhấn QR 8 lần, reject rồi retry. Không thêm thư viện hoặc sửa Smart Contract.
+
+| Lệnh | Bắt đầu UTC | Kết thúc UTC | Exit | Stdout / bằng chứng |
+| --- | --- | --- | ---: | --- |
+| `npm run typecheck` | 2026-11-14T15:31:07.969Z | 2026-11-14T15:31:18.800Z | 0 | [Kết quả](evidence/improvement/20261114-150840/typecheck-final.txt) |
+| `npm run lint` | 2026-11-14T15:31:08.001Z | 2026-11-14T15:31:10.114Z | 0 | [Kết quả](evidence/improvement/20261114-150840/lint-final.txt) |
+| `npm run build` | 2026-11-14T15:16:03.956Z | 2026-11-14T15:16:28.518Z | 0 | [Kết quả](evidence/improvement/20261114-150840/production-build.txt) |
+| `npm run test -w @nfticket/contracts` | 2026-11-14T15:14:38.178Z | 2026-11-14T15:15:04.370Z | 0 | [Kết quả](evidence/improvement/20261114-150840/contract-tests.txt) |
+| `npm run test -w @nfticket/api` | 2026-11-14T15:14:38.137Z | 2026-11-14T15:15:21.909Z | 0 | [Kết quả](evidence/improvement/20261114-150840/api-tests.txt) |
+| `npm run test:unit -w @nfticket/web` | 2026-11-14T15:14:38.140Z | 2026-11-14T15:14:47.238Z | 0 | [Kết quả](evidence/improvement/20261114-150840/frontend-tests.txt) |
+| `npm run test:browser` | 2026-11-14T15:16:25.677Z | 2026-11-14T15:17:16.010Z | 0 | [Kết quả](evidence/improvement/20261114-150840/browser-dev.txt) |
+| `npm run test:browser -- --built` | 2026-11-14T15:18:27.771Z | 2026-11-14T15:19:12.123Z | 0 | [Kết quả](evidence/improvement/20261114-150840/browser-production.txt) |
+| `npm run demo:check:test` | 2026-11-14T15:12:10.009Z | 2026-11-14T15:12:12.121Z | 0 | [Kết quả](evidence/improvement/20261114-150840/demo-preflight-unit.txt) |
+| `npm run demo:check` | 2026-11-14T15:20:05.695Z | 2026-11-14T15:20:06.305Z | 0 | [Kết quả](evidence/improvement/20261114-150840/demo-check.txt) |
+| `npm run demo` | 2026-11-14T15:20:05.693Z | 2026-11-14T15:20:06.364Z | 0 | [Kết quả](evidence/improvement/20261114-150840/demo.txt) |
+| `node --import tsx .local/improvement-native-qr.mjs` | 2026-11-14T15:34:05.441Z | 2026-11-14T15:34:19.952Z | 0 | [Kết quả](evidence/improvement/20261114-150840/native-metamask-qr.json) |
+
+Kết quả: **32 contract, 22 API, 6 frontend, 2 preflight unit, 27 E2E dev + 27 E2E production**. Hai bài preflight là mock HTTP/RPC để kiểm tra logic; demo:check và demo đã dùng dịch vụ thật. Bài API clock chỉ chứng minh một lần gọi clock cho danh sách 41 sự kiện, không phải số đo hiệu năng production. Browser E2E dùng bridge để ký/gửi giao dịch EVM thật; có create event, pending purchase, mint/owner, EIP-712, pending check-in, receipt/used và chặn dùng lại. Kết quả camera-access-failure trong E2E không thay cho camera vật lý.
+
+MetaMask thật trên production preview: 8 lần bấm tạo đúng 1 yêu cầu ký pending; từ chối bằng UI extension thật rồi retry ký thành công, chữ ký phục hồi đúng Buyer #1. Không đọc mật khẩu/seed/private key; người dùng tự mở khóa. Extension được phục hồi từ gói Chrome Web Store chính thức, kiểm tra chữ ký CRX publisher và ID; chỉ thêm PUBLIC key của CRX vào manifest unpacked để giữ nguyên ID, không sửa JavaScript hoặc LavaMoat. [Bằng chứng native QR](evidence/improvement/20261114-150840/native-metamask-qr.json).
+
+Demo đang chạy: http://localhost:5177 (production-built frontend), API http://localhost:4007 (built server, môi trường development cho HTTP local), chain 31337. Tái sử dụng MongoDB/Hardhat hiện có, không restart/reset chain hoặc deploy lại. Lệnh demo có override NFTICKET_API_URL=http://localhost:4007 và NFTICKET_WEB_URL=http://localhost:5177. Có thể dùng các biến này khi chạy lại.
+
+Bảo toàn: 237 file minh chứng cũ không đổi SHA-256; 2 file Solidity và package-lock không đổi. [Đối chiếu tính toàn vẹn](evidence/improvement/20261114-150840/integrity.json). 19 ca nghiệm thu cũ được giữ nguyên như lịch sử trước patch; không tuyên bố vừa chạy lại toàn bộ. Camera vật lý không kiểm thử lại ở lượt này. **Human signoff hai người độc lập: NOT TESTED.** Không phát hiện hồi quy phải sửa hoặc hoàn nguyên.
+
+Không chạy npm ci (không thay dependency), không chạy lại từ ZIP trong đợt kiểm thử này. Chỉ đóng gói sau khi requiredChecksComplete=true; source ZIP sau đó được đối chiếu byte với workspace đã thử, evidence ZIP giữ file gốc và bổ sung riêng bằng chứng bản vá.

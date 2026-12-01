@@ -1,0 +1,15 @@
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Suspense, useEffect } from 'react';
+import { Ticket, Wallet, ArrowUpRight, LogOut, ShieldCheck, Circle, AlertTriangle } from 'lucide-react';
+import { useWallet } from '../context/Wallet';
+import { short, Loading } from './UI';
+export function Layout() {
+  const wallet = useWallet();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const title = pathname === '/' ? 'Trang chủ' : pathname === '/events' ? 'Khám phá sự kiện' : pathname.startsWith('/events/') ? 'Chi tiết sự kiện' : pathname === '/my-tickets' ? 'Vé của tôi' : pathname === '/admin/events/create' ? 'Tạo sự kiện' : pathname === '/admin' ? 'Quản trị sự kiện' : pathname === '/checkin' ? 'Check-in' : 'Không tìm thấy trang';
+    document.title = `${title} | NFTicket`;
+  }, [pathname]);
+  const wrongNetwork = wallet.address && wallet.config && wallet.chainId !== wallet.config.deployment.chainId;
+  return <><a className="skip-link" href="#main-content">Đến nội dung chính</a><header className="site-header"><div className="header-inner"><Link to="/" className="logo" aria-label="NFTicket trang chủ"><span className="logo-mark"><Ticket size={25}/></span>NFTicket<span className="logo-dot">.</span></Link><nav className="main-nav" aria-label="Điều hướng chính"><NavLink to="/events">Khám phá</NavLink><NavLink to="/my-tickets">Vé của tôi</NavLink><NavLink to="/admin">Tổ chức</NavLink><NavLink to="/checkin">Check-in</NavLink></nav><div className="wallet-nav">{wallet.address ? <><span className="wallet-chip"><Circle size={8} fill="currentColor"/>{short(wallet.address)}</span><button className="icon-button" title="Ngắt kết nối" aria-label="Ngắt kết nối" onClick={() => void wallet.disconnect()}><LogOut size={18}/></button></> : <button className="btn primary wallet-button" onClick={() => void wallet.connect()} disabled={wallet.busy}><Wallet size={17}/>{wallet.busy ? 'Đang kết nối…' : 'Kết nối ví'}</button>}</div></div></header>{wrongNetwork && <div className="network-warning"><AlertTriangle size={17}/>Ví đang kết nối sai mạng.<button onClick={() => void wallet.switchNetwork()}>Chuyển sang {wallet.config!.deployment.name}<ArrowUpRight size={14}/></button></div>}<main id="main-content" tabIndex={-1} className="container"><Suspense fallback={<Loading/>}><Outlet/></Suspense></main><footer className="site-footer"><div className="container footer-inner"><div><Link to="/" className="logo"><span className="logo-mark small"><Ticket size={19}/></span>NFTicket.</Link><p>Mỗi tấm vé, một trải nghiệm thuộc về bạn.</p></div><div className="footer-note"><span><ShieldCheck size={16}/>Quyền sở hữu xác thực trên Blockchain</span><small>Đồ án Lập trình Blockchain • Đại học Điện lực</small><small>{wallet.config ? `${wallet.config.deployment.name} · Chain ${wallet.config.deployment.chainId} · ${short(wallet.config.deployment.address)}` : 'Blockchain Event Ticketing'}</small></div></div></footer></>;
+}

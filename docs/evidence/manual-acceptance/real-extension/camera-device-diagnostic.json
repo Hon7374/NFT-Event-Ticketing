@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-11-14T09:35:52.517Z",
+  "scope": "Readiness diagnosis only; direct physical getUserMedia calls, no QR decode/acceptance PASS, no fake camera or media injection",
+  "physical": "ACER HD User Facing (04f2:b76f)",
+  "exactPhysical": {
+    "opened": true,
+    "tracks": [
+      {
+        "label": "ACER HD User Facing (04f2:b76f)",
+        "state": "live",
+        "settings": {
+          "aspectRatio": 1.3333333333333333,
+          "brightness": 0,
+          "colorTemperature": 4600,
+          "contrast": 50,
+          "deviceId": "ae01932bc8fa7d12c88d85ca847265363aedf815710265af3222ef329b6ec37d",
+          "exposureCompensation": 64,
+          "exposureMode": "continuous",
+          "exposureTime": 312.5,
+          "facingMode": "user",
+          "frameRate": 30,
+          "groupId": "c9a20cb92dbf3164492775851391d9b43ee48a235e67c351fabaa63f4571fe00",
+          "height": 480,
+          "resizeMode": "none",
+          "saturation": 64,
+          "sharpness": 50,
+          "whiteBalanceMode": "continuous",
+          "width": 640
+        }
+      }
+    ]
+  },
+  "appEquivalent": {
+    "opened": true,
+    "tracks": [
+      {
+        "label": "ACER HD User Facing (04f2:b76f)",
+        "state": "live",
+        "settings": {
+          "aspectRatio": 1.3333333333333333,
+          "brightness": 0,
+          "colorTemperature": 4600,
+          "contrast": 50,
+          "deviceId": "ae01932bc8fa7d12c88d85ca847265363aedf815710265af3222ef329b6ec37d",
+          "exposureCompensation": 64,
+          "exposureMode": "continuous",
+          "exposureTime": 312.5,
+          "facingMode": "user",
+          "frameRate": 30,
+          "groupId": "c9a20cb92dbf3164492775851391d9b43ee48a235e67c351fabaa63f4571fe00",
+          "height": 480,
+          "resizeMode": "none",
+          "saturation": 64,
+          "sharpness": 50,
+          "whiteBalanceMode": "continuous",
+          "width": 640
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "runs": [
+    {
+      "id": "process1",
+      "observed": {
+        "completed": {
+          "exitCode": 0,
+          "requestStatus": 200,
+          "restartAndDrainMs": 1805,
+          "projectionRecords": 17
+        },
+        "deadline": {
+          "exitCode": 1,
+          "requestStatus": 0,
+          "restartAndDrainMs": 2717,
+          "projectionRecords": 17
+        },
+        "offlineMongoExit": 1,
+        "restored": true,
+        "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+      },
+      "command": {
+        "id": "process1",
+        "command": "node --dns-result-order=ipv4first --input-type=module - < D:\\NFTicket-V5-20261128\\process-acceptance.mjs",
+        "cwd": "D:\\NFTicket-V5-20261128\\acceptance",
+        "environmentScope": "Isolated V5 checkout / loopback EVM and real mongod / Chromium EIP1193 bridge where applicable",
+        "startedAt": "2026-11-28T05:02:33.070233+00:00",
+        "endedAt": "2026-11-28T05:03:00.916900+00:00",
+        "seconds": 27.844,
+        "exitCode": 0,
+        "status": "PASS",
+        "log": "process1-050233.log",
+        "logSha256": "a79a1031fd29508ddb07c94703144e46de71ae69358cfcdcabe7001254bfe6cb",
+        "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+        "runtimeSha256": "966ad3e7d166fc6b96cf092daade87c5cd3dcad9414eb8922408dad04260f39a",
+        "dependencySha256": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+        "harnessSha256": "f400ba0cd069a342430e2681330fcdc9109edc1baf66c27f7428be13fdb5f162"
+      }
+    },
+    {
+      "id": "process2",
+      "observed": {
+        "completed": {
+          "exitCode": 0,
+          "requestStatus": 200,
+          "restartAndDrainMs": 1785,
+          "projectionRecords": 17
+        },
+        "deadline": {
+          "exitCode": 1,
+          "requestStatus": 0,
+          "restartAndDrainMs": 3122,
+          "projectionRecords": 17
+        },
+        "offlineMongoExit": 0,
+        "restored": true,
+        "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+      },
+      "command": {
+        "id": "process2",
+        "command": "node --dns-result-order=ipv4first --input-type=module - < D:\\NFTicket-V5-20261128\\process-acceptance.mjs",
+        "cwd": "D:\\NFTicket-V5-20261128\\acceptance",
+        "environmentScope": "Isolated V5 checkout / loopback EVM and real mongod / Chromium EIP1193 bridge where applicable",
+        "startedAt": "2026-11-28T05:03:01.056107+00:00",
+        "endedAt": "2026-11-28T05:03:21.503961+00:00",
+        "seconds": 20.453,
+        "exitCode": 0,
+        "status": "PASS",
+        "log": "process2-050301.log",
+        "logSha256": "32d461e4571cf7c9e007d29ebf709806c4d487b89d0318d1b3614b17f8906e4c",
+        "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+        "runtimeSha256": "966ad3e7d166fc6b96cf092daade87c5cd3dcad9414eb8922408dad04260f39a",
+        "dependencySha256": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+        "harnessSha256": "f400ba0cd069a342430e2681330fcdc9109edc1baf66c27f7428be13fdb5f162"
+      }
+    },
+    {
+      "id": "process3",
+      "observed": {
+        "completed": {
+          "exitCode": 0,
+          "requestStatus": 200,
+          "restartAndDrainMs": 2157,
+          "projectionRecords": 17
+        },
+        "deadline": {
+          "exitCode": 1,
+          "requestStatus": 0,
+          "restartAndDrainMs": 3184,
+          "projectionRecords": 17
+        },
+        "offlineMongoExit": 0,
+        "restored": true,
+        "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+      },
+      "command": {
+        "id": "process3",
+        "command": "node --dns-result-order=ipv4first --input-type=module - < D:\\NFTicket-V5-20261128\\process-acceptance.mjs",
+        "cwd": "D:\\NFTicket-V5-20261128\\acceptance",
+        "environmentScope": "Isolated V5 checkout / loopback EVM and real mongod / Chromium EIP1193 bridge where applicable",
+        "startedAt": "2026-11-28T05:03:21.669592+00:00",
+        "endedAt": "2026-11-28T05:03:44.688301+00:00",
+        "seconds": 23.031,
+        "exitCode": 0,
+        "status": "PASS",
+        "log": "process3-050321.log",
+        "logSha256": "f195daa17c6a488adf91e7627d0577ff00f9b6059d5317122ddcc3981b1583f6",
+        "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+        "runtimeSha256": "966ad3e7d166fc6b96cf092daade87c5cd3dcad9414eb8922408dad04260f39a",
+        "dependencySha256": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+        "harnessSha256": "f400ba0cd069a342430e2681330fcdc9109edc1baf66c27f7428be13fdb5f162"
+      }
+    },
+    {
+      "id": "process-observer",
+      "observed": {
+        "completed": {
+          "exitCode": 0,
+          "requestStatus": 200,
+          "restartAndDrainMs": 1654,
+          "projectionRecords": 17
+        },
+        "deadline": {
+          "exitCode": 1,
+          "requestStatus": 0,
+          "restartAndDrainMs": 2711,
+          "projectionRecords": 17
+        },
+        "offlineMongoExit": 1,
+        "restored": true,
+        "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+      },
+      "command": {
+        "id": "process-observer",
+        "command": "node --dns-result-order=ipv4first --input-type=module - < D:\\NFTicket-V5-20261128\\acceptance\\docs\\evidence\\master-v5\\tools\\process-observer.mjs.txt",
+        "cwd": "D:\\NFTicket-V5-20261128\\acceptance",
+        "environmentScope": "Isolated V5 checkout / loopback EVM and real mongod / Chromium EIP1193 bridge where applicable",
+        "startedAt": "2026-11-28T09:02:24.583892+00:00",
+        "endedAt": "2026-11-28T09:04:45.184739+00:00",
+        "seconds": 140.593,
+        "exitCode": 0,
+        "status": "PASS",
+        "log": "process-observer-090224.log",
+        "logSha256": "5d8231e83d2d5d1185c496cf25a77aa9e3af94f9f80040decbf9edf036fed036",
+        "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+        "runtimeSha256": "966ad3e7d166fc6b96cf092daade87c5cd3dcad9414eb8922408dad04260f39a",
+        "dependencySha256": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+        "harnessSha256": "40d23f09c418e0be05eb12000a8b26d8c43b30e450337dcc705ebeead0eda195"
+      }
+    }
+  ],
+  "independentObserver": {
+    "identicalSnapshots": 4,
+    "transactionTuples": 17,
+    "metadataRows": 3,
+    "cursor": {
+      "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x2534b5d090b41b04be182d5ece13b73abe00f94c70744ec04f05cb49848c597d",
+      "blockHash": "0xa4e02f6d249ffcb092d000a7d2cbc50ae173cf619322d5045ecc13dc6c822218",
+      "blockNumber": 7
+    }
+  },
+  "scope": "Windows IPC dispatch to actual Node signal listeners. Elapsed restartAndDrainMs includes restart. Cleanup steps observed collectively via process exits and persistence."
+}

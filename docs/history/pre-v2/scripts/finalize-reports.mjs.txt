@@ -1,0 +1,162 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const json = async path => JSON.parse(await readFile(path, 'utf8'));
+const checks = await json('docs/evidence/checks.json'), browser = await json('docs/evidence/browser-checks.json');
+const before = await json('docs/evidence/performance-before.json'), after = await json('docs/evidence/performance-after.json');
+const inventory = await json('docs/evidence/size-inventory.json'), integrity = await json('docs/evidence/integrity.json');
+let previousSubmission;
+try { previousSubmission = await json('dist-submission/latest.json'); } catch { /* optional historical archive, excluded from source ZIP */ }
+const median = values => [...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];
+const med = (run, key) => median(run.samples.map(sample => sample[key]));
+const n = value => Number(value).toFixed(2), mib = bytes => n(bytes / 1048576);
+const results = [...checks.results, ...browser.results];
+if (checks.results.length !== 7 || browser.results.length !== 2 || results.some(run => run.exitCode !== 0)) throw new Error('Cannot finalize reports before all required checks have passed.');
+const passed = name => results.find(run => run.name === name)?.passed;
+const when = value => new Date(value).toLocaleString('vi-VN', { timeZone:'Asia/Ho_Chi_Minh', hour12:false });
+const totalAssets = (run, key) => run.assets.filter(asset => asset.file.endsWith('.js')).reduce((sum,asset)=>sum+asset[key],0);
+await writeFile('docs/PERFORMANCE_REPORT.md', `# Hiệu năng web — 14/11/2026
+
+Production thật, Chrome ${after.browser}, Windows/Node ${checks.node}, viewport 1440×1040. Mỗi bản đo 5 context mới (cache trình duyệt sạch), mạng loopback, không CPU/network throttle. API nối MongoDB/EVM test thật. Dữ liệu: [trước](evidence/performance-before.json), [sau](evidence/performance-after.json). Lệnh: baseline build web rồi npm run test:browser -- --built --performance=before; sau sửa npm run audit:browser.
+
+| Đại lượng | Trước | Sau | Nhận xét |
+| --- | --- | --- | --- |
+| API search khi gõ EPU Browser, 60 ms/phím | ${med(before,'searchRequests')} | ${med(after,'searchRequests')} | Giảm ${n(100*(1-med(after,'searchRequests')/med(before,'searchRequests')))}%; cả 5 lần có cùng số request |
+| Encoded JS tải lúc vào home, median | ${med(before,'scriptBytes')} B | ${med(after,'scriptBytes')} B | Tăng ${med(after,'scriptBytes')-med(before,'scriptBytes')} B để thêm a11y; đây là resource encodedBodySize qua preview, không phải tổng raw bundle |
+| Tổng tất cả JS chunks raw | ${n(totalAssets(before,'bytes')/1000)} kB | ${n(totalAssets(after,'bytes')/1000)} kB | Bao gồm lazy scanner, không phải payload home |
+| Tổng tất cả JS chunks gzip | ${n(totalAssets(before,'gzipBytes')/1000)} kB | ${n(totalAssets(after,'gzipBytes')/1000)} kB | Gzip từng chunk bằng node:zlib |
+| LCP lab median | ${n(med(before,'lcp'))} ms | ${n(med(after,'lcp'))} ms | Quan sát đến data-ready +400 ms; không suy ra field p75 |
+| Hiện card đầu tiên, median | ${n(med(before,'dataReadyMs'))} ms | ${n(med(after,'dataReadyMs'))} ms | Bao gồm browser goto, API và EVM local |
+| CLS quan sát tải ban đầu | ${n(med(before,'cls'))} | ${n(med(after,'cls'))} | Không thay đổi; chưa tối ưu toàn bộ layout shift |
+| Long tasks trong cửa sổ đo, median | ${med(before,'longTasks')} | ${med(after,'longTasks')} | Không có bằng chứng cần thêm Web Worker |
+
+Tối ưu chính là giảm tải API/RPC khi gõ nhanh; chữ trong input vẫn cập nhật ngay, request được gửi sau 250 ms dừng gõ. Search/page được cập nhật cùng state để không gọi trang cũ khi đổi query. AbortController hiện có vẫn loại response cũ. Không cache dữ liệu chain quyết định, không thêm dependency.
+
+Đã giữ lazy routes, lazy scanner 368,44 kB raw, vendor chunks dưới ngưỡng cảnh báo 500 kB, SVG nội bộ nhỏ và CSS aspect-ratio. Không chuyển SVG thành raster, không thêm memo/preload/service worker thiếu bằng chứng. Không thêm dependency không dùng; package-lock và công nghệ giữ nguyên hash. Scan source không có any tùy tiện hoặc dangerouslySetInnerHTML.
+
+Các số đo local nhỏ có nhiễu; không khẳng định tải trang nhanh hơn dựa trên chênh lệch vài ms. Không có Lighthouse score, field INP, thử máy yếu hay chứng nhận Core Web Vitals. API list vẫn đọc toàn bộ event theo lô trước lọc; đây là giới hạn quy mô MVP đã công bố.
+`);
+const rows = results.map(run => `| ${run.command} | ${run.passed ? `${run.passed} / 0 / 0` : 'exit 0 (không đếm test)'} | ${when(run.startedAt)} → ${when(run.endedAt)} (${n((Date.parse(run.endedAt)-Date.parse(run.startedAt))/1000)}s) | [stdout](evidence/${run.log}) |`).join('\n');
+await writeFile('docs/FINAL_TEST_REPORT.md', `# Báo cáo kiểm thử cuối — 14/11/2026
+
+Môi trường: Windows x64, Node ${checks.node}, Playwright ${checks.playwright}, Chrome ${after.browser}, MongoDB binary 8.0.17, Hardhat EVM/JSON-RPC riêng; [phiên bản lockfile](evidence/environment.json). Thời gian bảng là Việt Nam (UTC+7); JSON lưu UTC. Không chạm DB demo, không cần private key thực.
+
+| Lệnh thực thi | PASS / FAIL / SKIP | Bắt đầu → kết thúc | Bằng chứng |
+| --- | --- | --- | --- |
+${rows}
+
+Tổng: **${passed('contract')} contract, ${passed('api')} API, ${passed('web-unit')} unit frontend, ${passed('browser')} browser dev và ${passed('browser-build')} browser production**. Compile/typecheck/lint/build exit 0. Không xóa/skip các ca nghiệp vụ cũ; mốc 28/18/12 là lịch sử, baseline đầu đợt này là 32/21/6/20 mỗi mode.
+
+## Hồi quy và lỗi đã xử lý
+
+- Search: một request thật sau gõ nhanh, kết quả và lọc category vẫn đúng; performance 5 lần trước/sau.
+- QR: [baseline lỗi focus nền](evidence/dialog-before-output.txt) được tái hiện trước sửa; native dialog chặn focus nền, không đưa textarea ẩn vào thứ tự Tab, Escape/nút đóng/backdrop và focus về nút mở đã kiểm tra. Native cho phép chuyển focus lên browser chrome (activeElement=body); test cũ kỳ vọng luôn wrap về summary được thay bằng yêu cầu hành vi nền inert/không focus control ẩn, không ép browser mô phỏng focus trap cũ. Không bỏ kiểm tra bàn phím.
+- QR cập nhật đồng hồ ngay sau ký để không hiển thị 91 giây do state now cũ; countdown hết hạn và tạo lại được giữ.
+- Skip link tới nội dung chính, SPA title và aria-pressed được assert; luồng lỗi dashboard/history vẫn có retry.
+- 32 contract vẫn kiểm tra quyền, exact ETH, supply/time, nonce/domain, old owner/transfer, used lock, concurrent admission và reentrancy mua/rút.
+- 21 API vẫn kiểm tra auth nonce đơn/đồng thời/hết hạn/scope, quyền live chain, metadata receipt, indexer idempotency/reorg, QR, RPC timeout và dừng/khởi động lại MongoDB thật mà không mất record.
+
+## Phạm vi test và giới hạn
+
+Chữ ký EIP-712/personal_sign, ETH thử nghiệm, mint, owner, check-in, withdrawal và receipt đều thật trên EVM. Browser dùng EIP-1193 bridge tới unlocked Hardhat signers, **không chứng minh MetaMask Extension**. Fault injection 503 chỉ kiểm tra lỗi UI; Playwright clock chỉ tua countdown; automine-off kiểm tra pending rồi mine thật. Web unit kiểm tra phân loại lỗi thuần, không thay EVM bằng mock success.
+
+MetaMask approve/reject popup, thiết bị camera thật, screen reader, Safari/Firefox và Sepolia chưa được nghiệm thu trong môi trường này. [MANUAL_ACCEPTANCE](MANUAL_ACCEPTANCE.md) giữ 14 ca ví và camera ở trạng thái chưa xác minh, không ghi PASS. Không có kiểm toán độc lập hoặc chứng nhận WCAG đầy đủ. Kết quả cài/build/tests sau giải nén ghi trong PACKAGING_REPORT và verification JSON đi kèm ZIP.
+`);
+let reproduction;
+try { reproduction = await json('docs/evidence/reproduction-check.json'); } catch { /* written after the candidate source is independently verified */ }
+let finalRelease;
+try { finalRelease = await json('docs/evidence/final-release-check.json'); } catch { /* final release has not been independently verified yet */ }
+if (finalRelease && (!finalRelease.verified || finalRelease.commands.length !== 5 || finalRelease.commands.some(run => run.exitCode !== 0))) throw new Error('Invalid final release evidence.');
+const finalReleaseEvidence = finalRelease ? `Đã kiểm chứng **ZIP cuối tại đúng đường dẫn bàn giao**, không chỉ bản candidate 392 file. Mốc ZIP đã xác minh trước khi cập nhật hồ sơ: **${finalRelease.manifestFiles} file / ${mib(finalRelease.bytes)} MiB / ${finalRelease.bytes} byte**, SHA-256 **${finalRelease.sha256}**. ${finalRelease.workspaceMatchedBeforeDocumentationUpdate ? 'Toàn bộ manifest khớp workspace trước các thay đổi tài liệu lần này.' : ''} [Bản ghi kiểm chứng ZIP cuối](evidence/final-release-check.json).
+
+| Lệnh chạy trong thư mục giải nén độc lập | Exit code | Kết quả | Thời gian Việt Nam | Stdout thực |
+| --- | --- | --- | --- | --- |
+${finalRelease.commands.map(run => `| ${run.command === 'ci' ? 'npm ci --offline (cache máy audit)' : run.command === 'contract' ? 'npm run test -w @nfticket/contracts' : run.command === 'web-unit' ? 'npm run test:unit -w @nfticket/web' : `npm run ${run.command}`} | ${run.exitCode} | ${run.passed ? `${run.passed} PASS, 0 FAIL, 0 SKIP` : 'Thành công'} | ${when(run.started)} → ${when(run.ended)} | [log](evidence/${run.log}) |`).join('\n')}
+
+Mốc trên là bằng chứng thực tế đã hoàn tất, giữ nguyên để truy vết; sau khi cập nhật báo cáo, ZIP được tạo lại từ source mới nhất và chạy lại năm lệnh trong một thư mục GUID mới. **Kết quả, số file, số byte và SHA-256 của lần xuất cuối cùng** nằm trong receipt/verification JSON cạnh ZIP, không dùng hash mốc trước làm hash bản mới. Các file bên trong ZIP không nhúng metadata tự tham chiếu của chính ZIP đó.` : '';
+await writeFile('docs/PACKAGING_REPORT.md', `# Báo cáo đóng gói source — 14/11/2026
+
+Gói bàn giao mới nhất: **D:\\NFT-Event-Ticketing-FINAL-SOURCE.zip**, nằm ngoài workspace. Không dùng ZIP cũ, không xóa dependencies/cache/build/MongoDB gốc. npm run submission chọn source bằng allowlist, quét nội dung trước nén; npm run submission:verify giải nén trong thư mục GUID riêng, không chạy seed/migration.
+
+## Dung lượng trước đóng gói
+
+[Inventory có timestamp](evidence/size-inventory.json) đo toàn workspace trước tạo các thư mục kiểm tra gói mới, gồm cả temp/backups từ đợt trước: **${mib(inventory.totalBytes)} MiB**, ${inventory.files} files. Đây là kích thước logic của project trên đĩa, không phải một ZIP cũ 337 MB được cung cấp; không có ZIP 337 MB để đối chiếu trực tiếp.
+
+| Thành phần | MiB |
+| --- | --- |
+| node_modules gốc | ${mib(inventory.categories.rootDependencies)} |
+| dependencies kể cả checkout test độc lập | ${mib(inventory.categories.dependencies)} |
+| build/artifacts có thể tái tạo | ${mib(inventory.categories.build)} |
+| cache | ${mib(inventory.categories.cache)} |
+| MongoDB runtime gốc | ${mib(inventory.categories.mongoRuntime)} |
+| audit temp và backups | ${mib(inventory.categories.temporaryAuditAndBackups)} |
+| toàn bộ tài liệu | ${mib(inventory.categories.documents)} |
+| ảnh SVG/PNG gồm evidence/UML | ${mib(inventory.categories.images)} |
+| Modern Web Guidance local | ${mib(inventory.categories.guidance)} |
+
+Các nhóm giao nhau; không cộng chúng để suy ra tổng.
+
+${previousSubmission ? `Gói source đã bàn giao 13/11 đo được ${mib(previousSubmission.bytes)} MiB (${previousSubmission.bytes} bytes). Source master hiện thêm bộ Modern Web Guidance, UML thứ 10, báo cáo và evidence mới nên lớn hơn gói source cũ. Tỷ lệ giảm so với workspace ở đây phản ánh việc loại runtime/dependencies khỏi ZIP, không giả định gói 337 MB chưa được cung cấp.` : 'ZIP cũ không nằm trong source checkout; số liệu kích thước gói master và tỷ lệ giảm có trong receipt đi kèm.'}
+
+### 20 thư mục lớn nhất (tổng lũy kế, có giao nhau)
+
+| Đường dẫn | MiB |
+| --- | --- |
+${inventory.top20Directories.map(item=>`| ${item.path} | ${mib(item.bytes)} |`).join('\n')}
+
+### 20 file lớn nhất
+
+| Đường dẫn | MiB |
+| --- | --- |
+${inventory.top20Files.map(item=>`| ${item.path} | ${mib(item.bytes)} |`).join('\n')}
+
+## Nội dung và bảo mật
+
+Giữ apps/web, apps/api, packages/contracts/shared, toàn bộ tests/scripts/config/package+lock/.env.example, README/TASKS, tài liệu, 10 nguồn puml/10 SVG/10 PNG, 20 ảnh minh chứng và logs kết quả test, local skill kèm LICENSE/NOTICE. Build có thể tái tạo và không cần Java/PlantUML để chạy ứng dụng.
+
+Loại node_modules, cache, build/artifacts/generated contract types, runtime .local/MongoDB, coverage/logs tạm, Git history, ZIP cũ, .env thật và các định dạng key/keystore/binary. Logs stdout đã kiểm thử trong docs/evidence được giữ như minh chứng; không có log runtime DB. Không xóa gì khỏi source gốc.
+
+Quét private key dạng hex có nhãn, private key blocks, mnemonic có nhãn, known API token và Mongo credentials; không ghi giá trị khớp ra output. Kiểm tra ZIP entry allowlist, Zip Slip, duplicate paths, manifest toàn bộ file/size/SHA-256, quét lại source giải nén. Static scan có giới hạn, không phải chứng minh không tồn tại mọi dạng secret tùy ý. Xem receipt/security trong JSON đi kèm gói cuối.
+
+## Khả năng tái tạo và dung lượng sau
+
+${finalReleaseEvidence || (reproduction ? `Source candidate cùng mã ứng dụng đã được giải nén và kiểm tra độc lập: **${reproduction.manifestFiles} files**, **${mib(reproduction.bytes)} MiB** (${reproduction.bytes} bytes), giảm **${n(100*(1-reproduction.bytes/inventory.totalBytes))}%** so với workspace đã đo. npm ci offline, build contract/API/web, typecheck, 32 contract tests và 6 web unit đều exit 0. [Bằng chứng](evidence/reproduction-check.json). Candidate chưa thay thế bằng chứng xác minh ZIP cuối.` : 'Chưa chạy xác minh giải nén cho đợt này; không dùng kết quả gói cũ làm bằng chứng.')}
+
+Số byte/SHA-256 **chính xác của gói cuối**, tỷ lệ giảm và kết quả xác minh **chính gói đó** được lưu cạnh ZIP trong NFT-Event-Ticketing-FINAL-SOURCE.receipt.json và NFT-Event-Ticketing-FINAL-SOURCE.verification.json. Không nhúng hash/size của chính ZIP vào nội dung ZIP vì sẽ tự làm thay đổi hash/size. Manifest trong ZIP đối chiếu từng file với workspace mới nhất.
+
+API/browser full tests đã chạy ở workspace gốc với DB/EVM test riêng. Kiểm tra giải nén chạy lại contract + web unit; không seed hoặc mở DB gốc, không giả rằng đã chạy lại browser/MetaMask từ ZIP. npm ci offline sử dụng cache npm trên máy audit, nên máy mới vẫn cần Internet cho npm/solc/mongod lần đầu.
+`);
+await writeFile('docs/FINAL_REVIEW.md', `# Kiểm tra bàn giao cuối — 14/11/2026
+
+Ứng dụng local đã triển khai và kiểm thử tự động theo phạm vi dưới đây. Không tuyên bố hoàn thành 100% nghiệm thu phần cứng/extension hoặc sẵn sàng Mainnet.
+
+| Hạng mục | Trạng thái | Bằng chứng | Thay đổi thực hiện | Vấn đề còn tồn tại |
+| --- | --- | --- | --- | --- |
+| Kiến trúc, phiên bản | Đã kiểm tra | PROJECT_AUDIT.md, evidence/environment.json | Đối chiếu source/lock/config | Workspace không có Git |
+| Smart Contract/ABI | Đã triển khai và kiểm thử | ${passed('contract')} tests; integrity.json | Giữ nguyên contract/ABI | Chưa audit độc lập |
+| Backend/MongoDB | Đã triển khai và kiểm thử | ${passed('api')} API tests | Không đổi schema; kiểm tra lại outage/recovery/reorg | Indexer một tiến trình; list quy mô lớn chưa tối ưu |
+| React/TypeScript/UX | Đã triển khai và kiểm thử | ${passed('web-unit')} unit, ${passed('browser')} dev + ${passed('browser-build')} production | Debounce tìm kiếm, native QR dialog, skip link/title/ARIA | Chưa kiểm tra mọi browser/assistive tech |
+| Performance | Đã đo lab | PERFORMANCE_REPORT.md | Search ${med(before,'searchRequests')}→${med(after,'searchRequests')} requests | Không có field INP/Lighthouse/thiết bị yếu |
+| Modern Web Guidance | Đã tích hợp và sử dụng | MODERN_WEB_GUIDANCE.md; .agents/skills | Local commit ghim, CLI 1.0.0, tắt telemetry | Không đổi global plugin |
+| QR và giao dịch | Đã triển khai và kiểm thử trên EVM | Contract/API/browser logs | Countdown, inert/focus và pending→receipt | Bản sao QR vẫn có thể được dùng trước |
+| MetaMask Extension | Đã triển khai nhưng chưa kiểm chứng thủ công | MANUAL_ACCEPTANCE.md | Giữ 14 ca thủ công mở | Bridge EIP-1193 không chứng minh popup |
+| Camera vật lý | Không thể kiểm tra do môi trường | MANUAL_ACCEPTANCE.md | Manual JSON và lỗi camera đã kiểm tra | Chưa có scan bằng thiết bị thật |
+| UML | Đã chuẩn hóa và render local | UML.md; uml/render-result.json | Thêm Activity tạo sự kiện; đủ 10 nguồn/20 ảnh | Không gửi nguồn lên server |
+| Minh chứng | Đã thu thập thực | EVIDENCE_INDEX.md | 20 ảnh UI/stdout thật mới | Không có ảnh popup/camera thật |
+| Compile/typecheck/lint/build | Đã kiểm tra, exit 0 | FINAL_TEST_REPORT.md | Chạy toàn bộ scripts | Lần cài mới cần tải công cụ |
+| ZIP bàn giao | ${finalRelease ? 'Đã kiểm chứng ZIP cuối, năm lệnh exit 0' : reproduction ? 'Candidate đã kiểm tra; còn cần xác minh ZIP cuối' : 'Đang chuẩn bị xác minh'} | [PACKAGING_REPORT](PACKAGING_REPORT.md); ${finalRelease ? '[Bằng chứng ZIP cuối](evidence/final-release-check.json); ' : ''}receipt/verification cạnh ZIP | Allowlist, content scan, manifest, extract/ci/build/tests | Metadata lần xuất mới nhất nằm ngoài ZIP |
+| Bảo toàn dữ liệu | Đã kiểm tra | evidence/integrity.json | ${integrity.mongodbFiles} file MongoDB; contract/ABI/models/lock không đổi hash | Không khởi động DB gốc trong audit |
+| Sepolia/refund/cancel/IPFS/resale | Chưa hoàn thành, ngoài phạm vi | REQUIREMENTS.md, README.md | Không tự triển khai public | Không mô tả như chức năng đã có |
+
+Không phát hiện P0/P1 còn mở trong các luồng đã kiểm thử. Ký nghiệm thu MetaMask và camera thật cần hoàn tất checklist; đây là giới hạn bằng chứng còn ảnh hưởng trực tiếp tới buổi demo. Hướng dẫn 4 terminal/3 ví: README; demo 10–15 phút: DEMO_SCRIPT.md. Dữ liệu, private keys và ETH thật không được dùng trong audit.
+
+## Chốt riêng giai đoạn 11 và 12
+
+${finalRelease ? `| Giai đoạn | Trạng thái có bằng chứng | Kết quả |
+| --- | --- | --- |
+| 11 — đóng gói và tái tạo | Hoàn thành trên ZIP cuối đã kiểm chứng | ${finalRelease.manifestFiles}/${finalRelease.manifestFiles} file khớp manifest/SHA-256 trước cập nhật tài liệu; secret scan không phát hiện; npm ci/build/typecheck/32 contract/6 unit exit 0 |
+| 12 — rà soát bàn giao | Hoàn thành trong phạm vi tự động | Đối chiếu tài liệu, giữ nguyên contract/ABI/models/lock và ${integrity.mongodbFiles} file MongoDB; chỉ đánh dấu những mục có bằng chứng |
+| MetaMask Extension | Chưa kiểm chứng thủ công | Giữ checklist mở, không ghi PASS |
+| Camera vật lý | Chưa kiểm chứng thủ công | Không suy diễn từ JSON/camera-error tests |
+
+Đây là lần hoàn thiện hồ sơ và tái xuất gói; không chạy lại toàn bộ Master Prompt, không thay đổi mã nghiệp vụ, không seed/migration. Mốc kiểm chứng ZIP cuối đã hoàn tất: [final-release-check.json](evidence/final-release-check.json). Lần xuất lại sau cập nhật hồ sơ được kiểm tra độc lập thêm lần nữa; chỉ chấp nhận khi verification JSON cạnh ZIP có verified=true, đủ năm exit code 0 và SHA-256 trùng receipt/ZIP thực.` : 'Chưa có bằng chứng ZIP cuối; chỉ bản candidate không đủ để đóng giai đoạn 11–12.'}
+`);
+console.log('Generated performance, final test, packaging and final review reports from captured evidence.');

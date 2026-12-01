@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-11-14T15:18:29.017Z",
+  "pid": 26092,
+  "webUrl": "http://localhost:5177",
+  "apiUrl": "http://localhost:4007",
+  "rpcUrl": "http://127.0.0.1:8545",
+  "chainId": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "health": {
+    "ready": true,
+    "mongo": true,
+    "blockchain": true,
+    "indexer": "ready"
+  },
+  "frontend": "Production-built Vite preview",
+  "backend": "Built apps/api/dist/server.js, development environment for local HTTP",
+  "existingMongoAndHardhatReused": true,
+  "chainReset": false,
+  "deployPerformed": false,
+  "dataDeleted": false
+}

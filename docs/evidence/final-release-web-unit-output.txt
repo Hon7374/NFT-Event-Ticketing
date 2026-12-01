@@ -1,0 +1,18 @@
+﻿
+> @nfticket/web@1.0.0 test:unit
+> tsx --test test/*.test.ts
+
+✔ camera permission denial explains how to recover (0.7051ms)
+✔ missing camera is distinguished from denied permissions (0.1753ms)
+✔ busy camera retains manual JSON fallback (0.1302ms)
+✔ unknown camera error always explains the manual fallback (0.1128ms)
+✔ metadata validation errors are not mislabeled as QR errors (4.3007ms)
+✔ proof schema failures retain the actionable QR explanation (1.0688ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 539.9106

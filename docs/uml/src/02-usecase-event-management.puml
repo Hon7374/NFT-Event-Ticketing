@@ -1,0 +1,38 @@
+@startuml 02-usecase-event-management
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+actor Organizer
+actor Admin
+rectangle "NFTicket — Quản lý sự kiện" {
+  usecase "Tạo sự kiện" as Create
+  usecase "Lưu metadata bản nháp" as Draft
+  usecase "Gửi createEvent và đợi receipt" as Deploy
+  usecase "Liên kết metadata với EventCreated" as Publish
+  usecase "Sửa nội dung, địa điểm, ảnh" as Edit
+  usecase "Tạm dừng / mở lại bán vé" as Pause
+  usecase "Cấp / thu hồi Staff theo sự kiện" as Staff
+  usecase "Xem thống kê và giao dịch" as Stats
+  usecase "Rút doanh thu của sự kiện" as Withdraw
+  usecase "Cấp quyền Organizer" as Grant
+}
+Organizer -- Create
+Organizer -- Edit
+Organizer -- Pause
+Organizer -- Staff
+Organizer -- Stats
+Organizer -- Withdraw
+Admin -- Grant
+Create .> Draft : <<include>>
+Create .> Deploy : <<include>>
+Create .> Publish : <<include>>
+note bottom of Edit
+  API kiểm tra organizer trên chain.
+  Giá, supply và lịch không sửa sau tạo.
+end note
+note bottom of Withdraw
+  Chỉ organizer của sự kiện được rút.
+  Số dư chưa rút tách với doanh thu tích lũy.
+end note
+@enduml

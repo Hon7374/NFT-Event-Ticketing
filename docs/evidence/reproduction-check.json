@@ -1,0 +1,61 @@
+{
+    "archive":  "NFTicket-VERIFY-CANDIDATE-20261114.zip",
+    "sha256":  "9a34647c19da815964da2e5dc0dca105ab3e8083db12d5fc838b5247cc8e95ea",
+    "bytes":  4698440,
+    "manifestFiles":  392,
+    "verified":  true,
+    "security":  {
+                     "checkedAt":  "2026-11-13T18:17:51.9942640Z",
+                     "files":  392,
+                     "rules":  [
+                                   "DatabasePassword",
+                                   "PrivateKeyBlock",
+                                   "KnownToken",
+                                   "EthereumPrivateKey",
+                                   "Mnemonic"
+                               ],
+                     "findings":  [
+
+                                  ],
+                     "passed":  true,
+                     "limitation":  "Contextual static scan and file allowlist; not a mathematical guarantee that no arbitrary secret exists. No matched secret values are written to output."
+                 },
+    "commands":  [
+                     {
+                         "command":  "ci",
+                         "exitCode":  0,
+                         "started":  "2026-11-13T18:17:52.0013060Z",
+                         "ended":  "2026-11-13T18:18:45.8244177Z",
+                         "log":  "reproduction-ci-output.txt"
+                     },
+                     {
+                         "command":  "build",
+                         "exitCode":  0,
+                         "started":  "2026-11-13T18:18:45.8274435Z",
+                         "ended":  "2026-11-13T18:18:54.7206180Z",
+                         "log":  "reproduction-build-output.txt"
+                     },
+                     {
+                         "command":  "typecheck",
+                         "exitCode":  0,
+                         "started":  "2026-11-13T18:18:54.7211341Z",
+                         "ended":  "2026-11-13T18:19:05.3406334Z",
+                         "log":  "reproduction-typecheck-output.txt"
+                     },
+                     {
+                         "command":  "contract",
+                         "exitCode":  0,
+                         "started":  "2026-11-13T18:19:05.3406334Z",
+                         "ended":  "2026-11-13T18:19:07.9800147Z",
+                         "log":  "reproduction-contract-output.txt"
+                     },
+                     {
+                         "command":  "web-unit",
+                         "exitCode":  0,
+                         "started":  "2026-11-13T18:19:07.9800147Z",
+                         "ended":  "2026-11-13T18:19:09.6235824Z",
+                         "log":  "reproduction-web-unit-output.txt"
+                     }
+                 ],
+    "note":  "Candidate source independently installed/built/tested. Final ZIP is generated again after report completion and has its own adjacent verification JSON."
+}

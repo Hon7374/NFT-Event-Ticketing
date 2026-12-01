@@ -1,0 +1,43 @@
+
+> @nfticket/api@1.0.0 test
+> tsx --test test/*.test.ts
+
+▶ Express + real MongoDB + real Hardhat EVM
+  ✔ checks health/config without exposing private RPC configuration (129.7945ms)
+  ✔ requires a wallet session for protected data and metadata writes (11.3675ms)
+  ✔ rejects a forged auth signature and consumes valid nonces once (130.5855ms)
+  ✔ atomically rejects parallel reuse of a login nonce (69.6695ms)
+  ✔ rejects expired login nonces even before Mongo TTL cleanup (33.6241ms)
+  ✔ rejects login challenges belonging to a different deployment scope (35.2737ms)
+  ✔ rejects untrusted origins and malformed inputs (83.9157ms)
+  ✔ uses current on-chain organizer permissions on every protected write (474.6212ms)
+  ✔ creates metadata, confirms EventCreated, and publishes the real event (627.0824ms)
+  ✔ does not allow another authenticated wallet to edit event metadata or read revenue (177.8461ms)
+  ✔ purchases real NFTs and reads ownership and exact revenue from chain (416.8167ms)
+  ✔ synchronizes chain events idempotently, including concurrent sync calls (168.3106ms)
+  ✔ validates a signed QR but does not mark a ticket used without a chain transaction (311.2322ms)
+  ✔ rejects wrong chain, expired proof, forged signature and unauthorized staff (359.1996ms)
+  ✔ records check-in only after a real confirmed staff transaction and rejects replay (810.2025ms)
+  ✔ invalidates old proofs after an NFT transfer (360.4156ms)
+  ✔ updates allowed metadata and revokes sessions on logout (260.6757ms)
+  ✔ rebuilds confirmed projections after an EVM reorg without duplicating or losing metadata (592.5159ms)
+  ✔ rejects malformed QR JSON/schema without consuming any ticket (45.7794ms)
+JsonRpcProvider failed to detect network and cannot start up; retry in 1s (perhaps the URL is wrong or the node is not started)
+  ✔ bounds RPC requests when an HTTP endpoint accepts but never responds (5024.3852ms)
+  ✔ returns fast 503 during a real MongoDB outage and recovers without losing records (1615.3732ms)
+  ✔ paginates the unfiltered chain list without losing fallback metadata or totals (481.1267ms)
+  ✔ applies metadata and authority filters before slicing a page (200.1167ms)
+✔ Express + real MongoDB + real Hardhat EVM (14496.446ms)
+▶ EventService list uses a consistent block timestamp
+  ✔ reads the chain clock only once per listing and shares it across all events (1.3177ms)
+  ✔ reads only the requested ID range and returns an empty page beyond the end (0.3489ms)
+  ✔ shares event views within an owner response without caching ownership across requests (0.3016ms)
+✔ EventService list uses a consistent block timestamp (2.6335ms)
+ℹ tests 26
+ℹ suites 2
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15663.5462

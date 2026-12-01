@@ -1,0 +1,404 @@
+<!-- FINAL_SPLIT_RELEASE_START -->
+# Bản nộp cuối gồm source và evidence — 20261114-223755
+
+**Bản vá đã qua kiểm thử hồi quy**: typecheck, ESLint, production build; 32 contract, 22 API, 6 frontend, 27 Browser E2E dev + 27 production, 2 preflight unit tests; demo:check/demo và thử nhấn QR trên MetaMask thật đều PASS. **19/19 ca nghiệm thu trước bản vá được giữ làm bằng chứng lịch sử**, không coi là 19 ca vừa chạy lại. Human signoff hai người độc lập vẫn **NOT TESTED**.
+
+Đã đối chiếu toàn bộ file acceptance tham chiếu: 63 file minh chứng duy nhất; không thiếu, JSON parse được, PNG CRC/giải mã hợp lệ. 17 giao dịch được đối chiếu RPC đọc-only; 11 NFT khớp owner. CAM05: receipt 1 và 0 trong cùng block, cùng proof, khác ví, đúng một TicketCheckedIn. Giữ nguyên final-chain-verification.json gốc.
+
+Bản ứng viên hai ZIP đã được tạo và giải nén độc lập thành công lúc 2026-11-14T15:38:50.320936Z; manifest, chỉ mục và liên kết đều khớp. Bằng chứng ứng viên: docs/evidence/releases/20261114-223755/candidate-verification.json. Sau khi chốt năm tài liệu, hai ZIP cuối được tạo và kiểm tra lại; kết quả cuối, số file/byte và SHA-256 thực tế nằm trong các sidecar bên ngoài ZIP.
+
+Bộ bàn giao: `NFT-Event-Ticketing-FINAL-SOURCE.zip`, `NFT-Event-Ticketing-FINAL-EVIDENCE.zip`, `NFT-Event-Ticketing-FINAL-SOURCE.acceptance.json`, `NFT-Event-Ticketing-FINAL-SOURCE.verification.json` và `NFT-Event-Ticketing-FINAL-VERIFICATION-REPORT.md`. Giải nén cả hai ZIP vào cùng một thư mục trống; evidence giữ nguyên đường dẫn `docs/evidence/...`. Năm tài liệu hiện tại nằm trong ZIP nguồn, minh chứng thật nằm trong ZIP evidence. Hash của chính ZIP chỉ ghi ở sidecar.
+
+[Chỉ mục minh chứng](EVIDENCE_INDEX.md); [kiểm tra đầu vào](evidence/releases/20261114-223755/input-audit.json); [đối chiếu receipt](evidence/releases/20261114-223755/receipt-revalidation.json).
+
+19 ca được kế thừa từ đúng bằng chứng kỹ thuật đã có, không chạy lại hoặc đổi nhãn thành kiểm thử tay. MM01 là người dùng xác nhận, không có ảnh; 13 ca MetaMask dùng UI extension thật, camera dùng thiết bị ACER thật với phương pháp ghi theo từng ca. Hai ví CAM05 do Codex điều khiển; một người giữ điện thoại. Không có bằng chứng hai người vận hành độc lập. Yêu cầu liên kết Chrome/tài khoản Google đã được người dùng bỏ qua.
+
+Chỉ thay ba file code theo patch, thêm kiểm tra hồi quy/lệnh demo và hồ sơ đóng gói. Smart Contract, ABI và package-lock không đổi; không reset/xóa MongoDB hoặc blockchain. [Báo cáo bản vá](IMPROVEMENT_REPORT.md). Các lệnh thực tế, UTC, exit code và stdout nằm trong báo cáo này; chạy tại workspace trước đóng gói, không chạy lại từ ZIP đã giải nén.
+
+**Các khối CURRENT_ACCEPTANCE/PERSONAL_CHROME và số hash bên dưới là lịch sử của những gói/phiên trước.** Kết quả đóng gói hiện tại lấy từ release này và sidecar cuối, không lấy trạng thái chờ của Chrome cá nhân làm trạng thái 19 ca kỹ thuật.
+<!-- FINAL_SPLIT_RELEASE_END -->
+
+<!-- PERSONAL_CHROME_ACCEPTANCE_START -->
+## Chrome cá nhân hiện tại — phiên bổ sung 14/11/2026
+
+**Kết nối điều khiển: BLOCKED. MetaMask/camera trong Chrome cá nhân: 0/19 PASS, 19 NOT TESTED.** Đây là phạm vi mới; 19 ca kỹ thuật đã đạt bên dưới thuộc Chromium profile test riêng và được giữ nguyên, không chuyển thành PASS cho Chrome cá nhân. Không yêu cầu làm lại những bước đã có bằng chứng trong cùng phạm vi.
+
+Công cụ đã thử trước yêu cầu an toàn mới: Chrome DevTools MCP 1.13.0, autoConnect vào Chrome stable 157.0.8103.78, không khởi động Chrome mới. Lệnh `node .local/chrome-handoff/controller/connect-personal-chrome.mjs` kết thúc exit 1 sau 9.9481025 giây, báo không kết nối được DevToolsActivePort / Unexpected server response: 403. Không có log thời gian bắt đầu/kết thúc chính xác của lần này; không suy đoán nguyên nhân 403. Companion Page có page_id=null, document_view=null; chưa có phiên điều khiển MetaMask. Không thử lách lỗi hoặc thay bảo mật Chrome. Theo yêu cầu mới, chuyển sang người dùng thao tác trên Chrome hiện tại và Codex kiểm chứng HTTP/RPC.
+
+Người dùng đã xác nhận cài MetaMask, bật Remote Debugging trước lần thử và hiện tới **màn tạo mật khẩu**; chưa xác nhận hoàn tất ví. Codex chưa nhập mật khẩu/seed/khóa, chưa approve kết nối hoặc giao dịch trên Chrome cá nhân. Không đọc Chrome User Data, mật khẩu, seed, khóa, cookie cá nhân hoặc dữ liệu Google trong phạm vi yêu cầu mới. Không tạo profile khác, cài thêm extension, restart/seed/deploy hoặc sửa app/contract.
+
+Môi trường kiểm tra đọc-only: 6/6 kiểm tra HTTP/config/RPC/trạng thái đạt; 1/1 kiểm tra ZIP đạt. MongoDB, blockchain và indexer ready; chainId 31337, RPC http://127.0.0.1:8545; contract **0x5FbDB2315678afecb367f032d93F642f64180aa3**. Cấu hình qua http://localhost:5173/api/config khớp backend; việc ví native trong Chrome cá nhân đã nhận đúng contract vẫn NOT TESTED. Lệnh `node .local/verify-personal-chrome-environment.mjs`: 2026-11-14T12:07:19.964Z → 2026-11-14T12:07:20.879Z, exit 0. Không chạy npm ci/build/typecheck/tests từ ZIP trong lượt này.
+
+ZIP không nén lại: 4.709.271 byte, SHA-256 **6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861**; không tuyên bố vừa đối chiếu lại manifest. Không có transaction mới, receipt mới, ảnh kết quả thao tác ví hoặc frame/quét camera từ Chrome cá nhân trong phiên này. Không phát hiện lỗi app cần sửa; trở ngại hiện tại là kết nối công cụ và thiết lập ví chưa xong.
+
+Bằng chứng phiên này: [trạng thái Chrome cá nhân](evidence/personal-chrome/results.json), [lệnh và kết quả môi trường](evidence/personal-chrome/environment.json).
+
+### Tiếp tục tại MetaMask đang tạo mật khẩu
+
+1. Người dùng tự nhập cùng một mật khẩu mới vào hai ô, xác nhận điều khoản nếu có rồi bấm Tạo mật khẩu/Tạo ví. Không gửi mật khẩu, 12 từ hoặc private key vào chat/terminal, không chụp màn hình có thông tin đó.
+2. Hoàn thành sao lưu và xác nhận cụm từ theo hướng dẫn MetaMask. Chỉ báo đã thấy màn tài khoản/số dư; Codex không đọc màn hiển thị bí mật. [Hướng dẫn MetaMask](https://support.metamask.io/start/creating-a-new-wallet/).
+3. Thêm mạng thủ công: Hardhat Local; RPC `http://127.0.0.1:8545`; chainId `31337`; ký hiệu `ETH`; explorer để trống. Chọn mạng đó, chỉ dùng ETH thử nghiệm. [Hướng dẫn thêm mạng](https://support.metamask.io/configure/networks/how-to-add-a-custom-network-rpc).
+4. Xác minh địa chỉ công khai trước khi gán vai trò. Đổi tên tài khoản thành Admin/Buyer/Staff không tự cấp quyền. Ví mới tạo không phải Admin #0 đang deploy; cần chọn phương án import các tài khoản Hardhat test trực tiếp trong MetaMask hoặc cấp quyền/funding cho các địa chỉ test mới. Codex không đọc/nhập/lưu khóa cho thao tác import theo yêu cầu mới. Không dùng ví thật.
+5. Admin hiện tại: `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`; Buyer #1: `0x70997970C51812dc3A010C7d01b50e0d17dc79C8`; Staff #2: `0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC`. Đây là địa chỉ công khai, không phải khóa để nhập ví. Staff được cấp quyền theo từng sự kiện.
+6. Sau chuẩn bị ví/mạng/quyền, mở http://localhost:5173, ghi header trước khi kết nối; bấm Kết nối ví và tự approve. Gửi địa chỉ công khai và nội dung thông báo, không gửi dữ liệu bí mật. Nếu có lỗi thì ghi nguyên văn.
+
+### Kiểm thử tiếp theo sau khi có xác nhận setup
+
+Người dùng thao tác kết nối/reject, đổi tài khoản/mạng test, tạo sự kiện và mua vé ETH local. Lưu hash công khai sau mỗi giao dịch; Codex kiểm chứng đúng chain/contract, receipt, Transfer ERC-721 và owner. Không dùng Mainnet; không suy ra PASS pending/revert từ cảnh báo. Ca pending cần thống nhất thời điểm trước khi tạm tắt automine và phải khôi phục sau đó. Không tự confirm ví nếu chưa được phép cho thao tác đó. Không yêu cầu gỡ extension để làm lại MM01 đã ghi nhận lịch sử.
+
+Camera: Buyer ký QR EIP-712 mới cho vé unused/sự kiện hợp lệ; hiển thị mã trên điện thoại; Staff dùng Check-in trong Chrome cá nhân, cấp quyền webcam và đưa điện thoại vào khung. Mã có TTL 90 giây, không tái dùng ảnh cũ đã hết hạn. Chỉ ghi PASS quét khi có quan sát decode từ webcam vật lý và receipt/check-in khớp. Tiếp tục ca quét lại vé used, từ chối quyền camera, thiết bị bận/không có và cạnh tranh cùng vé khi đủ điều kiện; JSON nhập tay hoặc kết quả từ profile cũ không thay lượt quét. Chưa có ca nào trong phạm vi này được thực hiện.
+
+<!-- PERSONAL_CHROME_ACCEPTANCE_END -->
+
+<!-- CURRENT_ACCEPTANCE_START -->
+# Nghiệm thu hiện tại — 14/11/2026
+
+**MetaMask 14/14 PASS; camera 5/5 PASS. Tổng PASS 19/19, FAIL 0, BLOCKED 0, NOT TESTED 0.**
+
+Phạm vi nghiệm thu: 19 ca là kiểm chứng kỹ thuật bằng extension/thiết bị thật với mức tự động hóa ghi riêng từng ca. MM01 do người dùng xác nhận; người dùng giữ điện thoại cho các ca quét; Codex thao tác UI ví, quyền native và hai profile độc lập. Buổi hai người tự thao tác ví/thiết bị trực tiếp vẫn **NOT TESTED**; không đồng nhất PASS kỹ thuật với 19 ca do người dùng làm tay.
+
+ZIP hiện tại được kiểm tra trực tiếp, không nén/ghi lại: **4.709.271 byte (4.49 MiB), 404/404 file nguồn + 1 manifest, 405 entries**. Không thiếu, thừa, sai hash/kích thước, trùng hoặc đường dẫn không an toàn. SHA-256: **6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861**. [Verification ZIP hiện tại](evidence/manual-acceptance/zip-current-verification.json). Receipt và verification JSON ở cạnh D:\NFT-Event-Ticketing-FINAL-SOURCE.zip ghi hash của chính file này. verified=true chỉ có nghĩa ZIP/manifest đạt.
+
+Phương pháp PASS: USER_CONFIRMED: 1; AUTOMATED_REAL_EXTENSION: 13; PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION: 2; REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED: 1; PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY: 1; PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED: 1. MM01 do người dùng xác nhận thông báo thật trước khi cài, không có ảnh. Các ca AUTOMATED_REAL_EXTENSION dùng Playwright/CDP điều khiển UI **MetaMask thật** trong Chromium 147.0.7727.15 có cửa sổ, profile test riêng; extension MV3 13.56.0.0 lấy nguyên bản từ Chrome đã cài. Provider do extension cung cấp; nonce, typed data và giao dịch được xác nhận ở popup thật. Không dùng EIP-1193 bridge, signer Node cho giao dịch nghiệm thu, camera giả hoặc receipt giả. Đây là kiểm thử extension thật có tự động hóa, không gán nhãn người dùng đã làm tay trong Chrome Default. Profile Chrome cá nhân của người dùng vẫn ở trạng thái đã báo trước đó; không sửa vault hoặc khôi phục ví cá nhân.
+
+Contract đang được API phục vụ **0x5FbDB2315678afecb367f032d93F642f64180aa3**, chainId 31337; web http://localhost:5173, API http://localhost:4000/api/config, RPC http://127.0.0.1:8545. Dùng deployment do stack nghiệm thu đang chạy cấp, không dùng .local/deployment.json cũ. Event #1 do Admin #0 tạo; Staff #2 đã được Admin cấp quyền bằng giao dịch. Buyer #1 mua NFT #1, #2, #3 với tổng 0.003 ETH. [Receipt tạo event](evidence/manual-acceptance/real-extension/MM11-create-event-receipt.json), [receipt cấp Staff](evidence/manual-acceptance/real-extension/setup-grant-staff-receipt.json), [receipt mua/mint](evidence/manual-acceptance/real-extension/MM11-purchase-mint-receipt.json).
+
+Phiên chiều: sau khi sự kiện sáng đã qua giờ, Admin tạo thêm event #2, cấp Staff #2 và Buyer mua bốn NFT #4, #5, #6, #7 bằng MetaMask thật; giữ nguyên sự kiện và bằng chứng sáng. [Tạo event mới](evidence/manual-acceptance/real-extension/afternoon/create-event-receipt.json), [cấp Staff](evidence/manual-acceptance/real-extension/afternoon/grant-staff-receipt.json), [mua bốn NFT](evidence/manual-acceptance/real-extension/afternoon/buy-four-receipt.json). Đây là chuẩn bị dữ liệu QA mới, không tạo lại dự án, reset chain, xóa DB hoặc sửa contract.
+
+Phiên cuối event #3, NFT #8, #9, #10, #11: [tạo event](evidence/manual-acceptance/real-extension/final-race/afternoon/create-event-receipt.json), [cấp Staff](evidence/manual-acceptance/real-extension/final-race/afternoon/grant-staff-receipt.json), [mua NFT](evidence/manual-acceptance/real-extension/final-race/afternoon/buy-four-receipt.json). [Kết quả cạnh tranh CAM05](evidence/manual-acceptance/real-extension/final-race/race/race-result.json): hai preflight đều valid/unused, hai tx cùng pending, Staff receipt=1, Organizer receipt=0/TicketAlreadyUsed, đúng một TicketCheckedIn. [Đối chiếu RPC cuối](evidence/manual-acceptance/final-chain-verification.json) xác nhận hai tx cùng block, cùng proof ký thật và khác ví. Hai QR được camera ACER đọc thật trong hai profile riêng trước mọi Confirm; một người giữ điện thoại. Đóng tab test cũ để giải phóng camera và dừng track sau đọc để hai profile dùng lần lượt cùng thiết bị. Không dán JSON thay lượt đọc vật lý.
+
+
+Camera thật **ACER HD User Facing (04f2:b76f)** đã mở thành công 640×480, track live; không dùng NVIDIA Broadcast làm bằng chứng thiết bị vật lý. [Quan sát thiết bị](evidence/manual-acceptance/real-extension/camera-hardware-live.json). CAM01 đã có decode vật lý từ điện thoại và receipt thật. CAM02 đã được kiểm chứng bằng UI Site Settings thật của Chromium: Block → getUserMedia denied/thông báo đúng → khôi phục Allow; không dùng override CDP hoặc lỗi giả trong lượt này. Người dùng báo đã chọn Allow, không ghi người dùng đã tự bấm Deny. [Bằng chứng quyền native UI](evidence/manual-acceptance/real-extension/CAM02-native-permission-ui.json). CAM03 đạt nhánh bận thiết bị: ffmpeg thật giữ webcam và nhận frame, NFTicket báo lỗi không đọc được; tiến trình capture đã dừng, không lưu video. [Bằng chứng chiếm thiết bị thật](evidence/manual-acceptance/real-extension/CAM03-device-occupancy.json). Nhánh không có camera chưa thực hiện trên webcam tích hợp. Xem phương pháp của từng ca; không coi các thao tác tự động là người dùng đã làm tay. JSON fallback hoặc ảnh/video đưa vào bộ giải mã không thay cho quét camera.
+
+Tài liệu và bằng chứng nghiệm thu trong workspace mới hơn snapshot ZIP. Phần dưới CURRENT_ACCEPTANCE_END là lịch sử và không phải kết quả hiện tại; giữ nguyên để truy vết. Không nén lại ZIP chỉ để nhúng hash của chính nó. Phiên này **không chạy lại npm ci/build/typecheck/unit/contract từ ZIP**. Năm lệnh đã chạy trước trên cùng SHA được giữ riêng trong buildTestHistory của verification JSON, kèm lệnh, thời gian bắt đầu/kết thúc, exit code và stdout thực tế.
+
+Nguồn trạng thái: [results.json](evidence/manual-acceptance/results.json), [checklist và kết quả từng ca](MANUAL_ACCEPTANCE.md). Có 115 ảnh chụp UI thật trong thư mục evidence/real-extension và các thư mục con; các ảnh này không phải ảnh người dùng chụp tay. Hồ sơ công khai không lưu mật khẩu, seed, private key hoặc proof/signature đầy đủ; ảnh chẩn đoán riêng không thuộc gói nộp. QR trên điện thoại là SVG nguyên bản lấy từ dialog Buyer sau ký ví, giúp giữ độ nét; không sửa proof/deadline hoặc giả dữ liệu video.
+
+## MetaMask — 14 trường hợp
+
+| Mã | Ca | Trạng thái | Kết quả thực tế |
+| --- | --- | --- | --- |
+| MM01 | Không cài extension | PASS | Chưa cài MetaMask. Truy cập metamask.io để cài ví. |
+| MM02 | Chưa cấp quyền website | PASS | MetaMask Extension thật đã khởi tạo; eth_accounts của localhost trả []; NFTicket chưa hiển thị địa chỉ trước khi cấp quyền. |
+| MM03 | Approve kết nối #0 | PASS | Approve popup MetaMask thật; NFTicket hiển thị Admin #0, native eth_accounts đúng 0xf39F…92266 và chainId=31337. |
+| MM04 | Reject kết nối | PASS | Thu hồi riêng quyền localhost, bấm kết nối và Cancel popup thật: web báo từ chối, eth_accounts=[], header chưa có địa chỉ và nút hết busy. |
+| MM05 | Đổi ba tài khoản | PASS | Đổi tài khoản trong MetaMask thật qua Staff #2, Admin #0, Buyer #1, Admin #0; native eth_accounts[0] và header NFTicket cập nhật đúng địa chỉ từng ví. |
+| MM06 | Đổi mạng | PASS | Chuyển native MetaMask từ 31337 sang Ethereum (chỉ đổi mạng, không gửi giao dịch): NFTicket nhận chainChanged, chặn trang quản trị và xóa phiên API (401). |
+| MM07 | Chặn sai mạng và chuyển lại | PASS | Sai chain: không có nút mua, chỉ có Chuyển mạng để mua vé; bấm nút gọi MetaMask thật, về chain 31337 thì nút mua xuất hiện lại. |
+| MM08 | Không đủ ETH | PASS | Tạo riêng ví test mới có balance=0 trên local, import qua UI MetaMask thật, ký nonce và thử mua: web báo thiếu ETH, hết busy, không gửi giao dịch/mint và totalSupply không tăng. |
+| MM09 | Reject giao dịch | PASS | Buyer #1 từ chối giao dịch mua trong popup MetaMask thật; web báo từ chối, hết busy, totalSupply không đổi. |
+| MM10 | Pending thực tế | PASS | Giao dịch mua 3 vé được Confirm bằng MetaMask thật; automine tạm tắt: có hash pending, receipt=null, totalSupply chưa tăng và nút mua bị khóa. |
+| MM11 | Confirmed và mint thật | PASS | EventCreated và giao dịch mua 3 vé đều receipt status=1 trên contract hiện tại; có 3 Transfer mint ERC-721 từ zero address, owner đều Buyer #1. |
+| MM12 | Contract revert thật | PASS | Giao dịch check-in được Staff Confirm qua MetaMask khi QR còn hạn, giữ pending đến quá hạn thật, đồng bộ timestamp block local tới giờ host rồi mine: receipt status=0, trace giải mã ProofExpired; UI báo lỗi, used=false và nonce=0. |
+| MM13 | Vé của tôi và dashboard | PASS | Ví của tôi hiển thị đủ 3 NFT thuộc Buyer #1; dashboard Admin hiển thị 3 vé bán và 0.003 ETH, khớp receipt mint và contract. |
+| MM14 | Thu hồi quyền khi đổi ví | PASS | Đổi Admin đã xác thực sang Buyer qua MetaMask thật: dashboard bị gỡ, API trả 401 trước xác thực; sau ký nonce Buyer, UI chặn quyền tổ chức và API quản lý event #1 trả 403. API overview chỉ trả thống kê riêng của Buyer. |
+
+MM12 lần đầu chưa tạo đúng điều kiện: host đã chờ nhưng block timestamp còn trước deadline 2 giây; tx thực tế status=1 và vé #1 đã check-in. [Ghi nhận nguyên trạng](evidence/manual-acceptance/real-extension/MM12-initial-condition-not-met.json). Không coi lần đó là revert PASS. Lần tiếp theo dùng vé #2 còn unused, đồng bộ thời gian EVM local tiến tới giờ host bằng evm_setNextBlockTimestamp rồi mine; QR được ký mới thật, Staff Confirm khi còn hạn, giữ tx pending tới quá deadline 5 giây và mine block có timestamp đã hết hạn. [Receipt revert](evidence/manual-acceptance/real-extension/MM12-checkin-reverted-receipt.json), [phân tích](evidence/manual-acceptance/real-extension/MM12-revert-analysis.json): status=0, trace giải mã ProofExpired, UI báo transaction execution reverted, used=false, nonce=0. Automine đã khôi phục. Không sửa contract, storage, JSON proof hoặc chữ ký để tạo kết quả.
+
+### MM01 — Không cài extension
+
+Thao tác: Trong profile không có MetaMask, mở localhost:5173, bấm Kết nối ví và ghi nguyên văn toast. Nếu profile hiện tại có extension nhưng khóa, dùng profile mới không cài extension cho ca này.
+
+Mong đợi: Thông báo hướng dẫn cài ví; không có địa chỉ đã kết nối hoặc phiên giả.
+
+**PASS** — Chưa cài MetaMask. Truy cập metamask.io để cài ví. Phương pháp: USER_CONFIRMED.
+
+
+
+### MM02 — Chưa cấp quyền website
+
+Thao tác: Sau khi cài/mở khóa, thu hồi riêng quyền kết nối localhost trong MetaMask nếu từng cấp; reload web trước khi approve.
+
+Mong đợi: Không lấy địa chỉ/quyền của tài khoản chưa được cấp cho website.
+
+**PASS** — MetaMask Extension thật đã khởi tạo; eth_accounts của localhost trả []; NFTicket chưa hiển thị địa chỉ trước khi cấp quyền. Thời gian ghi nhận UTC: 2026-11-14T03:35:16.586Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM02-unapproved-site.png](evidence/manual-acceptance/real-extension/MM02-unapproved-site.png)
+
+### MM03 — Approve kết nối #0
+
+Thao tác: Chọn Hardhat Local và Admin #0 trong extension; bấm Kết nối ví trên web, approve popup. Ghi địa chỉ header, chainId, phiên bản trình duyệt và extension.
+
+Mong đợi: Header khớp Admin #0; chainId 31337; chưa tự suy ra đã đăng nhập API nếu chưa ký nonce.
+
+**PASS** — Approve popup MetaMask thật; NFTicket hiển thị Admin #0, native eth_accounts đúng 0xf39F…92266 và chainId=31337. Thời gian ghi nhận UTC: 2026-11-14T03:38:44.193Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM03-native-connect-popup.png](evidence/manual-acceptance/real-extension/MM03-native-connect-popup.png), [Ảnh real-extension/MM03-connected-admin.png](evidence/manual-acceptance/real-extension/MM03-connected-admin.png)
+
+### MM04 — Reject kết nối
+
+Thao tác: Thu hồi kết nối của localhost để có popup thật; bấm kết nối lại rồi chọn Reject/Cancel trong MetaMask.
+
+Mong đợi: Có thông báo từ chối, nút hết busy, không có phiên/địa chỉ kết nối mới do thao tác bị từ chối.
+
+**PASS** — Thu hồi riêng quyền localhost, bấm kết nối và Cancel popup thật: web báo từ chối, eth_accounts=[], header chưa có địa chỉ và nút hết busy. Thời gian ghi nhận UTC: 2026-11-14T03:54:31.883Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM04-reject-connect-popup.png](evidence/manual-acceptance/real-extension/MM04-reject-connect-popup.png), [Ảnh real-extension/MM04-connect-rejected.png](evidence/manual-acceptance/real-extension/MM04-connect-rejected.png)
+
+### MM05 — Đổi ba tài khoản
+
+Thao tác: Approve các tài khoản cần dùng cho localhost, đổi #0 → #1 → #2 trong extension. Quan sát header, Vé của tôi và trang tổ chức/check-in sau mỗi lần; cấp quyền site cho tài khoản mới nếu MetaMask yêu cầu.
+
+Mong đợi: Hiển thị đúng tài khoản được cấp; NFT và phiên quyền được làm mới; không giữ quyền của ví trước.
+
+**PASS** — Đổi tài khoản trong MetaMask thật qua Staff #2, Admin #0, Buyer #1, Admin #0; native eth_accounts[0] và header NFTicket cập nhật đúng địa chỉ từng ví. Thời gian ghi nhận UTC: 2026-11-14T03:44:51.972Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM05-account-0.png](evidence/manual-acceptance/real-extension/MM05-account-0.png), [Ảnh real-extension/MM05-account-1.png](evidence/manual-acceptance/real-extension/MM05-account-1.png), [Ảnh real-extension/MM05-account-2.png](evidence/manual-acceptance/real-extension/MM05-account-2.png)
+
+### MM06 — Đổi mạng
+
+Thao tác: Trong extension chuyển khỏi 31337 sang mạng khác, ví dụ Sepolia; chỉ chuyển mạng, không gửi giao dịch trên mạng đó.
+
+Mong đợi: Web nhận chainChanged, hiển thị sai mạng và không tiếp tục dùng phiên quyền cũ.
+
+**PASS** — Chuyển native MetaMask từ 31337 sang Ethereum (chỉ đổi mạng, không gửi giao dịch): NFTicket nhận chainChanged, chặn trang quản trị và xóa phiên API (401). Thời gian ghi nhận UTC: 2026-11-14T03:54:16.919Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM06-network-session-cleared.png](evidence/manual-acceptance/real-extension/MM06-network-session-cleared.png)
+
+### MM07 — Chặn sai mạng và chuyển lại
+
+Thao tác: Khi còn ở mạng khác, mở /admin hoặc /checkin; thử hành động cần đúng mạng, sau đó dùng nút chuyển về Hardhat Local và approve popup.
+
+Mong đợi: Nghiệp vụ bị chặn khi sai chain; chuyển lại chainId 31337 mới được tiếp tục.
+
+**PASS** — Sai chain: không có nút mua, chỉ có Chuyển mạng để mua vé; bấm nút gọi MetaMask thật, về chain 31337 thì nút mua xuất hiện lại. Thời gian ghi nhận UTC: 2026-11-14T03:54:25.554Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM07-wrong-network-buy-blocked.png](evidence/manual-acceptance/real-extension/MM07-wrong-network-buy-blocked.png), [Ảnh real-extension/MM07-back-to-local.png](evidence/manual-acceptance/real-extension/MM07-back-to-local.png)
+
+### MM08 — Không đủ ETH
+
+Thao tác: Tạo thêm một tài khoản test mới trong MetaMask có 0 ETH trên local (ba ví Hardhat mặc định đều có tiền); thử mua vé sự kiện đang mở. Ghi địa chỉ công khai và thông báo.
+
+Mong đợi: Thiếu tiền/gas được báo rõ; không mint NFT hoặc tăng sold/revenue. Không chuyển tài sản thật để thực hiện ca này.
+
+**PASS** — Tạo riêng ví test mới có balance=0 trên local, import qua UI MetaMask thật, ký nonce và thử mua: web báo thiếu ETH, hết busy, không gửi giao dịch/mint và totalSupply không tăng. Thời gian ghi nhận UTC: 2026-11-14T03:58:30.874Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM08-connect-zero-wallet.png](evidence/manual-acceptance/real-extension/MM08-connect-zero-wallet.png), [Ảnh real-extension/MM08-zero-wallet-auth.png](evidence/manual-acceptance/real-extension/MM08-zero-wallet-auth.png), [Ảnh real-extension/MM08-actual-zero-balance.png](evidence/manual-acceptance/real-extension/MM08-actual-zero-balance.png)
+
+### MM09 — Reject giao dịch
+
+Thao tác: Buyer #1 mở sự kiện đang bán; bấm mua, khi popup giao dịch hiện thì Reject. Có thể lặp với popup check-in sau preflight hợp lệ.
+
+Mong đợi: Web báo từ chối, hết pending/busy; không có receipt thành công hoặc NFT/used mới. Chữ ký đăng nhập và popup giao dịch là hai bước khác nhau.
+
+**PASS** — Buyer #1 từ chối giao dịch mua trong popup MetaMask thật; web báo từ chối, hết busy, totalSupply không đổi. Thời gian ghi nhận UTC: 2026-11-14T03:51:04.163Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM09-reject-transaction-popup.png](evidence/manual-acceptance/real-extension/MM09-reject-transaction-popup.png), [Ảnh real-extension/MM09-rejected-purchase.png](evidence/manual-acceptance/real-extension/MM09-rejected-purchase.png)
+
+### MM10 — Pending thực tế
+
+Thao tác: Khi sẵn sàng, chạy node .local/manual-acceptance-tools.mjs pending-on. Buyer #1 mua 3 vé qua web và Confirm trong MetaMask. Chưa mine; lưu hash, ảnh trạng thái pending và thử nhấn lặp.
+
+Mong đợi: Có hash pending; nút bị khóa; chưa có receipt status=1 và chưa có NFT mới. Đây là tx MetaMask thật trên EVM local, không dùng bridge.
+
+**PASS** — Giao dịch mua 3 vé được Confirm bằng MetaMask thật; automine tạm tắt: có hash pending, receipt=null, totalSupply chưa tăng và nút mua bị khóa. Thời gian ghi nhận UTC: 2026-11-14T03:51:37.768Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM10-purchase-native-popup.png](evidence/manual-acceptance/real-extension/MM10-purchase-native-popup.png), [Ảnh real-extension/MM10-genuine-pending.png](evidence/manual-acceptance/real-extension/MM10-genuine-pending.png)
+
+Transaction hash công khai: `0xd90de1b48ce3d88c5e5bf91657c5ff953e238d42d8150430534db0d43ee66675`.
+
+### MM11 — Confirmed và mint thật
+
+Thao tác: Admin tạo event qua UI như bước chuẩn bị và lưu hash EventCreated. Sau MM10 chạy node .local/manual-acceptance-tools.mjs mine. Chờ web xác nhận, ghi hash mua và tokenId; kiểm tra bằng công cụ tx.
+
+Mong đợi: Receipt status=1; log EventCreated/TicketPurchased và Transfer mint (from zero) đúng contract. NFT thuộc Buyer #1; không thông báo thành công sớm.
+
+**PASS** — EventCreated và giao dịch mua 3 vé đều receipt status=1 trên contract hiện tại; có 3 Transfer mint ERC-721 từ zero address, owner đều Buyer #1. Thời gian ghi nhận UTC: 2026-11-14T03:52:05.707Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM11-create-event-native-popup.png](evidence/manual-acceptance/real-extension/MM11-create-event-native-popup.png), [Ảnh real-extension/MM11-event-created.png](evidence/manual-acceptance/real-extension/MM11-event-created.png), [Ảnh real-extension/MM11-purchase-confirmed.png](evidence/manual-acceptance/real-extension/MM11-purchase-confirmed.png)
+
+[Receipt / phân tích](evidence/manual-acceptance/real-extension/MM11-create-event-receipt.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/MM11-purchase-mint-receipt.json)
+
+Transaction hash công khai: `0xb5325327176a488a7b232e0383f77d4d95badd40842b674dea9d843edfaa67c0`, `0xd90de1b48ce3d88c5e5bf91657c5ff953e238d42d8150430534db0d43ee66675`.
+
+### MM12 — Contract revert thật
+
+Thao tác: Dùng vé chưa sử dụng: Buyer ký QR mới, Staff #2 preflight. Tắt automine, Staff Confirm check-in trong MetaMask khi QR vẫn còn hạn. Để tx pending cho đến quá deadline ít nhất 5 giây rồi chạy mine; không sửa JSON hoặc signature.
+
+Mong đợi: Receipt của tx thực tế status=0 (ví dụ ProofExpired), UI báo lỗi; vé vẫn chưa used, nonce không bị tiêu thụ. Nếu ví chặn gửi hoặc chưa có receipt=0, ghi BLOCKED/NOT TESTED, không suy ra PASS từ cảnh báo.
+
+**PASS** — Giao dịch check-in được Staff Confirm qua MetaMask khi QR còn hạn, giữ pending đến quá hạn thật, đồng bộ timestamp block local tới giờ host rồi mine: receipt status=0, trace giải mã ProofExpired; UI báo lỗi, used=false và nonce=0. Thời gian ghi nhận UTC: 2026-11-14T04:01:00.884Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM12-retry-buyer-typed-data-popup.png](evidence/manual-acceptance/real-extension/MM12-retry-buyer-typed-data-popup.png), [Ảnh real-extension/MM12-staff-checkin-native-popup.png](evidence/manual-acceptance/real-extension/MM12-staff-checkin-native-popup.png), [Ảnh real-extension/MM12-checkin-pending-before-expiry.png](evidence/manual-acceptance/real-extension/MM12-checkin-pending-before-expiry.png), [Ảnh real-extension/MM12-actual-reverted-ui.png](evidence/manual-acceptance/real-extension/MM12-actual-reverted-ui.png)
+
+[Receipt / phân tích](evidence/manual-acceptance/real-extension/MM12-checkin-reverted-receipt.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/MM12-revert-analysis.json)
+
+Transaction hash công khai: `0xaa248eddd520f9d26af71fe11264bb4be0f43fc07382b5d86c67659101c182f4`.
+
+### MM13 — Vé của tôi và dashboard
+
+Thao tác: Sau mua confirmed, Buyer mở /my-tickets, Admin mở dashboard và quản lý đúng event. Đối chiếu tokenId/owner, số vé bán, doanh thu và withdrawable với chain.
+
+Mong đợi: NFT hiện tự động; số liệu đúng giao dịch đã xác nhận. Ví dụ mua 3 vé giá 0.001 ETH thì sold tăng 3 và revenue tăng 0.003 ETH.
+
+**PASS** — Ví của tôi hiển thị đủ 3 NFT thuộc Buyer #1; dashboard Admin hiển thị 3 vé bán và 0.003 ETH, khớp receipt mint và contract. Thời gian ghi nhận UTC: 2026-11-14T03:53:17.470Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM13-buyer-owned-nfts.png](evidence/manual-acceptance/real-extension/MM13-buyer-owned-nfts.png), [Ảnh real-extension/MM13-admin-dashboard.png](evidence/manual-acceptance/real-extension/MM13-admin-dashboard.png)
+
+Transaction hash công khai: `0xd90de1b48ce3d88c5e5bf91657c5ff953e238d42d8150430534db0d43ee66675`.
+
+### MM14 — Thu hồi quyền khi đổi ví
+
+Thao tác: Ở /admin bằng Admin hoặc /checkin bằng Staff đã xác thực, đổi sang Buyer #1 trong extension rồi thử tiếp tục thao tác đặc quyền.
+
+Mong đợi: Quyền phiên cũ không còn áp dụng; frontend/API/contract từ chối thao tác thiếu quyền.
+
+**PASS** — Đổi Admin đã xác thực sang Buyer qua MetaMask thật: dashboard bị gỡ, API trả 401 trước xác thực; sau ký nonce Buyer, UI chặn quyền tổ chức và API quản lý event #1 trả 403. API overview chỉ trả thống kê riêng của Buyer. Thời gian ghi nhận UTC: 2026-11-14T03:53:53.725Z. Phương pháp: AUTOMATED_REAL_EXTENSION.
+
+[Ảnh real-extension/MM14-admin-role-cleared.png](evidence/manual-acceptance/real-extension/MM14-admin-role-cleared.png)
+
+## Camera vật lý — 5 trường hợp
+
+| Mã | Ca | Trạng thái | Kết quả thực tế |
+| --- | --- | --- | --- |
+| CAM01 | Cho phép camera, quét QR thật | PASS | Camera ACER thật đọc QR được hiển thị trên điện thoại; textarea ban đầu trống, callback html5-qrcode tự điền đúng proof, preflight hợp lệ; Staff Confirm bằng MetaMask thật, receipt=1 và used=true. |
+| CAM02 | Từ chối quyền camera | PASS | Đổi quyền Camera của localhost sang Block bằng chính UI Site Settings của Chromium: NFTicket gọi getUserMedia thật, nhận permission=denied và báo đúng lỗi; JSON fallback còn dùng được. Sau đó đã khôi phục Allow. Codex thao tác UI, không ghi người dùng đã bấm Deny. |
+| CAM03 | Thiếu camera hoặc camera đang bận | PASS | Tiến trình ffmpeg thực sự giữ webcam ACER và đã nhận frame; NFTicket mở scanner trong lúc đó báo camera đang được ứng dụng khác sử dụng hoặc không đọc được, có JSON fallback. Không dùng camera/exception giả. |
+| CAM04 | Quét lại vé đã used | PASS | Camera thật quét lại đúng QR đã dùng khi mã còn hạn: API 409 TICKET_USED, UI báo Vé đã được sử dụng; chỉ có một TicketCheckedIn cho token, không có check-in thành công thứ hai. |
+| CAM05 | Hai người check-in cùng vé | PASS | Hai profile thật độc lập Staff #2 và Organizer #0 cùng quét QR vật lý, đều preflight khi vé chưa dùng; hai giao dịch MetaMask thật cùng pending trước mine. Kết quả đúng một receipt=1, một receipt=0 TicketAlreadyUsed và một TicketCheckedIn. Hai ví do Codex điều khiển, một người giữ điện thoại; không tuyên bố hai người đã thao tác tay. |
+
+### CAM01 — Cho phép camera, quét QR thật
+
+Thao tác: Dùng profile Buyer riêng để ký QR 90 giây và hiển thị trên màn hình phụ. Trong profile Staff #2 mở /checkin, chọn event, bật camera và Allow. Đưa QR vật lý vào khung; không dán JSON cho ca này. Bấm kiểm tra, Confirm tx trong MetaMask và lưu hash.
+
+Mong đợi: Camera thật đọc được QR; preflight đúng owner/event/nonce; chỉ receipt status=1 mới ghi used=true. Ảnh phải thể hiện thao tác/khung camera thực tế, không phải ảnh bridge.
+
+**PASS** — Camera ACER thật đọc QR được hiển thị trên điện thoại; textarea ban đầu trống, callback html5-qrcode tự điền đúng proof, preflight hợp lệ; Staff Confirm bằng MetaMask thật, receipt=1 và used=true. Thời gian ghi nhận UTC: 2026-11-14T04:23:25.720Z. Phương pháp: PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION.
+
+[Ảnh real-extension/CAM01-physically-decoded.png](evidence/manual-acceptance/real-extension/CAM01-physically-decoded.png), [Ảnh real-extension/CAM01-valid-physical-preflight.png](evidence/manual-acceptance/real-extension/CAM01-valid-physical-preflight.png), [Ảnh real-extension/CAM01-checkin-native-popup.png](evidence/manual-acceptance/real-extension/CAM01-checkin-native-popup.png), [Ảnh real-extension/CAM01-physical-checkin-confirmed.png](evidence/manual-acceptance/real-extension/CAM01-physical-checkin-confirmed.png)
+
+[Receipt / phân tích](evidence/manual-acceptance/real-extension/CAM01-scan-start.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/CAM01-physical-decode.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/CAM01-physical-checkin-receipt.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/CAM01-operator-and-display.json)
+
+Transaction hash công khai: `0xfb972219c7b65116b740a41be9998231616a3c0d4c468b00e45791ebb0c07ebe`.
+
+### CAM02 — Từ chối quyền camera
+
+Thao tác: Trong profile Staff đã đăng nhập, đặt quyền camera của localhost về Ask hoặc Block rồi mở scanner và chọn Block/Deny. Lưu thông báo; sau đó đổi về Allow để tiếp tục ca khác.
+
+Mong đợi: Thông báo quyền bị từ chối; có thể dùng JSON fallback. Fallback không được tính là quét camera thành công.
+
+**PASS** — Đổi quyền Camera của localhost sang Block bằng chính UI Site Settings của Chromium: NFTicket gọi getUserMedia thật, nhận permission=denied và báo đúng lỗi; JSON fallback còn dùng được. Sau đó đã khôi phục Allow. Codex thao tác UI, không ghi người dùng đã bấm Deny. Thời gian ghi nhận UTC: 2026-11-14T09:11:19.203Z. Phương pháp: REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED.
+
+[Ảnh real-extension/CAM02-native-settings-block.png](evidence/manual-acceptance/real-extension/CAM02-native-settings-block.png), [Ảnh real-extension/CAM02-native-settings-denied-ui.png](evidence/manual-acceptance/real-extension/CAM02-native-settings-denied-ui.png)
+
+[Receipt / phân tích](evidence/manual-acceptance/real-extension/CAM02-native-permission-ui.json)
+
+### CAM03 — Thiếu camera hoặc camera đang bận
+
+Thao tác: Với webcam USB, rút thiết bị rồi mở scanner; hoặc để ứng dụng khác thật sự giữ thiết bị độc quyền rồi thử. Nếu hệ điều hành chia sẻ camera cho nhiều ứng dụng, ghi rõ nhánh busy chưa tái hiện, không giả lập lỗi.
+
+Mong đợi: Có thông báo đúng thiếu/bận thiết bị; không loading vô hạn, JSON fallback vẫn có. Ghi chính xác nhánh nào đã thực hiện.
+
+**PASS** — Tiến trình ffmpeg thực sự giữ webcam ACER và đã nhận frame; NFTicket mở scanner trong lúc đó báo camera đang được ứng dụng khác sử dụng hoặc không đọc được, có JSON fallback. Không dùng camera/exception giả. Thời gian ghi nhận UTC: 2026-11-14T04:31:38.144Z. Phương pháp: PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY.
+
+[Ảnh real-extension/CAM03-actual-device-busy.png](evidence/manual-acceptance/real-extension/CAM03-actual-device-busy.png)
+
+[Receipt / phân tích](evidence/manual-acceptance/real-extension/CAM03-device-occupancy.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/CAM03-ffmpeg-capture.log)
+
+### CAM04 — Quét lại vé đã used
+
+Thao tác: Ngay sau CAM01 và khi cùng QR vẫn còn hạn, đưa lại đúng QR đó vào camera, xác minh lần nữa. Ghi tokenId/hash check-in lần đầu, thông báo lần sau và ảnh.
+
+Mong đợi: Bị từ chối do vé đã sử dụng; không có giao dịch check-in thành công thứ hai. Chỉ thấy QR hết hạn không đủ để PASS ca dùng trùng.
+
+**PASS** — Camera thật quét lại đúng QR đã dùng khi mã còn hạn: API 409 TICKET_USED, UI báo Vé đã được sử dụng; chỉ có một TicketCheckedIn cho token, không có check-in thành công thứ hai. Thời gian ghi nhận UTC: 2026-11-14T10:15:05.127Z. Phương pháp: PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION.
+
+[Ảnh real-extension/afternoon/reuse-token-7/CAM04-physical-reuse-rejected.png](evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM04-physical-reuse-rejected.png)
+
+[Receipt / phân tích](evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM04-physical-rescan.json)
+
+Transaction hash công khai: `0x9803c293e3966a643b00d57c52ca803f0d6e8e005cc9da18ab967e2640998bdd`.
+
+### CAM05 — Hai người check-in cùng vé
+
+Thao tác: Chọn NFT khác chưa dùng. Hai người dùng hai profile/thiết bị độc lập: Staff #2 và Admin #0 (Organizer cũng có quyền check-in). Cả hai quét vật lý cùng QR còn hạn và preflight trước khi ai Confirm. Có thể tắt automine, cả hai Confirm rồi mine. Lưu cả hai kết quả/hash nếu được broadcast.
+
+Mong đợi: Tối đa một tx thành công và một TicketCheckedIn cho token; bên kia nhận lỗi/revert. Hai tab cùng profile hoặc hai thao tác tuần tự sau khi vé đã used không đủ để chứng minh cạnh tranh thật.
+
+**PASS** — Hai profile thật độc lập Staff #2 và Organizer #0 cùng quét QR vật lý, đều preflight khi vé chưa dùng; hai giao dịch MetaMask thật cùng pending trước mine. Kết quả đúng một receipt=1, một receipt=0 TicketAlreadyUsed và một TicketCheckedIn. Hai ví do Codex điều khiển, một người giữ điện thoại; không tuyên bố hai người đã thao tác tay. Thời gian ghi nhận UTC: 2026-11-14T10:19:51.017Z. Phương pháp: PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED.
+
+[Ảnh real-extension/final-race/race/staff-valid-before-any-confirm.png](evidence/manual-acceptance/real-extension/final-race/race/staff-valid-before-any-confirm.png), [Ảnh real-extension/final-race/race/organizer-valid-before-any-confirm.png](evidence/manual-acceptance/real-extension/final-race/race/organizer-valid-before-any-confirm.png), [Ảnh real-extension/final-race/race/staff-native-checkin.png](evidence/manual-acceptance/real-extension/final-race/race/staff-native-checkin.png), [Ảnh real-extension/final-race/race/organizer-native-checkin.png](evidence/manual-acceptance/real-extension/final-race/race/organizer-native-checkin.png), [Ảnh real-extension/final-race/race/staff-final.png](evidence/manual-acceptance/real-extension/final-race/race/staff-final.png), [Ảnh real-extension/final-race/race/organizer-final.png](evidence/manual-acceptance/real-extension/final-race/race/organizer-final.png)
+
+[Receipt / phân tích](evidence/manual-acceptance/real-extension/final-race/race/organizer-physical-decode.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/final-race/race/staff-physical-decode.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/final-race/race/both-preflights-and-pending.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/final-race/race/race-result.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/final-race/race/staff-receipt.json), [Receipt / phân tích](evidence/manual-acceptance/real-extension/final-race/race/organizer-receipt.json)
+
+Transaction hash công khai: `0x6b97b03009d5e627970c229602ca1d9051c58d45fcf0b70dcfb599a27182fde0`, `0xa0b2b80fa6fd195573d0b5027d1c7da9647a992020967f1d249aa761c20c4e7b`.
+
+## Chạy lại camera và phần xác nhận bằng người thật
+
+1. Giữ stack và cửa sổ Chromium kiểm thử đang mở. Codex đã thiết lập Admin #0 / Buyer #1 / Staff #2 trên local; không cần bạn nhập seed/private key. Dùng địa chỉ public để xác định vai trò, tên account mà MetaMask đồng bộ từ public Hardhat seed có thể khác. Không dùng profile Chrome cá nhân để suy ra các bước đã hoàn tất.
+2. Buyer ký QR mới của vé chưa dùng; QR mặc định 90 giây. Nếu dùng điện thoại, phải cùng Wi-Fi và mở URL /view do Codex cung cấp. Trang v2 có dòng Đã kết nối máy tính, tự nhận mã khi còn ở foreground và dùng thời gian server; trạng thái chờ QR không đồng nghĩa có mã mới. QR chỉ ở .local và trang hiển thị tạm, không đính kèm proof đầy đủ vào tài liệu.
+3. Đưa điện thoại/màn hình phụ vào khung webcam ACER. Codex chỉ xác nhận CAM01 sau khi camera thật decode, preflight hợp lệ, MetaMask Staff xác nhận và receipt status=1/used=true. Không cần bạn thao tác ví.
+4. Ngay khi cùng QR còn hạn, quét lại để xác nhận CAM04 bị chặn vì TICKET_USED; nếu chỉ QR_EXPIRED phải tạo lại điều kiện, không tính PASS.
+5. CAM02 đã kiểm tra bằng thao tác UI Site Settings của Codex; nếu cần người dùng tự làm lại, chọn Block/Deny và xác nhận thông báo. Không ghi người dùng đã làm bước Deny từ câu trả lời Allow; CAM03 cần rút camera USB hoặc có ứng dụng thật giữ độc quyền. Webcam tích hợp không rút được và hệ điều hành chia sẻ thiết bị thì ghi BLOCKED đúng nhánh chưa thực hiện.
+6. CAM05 cần hai người/profile độc lập quét vật lý cùng QR còn hạn trước khi ai xác nhận. Một profile đổi qua lại hai tài khoản hoặc nhập JSON tuần tự không đủ điều kiện. Tối đa một receipt status=1 và một TicketCheckedIn, bên còn lại lỗi/revert.
+
+Chỉ đánh dấu PASS khi có bằng chứng đúng tình huống; FAIL là hành vi sai sau khi đã chạy; BLOCKED là thiếu điều kiện; NOT TESTED là chưa làm. Nếu QR hết hạn, tạo/ký lại bằng Buyer; không sửa deadline trong JSON. Nếu pending, xem hash/mining thay vì bấm mua lặp.
+
+Hướng dẫn MetaMask chính thức nếu cần chạy lại trong profile khác: [tạo ví](https://support.metamask.io/start/creating-a-new-wallet/), [import tài khoản](https://support.metamask.io/start/use-an-existing-wallet), [thêm custom network](https://support.metamask.io/configure/networks/how-to-add-a-custom-network-rpc). Hardhat Local: RPC http://127.0.0.1:8545, chainId 31337, symbol ETH. File hardhat-test-accounts.private.json từng được hướng dẫn trong bản ghi cũ không tồn tại trong phiên stack này; không dùng hướng dẫn đó. Profile test hiện tại đã được chuẩn bị từ tài khoản Hardhat công khai, không cần tìm file khóa.
+
+<!-- CURRENT_ACCEPTANCE_END -->
+
+
+
+
+
+
+
+
+
+---
+
+> Phần dưới là hồ sơ lịch sử trước đợt nghiệm thu hiện tại.
+
+# Kiểm thử MetaMask Extension và camera thật
+
+Ngày lập: **13/11/2026, giờ Việt Nam**. Checklist này không chuyển thành PASS từ kết quả EIP-1193 bridge.
+
+## Điều kiện môi trường hiện tại
+
+Chrome/Edge cài sẵn dùng được để kiểm tra ứng dụng. Không tìm thấy MetaMask trong các thư mục extension Default/Profile tiêu chuẩn đã kiểm tra. Đã thử tải Chromium hỗ trợ sideload và gói MetaMask chính thức, nhưng tải binary lớn bị chậm/đứng; không dùng profile hay ví cá nhân của người dùng. Do đó **chưa xác minh thủ công bất kỳ hộp thoại MetaMask thật nào**.
+
+Tài liệu Playwright nêu Chrome/Edge đã bỏ cờ sideload, nên extension testing cần Chromium đi kèm Playwright và persistent context: [Chrome extensions](https://playwright.dev/docs/chrome-extensions). Đây là giới hạn công cụ ở phiên kiểm tra, không phải kết luận MetaMask không tương thích.
+
+## Chuẩn bị ba ví
+
+Chạy MongoDB/Hardhat/deploy/API/seed/web theo README. Mở `http://localhost:5173`. Mạng **Hardhat Local**, RPC `http://127.0.0.1:8545`, chainId **31337**, symbol **ETH**. Chỉ import tài khoản local do Hardhat in ra; không dùng khóa hay ETH thật.
+
+| Ví | Vai trò | Địa chỉ |
+| --- | --- | --- |
+| #0 | Admin/Organizer | 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 |
+| #1 | Buyer | 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 |
+| #2 | Staff theo event | 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC |
+
+## MetaMask: 14 trường hợp cần người kiểm thử thực hiện
+
+| # | Thao tác thực tế | Kết quả mong đợi | Trạng thái thủ công |
+| --- | --- | --- | --- |
+| 1 | Profile chưa cài extension, bấm Kết nối ví | Hướng dẫn cài MetaMask, không báo đã kết nối | Chưa xác minh thủ công |
+| 2 | Profile có extension, website chưa được cấp quyền | Chưa có ví cho tới khi người dùng cấp quyền | Chưa xác minh thủ công |
+| 3 | Bấm kết nối và approve ví #0 | Header đúng địa chỉ, đúng chain | Chưa xác minh thủ công |
+| 4 | Bấm kết nối rồi Reject | Thông báo từ chối, nút hết busy, không tạo phiên giả | Chưa xác minh thủ công |
+| 5 | Đổi #0 sang #1 rồi #2 trong extension | Địa chỉ, NFT và phiên quyền được làm mới | Chưa xác minh thủ công |
+| 6 | Đổi mạng trong extension | Web nhận chainChanged, xóa quyền phiên cũ | Chưa xác minh thủ công |
+| 7 | Chọn chain khác 31337 | Banner chuyển mạng, chặn nghiệp vụ cần đúng chain | Chưa xác minh thủ công |
+| 8 | Dùng ví local không đủ ETH | Không mint, báo thiếu ETH/gas | Chưa xác minh thủ công |
+| 9 | Reject giao dịch mua/check-in | Không báo thành công, có thể thử lại | Chưa xác minh thủ công |
+| 10 | Gửi giao dịch khi node chưa mine | Pending + hash; khóa nút và dữ liệu liên quan | Chưa xác minh thủ công |
+| 11 | Mine giao dịch hợp lệ | Chỉ thành công sau receipt status=1 đủ confirmations | Chưa xác minh thủ công |
+| 12 | Gửi giao dịch bị contract revert | Hiển thị lỗi, không tăng số vé/doanh thu/used giả | Chưa xác minh thủ công |
+| 13 | Sau mua, mở Vé của tôi và dashboard | NFT, sold, revenue đúng chain; không cần nhập tokenId thủ công | Chưa xác minh thủ công |
+| 14 | Đổi khỏi ví admin/staff trong lúc mở trang bảo vệ | Không còn quyền cũ; API/contract vẫn từ chối quyền không hợp lệ | Chưa xác minh thủ công |
+
+Bridge browser tests có kiểm tra dữ liệu chain, chữ ký, receipt, pending, đổi tài khoản/mạng và lỗi ứng dụng. Các kết quả đó không được điền vào cột thủ công ở trên.
+
+## Camera vật lý
+
+| Thao tác | Kết quả mong đợi | Trạng thái |
+| --- | --- | --- |
+| Cho phép camera trên localhost/HTTPS và đưa QR 90 giây còn hạn vào khung | Đọc đúng JSON; bấm kiểm tra rồi gửi check-in thật | Chưa xác minh thủ công |
+| Từ chối quyền camera | Thông báo quyền bị từ chối, vẫn nhập JSON được | Chưa xác minh thủ công |
+| Không có camera / camera bị ứng dụng khác giữ | Thông báo riêng, không loading vô hạn | Chưa xác minh thủ công |
+| Quét cùng QR hai lần | Lần sau bị từ chối khi vé đã confirmed used | Chưa xác minh thủ công |
+| Hai staff quét cùng QR cùng lúc | Tối đa một giao dịch thành công; staff còn lại nhận lỗi | Chưa xác minh thủ công |
+
+Tự động đã kiểm tra manual JSON, lỗi camera và contract cạnh tranh check-in; không coi đó là bằng chứng quét vật lý. Ghi ngày, trình duyệt/extension version, người kiểm thử, hash giao dịch và ảnh thật khi hoàn thành checklist.

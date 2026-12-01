@@ -1,0 +1,33 @@
+﻿
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts --built --dialog-regression
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+npm.cmd : node:internal/modules/run_main:107
+At line:2 char:1
++ & npm.cmd run test:browser -- --built --dialog-regression 2>&1 | Out- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Background must be inert while QR modal is open
+
+false !== true
+
+    at <anonymous> (D:\NFT-Event-Ticketing\scripts\browser-test.ts:121:12) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.12.0

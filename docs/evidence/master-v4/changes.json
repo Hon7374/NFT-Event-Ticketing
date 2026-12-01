@@ -1,0 +1,218 @@
+{
+  "sourceChanges": [
+    {
+      "path": ".env.example",
+      "kind": "modified",
+      "before": "7aac2e015727bb2c3525007141c47d62a59f2e6c82d41e0807a61cfec15132de",
+      "after": "51714383488d6483a64d5e299af5ad38358b0277b43a9694df0d9bd8f16da3a6",
+      "reason": "Implement, configure or exercise bounded HTTP/indexer/database/provider shutdown."
+    },
+    {
+      "path": "README.md",
+      "kind": "modified",
+      "before": "e9762466b0485346041cc51b709523555c89c66915ea320e2fb5df98a0ed3849",
+      "after": "88ffe21037005ed672826677b653e31802817595d86b5707588a8dad08a9f40b",
+      "reason": "Current V4 documentation, references, status and reproducibility."
+    },
+    {
+      "path": "TASKS.md",
+      "kind": "modified",
+      "before": "536ba233d2523ffe56bc10ce158dc2866b7936fb8093c09d91d745c360b77ac3",
+      "after": "eb7b72baa7fb4486a65a360d1fd5e8fa8767790d57032962ccba02cbf3eed805",
+      "reason": "Current V4 documentation, references, status and reproducibility."
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "kind": "modified",
+      "before": "fee516c6ea6a45c81d27f36fdb5cc413d00d8b3339faba0dc56cbc1be9821da5",
+      "after": "a3e373bc8e61c6b8b1a4c8ce024c01e1fbd5e4eabf57749f540e5cd28e516c9e",
+      "reason": "Scope dependency readiness, expose liveness, avoid logging sensitive exception context."
+    },
+    {
+      "path": "apps/api/src/config/index.ts",
+      "kind": "modified",
+      "before": "316e703c34e9f0153b416ce467bdbc3127867fc156b1ecceba78a78ee3c4ae1b",
+      "after": "7a59d6b326d49ed9347b887bd149d45625c258c92d6ca352f2de93b88edbbc31",
+      "reason": "Implement, configure or exercise bounded HTTP/indexer/database/provider shutdown."
+    },
+    {
+      "path": "apps/api/src/routes/index.ts",
+      "kind": "modified",
+      "before": "8e976816569f025a219cc8ab32e4ef11c101ca593c826bb837a7d5ca8601b7be",
+      "after": "1fafdcc77d7772a911479a191205734bfb7c8a21b72c671672777a5aba714c0b",
+      "reason": "Scope dependency readiness, expose liveness, avoid logging sensitive exception context."
+    },
+    {
+      "path": "apps/api/src/server.ts",
+      "kind": "modified",
+      "before": "e99ff93961e74dd5fabd47dbe0e14fd443805a977a8ad1f234b9b85c16465a50",
+      "after": "5a2b59b400e42d8ea3fc667e765b7d15e1fdff0d2e1f5fee675cae5127b3106e",
+      "reason": "Implement, configure or exercise bounded HTTP/indexer/database/provider shutdown."
+    },
+    {
+      "path": "apps/api/src/services/events.ts",
+      "kind": "modified",
+      "before": "44aa08fd0662e4cab5a02302b5fdd071795113123a21f245921acc5b08e80ea0",
+      "after": "50b63a45b2817d16e129f0e35f9701853669edb88c52902885500e697b584ab7",
+      "reason": "Batch scoped metadata queries and validate on-chain identity."
+    },
+    {
+      "path": "apps/api/src/services/indexer.ts",
+      "kind": "modified",
+      "before": "46060a984b2620c3f1a1a05ece0a98fb368bc74a46026d67f11482e90f29e992",
+      "after": "8e4cb9e0e1cbbfceeddbcfc0c884b6b1ab140a67e0fca5c2d59deb21f9164e9e",
+      "reason": "Detect interrupted cleanup, reorg between batches and drain active sync."
+    },
+    {
+      "path": "apps/api/src/shutdown.ts",
+      "kind": "created",
+      "before": null,
+      "after": "030819c76397e92dc95ef72ffdcd57ad6ab4fc95f1dd32af0dff71926d36ce5c",
+      "reason": "Implement, configure or exercise bounded HTTP/indexer/database/provider shutdown."
+    },
+    {
+      "path": "apps/api/src/utils/errors.ts",
+      "kind": "modified",
+      "before": "7468a04eceb008c58575e573dd31270a4776c238dd7dfcf9b61ea1f344214510",
+      "after": "8e0f5c003f4b1c76217d2b4f2bd87c4fe326ca46464f361e604b4fb3e05e5f31",
+      "reason": "Scope dependency readiness, expose liveness, avoid logging sensitive exception context."
+    },
+    {
+      "path": "apps/api/test/api.test.ts",
+      "kind": "modified",
+      "before": "4b973be8ca6c506106a78a8bdad5fd4e57ffa633e7d798dee7078bdf1aa5f139",
+      "after": "0576c24f25f91ee9bbbabc6d6bc7062bd2bb5c49b895c12e8be5da950deb85a3",
+      "reason": "Real dependency recovery, competing and invalidated approvals, scoped restart regressions."
+    },
+    {
+      "path": "apps/api/test/event-list-performance.test.ts",
+      "kind": "modified",
+      "before": "3dc4a89a5cb1c234fa8de3ce79cba151280ed22e097347d612d30f28434f86e7",
+      "after": "3421927386fe23327ec230547013603b5aed1d3cb270914baea7763cf5116ef5",
+      "reason": "Batch scoped metadata queries and validate on-chain identity."
+    },
+    {
+      "path": "apps/api/test/shutdown.test.ts",
+      "kind": "created",
+      "before": null,
+      "after": "881e4595e49a4191ac8ac9c8d602e29c40ada347a12daf82ede9c7e95fa798eb",
+      "reason": "Implement, configure or exercise bounded HTTP/indexer/database/provider shutdown."
+    },
+    {
+      "path": "apps/web/src/hooks/useTransaction.ts",
+      "kind": "modified",
+      "before": "67f41b6aaf6c1987f8498b48bc7c21708937f02d9a1808c9f98e392b7a4e5469",
+      "after": "3880f45019d65e0bc16942d8ed7c429d19e50973627182bda72c754a01b6c545",
+      "reason": "Track mined repricing and cancellation from the block preceding wallet submission."
+    },
+    {
+      "path": "apps/web/src/pages/Checkin.tsx",
+      "kind": "modified",
+      "before": "95409cb6878fabf7b6fe7ad0079fe5d9b52aa6fbee59de1bb2ba274e98a4ee82",
+      "after": "100ebb60f1b93f4a4599f2649e30cfa860ce097ecd9461395a66ccfb1a3a6d5d",
+      "reason": "Handle and verify the losing check-in UI and subsequent admission."
+    },
+    {
+      "path": "docs/API.md",
+      "kind": "modified",
+      "before": "a7375bb0f164e14fe8a0fd7ffcbc0cb54c0937760a107aa8ec7aa43722d15e43",
+      "after": "88542125ad3cc901df3239d5870ba0239d3c035be21810d895b2270afe775564",
+      "reason": "Current V4 documentation, references, status and reproducibility."
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "kind": "modified",
+      "before": "07d7ae4f9e7a97e8cc866c1a580ac5f516f8e8c2aaf6adc75d66031e415c2374",
+      "after": "37e271d13100f161cc401357cc4d833af71766ccc436cce402cbbdc92482d617",
+      "reason": "Current V4 documentation, references, status and reproducibility."
+    },
+    {
+      "path": "docs/EVIDENCE_INDEX.md",
+      "kind": "modified",
+      "before": "2b1fb065f53ac40ff7c876372f6d32119bfaf485e3baf26e683158614a3fabc8",
+      "after": "e87b4b448fb233a02211ece1b0938e3f571d9b95054c1f073d35bbcf8cc31217",
+      "reason": "Current V4 documentation, references, status and reproducibility."
+    },
+    {
+      "path": "docs/MANUAL_ACCEPTANCE.md",
+      "kind": "modified",
+      "before": "f857b04236211f88069bba9eb4de6523cf7470a5a0060566350cb985b69143c7",
+      "after": "ee8336c77db8e405d181718ed5d99420faeceb5883f6a1306fe128ff27d1f6bf",
+      "reason": "Current V4 documentation, references, status and reproducibility."
+    },
+    {
+      "path": "docs/MASTER_V4_FINAL_REPORT.md",
+      "kind": "created",
+      "before": null,
+      "after": "ea10ed707e868bbe3758123d56eb26e1cee723ec259431d8d58dd02ee5af28a5",
+      "reason": "Current V4 documentation, references, status and reproducibility."
+    },
+    {
+      "path": "package-lock.json",
+      "kind": "modified",
+      "before": "7496debd9dac1d7bbfa719621b1c5f4cb90fd5c6111b829695cfbe12d018718a",
+      "after": "9ed895f4ec6393ccf30eeb879fdc67c21e3a64ea831f646e308f7f5b5c7cb10b",
+      "reason": "Adopt semver-compatible dependency remediation trial."
+    },
+    {
+      "path": "packages/contracts/scripts/deploy.ts",
+      "kind": "modified",
+      "before": "d3fb0d2ea4c39c2ceb66956b3d9611aa988b84be58c8cc5e850ec5ee8b929a82",
+      "after": "8a775ae5da4eeff1dd02278761c7d58d846c7105f59fbeea44473c5af48d4856",
+      "reason": "Keep generated ABI source identical after compile and deployment."
+    },
+    {
+      "path": "scripts/benchmark.ts",
+      "kind": "modified",
+      "before": "baf33f77d72a47679dbc011dd5dccb7a81845d15f3b188fa7b39cdb330dde5f6",
+      "after": "2e731f1defdfd0c5053435fd5254b53b9e037837834d5af98bbd8d4e5e8f9573",
+      "reason": "Measure raw concurrent HTTP workloads or time confirmed local transactions."
+    },
+    {
+      "path": "scripts/browser-test.ts",
+      "kind": "modified",
+      "before": "2a501bf67ef81699c96b8dcf408ef0e63d43c44a6a69965b5e29dcf34ae00b09",
+      "after": "c951bd151efab77554d30cfbe9c806b9b6e3ff992036870d84391e1cc6d9170c",
+      "reason": "Handle and verify the losing check-in UI and subsequent admission."
+    },
+    {
+      "path": "scripts/handoff.py",
+      "kind": "modified",
+      "before": "3be54959d2418c298a344998e98d8cc31a0a82dd90b954dcc6874752a063f0cd",
+      "after": "3c115e678acc040f72dc197055575a416539cd7c5e15c5e977a858adafe45551",
+      "reason": "Bind official command logs to tested source and independently verify four archives."
+    },
+    {
+      "path": "scripts/handoff_check.py",
+      "kind": "modified",
+      "before": "1b8d99b2bab249d5f00f450d56eb603e568426729ddab896b26163ac4da50471",
+      "after": "119c357f50e3af97ae492a1cdc4ee6e0c7a692f20259d1ee1114f8261093aed0",
+      "reason": "Bind official command logs to tested source and independently verify four archives."
+    },
+    {
+      "path": "scripts/load-benchmark.ts",
+      "kind": "created",
+      "before": null,
+      "after": "aa29e7428330f4226e6d67a22bba7981d1c90bf16d0bb340f4b58b1a9e48f34a",
+      "reason": "Measure raw concurrent HTTP workloads or time confirmed local transactions."
+    },
+    {
+      "path": "scripts/release_test.py",
+      "kind": "modified",
+      "before": "b2268ea59a335e3e4f85ab988fe30cc86c75fdef1a9c4fb7dfcca42a05b69896",
+      "after": "1af1f48ca17446423dfd28b5321a7215d5f0f2709f219326d2f707c9700723cb",
+      "reason": "Bind official command logs to tested source and independently verify four archives."
+    },
+    {
+      "path": "scripts/verify-demo.mjs",
+      "kind": "modified",
+      "before": "73a1299f206b79c740752528aab782becf6cdf7f645724aec585d64164938b22",
+      "after": "a5cd5c842e29b2f49534cd786acd61ef2368aeeb1d93dc0af42e9ea253265ac7",
+      "reason": "Implement, configure or exercise bounded HTTP/indexer/database/provider shutdown."
+    }
+  ],
+  "deleted": [],
+  "moved": [],
+  "evidenceInventory": "docs/evidence/master-v4/latest.json",
+  "historicalEvidenceChanged": []
+}

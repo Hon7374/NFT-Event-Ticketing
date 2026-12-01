@@ -1,0 +1,67 @@
+@startuml
+title NFTicket — Activity tạo sự kiện
+skinparam defaultFontName Arial
+skinparam shadowing false
+start
+partition Organizer {
+  :Kết nối ví đúng mạng;
+  :Ký nonce đăng nhập;
+}
+partition API {
+  :Xác minh chữ ký, nonce và role on-chain;
+}
+if (Có quyền Organizer?) then (Có)
+  partition Organizer {
+    :Nhập metadata, giá, supply và lịch;
+  }
+  partition Web {
+    :Validate metadata và thứ tự thời gian;
+  }
+  if (Dữ liệu hợp lệ?) then (Có)
+    partition API {
+      :POST /events — lưu draft theo ví và scope;
+      :Trả metadataId và metadataURI;
+    }
+    partition Ví {
+      :Yêu cầu ký giao dịch createEvent;
+    }
+    if (Chấp thuận?) then (Có)
+      partition Contract {
+        :Kiểm tra role, lịch, supply, URI;
+      }
+      if (Thực thi thành công?) then (Có)
+        partition Contract {
+          :Lưu event và phát EventCreated;
+        }
+        partition Web {
+          :Chờ receipt status=1 đủ confirmations;
+        }
+        partition API {
+          :POST /events/drafts/{metadataId}/publish;
+          :Kiểm tra receipt, contract, URI và organizer;
+        }
+        if (Publish sẵn sàng?) then (Có)
+          :Liên kết draft với eventId;
+          :Hiển thị sự kiện đã xác nhận;
+        else (API gián đoạn)
+          :Giữ transaction hash, cho thử đồng bộ lại;
+          note right
+            Event đã tồn tại trên chain.
+            Indexer có thể nối draft từ EventCreated.
+            Không gửi lại createEvent khi retry publish.
+          end note
+        endif
+      else (Revert)
+        :Hiển thị lý do thất bại;
+      endif
+    else (Từ chối)
+      :Hiển thị giao dịch bị từ chối;
+    endif
+  else (Không)
+    :Hiển thị lỗi, cho sửa form;
+  endif
+else (Không)
+  :Từ chối tạo và hiển thị thiếu quyền;
+endif
+stop
+@enduml

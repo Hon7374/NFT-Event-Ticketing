@@ -1,0 +1,10 @@
+
+> nfticket@1.0.0 demo
+> node scripts/demo.mjs
+
+PASS Backend + MongoDB + Blockchain ready: Health ready
+PASS Cấu hình hợp đồng: Chain 31337; contract 0x5FbDB2315678afecb367f032d93F642f64180aa3
+PASS Frontend sẵn sàng: Trang Web trả HTML
+PASS Hardhat Local + contract bytecode: Chain 31337; contract bytecode hiện diện
+NFTicket demo sẵn sàng: http://localhost:5173
+Hardhat Local 31337. Dùng ví test Admin, Buyer, Staff; xác nhận giao dịch trong MetaMask.

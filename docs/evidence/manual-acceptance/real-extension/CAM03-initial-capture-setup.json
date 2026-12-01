@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-11-14T04:30:58.753Z",
+  "method": "A separate ffmpeg DirectShow process opens the physical ACER webcam and discards frames to null. No synthetic camera, permission/device error stub or saved video.",
+  "command": "ffmpeg -hide_banner -f dshow -video_size 640x480 -i \"video=ACER HD User Facing (04f2:b76f)\" -t 40 -an -f null -",
+  "physicalCaptureFramesObserved": false,
+  "status": "BLOCKED",
+  "reason": "Error: Separate capture could not be established; do not infer app busy PASS",
+  "endedAt": "2026-11-14T04:30:58.912Z",
+  "captureExitCode": 4294967291
+}

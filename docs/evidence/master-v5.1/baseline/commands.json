@@ -1,0 +1,191 @@
+[
+  {
+    "id": "ci",
+    "command": "npm ci",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:31:30.459909+00:00",
+    "end": "2026-11-28T15:32:33.156687+00:00",
+    "seconds": 62.69,
+    "exitCode": 0,
+    "log": "ci-1795879890.log",
+    "sha256": "732e8c9b5e85fd527a18b72c7536e1026bf41dd1311e6dd318799b58c23d564a",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "build",
+    "command": "npm run build",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:32:33.174748+00:00",
+    "end": "2026-11-28T15:32:43.162063+00:00",
+    "seconds": 9.98,
+    "exitCode": 0,
+    "log": "build-1795879953.log",
+    "sha256": "22a192ca9cebe1477a10539d72cbf8a47f1b9f53a70e58730f26e9c6bdffef7e",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "types",
+    "command": "npm run typecheck",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:32:43.185153+00:00",
+    "end": "2026-11-28T15:32:55.598438+00:00",
+    "seconds": 12.42,
+    "exitCode": 0,
+    "log": "types-1795879963.log",
+    "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "lint",
+    "command": "npm run lint",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:32:55.615505+00:00",
+    "end": "2026-11-28T15:32:59.548153+00:00",
+    "seconds": 3.92,
+    "exitCode": 0,
+    "log": "lint-1795879975.log",
+    "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "unit",
+    "command": "npm test",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:32:59.558349+00:00",
+    "end": "2026-11-28T15:33:35.109304+00:00",
+    "seconds": 35.55,
+    "exitCode": 0,
+    "log": "unit-1795879979.log",
+    "sha256": "4fe38d6530ecdd8082c75667b9b9bbea87f166e63af7433b8f26b608b5d0fd6c",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "preflight",
+    "command": "npm run demo:check:test",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:33:35.133157+00:00",
+    "end": "2026-11-28T15:33:35.920292+00:00",
+    "seconds": 0.78,
+    "exitCode": 0,
+    "log": "preflight-1795880015.log",
+    "sha256": "d737a1f02f7caa4181d224864300fd0b709fc64f25d5165c4745fc0e411208e0",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "release",
+    "command": "npm run test:release",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:33:35.937375+00:00",
+    "end": "2026-11-28T15:33:37.080703+00:00",
+    "seconds": 1.16,
+    "exitCode": 0,
+    "log": "release-1795880015.log",
+    "sha256": "cec328ef25677477dcbec3208d35bfbb79e11d211bab1d86108fc7cacd644d9b",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "dev",
+    "command": "npm run test:browser",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:33:37.101461+00:00",
+    "end": "2026-11-28T15:34:57.926298+00:00",
+    "seconds": 80.83,
+    "exitCode": 0,
+    "log": "dev-1795880017.log",
+    "sha256": "2515f359b63480eb6c9669e5d3de606f5d87224163d8d6348d9818d27913f17d",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  },
+  {
+    "id": "built",
+    "command": "npm run test:browser -- --built",
+    "cwd": "D:\\NFTicket-V5.1-20261128\\baseline",
+    "start": "2026-11-28T15:34:57.950468+00:00",
+    "end": "2026-11-28T15:36:40.367724+00:00",
+    "seconds": 102.42,
+    "exitCode": 0,
+    "log": "built-1795880097.log",
+    "sha256": "34062c9bbe5a8581d1c2ba966d8889bc13cf9216997602bf07af42718a1e8d8a",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+    "groups": {
+      "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+      "frontend": "6f1679f9e1d84d93b4505fb559104e286472ad12acba8cf5b032c92579f5d4aa",
+      "runtime": "55825f5fb503c499be9b83ee6411b0f5e7bd373e158abd7aacd1e307acab9cfa",
+      "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+      "testHarness": "3794f1a1e275b33de18bdff80c836c08abdffe6ca8af23b2241b4450c3aeb82f"
+    },
+    "stdinSha256": null,
+    "scope": "Isolated local checkout / independent EVM and Mongo fixtures"
+  }
+]

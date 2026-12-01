@@ -1,0 +1,8 @@
+{
+  "command": "npm run demo:check:test",
+  "startedAt": "2026-11-14T15:12:10.009Z",
+  "endedAt": "2026-11-14T15:12:12.121Z",
+  "exitCode": 0,
+  "log": "D:/NFT-Event-Ticketing/docs/evidence/improvement/20261114-150840/demo-preflight-unit.txt",
+  "status": "PASS"
+}

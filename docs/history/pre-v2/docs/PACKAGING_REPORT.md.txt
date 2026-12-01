@@ -1,0 +1,159 @@
+<!-- FINAL_SPLIT_RELEASE_START -->
+# Bản nộp cuối gồm source và evidence — 20261114-223755
+
+**Bản vá đã qua kiểm thử hồi quy**: typecheck, ESLint, production build; 32 contract, 22 API, 6 frontend, 27 Browser E2E dev + 27 production, 2 preflight unit tests; demo:check/demo và thử nhấn QR trên MetaMask thật đều PASS. **19/19 ca nghiệm thu trước bản vá được giữ làm bằng chứng lịch sử**, không coi là 19 ca vừa chạy lại. Human signoff hai người độc lập vẫn **NOT TESTED**.
+
+Đã đối chiếu toàn bộ file acceptance tham chiếu: 63 file minh chứng duy nhất; không thiếu, JSON parse được, PNG CRC/giải mã hợp lệ. 17 giao dịch được đối chiếu RPC đọc-only; 11 NFT khớp owner. CAM05: receipt 1 và 0 trong cùng block, cùng proof, khác ví, đúng một TicketCheckedIn. Giữ nguyên final-chain-verification.json gốc.
+
+Bản ứng viên hai ZIP đã được tạo và giải nén độc lập thành công lúc 2026-11-14T15:38:50.320936Z; manifest, chỉ mục và liên kết đều khớp. Bằng chứng ứng viên: docs/evidence/releases/20261114-223755/candidate-verification.json. Sau khi chốt năm tài liệu, hai ZIP cuối được tạo và kiểm tra lại; kết quả cuối, số file/byte và SHA-256 thực tế nằm trong các sidecar bên ngoài ZIP.
+
+Bộ bàn giao: `NFT-Event-Ticketing-FINAL-SOURCE.zip`, `NFT-Event-Ticketing-FINAL-EVIDENCE.zip`, `NFT-Event-Ticketing-FINAL-SOURCE.acceptance.json`, `NFT-Event-Ticketing-FINAL-SOURCE.verification.json` và `NFT-Event-Ticketing-FINAL-VERIFICATION-REPORT.md`. Giải nén cả hai ZIP vào cùng một thư mục trống; evidence giữ nguyên đường dẫn `docs/evidence/...`. Năm tài liệu hiện tại nằm trong ZIP nguồn, minh chứng thật nằm trong ZIP evidence. Hash của chính ZIP chỉ ghi ở sidecar.
+
+[Chỉ mục minh chứng](EVIDENCE_INDEX.md); [kiểm tra đầu vào](evidence/releases/20261114-223755/input-audit.json); [đối chiếu receipt](evidence/releases/20261114-223755/receipt-revalidation.json).
+
+19 ca được kế thừa từ đúng bằng chứng kỹ thuật đã có, không chạy lại hoặc đổi nhãn thành kiểm thử tay. MM01 là người dùng xác nhận, không có ảnh; 13 ca MetaMask dùng UI extension thật, camera dùng thiết bị ACER thật với phương pháp ghi theo từng ca. Hai ví CAM05 do Codex điều khiển; một người giữ điện thoại. Không có bằng chứng hai người vận hành độc lập. Yêu cầu liên kết Chrome/tài khoản Google đã được người dùng bỏ qua.
+
+Chỉ thay ba file code theo patch, thêm kiểm tra hồi quy/lệnh demo và hồ sơ đóng gói. Smart Contract, ABI và package-lock không đổi; không reset/xóa MongoDB hoặc blockchain. [Báo cáo bản vá](IMPROVEMENT_REPORT.md). Các lệnh thực tế, UTC, exit code và stdout nằm trong báo cáo này; chạy tại workspace trước đóng gói, không chạy lại từ ZIP đã giải nén.
+
+**Các khối CURRENT_ACCEPTANCE/PERSONAL_CHROME và số hash bên dưới là lịch sử của những gói/phiên trước.** Kết quả đóng gói hiện tại lấy từ release này và sidecar cuối, không lấy trạng thái chờ của Chrome cá nhân làm trạng thái 19 ca kỹ thuật.
+<!-- FINAL_SPLIT_RELEASE_END -->
+
+<!-- CURRENT_ACCEPTANCE_START -->
+# Nghiệm thu hiện tại — 14/11/2026
+
+**MetaMask 14/14 PASS; camera 5/5 PASS. Tổng PASS 19/19, FAIL 0, BLOCKED 0, NOT TESTED 0.**
+
+Phạm vi nghiệm thu: 19 ca là kiểm chứng kỹ thuật bằng extension/thiết bị thật với mức tự động hóa ghi riêng từng ca. MM01 do người dùng xác nhận; người dùng giữ điện thoại cho các ca quét; Codex thao tác UI ví, quyền native và hai profile độc lập. Buổi hai người tự thao tác ví/thiết bị trực tiếp vẫn **NOT TESTED**; không đồng nhất PASS kỹ thuật với 19 ca do người dùng làm tay.
+
+ZIP hiện tại được kiểm tra trực tiếp, không nén/ghi lại: **4.709.271 byte (4.49 MiB), 404/404 file nguồn + 1 manifest, 405 entries**. Không thiếu, thừa, sai hash/kích thước, trùng hoặc đường dẫn không an toàn. SHA-256: **6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861**. [Verification ZIP hiện tại](evidence/manual-acceptance/zip-current-verification.json). Receipt và verification JSON ở cạnh D:\NFT-Event-Ticketing-FINAL-SOURCE.zip ghi hash của chính file này. verified=true chỉ có nghĩa ZIP/manifest đạt.
+
+Phương pháp PASS: USER_CONFIRMED: 1; AUTOMATED_REAL_EXTENSION: 13; PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION: 2; REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED: 1; PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY: 1; PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED: 1. MM01 do người dùng xác nhận thông báo thật trước khi cài, không có ảnh. Các ca AUTOMATED_REAL_EXTENSION dùng Playwright/CDP điều khiển UI **MetaMask thật** trong Chromium 147.0.7727.15 có cửa sổ, profile test riêng; extension MV3 13.56.0.0 lấy nguyên bản từ Chrome đã cài. Provider do extension cung cấp; nonce, typed data và giao dịch được xác nhận ở popup thật. Không dùng EIP-1193 bridge, signer Node cho giao dịch nghiệm thu, camera giả hoặc receipt giả. Đây là kiểm thử extension thật có tự động hóa, không gán nhãn người dùng đã làm tay trong Chrome Default. Profile Chrome cá nhân của người dùng vẫn ở trạng thái đã báo trước đó; không sửa vault hoặc khôi phục ví cá nhân.
+
+Contract đang được API phục vụ **0x5FbDB2315678afecb367f032d93F642f64180aa3**, chainId 31337; web http://localhost:5173, API http://localhost:4000/api/config, RPC http://127.0.0.1:8545. Dùng deployment do stack nghiệm thu đang chạy cấp, không dùng .local/deployment.json cũ. Event #1 do Admin #0 tạo; Staff #2 đã được Admin cấp quyền bằng giao dịch. Buyer #1 mua NFT #1, #2, #3 với tổng 0.003 ETH. [Receipt tạo event](evidence/manual-acceptance/real-extension/MM11-create-event-receipt.json), [receipt cấp Staff](evidence/manual-acceptance/real-extension/setup-grant-staff-receipt.json), [receipt mua/mint](evidence/manual-acceptance/real-extension/MM11-purchase-mint-receipt.json).
+
+Phiên chiều: sau khi sự kiện sáng đã qua giờ, Admin tạo thêm event #2, cấp Staff #2 và Buyer mua bốn NFT #4, #5, #6, #7 bằng MetaMask thật; giữ nguyên sự kiện và bằng chứng sáng. [Tạo event mới](evidence/manual-acceptance/real-extension/afternoon/create-event-receipt.json), [cấp Staff](evidence/manual-acceptance/real-extension/afternoon/grant-staff-receipt.json), [mua bốn NFT](evidence/manual-acceptance/real-extension/afternoon/buy-four-receipt.json). Đây là chuẩn bị dữ liệu QA mới, không tạo lại dự án, reset chain, xóa DB hoặc sửa contract.
+
+Phiên cuối event #3, NFT #8, #9, #10, #11: [tạo event](evidence/manual-acceptance/real-extension/final-race/afternoon/create-event-receipt.json), [cấp Staff](evidence/manual-acceptance/real-extension/final-race/afternoon/grant-staff-receipt.json), [mua NFT](evidence/manual-acceptance/real-extension/final-race/afternoon/buy-four-receipt.json). [Kết quả cạnh tranh CAM05](evidence/manual-acceptance/real-extension/final-race/race/race-result.json): hai preflight đều valid/unused, hai tx cùng pending, Staff receipt=1, Organizer receipt=0/TicketAlreadyUsed, đúng một TicketCheckedIn. [Đối chiếu RPC cuối](evidence/manual-acceptance/final-chain-verification.json) xác nhận hai tx cùng block, cùng proof ký thật và khác ví. Hai QR được camera ACER đọc thật trong hai profile riêng trước mọi Confirm; một người giữ điện thoại. Đóng tab test cũ để giải phóng camera và dừng track sau đọc để hai profile dùng lần lượt cùng thiết bị. Không dán JSON thay lượt đọc vật lý.
+
+
+Camera thật **ACER HD User Facing (04f2:b76f)** đã mở thành công 640×480, track live; không dùng NVIDIA Broadcast làm bằng chứng thiết bị vật lý. [Quan sát thiết bị](evidence/manual-acceptance/real-extension/camera-hardware-live.json). CAM01 đã có decode vật lý từ điện thoại và receipt thật. CAM02 đã được kiểm chứng bằng UI Site Settings thật của Chromium: Block → getUserMedia denied/thông báo đúng → khôi phục Allow; không dùng override CDP hoặc lỗi giả trong lượt này. Người dùng báo đã chọn Allow, không ghi người dùng đã tự bấm Deny. [Bằng chứng quyền native UI](evidence/manual-acceptance/real-extension/CAM02-native-permission-ui.json). CAM03 đạt nhánh bận thiết bị: ffmpeg thật giữ webcam và nhận frame, NFTicket báo lỗi không đọc được; tiến trình capture đã dừng, không lưu video. [Bằng chứng chiếm thiết bị thật](evidence/manual-acceptance/real-extension/CAM03-device-occupancy.json). Nhánh không có camera chưa thực hiện trên webcam tích hợp. Xem phương pháp của từng ca; không coi các thao tác tự động là người dùng đã làm tay. JSON fallback hoặc ảnh/video đưa vào bộ giải mã không thay cho quét camera.
+
+Tài liệu và bằng chứng nghiệm thu trong workspace mới hơn snapshot ZIP. Phần dưới CURRENT_ACCEPTANCE_END là lịch sử và không phải kết quả hiện tại; giữ nguyên để truy vết. Không nén lại ZIP chỉ để nhúng hash của chính nó. Phiên này **không chạy lại npm ci/build/typecheck/unit/contract từ ZIP**. Năm lệnh đã chạy trước trên cùng SHA được giữ riêng trong buildTestHistory của verification JSON, kèm lệnh, thời gian bắt đầu/kết thúc, exit code và stdout thực tế.
+
+Nguồn trạng thái: [results.json](evidence/manual-acceptance/results.json), [checklist và kết quả từng ca](MANUAL_ACCEPTANCE.md). Có 115 ảnh chụp UI thật trong thư mục evidence/real-extension và các thư mục con; các ảnh này không phải ảnh người dùng chụp tay. Hồ sơ công khai không lưu mật khẩu, seed, private key hoặc proof/signature đầy đủ; ảnh chẩn đoán riêng không thuộc gói nộp. QR trên điện thoại là SVG nguyên bản lấy từ dialog Buyer sau ký ví, giúp giữ độ nét; không sửa proof/deadline hoặc giả dữ liệu video.
+
+Nguồn ổn định không đổi; hồ sơ nghiệm thu là cập nhật ngoài ZIP. Kết quả SHA/manifest ở đầu báo cáo áp dụng bản ZIP hiện có; các checksum/số file khác trong phần lịch sử chỉ thuộc những snapshot trước.
+
+<!-- CURRENT_ACCEPTANCE_END -->
+
+
+
+
+
+
+
+
+
+---
+
+> Phần dưới là hồ sơ lịch sử trước đợt nghiệm thu hiện tại.
+
+# Báo cáo đóng gói source — 14/11/2026
+
+Gói bàn giao mới nhất: **D:\NFT-Event-Ticketing-FINAL-SOURCE.zip**, nằm ngoài workspace. Không dùng ZIP cũ, không xóa dependencies/cache/build/MongoDB gốc. npm run submission chọn source bằng allowlist, quét nội dung trước nén; npm run submission:verify giải nén trong thư mục GUID riêng, không chạy seed/migration.
+
+## Dung lượng trước đóng gói
+
+[Inventory có timestamp](evidence/size-inventory.json) đo toàn workspace trước tạo các thư mục kiểm tra gói mới, gồm cả temp/backups từ đợt trước: **2524.53 MiB**, 134271 files. Đây là kích thước logic của project trên đĩa, không phải một ZIP cũ 337 MB được cung cấp; không có ZIP 337 MB để đối chiếu trực tiếp.
+
+| Thành phần | MiB |
+| --- | --- |
+| node_modules gốc | 442.23 |
+| dependencies kể cả checkout test độc lập | 1604.88 |
+| build/artifacts có thể tái tạo | 7.67 |
+| cache | 676.98 |
+| MongoDB runtime gốc | 201.69 |
+| audit temp và backups | 1165.11 |
+| toàn bộ tài liệu | 3.80 |
+| ảnh SVG/PNG gồm evidence/UML | 3.69 |
+| Modern Web Guidance local | 1.89 |
+
+Các nhóm giao nhau; không cộng chúng để suy ra tổng.
+
+Gói source đã bàn giao 13/11 đo được 3.62 MiB (3797197 bytes). Source master hiện thêm bộ Modern Web Guidance, UML thứ 10, báo cáo và evidence mới nên lớn hơn gói source cũ. Tỷ lệ giảm so với workspace ở đây phản ánh việc loại runtime/dependencies khỏi ZIP, không giả định gói 337 MB chưa được cung cấp.
+
+### 20 thư mục lớn nhất (tổng lũy kế, có giao nhau)
+
+| Đường dẫn | MiB |
+| --- | --- |
+| .local | 1366.81 |
+| .local/submission-check | 1160.29 |
+| .cache | 676.98 |
+| .cache/npm | 585.94 |
+| .cache/npm/_cacache | 570.19 |
+| .cache/npm/_cacache/content-v2/sha512 | 569.38 |
+| .cache/npm/_cacache/content-v2 | 569.38 |
+| node_modules | 442.23 |
+| .local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8 | 386.77 |
+| .local/submission-check/14b620e8f29245f59b8f966a137d09d3 | 386.77 |
+| .local/submission-check/8fde215b87db417399feee50a1635f27 | 386.75 |
+| .local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules | 377.75 |
+| .local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules | 377.75 |
+| .local/submission-check/8fde215b87db417399feee50a1635f27/node_modules | 377.75 |
+| .local/mongo | 201.69 |
+| .local/mongo/journal | 200.00 |
+| .cache/mongodb | 73.05 |
+| .local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules/@nomicfoundation | 63.94 |
+| .local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules/@nomicfoundation | 63.94 |
+| .local/submission-check/8fde215b87db417399feee50a1635f27/node_modules/@nomicfoundation | 63.94 |
+
+### 20 file lớn nhất
+
+| Đường dẫn | MiB |
+| --- | --- |
+| .local/mongo/journal/WiredTigerLog.0000000001 | 100.00 |
+| .local/mongo/journal/WiredTigerPreplog.0000000001 | 100.00 |
+| .cache/mongodb/mongod-x64-win32-8.0.17.exe | 73.05 |
+| node_modules/.cache/mongodb-memory-server/mongod-x64-win32-7.0.24.exe | 61.71 |
+| .cache/npm/_cacache/content-v2/sha512/a6/d5/6e989aa815e1bf9b860d446325ffe546e0b7c15aa9fc132f5f0c8ef88b8fbb96e52739321eb4d422c7160c64fcbd2eb7cced4034754afed44d4c79da81db | 37.23 |
+| .local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node | 27.25 |
+| .local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node | 27.25 |
+| .local/submission-check/8fde215b87db417399feee50a1635f27/node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node | 27.25 |
+| node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node | 27.25 |
+| .local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node | 22.08 |
+| .local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node | 22.08 |
+| .local/submission-check/8fde215b87db417399feee50a1635f27/node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node | 22.08 |
+| node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node | 22.08 |
+| .cache/npm/_cacache/content-v2/sha512/20/1e/916ed5039f7eecf1c753cb7c0d4cbb53daf49f0ced0e646df80c516e5b37077937c889fc8e7720867e6529f2bf6ba0e126674c20ea120cb64bb55a19a089 | 18.44 |
+| .cache/npm/_cacache/content-v2/sha512/bc/07/91c223dc8a3fe089c342d53a46025b0afc6d892fe1c3b4e81c825a27e070f03d5b392ace38e652d5ce6f03c60f785d4b4539a676358005f186b988b74339 | 17.82 |
+| .cache/audit-tools/plantuml.jar | 17.45 |
+| .cache/npm/_cacache/content-v2/sha512/0f/7a/2d61c88332515046711234fff71cfbdbfc9c71ecebd38c2745a1397d006bbda517f5d53f3175fdd2ddeab75874ed1128482cb560a631cbb5cccb3f522360 | 16.68 |
+| .cache/npm/_cacache/content-v2/sha512/3c/69/b7e215044fb930c1a7b455ba3754b8ee22a598fb063a4853322c94990e541b05150e8a78b67d3e29369f61f0a83a76672880159f96956cce204eb01f1b17 | 16.24 |
+| .cache/npm/_cacache/content-v2/sha512/b9/03/f3eafb41f79b2597bd6566eae07aafd169b8ae7ecb0105c88ca9c4d4cbb9fe332cd31c4ca9ae4b209e4441c66bc771e22a305029fd03bd3e48a9c906d647 | 15.44 |
+| .cache/npm/_cacache/content-v2/sha512/23/77/b37129e07389b56ae2628eaaed24afa5ed5545c5f91e20309c2f6ca78f9d3074079670257c5b3f437aba484ed7c7928232c9edcf05a84e4f1faf5c4e404e | 15.40 |
+
+## Nội dung và bảo mật
+
+Giữ apps/web, apps/api, packages/contracts/shared, toàn bộ tests/scripts/config/package+lock/.env.example, README/TASKS, tài liệu, 10 nguồn puml/10 SVG/10 PNG, 20 ảnh minh chứng và logs kết quả test, local skill kèm LICENSE/NOTICE. Build có thể tái tạo và không cần Java/PlantUML để chạy ứng dụng.
+
+Loại node_modules, cache, build/artifacts/generated contract types, runtime .local/MongoDB, coverage/logs tạm, Git history, ZIP cũ, .env thật và các định dạng key/keystore/binary. Logs stdout đã kiểm thử trong docs/evidence được giữ như minh chứng; không có log runtime DB. Không xóa gì khỏi source gốc.
+
+Quét private key dạng hex có nhãn, private key blocks, mnemonic có nhãn, known API token và Mongo credentials; không ghi giá trị khớp ra output. Kiểm tra ZIP entry allowlist, Zip Slip, duplicate paths, manifest toàn bộ file/size/SHA-256, quét lại source giải nén. Static scan có giới hạn, không phải chứng minh không tồn tại mọi dạng secret tùy ý. Xem receipt/security trong JSON đi kèm gói cuối.
+
+## Khả năng tái tạo và dung lượng sau
+
+Đã kiểm chứng **ZIP cuối tại đúng đường dẫn bàn giao**, không chỉ bản candidate 392 file. Mốc ZIP đã xác minh trước khi cập nhật hồ sơ: **404 file / 4.49 MiB / 4709249 byte**, SHA-256 **d35559fc7b9bcde3daa253bc8aefcf9b1cdc5e04dba286f2dcad8c206c1b7dd7**. Toàn bộ manifest khớp workspace trước các thay đổi tài liệu lần này. [Bản ghi kiểm chứng ZIP cuối](evidence/final-release-check.json).
+
+| Lệnh chạy trong thư mục giải nén độc lập | Exit code | Kết quả | Thời gian Việt Nam | Stdout thực |
+| --- | --- | --- | --- | --- |
+| npm ci --offline (cache máy audit) | 0 | Thành công | 09:01:03 14/11/2026 → 09:01:59 14/11/2026 | [log](evidence/final-release-ci-output.txt) |
+| npm run build | 0 | Thành công | 09:01:59 14/11/2026 → 09:02:07 14/11/2026 | [log](evidence/final-release-build-output.txt) |
+| npm run typecheck | 0 | Thành công | 09:02:07 14/11/2026 → 09:02:19 14/11/2026 | [log](evidence/final-release-typecheck-output.txt) |
+| npm run test -w @nfticket/contracts | 0 | 32 PASS, 0 FAIL, 0 SKIP | 09:02:19 14/11/2026 → 09:02:22 14/11/2026 | [log](evidence/final-release-contract-output.txt) |
+| npm run test:unit -w @nfticket/web | 0 | 6 PASS, 0 FAIL, 0 SKIP | 09:02:22 14/11/2026 → 09:02:24 14/11/2026 | [log](evidence/final-release-web-unit-output.txt) |
+
+Mốc trên là bằng chứng thực tế đã hoàn tất, giữ nguyên để truy vết; sau khi cập nhật báo cáo, ZIP được tạo lại từ source mới nhất và chạy lại năm lệnh trong một thư mục GUID mới. **Kết quả, số file, số byte và SHA-256 của lần xuất cuối cùng** nằm trong receipt/verification JSON cạnh ZIP, không dùng hash mốc trước làm hash bản mới. Các file bên trong ZIP không nhúng metadata tự tham chiếu của chính ZIP đó.
+
+Số byte/SHA-256 **chính xác của gói cuối**, tỷ lệ giảm và kết quả xác minh **chính gói đó** được lưu cạnh ZIP trong NFT-Event-Ticketing-FINAL-SOURCE.receipt.json và NFT-Event-Ticketing-FINAL-SOURCE.verification.json. Không nhúng hash/size của chính ZIP vào nội dung ZIP vì sẽ tự làm thay đổi hash/size. Manifest trong ZIP đối chiếu từng file với workspace mới nhất.
+
+API/browser full tests đã chạy ở workspace gốc với DB/EVM test riêng. Kiểm tra giải nén chạy lại contract + web unit; không seed hoặc mở DB gốc, không giả rằng đã chạy lại browser/MetaMask từ ZIP. npm ci offline sử dụng cache npm trên máy audit, nên máy mới vẫn cần Internet cho npm/solc/mongod lần đầu.

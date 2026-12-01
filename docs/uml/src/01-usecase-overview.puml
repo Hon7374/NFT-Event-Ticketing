@@ -1,0 +1,27 @@
+@startuml 01-usecase-overview
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+actor Admin
+actor Organizer
+actor "Người tham dự" as Attendee
+actor "Nhân viên check-in" as Staff
+rectangle "NFTicket (Web + API + Smart Contract)" {
+  usecase "Cấp quyền Organizer qua trang Tổ chức" as Roles
+  usecase "Quản lý sự kiện" as Manage
+  usecase "Theo dõi và rút doanh thu" as Revenue
+  usecase "Khám phá sự kiện" as Browse
+  usecase "Mua vé NFT" as Buy
+  usecase "Xem và xuất trình vé NFT" as Present
+  usecase "Xác thực và check-in vé" as Checkin
+}
+Admin -- Roles
+Organizer -- Manage
+Organizer -- Revenue
+Organizer -- Checkin
+Attendee -- Browse
+Attendee -- Buy
+Attendee -- Present
+Staff -- Checkin
+@enduml

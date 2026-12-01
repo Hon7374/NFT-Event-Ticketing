@@ -1,0 +1,20 @@
+# Hiệu năng web — 14/11/2026
+
+Production thật, Chrome 157.0.8103.78, Windows/Node v24.12.0, viewport 1440×1040. Mỗi bản đo 5 context mới (cache trình duyệt sạch), mạng loopback, không CPU/network throttle. API nối MongoDB/EVM test thật. Dữ liệu: [trước](evidence/performance-before.json), [sau](evidence/performance-after.json). Lệnh: baseline build web rồi npm run test:browser -- --built --performance=before; sau sửa npm run audit:browser.
+
+| Đại lượng | Trước | Sau | Nhận xét |
+| --- | --- | --- | --- |
+| API search khi gõ EPU Browser, 60 ms/phím | 11 | 1 | Giảm 90.91%; cả 5 lần có cùng số request |
+| Encoded JS tải lúc vào home, median | 219487 B | 219803 B | Tăng 316 B để thêm a11y; đây là resource encodedBodySize qua preview, không phải tổng raw bundle |
+| Tổng tất cả JS chunks raw | 1088.52 kB | 1089.03 kB | Bao gồm lazy scanner, không phải payload home |
+| Tổng tất cả JS chunks gzip | 349.72 kB | 349.95 kB | Gzip từng chunk bằng node:zlib |
+| LCP lab median | 332.00 ms | 320.00 ms | Quan sát đến data-ready +400 ms; không suy ra field p75 |
+| Hiện card đầu tiên, median | 335.24 ms | 320.13 ms | Bao gồm browser goto, API và EVM local |
+| CLS quan sát tải ban đầu | 0.05 | 0.05 | Không thay đổi; chưa tối ưu toàn bộ layout shift |
+| Long tasks trong cửa sổ đo, median | 0 | 0 | Không có bằng chứng cần thêm Web Worker |
+
+Tối ưu chính là giảm tải API/RPC khi gõ nhanh; chữ trong input vẫn cập nhật ngay, request được gửi sau 250 ms dừng gõ. Search/page được cập nhật cùng state để không gọi trang cũ khi đổi query. AbortController hiện có vẫn loại response cũ. Không cache dữ liệu chain quyết định, không thêm dependency.
+
+Đã giữ lazy routes, lazy scanner 368,44 kB raw, vendor chunks dưới ngưỡng cảnh báo 500 kB, SVG nội bộ nhỏ và CSS aspect-ratio. Không chuyển SVG thành raster, không thêm memo/preload/service worker thiếu bằng chứng. Không thêm dependency không dùng; package-lock và công nghệ giữ nguyên hash. Scan source không có any tùy tiện hoặc dangerouslySetInnerHTML.
+
+Các số đo local nhỏ có nhiễu; không khẳng định tải trang nhanh hơn dựa trên chênh lệch vài ms. Không có Lighthouse score, field INP, thử máy yếu hay chứng nhận Core Web Vitals. API list vẫn đọc toàn bộ event theo lô trước lọc; đây là giới hạn quy mô MVP đã công bố.

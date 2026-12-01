@@ -1,0 +1,169 @@
+{
+  "sourceChanges": [
+    {
+      "path": "README.md",
+      "before": "52c52ee06e8b70a81a1ababf894f9e68435655b12e560d816eb0f09577c9f218",
+      "after": "e9762466b0485346041cc51b709523555c89c66915ea320e2fb5df98a0ed3849",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "TASKS.md",
+      "before": "818f4635b45e85d4ad45e88309370c1b2c36d218d4eb372824d0486d5cad96a6",
+      "after": "536ba233d2523ffe56bc10ce158dc2866b7936fb8093c09d91d745c360b77ac3",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "before": "33099504f0d6a9fbc87164fce1bad4cb90b605f1907215f35b81aaa849ef5127",
+      "after": "fee516c6ea6a45c81d27f36fdb5cc413d00d8b3339faba0dc56cbc1be9821da5",
+      "reason": "Sửa readiness, phục hồi projection, kiểm tra deployment hoặc truy vấn on-chain."
+    },
+    {
+      "path": "apps/api/src/controllers/events.ts",
+      "before": "f51eda261bcd1b5dd2e65ed6167db047af76abbd9bd5675ab0b481ec745d2d48",
+      "after": "d0ab4325674fde8d7e3dfc8950ba521daf3242be4fab6d10f82a6d2210cac49c",
+      "reason": "Sửa readiness, phục hồi projection, kiểm tra deployment hoặc truy vấn on-chain."
+    },
+    {
+      "path": "apps/api/src/services/chain.ts",
+      "before": "907dcde1b2c5a078a61af044db137386e8344c0baaa7580708d86e05d65fa43b",
+      "after": "c0000c9e1c83ea82cae25f1f55b90efe41b433cb27befbd2cf18fb602ce316f4",
+      "reason": "Sửa readiness, phục hồi projection, kiểm tra deployment hoặc truy vấn on-chain."
+    },
+    {
+      "path": "apps/api/src/services/events.ts",
+      "before": "65d9fe454d67a59821e598f22c603f73bb37868321ff6d9cfeb4c0e55627e8d6",
+      "after": "44aa08fd0662e4cab5a02302b5fdd071795113123a21f245921acc5b08e80ea0",
+      "reason": "Sửa readiness, phục hồi projection, kiểm tra deployment hoặc truy vấn on-chain."
+    },
+    {
+      "path": "apps/api/src/services/indexer.ts",
+      "before": "234f90132c9dc5c96b485365dee0de1058b3abaf72f28a7019dbb12dedeeebfb",
+      "after": "46060a984b2620c3f1a1a05ece0a98fb368bc74a46026d67f11482e90f29e992",
+      "reason": "Sửa readiness, phục hồi projection, kiểm tra deployment hoặc truy vấn on-chain."
+    },
+    {
+      "path": "apps/api/test/api.test.ts",
+      "before": "15eed436a5c921188f8fe4f35ceeef5dbfc581f33949f6a706cc5c350093af1f",
+      "after": "4b973be8ca6c506106a78a8bdad5fd4e57ffa633e7d798dee7078bdf1aa5f139",
+      "reason": "Hồi quy deployment, recovery, RPC, race và UI."
+    },
+    {
+      "path": "apps/api/test/event-list-performance.test.ts",
+      "before": "821d986ec3f68cd9c59a9869fdf08bfcac08c92df7d3d1e053efea04e51375a8",
+      "after": "3dc4a89a5cb1c234fa8de3ce79cba151280ed22e097347d612d30f28434f86e7",
+      "reason": "Hồi quy deployment, recovery, RPC, race và UI."
+    },
+    {
+      "path": "docs/API.md",
+      "before": "1cda7c06c869218713050c5673d2c3363b13f59da9fc260921797cef20c35032",
+      "after": "a7375bb0f164e14fe8a0fd7ffcbc0cb54c0937760a107aa8ec7aa43722d15e43",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/DATABASE.md",
+      "before": "746e848131f58724743185d4cbd0b08a1a2bf0c0995a652aec7d08131ce4b593",
+      "after": "c2f4ad54ca31cf280bad9ea6a7c95aa7a90c2f2aa44667426cd8c9601e52a50f",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/EVIDENCE_INDEX.md",
+      "before": "bc70630c67432c6dc7429da8538bdf8da3015fdd5db081bc3796678be8f001ac",
+      "after": "2b1fb065f53ac40ff7c876372f6d32119bfaf485e3baf26e683158614a3fabc8",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/FINAL_REVIEW.md",
+      "before": "e2db06199aee851b831268b9cac7cd1d9a7d2f9a8778cf461d4a52a571bdba84",
+      "after": "bb7eb7f0bf8b5c4dcdc4280b3f90af03839f549bb207523ebb011b1ae2f7aff9",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/FINAL_TEST_REPORT.md",
+      "before": "98ca6efffb6bc16fac8390cf1ae8dfcd0b5be4b9042dd1424b4352fe7257b446",
+      "after": "9c5c1b56fffa0e2aafa223de99d132d995917050f7ca6160d7622bb8e2c0a6c5",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/MANUAL_ACCEPTANCE.md",
+      "before": "a7afe6c7484595726a70a2225d1ae458016db42ea8cfdeaf26b621513ddbee12",
+      "after": "f857b04236211f88069bba9eb4de6523cf7470a5a0060566350cb985b69143c7",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/MASTER_V3_FINAL_REPORT.md",
+      "before": null,
+      "after": "1c34de07278fe9f7cf8c43b72760549719240b6e914e35ad71c9921dc6d6dfb3",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/PACKAGING_REPORT.md",
+      "before": "ca6e57bcf860cec4fc48137d34d76285581622abb980adce01fd953662bd63b6",
+      "after": "063f83861b6c4efd80a8b51f34e4544d5295373d8fe2442dec0d6409a26b74a8",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/TEST_CASES.md",
+      "before": "b1dd2f7a4015ac1f8ba43d8f54cbb5cf11a2d7c57827b89cdc3c609562fec096",
+      "after": "d67ff6088dfa6b0aa15b76cedc7233306b231c1d32e6ad1ba8c2e944b1d08377",
+      "reason": "Đối chiếu hồ sơ với V3 và chỉ mục kết quả."
+    },
+    {
+      "path": "docs/uml/png/07-sequence-buy.png",
+      "before": "84bc8e3cb6cde72b22d9195e7cf735a8e09c195a7d58b8dac13969e184ff4682",
+      "after": "62994f128732252fb458c296f77c4258fbfc26ff3af7d18ef4fd6241d77ffcd7",
+      "reason": "Cập nhật luồng sở hữu vé hoặc kết quả render."
+    },
+    {
+      "path": "docs/uml/render-result.json",
+      "before": "36fb67f5cf428604113b3ce0cc796a757ba601cff76206c5e6a045271dda5307",
+      "after": "90805f12071d6620f5b30012afffbb6b0a55af2e8567e063757f1a9a0c7740db",
+      "reason": "Cập nhật luồng sở hữu vé hoặc kết quả render."
+    },
+    {
+      "path": "docs/uml/src/07-sequence-buy.puml",
+      "before": "485c90b89968be1bab4a001d0a89ff0d5b8d9ef725c69ced2f107b7baad74745",
+      "after": "e8f08b9c52d411b9b4bad38c78b4e4e5076371d60859d5fce2c852b6680e3eeb",
+      "reason": "Cập nhật luồng sở hữu vé hoặc kết quả render."
+    },
+    {
+      "path": "docs/uml/svg/07-sequence-buy.svg",
+      "before": "7ae67f04a02527878d34a9885699c6b523277c92f965c205c28e2684e4acac95",
+      "after": "f442fbda2da511fd224504e22ca790ba333e6fee7c8e9aa8b019cff70214dd1d",
+      "reason": "Cập nhật luồng sở hữu vé hoặc kết quả render."
+    },
+    {
+      "path": "scripts/benchmark.ts",
+      "before": "9fa9dd22f5a6230ec57c69aab2d4c63381a0d6dab504aed38f8cbc974cb37678",
+      "after": "baf33f77d72a47679dbc011dd5dccb7a81845d15f3b188fa7b39cdb330dde5f6",
+      "reason": "Đo nhiều quy mô bằng cùng workload."
+    },
+    {
+      "path": "scripts/browser-test.ts",
+      "before": "744a8bb6739bb185119a3a1e03936dedf29dea9b915157af3997ec58a9013e00",
+      "after": "2a501bf67ef81699c96b8dcf408ef0e63d43c44a6a69965b5e29dcf34ae00b09",
+      "reason": "Hồi quy deployment, recovery, RPC, race và UI."
+    },
+    {
+      "path": "scripts/handoff.py",
+      "before": "adb67dd79e21033b5e578d0a64bea830afbe4964690cb1898a5936ae713e9ab1",
+      "after": "3be54959d2418c298a344998e98d8cc31a0a82dd90b954dcc6874752a063f0cd",
+      "reason": "Xác minh release, trạng thái từng lệnh và phạm vi dựng lại."
+    },
+    {
+      "path": "scripts/handoff_check.py",
+      "before": "44b48e021f005e20c2b8f7db1b048f97f617ac3875bd4a66c97381dab59194de",
+      "after": "1b8d99b2bab249d5f00f450d56eb603e568426729ddab896b26163ac4da50471",
+      "reason": "Xác minh release, trạng thái từng lệnh và phạm vi dựng lại."
+    },
+    {
+      "path": "scripts/release_test.py",
+      "before": "52cf3c6f8ce46518ff24f8b89427af68ec898862a775746a7614341d323c9195",
+      "after": "b2268ea59a335e3e4f85ab988fe30cc86c75fdef1a9c4fb7dfcca42a05b69896",
+      "reason": "Xác minh release, trạng thái từng lệnh và phạm vi dựng lại."
+    }
+  ],
+  "removed": [],
+  "historicalEvidenceChanged": [],
+  "originalDeploymentUnchanged": true
+}

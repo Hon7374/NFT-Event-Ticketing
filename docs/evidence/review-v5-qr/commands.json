@@ -1,0 +1,92 @@
+[
+  {
+    "command": "npm ci",
+    "start": "2026-11-28T14:20:17.197828+00:00",
+    "end": "2026-11-28T14:21:18.751437+00:00",
+    "seconds": 61.56,
+    "exitCode": 0,
+    "log": "1.log",
+    "sha256": "732e8c9b5e85fd527a18b72c7536e1026bf41dd1311e6dd318799b58c23d564a",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm run build",
+    "start": "2026-11-28T14:21:18.769331+00:00",
+    "end": "2026-11-28T14:21:25.674086+00:00",
+    "seconds": 6.91,
+    "exitCode": 0,
+    "log": "2.log",
+    "sha256": "04bb78469fda53f2969874ee97d7a216bb28a3f0dae815487c2f78ca87c070a9",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm run typecheck",
+    "start": "2026-11-28T14:21:25.692097+00:00",
+    "end": "2026-11-28T14:21:34.674155+00:00",
+    "seconds": 8.98,
+    "exitCode": 0,
+    "log": "3.log",
+    "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm run lint",
+    "start": "2026-11-28T14:21:34.707356+00:00",
+    "end": "2026-11-28T14:21:36.923989+00:00",
+    "seconds": 2.22,
+    "exitCode": 0,
+    "log": "4.log",
+    "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm test",
+    "start": "2026-11-28T14:21:36.938992+00:00",
+    "end": "2026-11-28T14:22:07.344585+00:00",
+    "seconds": 30.41,
+    "exitCode": 0,
+    "log": "5.log",
+    "sha256": "7632465d03b6cdc3225c17c85344b19c2cce6be7105577f63253aa64bd833a6c",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm run demo:check:test",
+    "start": "2026-11-28T14:22:07.362562+00:00",
+    "end": "2026-11-28T14:22:07.660656+00:00",
+    "seconds": 0.3,
+    "exitCode": 0,
+    "log": "6.log",
+    "sha256": "545789f397effee74e6e8c41bda819cad09053c27650599d011891e72731943f",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm run test:release",
+    "start": "2026-11-28T14:22:07.679671+00:00",
+    "end": "2026-11-28T14:22:08.241435+00:00",
+    "seconds": 0.56,
+    "exitCode": 0,
+    "log": "7.log",
+    "sha256": "b559140ef16836b9ae8d97624b1a92cc914ddb2093446fa5cf30ee71bf04436a",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm run test:browser",
+    "start": "2026-11-28T14:22:08.256322+00:00",
+    "end": "2026-11-28T14:23:12.132078+00:00",
+    "seconds": 63.88,
+    "exitCode": 0,
+    "log": "8.log",
+    "sha256": "2478b0cd8bd6eb67a384df23dfc8f0bfb6197296f4a3778f001d2619c2206095",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  },
+  {
+    "command": "npm run test:browser -- --built",
+    "start": "2026-11-28T14:23:12.152078+00:00",
+    "end": "2026-11-28T14:24:14.086273+00:00",
+    "seconds": 61.94,
+    "exitCode": 0,
+    "log": "9.log",
+    "sha256": "cb2743b211bdd2a9f34b5534bc2c03a68ebe986665d258586020160e20f72f05",
+    "source": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb"
+  }
+]

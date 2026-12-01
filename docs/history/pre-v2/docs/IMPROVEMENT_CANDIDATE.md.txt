@@ -1,0 +1,40 @@
+# NFTicket — Improvement Candidate (14/11/2026)
+
+Bản này được xây dựng từ `NFT-Event-Ticketing-FINAL-SOURCE(2).zip` và **không thay đổi Smart Contract, ABI, cấu trúc MongoDB, giao dịch, seed hoặc dữ liệu vận hành**. Không thay thế chứng cứ nghiệm thu của bản FINAL trước đó.
+
+## Các thay đổi có thể kiểm tra
+
+1. `apps/api/src/services/events.ts`: Khi đọc danh sách sự kiện, dùng một lần `chain.now()` cho cả danh sách (thay vì một lần với từng sự kiện). Điều này giảm số lời gọi RPC lấy thời gian từ N xuống 1 cho N sự kiện, và giữ trạng thái mở/đóng bán nhất quán trong cùng một lần đọc. Truy vấn sự kiện và metadata vẫn thực hiện theo hiện trạng.
+2. `apps/web/src/hooks/useRemote.ts`: Khi làm mới **cùng một tài nguyên** (ví dụ polling vé mỗi 15 giây), giữ dữ liệu đang hiển thị trong lúc yêu cầu mới xử lý để giảm nhấp nháy. Khi đường dẫn tài nguyên hoặc phiên ví/deployment (`revision`) thay đổi, xóa dữ liệu cũ để tránh hiển thị dữ liệu của ví trước.
+3. `apps/web/src/pages/MyTickets.tsx`: Thêm khóa đồng bộ bằng `useRef` vào thao tác tạo QR, tránh khởi chạy nhiều yêu cầu ký MetaMask do nhấn đúp trước lần render `disabled` tiếp theo. Vẫn sử dụng EIP-712 hiện có.
+4. `apps/api/test/event-list-performance.test.ts`: Bài kiểm tra riêng đảm bảo danh sách 41 sự kiện chỉ đọc clock một lần, và truyền timestamp giống nhau tới mỗi lần tạo EventView. Bài này cô lập RPC/DB để kiểm tra hành vi lập lịch, **không** chứng minh hiệu năng production.
+
+5. `scripts/demo-preflight.mjs` và `scripts/demo-preflight.test.mjs`: Lệnh `npm run demo:check` kiểm tra API/health, frontend, chainId và bytecode contract bằng RPC **chỉ đọc**, tránh lên demo khi Hardhat reset mà API vẫn trỏ contract cũ. `npm run demo:check:test` kiểm thử logic preflight bằng phản hồi HTTP/RPC giả lập (không tự nhận là kiểm thử EVM thật).
+6. `package.json`: Thêm hai lệnh demo:check và demo:check:test, không thêm thư viện.
+
+## Trạng thái xác minh
+
+- Đã kiểm tra cú pháp TypeScript của bốn file thay đổi bằng TypeScript compiler parser trong môi trường tạo bản ứng viên.
+- Đã chạy `node --test scripts/demo-preflight.test.mjs` trên môi trường làm bản ứng viên và ghi nhận kết quả ở dưới (chỉ thử logic request/readiness bằng dữ liệu giả lập).
+- Đã kiểm tra toàn vẹn ZIP bằng manifest/SHA-256.
+- **Chưa thực hiện** npm ci/typecheck/lint/unit/integration/browser/MetaMask/camera trên bản sửa này. Không chuyển những kết quả PASS cũ sang mã nguồn mới như thể đã chạy lại.
+
+## Cách tích hợp an toàn trên Windows
+
+**Không** giải nén đè lên toàn bộ `D:\NFT-Event-Ticketing` nếu thư mục chứa `node_modules`, `.local`, `.env` hoặc dữ liệu MongoDB đang dùng. Sao lưu hoặc tạo branch Git trước, sau đó chỉ chép ba file code và một file test ở trên vào vị trí tương ứng, hoặc yêu cầu Codex đọc hai bản và áp dụng đúng bốn thay đổi.
+
+Sau khi tích hợp chạy các lệnh tại thư mục gốc:
+
+```powershell
+npm run typecheck
+npm run lint
+npm run test -w @nfticket/api
+npm run test:unit -w @nfticket/web
+npm run build
+npm run demo:check:test
+npm run demo:check  # Chạy khi MongoDB, Hardhat, API và Web đã mở
+```
+
+Nếu có MongoDB/EVM local, chạy thêm `npm run test:integration` và `npm run test:browser` theo README; thử thủ công màn hình Vé của tôi (polling 15s), tạo QR nhấn liên tiếp và chuyển account MetaMask. Nếu lỗi, hoàn nguyên bốn file theo bản FINAL gốc.
+
+**Phạm vi:** Đây là bản ứng viên cải tiến có chủ đích; không xác nhận bảo mật Mainnet hay thay thế kiểm chứng độc lập.

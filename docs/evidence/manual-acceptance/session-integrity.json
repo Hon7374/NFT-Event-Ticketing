@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-11-14T10:30:57.115Z",
+  "archiveSha256": "6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861",
+  "archiveBytes": 4709271,
+  "archiveUnchanged": true,
+  "archiveManifestVerified": {
+    "status": "PASS",
+    "files": 404,
+    "missing": [],
+    "extra": [],
+    "hashMismatches": [],
+    "sizeMismatches": [],
+    "duplicates": [],
+    "unsafePaths": []
+  },
+  "stableSourceFilesChecked": 302,
+  "stableSourceMatchesArchive": true,
+  "historicalReportsPreserved": true,
+  "originalMongoFilesUnchanged": 46,
+  "documentsChecked": 20,
+  "brokenLinks": 0,
+  "workspaceDocumentationDifferencesFromArchive": [
+    "docs/AUDIT_REPORT.md",
+    "docs/FINAL_REVIEW.md",
+    "docs/FINAL_TEST_REPORT.md",
+    "docs/MANUAL_ACCEPTANCE.md",
+    "docs/PACKAGING_REPORT.md",
+    "TASKS.md"
+  ],
+  "manualSummary": {
+    "PASS": 19,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT TESTED": 0
+  },
+  "evidenceMethodCounts": {
+    "USER_CONFIRMED": 1,
+    "AUTOMATED_REAL_EXTENSION": 13,
+    "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION": 2,
+    "REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED": 1,
+    "PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY": 1,
+    "PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED": 1
+  },
+  "manualEvidenceLevel": "MM01 user-confirmed; thirteen actual MetaMask Extension UI automation cases with real signatures/receipts. Physical QR scan cases are separately tracked, never inferred from software or hardware readiness."
+}

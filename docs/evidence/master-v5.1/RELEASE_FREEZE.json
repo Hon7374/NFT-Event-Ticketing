@@ -1,0 +1,124 @@
+{
+  "project": "NFTicket",
+  "version": "V5.1",
+  "state": "FROZEN",
+  "frozenUtc": "2026-11-29T01:22:11.440832+00:00",
+  "source": "1cc18443ece5c5089c8552b11c1a97357f453e7f9b8a0119c0761169aee0e1c8",
+  "gitCommit": null,
+  "groups": {
+    "backend": "a0f729d4928c6a6ecd590d2159c4956f420d3158382663136152de17d2a67658",
+    "frontend": "e062122a3d15c686b3b5e6aa79c63240744832c03129b17635e2eae215f3c27c",
+    "runtime": "9b91d310ffdbaa9e034c25f45dd79fd31fc6078583ef747f8eb89b4406e50b8c",
+    "dependencies": "0644c9ea2ae455aee26487bfdc582e008cadbbfe9bbaa1a0f231c96a241426fb",
+    "testHarness": "883ab4ac6eebc5f9578e353105b2d1d1d650c5d675b83cf6f38eacc07a78f130"
+  },
+  "compatibility": {
+    "solidity": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+    "sharedAbiSource": "1c98b45c4aa0dd5197ed604605e911cc46ba6ac85827acc7a0e38f5308243217",
+    "databaseModels": "83c85096b9a6361d8cbabb7b4d8c0bcec74a2964cfb0fe720875ae0cfe9aad3c",
+    "typedDataAndSharedSchemas": "9858c29b57387c123318eca481bf79f5cb872f2a3f46732c536d58ef3b80a85a",
+    "bytecodeSHA256": "b7fb95579d92691ec95f6837a3672c4280264681bdaa794c66062d77105fff07",
+    "deployedBytecodeSHA256": "f3efad3d1246f59ae0ba6e45e0d55179a808dacbde6795d02e5a540ce20dbe0c",
+    "abiSHA256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+    "originalDeploymentFileSha256": "40ef1386a486368fcebdc47dfdbbff5cb5da7a56ecf13167fa976c5d43f14cb6"
+  },
+  "qr": "PASS LOCAL",
+  "automatic": {
+    "contract": 32,
+    "api": 40,
+    "web": 6,
+    "preflight": 2,
+    "release": 7,
+    "browserDev": 45,
+    "browserBuilt": 45
+  },
+  "process": [
+    {
+      "completed": {
+        "exitCode": 0,
+        "requestStatus": 200,
+        "restartAndDrainMs": 1396,
+        "projectionRecords": 17
+      },
+      "deadline": {
+        "exitCode": 1,
+        "requestStatus": 0,
+        "restartAndDrainMs": 2737,
+        "projectionRecords": 17
+      },
+      "offlineMongoExit": 1,
+      "restored": true,
+      "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+    },
+    {
+      "completed": {
+        "exitCode": 0,
+        "requestStatus": 200,
+        "restartAndDrainMs": 1793,
+        "projectionRecords": 17
+      },
+      "deadline": {
+        "exitCode": 1,
+        "requestStatus": 0,
+        "restartAndDrainMs": 3147,
+        "projectionRecords": 17
+      },
+      "offlineMongoExit": 0,
+      "restored": true,
+      "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+    },
+    {
+      "completed": {
+        "exitCode": 0,
+        "requestStatus": 200,
+        "restartAndDrainMs": 1838,
+        "projectionRecords": 17
+      },
+      "deadline": {
+        "exitCode": 1,
+        "requestStatus": 0,
+        "restartAndDrainMs": 3138,
+        "projectionRecords": 17
+      },
+      "offlineMongoExit": 0,
+      "restored": true,
+      "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+    }
+  ],
+  "security": {
+    "info": 0,
+    "low": 1,
+    "moderate": 3,
+    "high": 8,
+    "critical": 0,
+    "total": 12
+  },
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "manual": "NOT TESTED",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS LOCAL",
+    "C": "HOLD",
+    "D": "See external verification sidecar",
+    "E": "NOT TESTED",
+    "F": "Source fixed; archive consistency in sidecar",
+    "G": "PASS LOCAL"
+  },
+  "evidence": "docs/EVIDENCE_INDEX.md",
+  "knownLimitations": [
+    "valid proof shareable",
+    "single writer",
+    "O(N) search",
+    "off-chain metadata",
+    "physical/public acceptance outstanding"
+  ],
+  "decision": "Conditional academic submission; strict audit HOLD; consult external verification for ZIPs",
+  "docsSha256": "8ab19dfb20ecc350c0cbfd9b81fea71032ee24bcb9464725d1bbf04c0e4d7c9c"
+}

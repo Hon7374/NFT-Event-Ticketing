@@ -1,0 +1,14 @@
+[
+  {
+    "id": "benchmark",
+    "command": "node --import tsx scripts/benchmark-v3.ts --label=baseline10",
+    "startedAt": "2026-11-27T03:02:44.875259+00:00",
+    "endedAt": "2026-11-27T03:02:52.055065+00:00",
+    "seconds": 7.172,
+    "cwd": "D:\\NFTicket-V3-20261127\\work",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "benchmark-030244.log",
+    "logSha256": "08c67d93b911fc150c2555bf0d9457b7de5c4ea6cd0a466b06738eb9ea3f34d4"
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "renderedAt": "2026-11-27T03:06:02.251Z",
+  "count": 10,
+  "formats": [
+    "svg",
+    "png"
+  ],
+  "files": [
+    {
+      "path": "docs/uml/svg/01-usecase-overview.svg",
+      "bytes": 8056,
+      "sha256": "a2c664efd9f06092d9809ba40be307e1d31552eb26c5aa842dbc176644d2cd32"
+    },
+    {
+      "path": "docs/uml/svg/02-usecase-event-management.svg",
+      "bytes": 11651,
+      "sha256": "39366148e69e73f8da91701c50848f364bdbef892db4636eaca209d0ea88450b"
+    },
+    {
+      "path": "docs/uml/svg/03-usecase-buy-nft.svg",
+      "bytes": 10637,
+      "sha256": "f0a1b7830064daab4117e85e89b13948015b888b50c30c60823009cb82f01b96"
+    },
+    {
+      "path": "docs/uml/svg/04-usecase-checkin.svg",
+      "bytes": 13956,
+      "sha256": "99cdc8231e70ae17382d7bf83b87d6e85b0e40c901ba6dce4396eb965da6cb38"
+    },
+    {
+      "path": "docs/uml/svg/05-activity-buy.svg",
+      "bytes": 20216,
+      "sha256": "7db25a13c471836811fd4bbd21e1143bca9a8a85a21d65e6e16b6dd43fd99507"
+    },
+    {
+      "path": "docs/uml/svg/06-activity-checkin.svg",
+      "bytes": 20211,
+      "sha256": "2fecec5b04485f854df7cc300fa6f0beeedbd5a77d648c67019e4b86d2b2e38b"
+    },
+    {
+      "path": "docs/uml/svg/07-sequence-buy.svg",
+      "bytes": 28099,
+      "sha256": "f442fbda2da511fd224504e22ca790ba333e6fee7c8e9aa8b019cff70214dd1d"
+    },
+    {
+      "path": "docs/uml/svg/08-sequence-qr-checkin.svg",
+      "bytes": 28730,
+      "sha256": "d4bdac08f693c077f32607f22e77e8df5adaf483c981bb8f46de4597912be703"
+    },
+    {
+      "path": "docs/uml/svg/09-component.svg",
+      "bytes": 18493,
+      "sha256": "5771f920dc3cf7d75538eff6f6f782717af96bcc457fc2876ab4b65fe4b4c1d2"
+    },
+    {
+      "path": "docs/uml/svg/10-activity-create-event.svg",
+      "bytes": 28229,
+      "sha256": "4c423c9f792b9bef16345cd0046562564c78398207307c2811e7005b62776509"
+    },
+    {
+      "path": "docs/uml/png/01-usecase-overview.png",
+      "bytes": 16430,
+      "sha256": "d4a8ae38475f1736fc74635751b60cd3cf5066da6d5baad10fefe42a186ace9f"
+    },
+    {
+      "path": "docs/uml/png/02-usecase-event-management.png",
+      "bytes": 32848,
+      "sha256": "6a49cea80ba96a4c7dddf21cfc8bdf349973d3ecd47b6b640220968435939955"
+    },
+    {
+      "path": "docs/uml/png/03-usecase-buy-nft.png",
+      "bytes": 26703,
+      "sha256": "34e4d9c04ed843605815220c377ca959703c786b6afa7157b77a5cc70956d2b2"
+    },
+    {
+      "path": "docs/uml/png/04-usecase-checkin.png",
+      "bytes": 43723,
+      "sha256": "49750a6cc628f2f9dee8e5a07d580e679f3ecd02dbe4f60148942a4742c362cc"
+    },
+    {
+      "path": "docs/uml/png/05-activity-buy.png",
+      "bytes": 29418,
+      "sha256": "77bf81032a99c673b0aece67e911ebff8cb7ccad7df03c0354d9560a01c72e6f"
+    },
+    {
+      "path": "docs/uml/png/06-activity-checkin.png",
+      "bytes": 33099,
+      "sha256": "e86454e493585a956ded8652d88680ee9d7139008170022e39f3cdeec29ccb40"
+    },
+    {
+      "path": "docs/uml/png/07-sequence-buy.png",
+      "bytes": 51646,
+      "sha256": "62994f128732252fb458c296f77c4258fbfc26ff3af7d18ef4fd6241d77ffcd7"
+    },
+    {
+      "path": "docs/uml/png/08-sequence-qr-checkin.png",
+      "bytes": 52375,
+      "sha256": "5f96d46d9cfd267d9f2e84b56660df2db5413d0e0ac2e3d3f4f3896980df2398"
+    },
+    {
+      "path": "docs/uml/png/09-component.png",
+      "bytes": 28663,
+      "sha256": "e300cbc96b7aa4246322624e04a4538c06a404c426c888d282a12301721d4fde"
+    },
+    {
+      "path": "docs/uml/png/10-activity-create-event.png",
+      "bytes": 54608,
+      "sha256": "9bb5bcee21321711135d5731bab712a2cddb40037c3af000c52b4643fde48b7c"
+    }
+  ],
+  "plantuml": {
+    "plantuml": "1.2026.10",
+    "sha256": "30a66b81a16127fd3ec560992f31964fe9ae3f1233c614ef4558a4558a21489e",
+    "source": "https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-mit-1.2026.10.jar",
+    "java": "OpenJDK 21.0.8 (existing Android toolchain)"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "checkedAt": "2026-11-14T10:25:38.9326968Z",
+  "archive": "D:\\NFT-Event-Ticketing-FINAL-SOURCE.zip",
+  "sha256": "6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861",
+  "bytes": 4709271,
+  "manifestFiles": 404,
+  "zipEntries": 405,
+  "verified": true,
+  "verifiedScope": "Current ZIP bytes and all manifest entries only; not MetaMask/camera acceptance.",
+  "archiveUnchanged": true,
+  "manifest": {
+    "status": "PASS",
+    "files": 404,
+    "missing": [],
+    "extra": [],
+    "hashMismatches": [],
+    "sizeMismatches": [],
+    "duplicates": [],
+    "unsafePaths": []
+  },
+  "currentRun": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .local/verify-acceptance-archive.ps1",
+    "startedAt": "2026-11-14T10:25:38.6958460Z",
+    "endedAt": "2026-11-14T10:25:38.9326968Z",
+    "exitCode": 0,
+    "buildTestsExecuted": false,
+    "repacked": false
+  },
+  "buildTestHistory": [],
+  "previousReceiptSha256": "6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861",
+  "previousReceiptHashMatches": true,
+  "manualAcceptance": {
+    "updatedAt": "2026-11-14T10:30:56.447Z",
+    "summary": {
+      "PASS": 19,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT TESTED": 0
+    },
+    "total": 19,
+    "MetaMaskPassed": 14,
+    "cameraPassed": 5,
+    "evidenceMethodCounts": {
+      "USER_CONFIRMED": 1,
+      "AUTOMATED_REAL_EXTENSION": 13,
+      "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION": 2,
+      "REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED": 1,
+      "PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY": 1,
+      "PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED": 1
+    },
+    "record": "D:/NFT-Event-Ticketing/docs/evidence/manual-acceptance/results.json",
+    "automationAccess": {
+      "status": "READY_REAL_EXTENSION",
+      "browser": "147.0.7727.15",
+      "extensionVersion": "13.56.0.0",
+      "extensionId": "nkbihfbeogaeaoehlefnkodbefgpgknn",
+      "physicalCamera": "Physical ACER HD User Facing stream observed live at 640x480; physical QR acceptance requires actual scan and evidence for each case."
+    },
+    "humanManualSignoff": {
+      "status": "NOT TESTED",
+      "affectsTechnicalCaseCount": false,
+      "scope": "Separate from the 19 device/extension integration checks: a session where two human staff independently operate their own wallets/devices has not been performed. Codex automated both real MetaMask profiles; one human held the QR display. User has not manually repeated MM02–MM14 or the native browser Deny setting.",
+      "userPhoneCameraAssistance": "CONFIRMED",
+      "noClaimAllNineteenWerePerformedByHumans": true
+    },
+    "scope": "Actual extension/device integration checks; methods distinguished per case. Two human wallet operators have not performed a separate manual signoff. ZIP verified=true only covers archive.",
+    "acceptanceFile": "D:/NFT-Event-Ticketing-FINAL-SOURCE.acceptance.json",
+    "independentFinalChainVerification": "D:/NFT-Event-Ticketing/docs/evidence/manual-acceptance/final-chain-verification.json",
+    "technicalAcceptanceComplete": true
+  },
+  "workspaceAfterAcceptanceUpdate": {
+    "stableSourceMatchesArchive": true,
+    "historicalReportsPreserved": true,
+    "documentationChangesOutsideArchive": [
+      "docs/AUDIT_REPORT.md",
+      "docs/FINAL_REVIEW.md",
+      "docs/FINAL_TEST_REPORT.md",
+      "docs/MANUAL_ACCEPTANCE.md",
+      "docs/PACKAGING_REPORT.md",
+      "TASKS.md"
+    ],
+    "archiveRepacked": false,
+    "originalMongoFilesUnchanged": 46
+  }
+}

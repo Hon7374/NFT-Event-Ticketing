@@ -1,0 +1,41 @@
+{
+  "name": "nfticket", "version": "1.0.0", "private": true, "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "chain": "npm run node -w @nfticket/contracts",
+    "compile": "npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts",
+    "deploy": "npm run deploy -w @nfticket/contracts",
+    "deploy:sepolia": "npm run deploy:sepolia -w @nfticket/contracts",
+    "seed": "tsx scripts/seed.ts",
+    "grant": "tsx scripts/grant-organizer.ts",
+    "mongo": "tsx scripts/mongo.ts",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w @nfticket/api\" \"npm run dev -w @nfticket/web\"",
+    "dev:api": "npm run dev -w @nfticket/api",
+    "dev:web": "npm run dev -w @nfticket/web",
+    "demo:check": "node scripts/demo-preflight.mjs",
+    "demo:check:test": "node --test scripts/demo-preflight.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "build": "npm run compile && npm run build -w @nfticket/api && npm run build -w @nfticket/web",
+    "typecheck": "tsc --noEmit -p packages/shared && npm run typecheck -w @nfticket/contracts && npm run typecheck -w @nfticket/api && npm run typecheck -w @nfticket/web && tsc --noEmit -p scripts",
+    "lint": "eslint .",
+    "test": "npm run test -w @nfticket/contracts && npm run test -w @nfticket/api && npm run test:unit -w @nfticket/web",
+    "test:integration": "tsx scripts/integration.ts",
+    "test:browser": "tsx scripts/browser-test.ts",
+    "test:browser:build": "npm run build -w @nfticket/web && tsx scripts/browser-test.ts --built",
+    "test:release": "python -m unittest discover -s scripts -p release_test.py",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "verify:record": "node scripts/checks.mjs",
+    "verify": "npm run compile && npm run typecheck && npm run lint && npm test && npm run build",
+    "audit:checks": "node scripts/record-checks.mjs",
+    "audit:browser": "node scripts/record-checks.mjs --browser-only",
+    "uml:render": "node scripts/render-uml.mjs",
+    "submission": "python scripts/handoff.py pack",
+    "submission:verify": "python scripts/handoff.py verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0", "@types/node": "^24.10.0", "concurrently": "^9.2.1",
+    "eslint": "^9.39.0", "globals": "^16.5.0", "mongodb-memory-server": "^10.3.0",
+    "playwright": "^1.56.1", "tsx": "^4.20.6", "typescript": "~5.9.3", "typescript-eslint": "^8.46.0"
+  }
+}

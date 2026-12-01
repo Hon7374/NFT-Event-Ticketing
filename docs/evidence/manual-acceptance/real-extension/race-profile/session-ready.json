@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-14T04:39:23.858Z",
+  "address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "chainId": "0x7a69",
+  "session": {
+    "address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "organizer": true,
+    "admin": true
+  },
+  "profile": "Independent .local/manual-acceptance/real-extension-race/browser-profile",
+  "scope": "Real second browser/MetaMask/API session prepared only. No camera race attempted and no CAM05 PASS inferred."
+}

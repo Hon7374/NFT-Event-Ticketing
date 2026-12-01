@@ -1,0 +1,25 @@
+{
+  "node": "v24.12.0",
+  "platform": "win32",
+  "playwright": "1.65.0",
+  "results": [
+    {
+      "name": "browser",
+      "command": "npm run test:browser -- --evidence",
+      "startedAt": "2026-11-13T18:06:44.063Z",
+      "endedAt": "2026-11-13T18:07:20.092Z",
+      "exitCode": 0,
+      "passed": 24,
+      "log": "browser-output.txt"
+    },
+    {
+      "name": "browser-build",
+      "command": "npm run test:browser:build -- --evidence --performance=after",
+      "startedAt": "2026-11-13T18:07:20.095Z",
+      "endedAt": "2026-11-13T18:08:07.582Z",
+      "exitCode": 0,
+      "passed": 24,
+      "log": "browser-build-output.txt"
+    }
+  ]
+}

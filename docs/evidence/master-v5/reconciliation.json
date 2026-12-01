@@ -1,0 +1,77 @@
+{
+  "release-final": {
+    "sha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "first": "2026-11-27T18:57:58.751479+00:00",
+    "last": "2026-11-27T19:04:46.842259+00:00",
+    "differences": {}
+  },
+  "release-repeat2": {
+    "sha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "first": "2026-11-27T19:04:47.098660+00:00",
+    "last": "2026-11-27T19:07:50.789084+00:00",
+    "differences": {}
+  },
+  "release-repeat3": {
+    "sha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "first": "2026-11-27T19:07:51.060448+00:00",
+    "last": "2026-11-27T19:10:48.520933+00:00",
+    "differences": {}
+  },
+  "final-process": {
+    "sha256": "303100242e95bd74783e50c2c1e833eb9c0d9673fd10240ceb63387befa8fee7",
+    "first": "2026-11-27T14:54:12.759910+00:00",
+    "last": "2026-11-27T14:55:58.061025+00:00",
+    "differences": {
+      "scripts/benchmark.ts": {
+        "observed": "d888b8bf4615f1ff1a2dd6da25a6bcf353dec0ca7024309548f1d94dc4a6570f",
+        "release": "2e731f1defdfd0c5053435fd5254b53b9e037837834d5af98bbd8d4e5e8f9573"
+      },
+      "scripts/browser-test.ts": {
+        "observed": "a983dfa9cb15e6a71e40f12664c7a540e311d355ab0258efafecfa6962a59a7f",
+        "release": "c951bd151efab77554d30cfbe9c806b9b6e3ff992036870d84391e1cc6d9170c"
+      },
+      "apps/web/src/hooks/useTransaction.ts": {
+        "observed": "67f41b6aaf6c1987f8498b48bc7c21708937f02d9a1808c9f98e392b7a4e5469",
+        "release": "3880f45019d65e0bc16942d8ed7c429d19e50973627182bda72c754a01b6c545"
+      }
+    }
+  },
+  "final-process2": {
+    "sha256": "303100242e95bd74783e50c2c1e833eb9c0d9673fd10240ceb63387befa8fee7",
+    "first": "2026-11-27T14:57:06.070823+00:00",
+    "last": "2026-11-27T14:58:14.175773+00:00",
+    "differences": {
+      "scripts/benchmark.ts": {
+        "observed": "d888b8bf4615f1ff1a2dd6da25a6bcf353dec0ca7024309548f1d94dc4a6570f",
+        "release": "2e731f1defdfd0c5053435fd5254b53b9e037837834d5af98bbd8d4e5e8f9573"
+      },
+      "scripts/browser-test.ts": {
+        "observed": "a983dfa9cb15e6a71e40f12664c7a540e311d355ab0258efafecfa6962a59a7f",
+        "release": "c951bd151efab77554d30cfbe9c806b9b6e3ff992036870d84391e1cc6d9170c"
+      },
+      "apps/web/src/hooks/useTransaction.ts": {
+        "observed": "67f41b6aaf6c1987f8498b48bc7c21708937f02d9a1808c9f98e392b7a4e5469",
+        "release": "3880f45019d65e0bc16942d8ed7c429d19e50973627182bda72c754a01b6c545"
+      }
+    }
+  },
+  "final-process3": {
+    "sha256": "303100242e95bd74783e50c2c1e833eb9c0d9673fd10240ceb63387befa8fee7",
+    "first": "2026-11-27T14:58:14.587333+00:00",
+    "last": "2026-11-27T14:58:37.960200+00:00",
+    "differences": {
+      "scripts/benchmark.ts": {
+        "observed": "d888b8bf4615f1ff1a2dd6da25a6bcf353dec0ca7024309548f1d94dc4a6570f",
+        "release": "2e731f1defdfd0c5053435fd5254b53b9e037837834d5af98bbd8d4e5e8f9573"
+      },
+      "scripts/browser-test.ts": {
+        "observed": "a983dfa9cb15e6a71e40f12664c7a540e311d355ab0258efafecfa6962a59a7f",
+        "release": "c951bd151efab77554d30cfbe9c806b9b6e3ff992036870d84391e1cc6d9170c"
+      },
+      "apps/web/src/hooks/useTransaction.ts": {
+        "observed": "67f41b6aaf6c1987f8498b48bc7c21708937f02d9a1808c9f98e392b7a4e5469",
+        "release": "3880f45019d65e0bc16942d8ed7c429d19e50973627182bda72c754a01b6c545"
+      }
+    }
+  }
+}

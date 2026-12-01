@@ -1,0 +1,22 @@
+[
+  {
+    "benchmarkConfig": {
+      "NFTICKET_BENCH_CONCURRENCY": "1,5,10,25,50",
+      "NFTICKET_BENCH_EVENTS": "10",
+      "NFTICKET_BENCH_LOAD": "1",
+      "NFTICKET_BENCH_SAMPLES": "12"
+    },
+    "sourceManifestSha256": "e2ee3af5ad0646d1f07453dc2a209e9033feca8a9050cf9f731a1940f5c40533",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "benchmark",
+    "command": "npm run benchmark -- --label=final-load10",
+    "startedAt": "2026-11-27T14:49:17.347072+00:00",
+    "endedAt": "2026-11-27T14:52:12.283934+00:00",
+    "seconds": 174.938,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "benchmark-144917.log",
+    "logSha256": "58160770db84329c34e5acdddcd5a7aa5e13d1a6daa6b1d6191bb47bd2b9ed75"
+  }
+]

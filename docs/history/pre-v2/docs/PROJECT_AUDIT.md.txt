@@ -1,0 +1,37 @@
+# Audit NFTicket — 14/11/2026
+
+Đây là audit tiếp nối bản bàn giao 13/11, không dựng lại dự án. Workspace không có `.git`; không có trạng thái commit để đối chiếu. Bản sao source trước sửa nằm trong `.local/backups/master-before-20261114/`. Dữ liệu MongoDB gốc được bảo toàn và đối chiếu SHA-256 bằng `npm run`/script integrity; test chỉ khởi động DB/EVM độc lập.
+
+## Kiến trúc và chức năng thực tế
+
+React SPA → REST Express → MongoDB metadata/session/projection và RPC Ethers → ERC-721 Solidity. Ví ký giao dịch trực tiếp; API không có khóa ví. Quyền, ownership, used, supply và doanh thu lấy từ chain. Chi tiết: [ARCHITECTURE](ARCHITECTURE.md), [API](API.md), [DATABASE](DATABASE.md), [SMART_CONTRACT](SMART_CONTRACT.md).
+
+Đã có khám phá/tìm/lọc sự kiện, mua 1–10 NFT bằng exact ETH, receipt, bộ sưu tập, QR EIP-712 90 giây, staff check-in một lần, quản trị metadata/quyền/pause/doanh thu và indexer chống trùng/reorg. Chưa có refund/cancel/IPFS/resale; không bổ sung ngoài phạm vi.
+
+Phiên bản thực tế đã được xuất từ lockfile vào `evidence/environment.json`; package.json chứa khoảng phiên bản, không dùng nó để suy ra phiên bản đã cài. Baseline đã biết: Node 24.12.0, TS 5.9.3, React 19.3.1, Vite 8.3.8, Tailwind 4.3.5, Express 5.3.0, Mongoose 9.12.1, Hardhat 3.21.2, Ethers 6.17.0, OpenZeppelin 5.6.1; compiler cấu hình 0.8.28/Cancun.
+
+## Phát hiện và ưu tiên
+
+| Mức | Phát hiện trước sửa | Quyết định / bằng chứng cần có |
+| --- | --- | --- |
+| P0 | Chưa phát hiện lỗi mới về thanh toán/quyền/replay hoặc mất dữ liệu khi đọc contract/API | Giữ nguyên contract chính, ABI và model; chạy lại bộ bảo mật và integrity |
+| P1 | Modal QR tự giữ Tab nhưng nền trang chưa inert; focus lập trình có thể thoát | Tái hiện bằng browser, dùng native dialog và regression nền/focus/Escape |
+| P2 | Search đổi URL mỗi phím, kéo theo API và đọc chain bị hủy/thừa | Đo số request trước/sau; debounce 250 ms, vẫn AbortController và không cache dữ liệu chain quyết định |
+| P2 | Chưa có đo performance có thể tái tạo | Đo bundle raw/gzip và 5 cold browser loads; ghi rõ lab/local, không gọi là field Core Web Vitals |
+| P2 | Có 9 UML, thiếu Activity tạo sự kiện | Thêm nguồn PlantUML thứ 10; chỉ render local theo yêu cầu không đẩy dữ liệu ra ngoài |
+| P2 | README/SMART_CONTRACT còn nhắc 28 tests; thiếu các báo cáo mới và ZIP tại đường dẫn yêu cầu | Chuẩn hóa tài liệu, tạo ZIP mới sau khi source ổn định, kiểm tra giải nén riêng |
+| Giới hạn | Chưa kiểm chứng MetaMask extension/camera vật lý | Checklist thủ công giữ trạng thái mở; EIP-1193 chỉ chứng minh tích hợp EVM |
+
+## Bảo mật, vận hành và frontend
+
+Nonce đăng nhập scoped deployment, một lần và có hạn; cookie HttpOnly/SameSite; kiểm tra quyền hiện tại ở API/contract; CORS cụ thể, validation strict, rate limit. Contract có CEI/nonReentrant, QR gắn domain/nonce/owner/deadline, used NFT khóa transfer. Indexer dùng unique log identity và block hash; Mongo mất kết nối trả 503 và reconnect. Những cơ chế này đã có, không thay thế vì gợi ý công cụ.
+
+Frontend lazy routes/scanner và vendor chunks đã có. Ảnh minh họa nội bộ là SVG; không thêm thư viện ảnh, memo hoặc cache ownership tùy tiện. React strict TypeScript, cleanup abort/listeners và ref mutex transaction đang hoạt động. Kiểm tra lại responsive 390/768, empty/error/retry, pending/confirmed và a11y bàn phím. Mục tiêu WCAG 2.2 AA trong phần kiểm tra, không chứng nhận toàn diện hoặc screen-reader audit.
+
+Rủi ro còn lại: QR bị sao chép có thể được dùng trước trong 90 giây; metadata tập trung; list API đọc toàn bộ event trước lọc; indexer đơn tiến trình. Đây là giới hạn thiết kế đã công bố, không sửa contract/schema trong audit này. Không deploy public, không dùng ETH thật, không gửi dữ liệu ứng dụng ra dịch vụ ngoài.
+
+## Trạng thái kiểm thử
+
+Baseline source: 32 contract, 21 API, 6 web unit, 20 browser ở mỗi dev/production, lớn hơn mốc tham khảo cũ 28/18/12. Kết quả cũ không được coi là lần chạy mới. Lệnh, thời gian, PASS/FAIL/SKIP và giới hạn lần này đã ghi tại [FINAL_TEST_REPORT](FINAL_TEST_REPORT.md), nhật ký thực tại `evidence/`.
+
+Modern Web Guidance: đã kiểm tra official GoogleChrome repository và OpenAI Docs, cài skill phạm vi dự án bằng helper chính thức, không sửa config toàn cục. CLI tương thích Node >=22; máy đang Node 24.12.0/Codex CLI 0.118.0. Nguồn/commit, guide áp dụng và giới hạn xem [MODERN_WEB_GUIDANCE](MODERN_WEB_GUIDANCE.md).

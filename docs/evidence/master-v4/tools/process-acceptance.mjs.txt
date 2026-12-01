@@ -1,0 +1,151 @@
+import { createServer as httpServer } from 'node:http';
+import mongoose from 'mongoose';
+import assert from 'node:assert/strict';
+import { execFile, spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createServer } from 'node:net';
+import { dirname, resolve } from 'node:path';
+import { setTimeout as pause } from 'node:timers/promises';
+import { promisify } from 'node:util';
+import { createHardhatRuntimeEnvironment } from 'hardhat/hre';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import { preview } from 'vite';
+import { chromium } from 'playwright';
+
+const run = promisify(execFile);
+const root = process.cwd();
+const npm = process.env.npm_execpath ?? process.env.NFTICKET_NPM_CLI ?? resolve(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
+const host = '127.0.0.1';
+async function freePort() {
+  const probe = createServer();
+  await new Promise((ok, fail) => probe.once('error', fail).listen(0, host, ok));
+  const port = probe.address().port;
+  await new Promise(ok => probe.close(ok));
+  return port;
+}
+let mongo, rpc, api, web, browser, proxy, observer;
+try {
+  mongo = await MongoMemoryServer.create({
+    binary: { version: '8.0.17', systemBinary: process.env.MONGOMS_SYSTEM_BINARY },
+    instance: { ip: host, dbName: 'nfticket_zip_check', storageEngine: 'wiredTiger' },
+  });
+  const hre = await createHardhatRuntimeEnvironment({ networks: {
+    isolated: { type: 'edr-simulated', chainType: 'l1', chainId: 31337, loggingEnabled: false }
+  } }, {}, resolve(root, 'packages/contracts'));
+  rpc = await hre.network.createServer('isolated', host, 0);
+  const rpcAddress = await rpc.listen();
+  const rpcUrl = 'http://' + host + ':' + rpcAddress.port;
+  const apiPort = await freePort();
+  let webPort = await freePort();
+  while (webPort === apiPort) webPort = await freePort();
+  const apiUrl = 'http://' + host + ':' + apiPort;
+  const webUrl = 'http://' + host + ':' + webPort;
+  const env = {
+    ...process.env, NODE_ENV: 'development', PROJECT_ROOT: root, PORT: String(apiPort), WEB_ORIGIN: webUrl,
+    PUBLIC_API_URL: apiUrl, RPC_URL: rpcUrl, CHAIN_ID: '31337', MONGODB_URI: mongo.getUri('nfticket_zip_check'),
+    NFTICKET_API_URL: apiUrl, NFTICKET_WEB_URL: webUrl, NFTICKET_RPC_URL: rpcUrl,
+  };
+  const script = (name) => run(process.execPath, [npm, 'run', name], { cwd: root, env, timeout: 120000, windowsHide: true });
+  await script('deploy');
+  console.log('Compiled contract deployed from the extracted archive.');
+  let waitForRelease;
+  let observedRequest;
+  proxy = httpServer(async (req,res) => {
+    try {
+      const blocks = [];
+      for await (const chunk of req) blocks.push(chunk);
+      const gate = waitForRelease;
+      if (gate) { observedRequest(); await gate; }
+      const upstream = await fetch(rpcUrl,{method:'POST',headers:{'content-type':'application/json'},body:Buffer.concat(blocks)});
+      res.writeHead(upstream.status,{'content-type':'application/json'}).end(await upstream.text());
+    } catch { res.writeHead(503).end(); }
+  });
+  await new Promise(ok => proxy.listen(0,host,ok));
+  env.RPC_URL = 'http://'+host+':'+proxy.address().port;
+  env.SHUTDOWN_TIMEOUT_MS = '1800';
+  function stallRpc() {
+    let release;
+    const entered = new Promise(ok => { observedRequest = ok; });
+    waitForRelease = new Promise(ok => { release = ok; });
+    return {entered, release: () => {waitForRelease = undefined; release();}};
+  }
+  async function startApi() {
+    const bridge = "process.once('message', () => { process.disconnect(); process.emit('SIGTERM'); process.emit('SIGINT'); });";
+    api = spawn(process.execPath, ['--import', 'data:text/javascript,' + encodeURIComponent(bridge), resolve('apps/api/dist/server.js')], {
+      cwd: root, env, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe', 'ipc']
+    });
+    let apiError = '';
+    api.stderr.on('data', data => { apiError = (apiError + data.toString()).slice(-2400); });
+    const cutoff = Date.now() + 60000;
+    let healthy = false;
+    while (!healthy && Date.now() < cutoff) {
+      if (api.exitCode !== null) throw new Error('API exited ' + api.exitCode + ' ' + apiError);
+      try {
+        const health = await (await fetch(apiUrl + '/api/health', { signal: AbortSignal.timeout(2500) })).json();
+        healthy = health.ready === true && health.mongo === true && health.blockchain === true;
+      } catch { /* The API may still be establishing the first database connection. */ }
+      if (!healthy) await pause(400);
+    }
+    assert.ok(healthy, 'API health timed out');
+  }
+  await startApi();
+  await script('seed');
+  observer = await mongoose.createConnection(env.MONGODB_URI).asPromise();
+  async function projections() {
+    const collection = observer.collection('transactionlogs');
+    const rows = await collection.find({}).sort({transactionHash:1,logIndex:1}).toArray();
+    return rows.map(r => [r.transactionHash,r.logIndex,r.type]);
+  }
+  await pause(3500);
+  const expected = await projections();
+  assert.ok(expected.length>0);
+  async function exercise(forced) {
+    const stall = stallRpc();
+    const pending = fetch(apiUrl+'/api/config').then(r=>r.status,()=>0);
+    await stall.entered;
+    const started = Date.now();
+    const ended = once(api, 'exit', {signal:AbortSignal.timeout(10000)});
+    api.send('shutdown');
+    if (!forced) { await pause(200); stall.release(); }
+    const [code] = await ended;
+    stall.release();
+    const status = await pending;
+    assert.equal(code,forced ? 1 : 0);
+    assert.equal(status,forced ? 0 : 200);
+    await startApi();
+    assert.deepEqual(await projections(),expected);
+    return {exitCode:code,requestStatus:status,restartAndDrainMs:Date.now()-started,projectionRecords:expected.length};
+  }
+  const completed = await exercise(false);
+  const deadline = await exercise(true);
+  await observer.close();
+  await mongo.stop({doCleanup:false});
+  const health = await fetch(apiUrl+'/api/health').catch(()=>null);
+  assert.equal(health?.status,503);
+  const ended = once(api,'exit',{signal:AbortSignal.timeout(10000)});
+  api.send('shutdown');
+  const [offlineCode] = await ended;
+  assert.ok(offlineCode===0 || offlineCode===1);
+  await mongo.start(true);
+  await startApi();
+  observer = await mongoose.createConnection(env.MONGODB_URI).asPromise();
+  assert.deepEqual(await projections(),expected);
+  console.log(JSON.stringify({completed,deadline,offlineMongoExit:offlineCode,restored:true,signalDelivery:'Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners'}));
+} catch (err) {
+  console.error(err.message);
+  if (err.stderr) console.error(String(err.stderr).slice(-2500));
+  process.exitCode = 1;
+} finally {
+  if (browser) await browser.close();
+  if (web) await web.close();
+  if (api && api.exitCode === null && api.signalCode === null) {
+    const end = once(api, 'exit');
+    api.kill();
+    await end;
+  }
+  if (observer) await observer.close();
+  if (proxy) { proxy.closeAllConnections(); await new Promise(ok=>proxy.close(ok)); }
+  if (rpc) await rpc.close();
+  if (mongo) await mongo.stop();
+}
+

@@ -1,0 +1,56 @@
+param([string]$ArchivePath)
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+. (Join-Path $PSScriptRoot 'submission-files.ps1')
+if (-not $ArchivePath) { $ArchivePath=Join-Path (Split-Path $workspace -Parent) 'NFT-Event-Ticketing-FINAL-SOURCE.zip' }
+$archiveFile=[IO.Path]::GetFullPath($ArchivePath)
+$verifyRoot=Join-Path $workspace ('.local/submission-check/' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $verifyRoot -Force | Out-Null
+$zip=[IO.Compression.ZipFile]::OpenRead($archiveFile)
+$entryNames=@()
+try {
+  foreach($entry in $zip.Entries) {
+    $destination=[IO.Path]::GetFullPath((Join-Path $verifyRoot $entry.FullName))
+    if (-not $destination.StartsWith($verifyRoot + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe ZIP entry path.' }
+    if ($entry.FullName -match '(^|/)(node_modules|\.cache|\.local|dist|artifacts|cache|coverage|\.git|dist-submission)(/|$)' -or ($entry.Name -like '.env*' -and $entry.Name -ne '.env.example') -or [IO.Path]::GetExtension($entry.Name) -in @('.zip','.key','.pem','.p12','.pfx','.keystore','.exe','.dll','.jar','.crx','.log')) { throw ('Excluded runtime/secret entry: ' + $entry.FullName) }
+    $entryNames += $entry.FullName
+  }
+  if (@($entryNames | Select-Object -Unique).Count -ne $entryNames.Count) { throw 'Duplicate archive entry.' }
+} finally { $zip.Dispose() }
+[IO.Compression.ZipFile]::ExtractToDirectory($archiveFile,$verifyRoot)
+$manifest=Get-Content (Join-Path $verifyRoot 'SUBMISSION_MANIFEST.json') -Raw | ConvertFrom-Json
+if ($entryNames.Count -ne $manifest.Count+1) { throw 'Unlisted archive entry.' }
+foreach($file in $manifest) {
+  if ($file.path -notin $entryNames -or (Get-FileHash -LiteralPath (Join-Path $verifyRoot $file.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256 -or (Get-Item -LiteralPath (Join-Path $verifyRoot $file.path)).Length -ne $file.bytes) { throw ('Manifest mismatch: ' + $file.path) }
+}
+$scan=Test-SubmissionSecrets @(Get-SubmissionFiles $verifyRoot) $verifyRoot
+if (-not $scan.passed) { throw 'Extracted source security scan failed.' }
+$commands=@()
+$originalDisablePostinstall=$env:MONGOMS_DISABLE_POSTINSTALL
+try {
+  $env:MONGOMS_DISABLE_POSTINSTALL='1'
+  Push-Location $verifyRoot
+  foreach($action in @('ci','build','typecheck','contract','web-unit')) {
+    $started=Get-Date
+    $log=Join-Path $verifyRoot ('verify-' + $action + '.txt')
+    $previousErrorPreference=$ErrorActionPreference
+    $ErrorActionPreference='Continue'
+    try {
+      if($action -eq 'ci') { & npm.cmd ci --offline --cache (Join-Path $workspace '.cache/npm') 2>&1 | Out-File -LiteralPath $log -Encoding UTF8 }
+      elseif($action -eq 'contract') { & npm.cmd run test -w '@nfticket/contracts' 2>&1 | Out-File -LiteralPath $log -Encoding UTF8 }
+      elseif($action -eq 'web-unit') { & npm.cmd run test:unit -w '@nfticket/web' 2>&1 | Out-File -LiteralPath $log -Encoding UTF8 }
+      else { & npm.cmd run $action 2>&1 | Out-File -LiteralPath $log -Encoding UTF8 }
+      $code=$LASTEXITCODE
+    } finally { $ErrorActionPreference=$previousErrorPreference }
+    $commands += [pscustomobject]@{command=$action;exitCode=$code;started=$started.ToUniversalTime().ToString('o');ended=(Get-Date).ToUniversalTime().ToString('o');log=$log}
+    if($code -ne 0) { throw ('Extracted source verification failed at ' + $action + '; inspect ' + $log) }
+  }
+} finally {
+  Pop-Location
+  $env:MONGOMS_DISABLE_POSTINSTALL=$originalDisablePostinstall
+  $report=[pscustomobject]@{archive=$archiveFile;sha256=(Get-FileHash -LiteralPath $archiveFile -Algorithm SHA256).Hash.ToLowerInvariant();extractDirectory=$verifyRoot;manifestFiles=$manifest.Count;security=$scan;commands=$commands;verified=($commands.Count -eq 5 -and @($commands | Where-Object exitCode -ne 0).Count -eq 0)}
+  [IO.File]::WriteAllText(($archiveFile -replace '\.zip$','.verification.json'),($report | ConvertTo-Json -Depth 6),[Text.UTF8Encoding]::new($false))
+}
+$report | ConvertTo-Json -Depth 6

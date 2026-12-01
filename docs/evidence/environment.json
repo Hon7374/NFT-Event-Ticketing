@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-11-13T18:06:17.715Z",
+  "node": "v24.12.0",
+  "npm": "11.12.1 (CLI measured)",
+  "platform": "win32/x64",
+  "solidity": "0.8.28",
+  "evmVersion": "cancun",
+  "mongodbTest": "8.0.17",
+  "lockfileSha256": "51a19e661748d608181f915cf9e32f6fcb98d30de44c3fa4fac95d70ad8741e7",
+  "packages": {
+    "typescript": "5.9.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.8",
+    "tailwindcss": "4.3.5",
+    "express": "5.3.0",
+    "mongoose": "9.12.1",
+    "ethers": "6.17.0",
+    "hardhat": "3.21.2",
+    "@openzeppelin/contracts": "5.6.1",
+    "playwright": "1.65.0",
+    "html5-qrcode": "2.3.8",
+    "qrcode.react": "4.2.0",
+    "zod": "4.6.7",
+    "lucide-react": "0.577.0"
+  }
+}

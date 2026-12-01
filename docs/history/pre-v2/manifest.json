@@ -1,0 +1,206 @@
+[
+  {
+    "original": "docs/API.md",
+    "archive": "docs/history/pre-v2/docs/API.md.txt",
+    "sha256": "f4218a5a392613c372070c982865dba101182193aea00d0dca06696387a8551d",
+    "bytes": 5996
+  },
+  {
+    "original": "docs/ARCHITECTURE.md",
+    "archive": "docs/history/pre-v2/docs/ARCHITECTURE.md.txt",
+    "sha256": "cedd789fa22618a9d124031767e6e4de6925a4a70ae3f1c203d6371f32fbf6a2",
+    "bytes": 5068
+  },
+  {
+    "original": "docs/AUDIT_REPORT.md",
+    "archive": "docs/history/pre-v2/docs/AUDIT_REPORT.md.txt",
+    "sha256": "890b914248ce3f3e1a4c2778b24ee8530531cc093804cc4b885cbb858584d228",
+    "bytes": 9315
+  },
+  {
+    "original": "docs/DATABASE.md",
+    "archive": "docs/history/pre-v2/docs/DATABASE.md.txt",
+    "sha256": "860b4f204297006c136cce7ad8471fcf7bce9a254f2d176700c17dede20b0cf0",
+    "bytes": 4033
+  },
+  {
+    "original": "docs/DEMO_SCRIPT.md",
+    "archive": "docs/history/pre-v2/docs/DEMO_SCRIPT.md.txt",
+    "sha256": "0fda29ef722e5b49d8f06f0ad3ea0dadde7a6122a91c94cd0b4f310f4aa5c8ae",
+    "bytes": 8801
+  },
+  {
+    "original": "docs/DEPLOYMENT.md",
+    "archive": "docs/history/pre-v2/docs/DEPLOYMENT.md.txt",
+    "sha256": "6e95b49173d150630a09e4aa046a2d69fc1393290fb0bfbedc2e3e8946de5b5c",
+    "bytes": 7036
+  },
+  {
+    "original": "docs/EVIDENCE_INDEX.md",
+    "archive": "docs/history/pre-v2/docs/EVIDENCE_INDEX.md.txt",
+    "sha256": "9af7e6e4074dfe5cfa17a753abb419a4304a518b8b0c5ea8b1c80e01176595ad",
+    "bytes": 8647
+  },
+  {
+    "original": "docs/FINAL_REVIEW.md",
+    "archive": "docs/history/pre-v2/docs/FINAL_REVIEW.md.txt",
+    "sha256": "5d899431d531bd726d22855e843ea6282b5733d179a31b7e3fdc915205d9d147",
+    "bytes": 20108
+  },
+  {
+    "original": "docs/FINAL_TEST_REPORT.md",
+    "archive": "docs/history/pre-v2/docs/FINAL_TEST_REPORT.md.txt",
+    "sha256": "deb357f6413c83733bf8c2946c5dac29d0603c109fdf8e2f9388c6b6183141e9",
+    "bytes": 24444
+  },
+  {
+    "original": "docs/IMPROVEMENT_CANDIDATE.md",
+    "archive": "docs/history/pre-v2/docs/IMPROVEMENT_CANDIDATE.md.txt",
+    "sha256": "3a7a3aee3a89d9011e17097b724103c4e62388117af9ac42cecdc0b991e359f3",
+    "bytes": 4151
+  },
+  {
+    "original": "docs/IMPROVEMENT_REPORT.md",
+    "archive": "docs/history/pre-v2/docs/IMPROVEMENT_REPORT.md.txt",
+    "sha256": "cd527782377cdfdc6bd2f7342ad4a140645c1a7cfd774314b2dc60d32e3e2449",
+    "bytes": 5841
+  },
+  {
+    "original": "docs/MANUAL_ACCEPTANCE.md",
+    "archive": "docs/history/pre-v2/docs/MANUAL_ACCEPTANCE.md.txt",
+    "sha256": "c2332dacdb4e82ed53fae09d5ea4b420169e0911b0564ad39912ec0310a0b7fa",
+    "bytes": 53609
+  },
+  {
+    "original": "docs/MODERN_WEB_GUIDANCE.md",
+    "archive": "docs/history/pre-v2/docs/MODERN_WEB_GUIDANCE.md.txt",
+    "sha256": "695c6ae4496765b17c62657833bb582422d6fedcf0c2f1543dc3cd37b0e9e4d0",
+    "bytes": 4520
+  },
+  {
+    "original": "docs/PACKAGING_REPORT.md",
+    "archive": "docs/history/pre-v2/docs/PACKAGING_REPORT.md.txt",
+    "sha256": "d8915dd856aed6753024ec390fd570746464337e1236f64fabeea38da39db748",
+    "bytes": 20700
+  },
+  {
+    "original": "docs/PERFORMANCE_REPORT.md",
+    "archive": "docs/history/pre-v2/docs/PERFORMANCE_REPORT.md.txt",
+    "sha256": "56a1208218e72ca2fcb349727569d4b736ec1c4b406c820c87375072c90a784e",
+    "bytes": 2591
+  },
+  {
+    "original": "docs/PROJECT_AUDIT.md",
+    "archive": "docs/history/pre-v2/docs/PROJECT_AUDIT.md.txt",
+    "sha256": "a710ac7662980b177fcefa87fe27e24938b8ad5e79ca4af9e92b4bad233c8518",
+    "bytes": 5116
+  },
+  {
+    "original": "docs/REQUIREMENTS.md",
+    "archive": "docs/history/pre-v2/docs/REQUIREMENTS.md.txt",
+    "sha256": "8a3fbbc9950f2e32d7b3812b9233119c9715eee0f82fd834574a684b48570a92",
+    "bytes": 3417
+  },
+  {
+    "original": "docs/SMART_CONTRACT.md",
+    "archive": "docs/history/pre-v2/docs/SMART_CONTRACT.md.txt",
+    "sha256": "d0e03b9e02e562ac18633b0f851ed0b86d4afc2bd96a96c0a91678791910e66f",
+    "bytes": 4356
+  },
+  {
+    "original": "docs/TEST_CASES.md",
+    "archive": "docs/history/pre-v2/docs/TEST_CASES.md.txt",
+    "sha256": "b96c9804fd7642d949bbc48f117e8386b393faed123927722eb05cd678f9f98e",
+    "bytes": 8106
+  },
+  {
+    "original": "docs/UML.md",
+    "archive": "docs/history/pre-v2/docs/UML.md.txt",
+    "sha256": "5982fb7b308c555f6b6f7018857cb385696b82907f8c7700900842273259c91a",
+    "bytes": 5871
+  },
+  {
+    "original": "README.md",
+    "archive": "docs/history/pre-v2/README.md.txt",
+    "sha256": "11f2ca84252b28fb29ac83c70f38d144ac87d03ac4fc69975e71ba521038b80f",
+    "bytes": 10711
+  },
+  {
+    "original": "scripts/check-data-integrity.ps1",
+    "archive": "docs/history/pre-v2/scripts/check-data-integrity.ps1.txt",
+    "sha256": "05701da7f34245893feffb0b4af81333559a5f248ae10f5da9dcf5b776d09500",
+    "bytes": 2834
+  },
+  {
+    "original": "scripts/finalize-acceptance-package.py",
+    "archive": "docs/history/pre-v2/scripts/finalize-acceptance-package.py.txt",
+    "sha256": "9641c0af52c9b43d461fd2904aeaaf428d191f5e75ddec5943ebc23b6552141b",
+    "bytes": 43432
+  },
+  {
+    "original": "scripts/finalize-reports.mjs",
+    "archive": "docs/history/pre-v2/scripts/finalize-reports.mjs.txt",
+    "sha256": "2f540e934b909e98bb2ed146aa5e78ef0cd033a2de3757921f812bf62cb7975e",
+    "bytes": 21159
+  },
+  {
+    "original": "scripts/inventory.mjs",
+    "archive": "docs/history/pre-v2/scripts/inventory.mjs.txt",
+    "sha256": "72e3068b19942fe4216829605312fe93560bb87cb8ef7b7cef7e2fea8efd55ff",
+    "bytes": 3186
+  },
+  {
+    "original": "scripts/package-submission.ps1",
+    "archive": "docs/history/pre-v2/scripts/package-submission.ps1.txt",
+    "sha256": "332bcd6ccfb5cc139a3a0b6d5f287bc480d38babfcb3239d1eb8d55daa7a7e2b",
+    "bytes": 3673
+  },
+  {
+    "original": "scripts/record-checks.mjs",
+    "archive": "docs/history/pre-v2/scripts/record-checks.mjs.txt",
+    "sha256": "ece49fa19b566cb7d31ea9f6ca183ac922161945721fea5aec7c871d12f1e36e",
+    "bytes": 2366
+  },
+  {
+    "original": "scripts/render-check-evidence.mjs",
+    "archive": "docs/history/pre-v2/scripts/render-check-evidence.mjs.txt",
+    "sha256": "d29b5efc30513fa0eeb602b06a9467efe4ea5e44cfeedc7915356e43cc619a9e",
+    "bytes": 6659
+  },
+  {
+    "original": "scripts/submission-files.ps1",
+    "archive": "docs/history/pre-v2/scripts/submission-files.ps1.txt",
+    "sha256": "115c6b8d6ed48af8d42cda09dbb234fb7c0011f5cfe1b4fad89beda531dffc39",
+    "bytes": 2997
+  },
+  {
+    "original": "scripts/update-audit-report.mjs",
+    "archive": "docs/history/pre-v2/scripts/update-audit-report.mjs.txt",
+    "sha256": "e647074b97cd3925b2783ea962d91bf46acecdd9cbe82e98aaea29248622a8a9",
+    "bytes": 204
+  },
+  {
+    "original": "scripts/update-master-docs.mjs",
+    "archive": "docs/history/pre-v2/scripts/update-master-docs.mjs.txt",
+    "sha256": "8f8d9dee9cad1eb6bed25ee3d822661799531a8ef406cdba8912936bead68b9a",
+    "bytes": 5023
+  },
+  {
+    "original": "scripts/verify-current-archive.ps1",
+    "archive": "docs/history/pre-v2/scripts/verify-current-archive.ps1.txt",
+    "sha256": "ad5d78927149c03882037e362268e0774a809d93831773bdeb41bc57c1035ffb",
+    "bytes": 6189
+  },
+  {
+    "original": "scripts/verify-submission.ps1",
+    "archive": "docs/history/pre-v2/scripts/verify-submission.ps1.txt",
+    "sha256": "2bd675f93082a0e832a43d8e07375d182ee536f949ec983dc934b06ebd606097",
+    "bytes": 4141
+  },
+  {
+    "original": "TASKS.md",
+    "archive": "docs/history/pre-v2/TASKS.md.txt",
+    "sha256": "1a6bc2668d74542f9ca3b037f0ec722d070438259063804d5488e7db26cda662",
+    "bytes": 16914
+  }
+]

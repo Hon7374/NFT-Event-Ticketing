@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-14T03:57:21.075Z",
+  "attempt": "MM12 initial expiry attempt did not induce revert; not a PASS",
+  "hash": "0x3bab0e5fd4d5774999c696a6f4329656e11cdd5033facfa2432755fa376271ac",
+  "receiptStatus": 1,
+  "deadline": 1794628610,
+  "blockTimestamp": 1794628608,
+  "hostTimestamp": 1794628641,
+  "used": true,
+  "note": "Local EVM block timestamp remained before deadline despite host waiting. Token #1 actually checked in. Retry uses an explicit future local-block timestamp and another unused ticket; no contract/source change."
+}

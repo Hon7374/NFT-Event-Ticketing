@@ -1,0 +1,102 @@
+# Kiểm thử NFTicket
+
+## Kết quả master audit ngày 14/11/2026
+
+32/32 contract, 21/21 API, 6/6 web unit, 24/24 browser dev và 24/24 browser production; 0 fail/skip. Compile/typecheck/lint/build exit 0. Lệnh/thời gian/stdout mới nhất ở [FINAL_TEST_REPORT](FINAL_TEST_REPORT.md). Có thêm 4 kiểm tra browser cho inert nền, focus/backdrop, debounce/filter và skip/title. Không bỏ kiểm tra cũ; expectation wrap Tab của custom overlay được chuyển thành kiểm tra semantics native dialog, kể cả browser chrome. MetaMask Extension/camera vật lý vẫn chưa xác minh.
+
+Các mục bên dưới là lịch sử các ngày trước; logs/evidence hiện trỏ tới lần chạy mới nhất.
+
+## Kết quả mới ngày 13/11/2026
+
+32/32 Smart Contract, 21/21 API, 6/6 unit web (4 camera + 2 validation), 20/20 browser dev và 20/20 browser production. Typecheck, lint, compile và production build đạt. Tất cả lệnh và thời gian thực tế ở [AUDIT_REPORT.md](AUDIT_REPORT.md), [checks.json](evidence/checks.json), [browser-checks.json](evidence/browser-checks.json). Bằng chứng gói nộp: verification.json đi kèm ZIP. MetaMask Extension và camera vật lý chưa xác minh thủ công.
+
+## Lịch sử ngày 12/11/2026
+
+# Kiểm thử và kết quả thực tế
+
+Các kết quả dưới đây được kiểm chứng ngày **12/11/2026 (giờ Việt Nam)** trong workspace trên Windows. Không thay giao dịch bằng receipt giả. Test contract chạy EVM Hardhat; API test chạy MongoDB binary và một Hardhat JSON-RPC server riêng.
+
+## Kết quả mới nhất
+
+| Lệnh | Kết quả đã ghi nhận |
+| --- | --- |
+| npm run compile | Solidity 0.8.28 compile thành công, ABI đồng bộ |
+| npm test | 28/28 Smart Contract + 18/18 API integration đạt; không skip |
+| npm run test:browser | 12/12 kiểm tra đạt, gồm sai mạng/camera/thiếu MetaMask |
+| npm run test:browser:build | 12/12 kiểm tra tương tự đạt trên production bundle |
+| npm run typecheck | Đạt trên tất cả workspace, tests và scripts |
+| npm run lint | Đạt, không bỏ qua source tự viết |
+| npm run build | Solidity, API và web build đạt; thư viện chia chunk, không còn cảnh báo bundle >500KB |
+| npm run verify | Đạt: compile → typecheck → lint → 46 contract/API tests → build |
+| npm run start -w @nfticket/api (PORT=4002) | Artifact API khởi động, health ready và đọc đủ 3 event demo |
+
+Tổng cộng **58 trường hợp riêng biệt** (28 contract + 18 API + 12 browser); 12 ca browser cũng chạy lại thành công trên bundle production. Không dùng các con số này làm chứng nhận kiểm toán hoặc cam kết production. Kết quả trình duyệt chi tiết tại `.local/browser/results.json` và `results-build.json`.
+
+## Contract: bao phủ 17 trường hợp bắt buộc
+
+File `packages/contracts/test/EventTicketNFT.ts` có 28 test thực thi.
+
+| Yêu cầu | Bài test / khẳng định | Kết quả |
+| --- | --- | --- |
+| 1. Có quyền tạo event | authorized organizer creates an event | Đạt |
+| 2. Không quyền không tạo | unauthorized wallet createEvent revert | Đạt |
+| 3. Đủ ETH mua thành công | mint đúng quantity, payment exact | Đạt |
+| 4. Thiếu ETH bị từ chối | underpayment và overpayment atomically | Đạt |
+| 5. Không vượt supply | rejects overselling | Đạt |
+| 6. Ngoài thời gian bán | before sale starts và after sale ends | Đạt |
+| 7. Mint đúng buyer | ownerOf và balanceOf của hai token | Đạt |
+| 8. Truy vấn ownership | ownerOf, enumeration, tokenURI và eventId | Đạt |
+| 9. Check-in hợp lệ | TicketCheckedIn đúng staff/owner và nonce tăng | Đạt |
+| 10. Không check-in hai lần | TicketAlreadyUsed | Đạt |
+| 11. Chữ ký sai | forged owner signature | Đạt |
+| 12. Chữ ký hết hạn | ProofExpired | Đạt |
+| 13. Nonce cũ | invalidateProof và replay | Đạt |
+| 14. Staff trái phép | unauthorized và revoked staff | Đạt |
+| 15. Chữ ký chủ cũ | transfer, transfer trở lại, current nonce với old owner | Đạt |
+| 16. Rút trái phép | NotEventOrganizer | Đạt |
+| 17. Không rút hai lần | withdrawable=0 nhưng cumulative revenue giữ nguyên | Đạt |
+
+Bổ sung: ngày giờ/supply sai, batch 0 hoặc quá 10, pause và quyền riêng theo event, sai event/token không tồn tại, domain chain/contract khác, proof TTL quá dài, ngoài admission window, competing transactions chỉ một thành công, used NFT không transfer, recipient từ chối ETH khôi phục số dư, callback ERC721 không reenter mua vé.
+
+## API integration: 18 test
+
+File `apps/api/test/api.test.ts` tự khởi động/đóng MongoDB và Hardhat. Không dùng MongoDB demo/cổng chain demo. Suite gồm:
+
+1. Health/config, không lộ RPC riêng.
+2. Session bắt buộc cho write và dữ liệu được bảo vệ.
+3. Signature đăng nhập giả và nonce chỉ dùng một lần.
+4. Hai verify đồng thời chỉ một thành công.
+5. Expiry được kiểm tra trước TTL cleanup.
+6. Challenge khác deployment scope bị từ chối.
+7. Origin không tin cậy và payload/query sai.
+8. Grant/revoke organizer có hiệu lực tức thì tại API.
+9. Draft → giao dịch EventCreated thật → publish xác nhận, không nhận hash chưa tồn tại.
+10. Ví khác không sửa metadata/xem revenue, không sửa giá qua metadata API.
+11. Mua NFT thật, owner và doanh thu wei chính xác.
+12. Concurrent sync và chạy lại không nhân đôi log.
+13. QR hợp lệ qua API chưa làm ticket used.
+14. Sai chain, expired proof, forged signature và staff trái phép.
+15. Staff gửi giao dịch thật, projection confirmed, từ chối replay.
+16. Proof chủ cũ vô hiệu sau transfer.
+17. Sửa metadata cho phép; logout thu hồi phiên.
+18. Snapshot/revert EVM: indexer bỏ log orphan, dựng lại không lặp và giữ metadata hợp lệ.
+
+## Kiểm thử trình duyệt
+
+`scripts/browser-test.ts` chạy Chrome/Edge headless trên UI React với API, MongoDB và contract riêng. EIP-1193 bridge dùng account unlocked của EVM test để ký thông điệp, ký typed data và gửi giao dịch thật. Không mock business API, ownership, signature hoặc transaction receipt.
+
+Các luồng: home empty trung thực; admin tạo event qua form; buyer mua NFT; tạo QR/countdown; staff verify/check-in; quét lại bị từ chối; dashboard và rút tiền; 7 route đã tải nội dung không tràn ngang ở 390px; không uncaught JS errors. Suite có kiểm tra mạng sai, fallback khi camera không có quyền/thiết bị và kết nối khi chưa có MetaMask. Các luồng đều đạt ở cả dev server và production preview.
+
+Ảnh QA: `.local/browser/home-desktop.png`, `home-mobile.png`, `qr.png`, `checkin.png`, `admin.png`. Nếu thất bại có `failure.png` và `failure.txt`. Artifact `.local` không commit.
+
+## Kiểm tra thủ công còn cần thực hiện
+
+| Hạng mục | Tình trạng |
+| --- | --- |
+| MetaMask extension thật: popup approve/reject, thêm mạng mới, đổi account | Có mã xử lý, chưa điều khiển extension thật trong phiên này |
+| Camera vật lý quét QR trên màn hình/điện thoại | Scanner đã xây; trường hợp camera không mở được và manual fallback đã kiểm thử; quét vật lý cần thiết bị của người dùng |
+| Sepolia + explorer | Có cấu hình và links, chưa deploy public |
+| Ví ERC-1271 ngoài contract/API | UI chưa hỗ trợ smart account, chưa end-to-end test |
+| Hoạt động tải lớn, nhiều API instance, security audit | Chưa kiểm chứng, ngoài MVP |
+
+Các lỗi ban đầu đã được sửa trong source: xung đột tên `getEvent`/Ethers TypeChain (đổi thành `getEventDetails`), thay đổi API assertion Hardhat 3 và serialization helper của tsx trong harness trình duyệt. Không bỏ test để làm suite báo thành công.

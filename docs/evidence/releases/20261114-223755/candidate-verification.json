@@ -1,0 +1,73 @@
+{
+  "scope": "Actual pre-final candidate pair; final pair is rebuilt after documentation freeze and independently verified again",
+  "command": "python scripts/finalize-acceptance-package.py",
+  "phase": "candidate",
+  "phaseSucceeded": true,
+  "archives": {
+    "source": {
+      "file": "NFT-Event-Ticketing-FINAL-SOURCE.zip",
+      "bytes": 1539499,
+      "sha256": "8360ac61e6bfdd34fc30a607fc866cec6425e4c08a882855ee8a9bc4595be19b",
+      "files": 361,
+      "zipEntries": 362,
+      "manifest": "SUBMISSION_MANIFEST.json",
+      "manifestSha256": "93010a8793f26cac6d50d6d8fd58f7dcc7c2c59c6ced0a475febdf202d826b2a"
+    },
+    "evidence": {
+      "file": "NFT-Event-Ticketing-FINAL-EVIDENCE.zip",
+      "bytes": 19345816,
+      "sha256": "91141d8b889b79aa78d84f57ec35cacb1bad7a30f15efeb05fd1747d9c7e5f5f",
+      "files": 285,
+      "zipEntries": 286,
+      "manifest": "EVIDENCE_MANIFEST.json",
+      "manifestSha256": "da236e47a0c2f53191a88b1cafb9786f292b96897030d07beba481887b9ad851"
+    }
+  },
+  "startedAt": "2026-11-14T15:38:30.781850Z",
+  "endedAt": "2026-11-14T15:38:50.320936Z",
+  "passed": true,
+  "source": {
+    "status": "PASS",
+    "files": 361,
+    "zipEntries": 362,
+    "matchedFiles": 361,
+    "missing": [],
+    "extra": [],
+    "hashMismatches": [],
+    "sizeMismatches": [],
+    "duplicates": [],
+    "unsafePaths": [],
+    "crcPassed": true,
+    "extractDirectory": "D:\\NFT-Event-Ticketing\\.local\\final-delivery\\20261114-223755\\candidate-verification\\source"
+  },
+  "evidence": {
+    "status": "PASS",
+    "files": 285,
+    "zipEntries": 286,
+    "matchedFiles": 285,
+    "missing": [],
+    "extra": [],
+    "hashMismatches": [],
+    "sizeMismatches": [],
+    "duplicates": [],
+    "unsafePaths": [],
+    "crcPassed": true,
+    "extractDirectory": "D:\\NFT-Event-Ticketing\\.local\\final-delivery\\20261114-223755\\candidate-verification\\evidence"
+  },
+  "links": {
+    "status": "PASS",
+    "markdownLocalLinksChecked": 367,
+    "indexedEvidenceFilesChecked": 284,
+    "missing": [],
+    "hashMismatches": [],
+    "scope": "All local Markdown links in root README/TASKS and docs/*.md; every indexed delivery file and case reference. Historical runtime path strings are not package download references."
+  },
+  "documentationSynchronized": [
+    "docs/MANUAL_ACCEPTANCE.md",
+    "docs/FINAL_REVIEW.md",
+    "docs/FINAL_TEST_REPORT.md",
+    "docs/PACKAGING_REPORT.md",
+    "TASKS.md"
+  ],
+  "combinedExtractDirectory": "D:\\NFT-Event-Ticketing\\.local\\final-delivery\\20261114-223755\\candidate-verification\\combined"
+}

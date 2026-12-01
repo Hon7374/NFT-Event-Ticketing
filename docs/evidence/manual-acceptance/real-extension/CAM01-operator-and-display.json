@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-11-14T04:39:24.103Z",
+  "confirmed": true,
+  "reportedAt": "2026-11-14T04:39:24.102Z",
+  "source": "User explicitly answered both: Đã mở trang mới, đang giữ điện thoại trước camera; QR trên điện thoại, tôi đang đưa trước camera laptop.",
+  "observedMobileDisplayRequest": {
+    "at": "2026-11-14T04:22:30.055Z",
+    "isMobile": true,
+    "deadline": 1794630219
+  },
+  "scope": "Operator confirmation and mobile display access support physical-camera evidence, not a substitute for decoder/receipt."
+}

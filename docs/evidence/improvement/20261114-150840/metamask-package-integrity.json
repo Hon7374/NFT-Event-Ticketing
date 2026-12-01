@@ -1,0 +1,10 @@
+{
+  "downloadedAt": "2026-11-14T15:26:05.850Z",
+  "source": "Official Chrome Web Store update service for nkbihfbeogaeaoehlefnkodbefgpgknn",
+  "crxSha256": "de601078476facf7c697524bedec327ba6b051900132199aa0f5b8c140e80b42",
+  "publisherSignatureVerified": true,
+  "extensionId": "nkbihfbeogaeaoehlefnkodbefgpgknn",
+  "manifestHandling": "Add CRX publisher PUBLIC key to unpacked manifest to preserve official extension ID; do not alter JS, LavaMoat or security behavior",
+  "extensionVersion": "13.56.0.0",
+  "sourceFilesUnchangedExceptPublicIdMetadata": true
+}

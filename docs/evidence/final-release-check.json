@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-14T02:05:29.767Z",
+  "archive": "NFT-Event-Ticketing-FINAL-SOURCE.zip",
+  "sha256": "d35559fc7b9bcde3daa253bc8aefcf9b1cdc5e04dba286f2dcad8c206c1b7dd7",
+  "bytes": 4709249,
+  "manifestFiles": 404,
+  "workspaceMatchedBeforeDocumentationUpdate": true,
+  "verified": true,
+  "security": {
+    "checkedAt": "2026-11-14T02:01:03.5478142Z",
+    "files": 404,
+    "rules": [
+      "DatabasePassword",
+      "PrivateKeyBlock",
+      "KnownToken",
+      "EthereumPrivateKey",
+      "Mnemonic"
+    ],
+    "findings": [],
+    "passed": true,
+    "limitation": "Contextual static scan and file allowlist; not a mathematical guarantee that no arbitrary secret exists. No matched secret values are written to output."
+  },
+  "commands": [
+    {
+      "command": "ci",
+      "exitCode": 0,
+      "started": "2026-11-14T02:01:03.5539216Z",
+      "ended": "2026-11-14T02:01:59.5741840Z",
+      "log": "final-release-ci-output.txt"
+    },
+    {
+      "command": "build",
+      "exitCode": 0,
+      "started": "2026-11-14T02:01:59.5767210Z",
+      "ended": "2026-11-14T02:02:07.2989521Z",
+      "log": "final-release-build-output.txt"
+    },
+    {
+      "command": "typecheck",
+      "exitCode": 0,
+      "started": "2026-11-14T02:02:07.2989521Z",
+      "ended": "2026-11-14T02:02:19.7913300Z",
+      "log": "final-release-typecheck-output.txt"
+    },
+    {
+      "command": "contract",
+      "exitCode": 0,
+      "started": "2026-11-14T02:02:19.7918302Z",
+      "ended": "2026-11-14T02:02:22.8360308Z",
+      "log": "final-release-contract-output.txt",
+      "passed": 32
+    },
+    {
+      "command": "web-unit",
+      "exitCode": 0,
+      "started": "2026-11-14T02:02:22.8365301Z",
+      "ended": "2026-11-14T02:02:24.4451944Z",
+      "log": "final-release-web-unit-output.txt",
+      "passed": 6
+    }
+  ],
+  "note": "Verified final release before this documentation-only handoff. The archive is rebuilt after these reports; latest final ZIP hash, exact size and fresh command results are in adjacent receipt/verification JSON. This evidence is not the earlier 392-file candidate."
+}

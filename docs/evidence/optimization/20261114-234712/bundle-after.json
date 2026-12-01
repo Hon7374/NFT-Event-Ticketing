@@ -1,0 +1,138 @@
+{
+  "files": [
+    {
+      "path": "apps/web/dist/assets/Admin-CQlF7DNK.js",
+      "bytes": 10641,
+      "gzipBytes": 3851,
+      "sha256": "72dc07affadf89e21dcc01193cfcdfbd0d8945dd4d1f24a138863572fbe1fcb0"
+    },
+    {
+      "path": "apps/web/dist/assets/arrow-left-BkGfMsWI.js",
+      "bytes": 154,
+      "gzipBytes": 154,
+      "sha256": "9a3098211419f20c149a2a9388e0ec5206d486aa0ab4d5421e769680e8638e38"
+    },
+    {
+      "path": "apps/web/dist/assets/Checkin-CV1LHNJJ.js",
+      "bytes": 10089,
+      "gzipBytes": 4040,
+      "sha256": "c63f16bcc34795bcec0628a0d997a7468a3ee6b630535ba25ab61496625504f0"
+    },
+    {
+      "path": "apps/web/dist/assets/clock-3-Cw--hljk.js",
+      "bytes": 158,
+      "gzipBytes": 159,
+      "sha256": "75795466e80734b5d01bf60b1ef1edfece2f1a811ff859b0e972cc2c66025f0d"
+    },
+    {
+      "path": "apps/web/dist/assets/CreateEvent-BepDzwCK.js",
+      "bytes": 5032,
+      "gzipBytes": 2186,
+      "sha256": "c76fa50bdc47a993c2d5583da859a51e6fa2277db7e3153c9b55b8cc05ee3c4d"
+    },
+    {
+      "path": "apps/web/dist/assets/esm-D50HxYsg.js",
+      "bytes": 368448,
+      "gzipBytes": 106374,
+      "sha256": "46e457203e6d7b3260513feb930887c27f8acd2242a7764885d991c6a3ed0a59"
+    },
+    {
+      "path": "apps/web/dist/assets/ethereum-Ca47Fz-D.js",
+      "bytes": 257730,
+      "gzipBytes": 93676,
+      "sha256": "e7580b32b117d9ad40b02f8b1af1ae58eb984d137c3f6a10bc9b1b39f31ba1bf"
+    },
+    {
+      "path": "apps/web/dist/assets/EventDetail-dKpXZfyS.js",
+      "bytes": 5603,
+      "gzipBytes": 2225,
+      "sha256": "e8abe50fc410b3eaee2eb82a34394242332a0af3d888f065b8172f2187ef5a03"
+    },
+    {
+      "path": "apps/web/dist/assets/Events-UgafgyXL.js",
+      "bytes": 7921,
+      "gzipBytes": 3063,
+      "sha256": "fb7f701a92be4cee5ffe59ae9ec1b38760ea79baa6beeba0d71788e5a5a67840"
+    },
+    {
+      "path": "apps/web/dist/assets/index-BBN2HtMZ.css",
+      "bytes": 35700,
+      "gzipBytes": 8774,
+      "sha256": "ad8ff81ee25507b40c5afde968c03de99268f2cc7dabb6d5fdcc9b157040ac2e"
+    },
+    {
+      "path": "apps/web/dist/assets/index-rENN4z4Z.js",
+      "bytes": 53046,
+      "gzipBytes": 15787,
+      "sha256": "ecfce2b08d77797e3edd6759c269eda3ff725ec527d2dbd06ce86b342cf3818c"
+    },
+    {
+      "path": "apps/web/dist/assets/MetadataForm-DnWt2EII.js",
+      "bytes": 1966,
+      "gzipBytes": 852,
+      "sha256": "46dfde50f1d007e740680e5145d31aa01fd9f389b1570507c0695df6dd8937c1"
+    },
+    {
+      "path": "apps/web/dist/assets/MyTickets-DogazyXq.js",
+      "bytes": 23582,
+      "gzipBytes": 8969,
+      "sha256": "f74ec4e0cd6ea00f9cd3705429f66f762f1cad66d9d562226e7ac986b7aabc65"
+    },
+    {
+      "path": "apps/web/dist/assets/plus-DkeNq-TQ.js",
+      "bytes": 142,
+      "gzipBytes": 140,
+      "sha256": "6b193b71c147a9189939618680c4e27663903c9346c1f3e3f46a86abb5c20748"
+    },
+    {
+      "path": "apps/web/dist/assets/react-CpKrJVcN.js",
+      "bytes": 256416,
+      "gzipBytes": 80301,
+      "sha256": "efbfe5d3063573f30b274b5a5effcbfa4b525460fee8ae22f543e3a6610cdefc"
+    },
+    {
+      "path": "apps/web/dist/assets/rolldown-runtime-XKyaHtl9.js",
+      "bytes": 726,
+      "gzipBytes": 431,
+      "sha256": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7"
+    },
+    {
+      "path": "apps/web/dist/assets/scan-line-BugEgDD0.js",
+      "bytes": 320,
+      "gzipBytes": 210,
+      "sha256": "3754c21e6f4c4dd0876d82f15d42df06e6206e90708d719a98bf9a51e931ad21"
+    },
+    {
+      "path": "apps/web/dist/assets/useRemote-v-LORPeV.js",
+      "bytes": 710,
+      "gzipBytes": 416,
+      "sha256": "4f6a16dcf3ba8b2d0b894a6bc2722f48d0b82d0f2ae3fb9866742f4c5ab3da10"
+    },
+    {
+      "path": "apps/web/dist/assets/useTransaction-Bt4r3HZ3.js",
+      "bytes": 1395,
+      "gzipBytes": 775,
+      "sha256": "80ba6fafd93e8ce3bab1b49496dd09b1be5402cffe207ae1b1e456a91c522ad1"
+    },
+    {
+      "path": "apps/web/dist/assets/validation-B1Z5_ZCb.js",
+      "bytes": 84970,
+      "gzipBytes": 23945,
+      "sha256": "0697db78325fa63ddc98df1f16c036e6b83c95166071e034c86512dc07fbfe27"
+    },
+    {
+      "path": "apps/web/dist/assets/x-kZlP5gI2.js",
+      "bytes": 143,
+      "gzipBytes": 138,
+      "sha256": "214fd8707fbe8efd25537566f25d277551c737a024967ffb05ca7ca8adb95a94"
+    },
+    {
+      "path": "apps/web/dist/index.html",
+      "bytes": 947,
+      "gzipBytes": 509,
+      "sha256": "3ad8ee1db5bba9ed537b27a0d2a744b3099293e8c87d7d20d4cd5459bc73e82e"
+    }
+  ],
+  "totalBytes": 1125839,
+  "totalGzipBytes": 356975
+}

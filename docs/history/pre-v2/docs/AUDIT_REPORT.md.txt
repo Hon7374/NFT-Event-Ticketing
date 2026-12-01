@@ -1,0 +1,71 @@
+> Kết quả hiện tại: [nghiệm thu](MANUAL_ACCEPTANCE.md), [verification ZIP hiện tại](evidence/manual-acceptance/zip-current-verification.json). [dist-submission/verification.json](../dist-submission/verification.json) là bằng chứng đóng gói lịch sử trong workspace, không phải checksum của ZIP hiện tại cạnh D:\NFT-Event-Ticketing-FINAL-SOURCE.zip.
+
+> Bản lưu lịch sử đợt 13/11. Master audit 14/11 và kết quả mới nhất: [PROJECT_AUDIT](PROJECT_AUDIT.md), [FINAL_TEST_REPORT](FINAL_TEST_REPORT.md), [FINAL_REVIEW](FINAL_REVIEW.md). Các con số 20 browser/9 UML bên dưới là mốc cũ; stdout/evidence đã được làm mới. Gói mới ở ngoài workspace, xem PACKAGING_REPORT.
+
+# Audit NFTicket — 13/11/2026
+
+Đợt kiểm tra tiếp nối mã nguồn hiện có, không xây lại dự án. Source backup: `.local/backups/source-before-audit-20261113-090804.zip`. Workspace chưa có `.git`; không tạo lịch sử Git giả. MongoDB gốc không được khởi động hoặc sửa; manifest SHA-256 tại `.local/backups/mongodb-before-audit.json` dùng đối chiếu cuối đợt.
+
+## Phát hiện từ mã nguồn trước sửa
+
+| Mức | Phát hiện | Nguyên nhân / hướng sửa tối thiểu |
+| --- | --- | --- |
+| Cao | API/React có thể chờ rất lâu khi DB/RPC/network lỗi | Mongoose còn buffering, RPC/fetch chưa có timeout; thêm giới hạn chờ và lỗi 503, giữ tự phục hồi |
+| Cao | Có thể gọi transaction handler nhiều lần trước React render | Chỉ khóa bằng state; thêm mutex ref, không reset pending khi sửa dữ liệu QR |
+| Cao | Kết quả verify QR cũ có thể xuất hiện sau khi đổi input/event | Async response không gắn lần xác minh; thêm generation guard và khóa input khi xử lý |
+| Vừa | Dashboard có thể giữ `…` hoặc Loading sau lỗi statistics | Nhánh render chỉ xét data, thiếu error/retry ở panel giao dịch và checked-in |
+| Vừa | Lịch sử check-in lỗi được hiển thị giống chưa có dữ liệu | Hook error chưa được dùng; thêm error/retry rõ ràng |
+| Vừa | Lỗi camera thiếu thiết bị và từ chối quyền chưa phân biệt | Thư viện có thể trả chuỗi hoặc DOMException; chuẩn hóa lỗi và giữ nhập JSON |
+| Vừa | Dòng rút doanh thu hiển thị giá trị `—` | Giá trị thật nằm trong payload.amount nhưng UI chỉ đọc totalPaid; dùng payload hiện có, không đổi schema DB |
+| Vừa | Modal QR chưa giữ focus đúng khi JSON details đóng | Test mới tái hiện Shift+Tab chọn textarea ẩn; lọc phần tử ẩn/disabled và đưa summary vào vòng focus, kiểm tra Escape |
+| Tài liệu | Use Case đang là flowchart, chưa đúng UML | Thay bằng PlantUML actors/system boundary/include/extend và xuất ảnh |
+| Đóng gói | Runtime/dependencies làm phình gói nộp | node_modules ~442 MiB/32.677 file; cache ~635 MiB; .local ~203 MiB; chỉ loại khi đóng gói |
+
+Hợp đồng chính chưa có lỗi được chứng minh qua audit tĩnh. Cần mở rộng test ERC-721 authorization và callback rút tiền; không đổi hợp đồng/ABI chỉ để định dạng. QR UI mặc định 90 giây; giới hạn proof on-chain 120 giây là cơ chế dung sai đã có, không kéo dài deadline của QR đã ký.
+
+## Phân biệt ảnh chụp sớm với lỗi thật
+
+Screenshot cũ được chụp ngay sau receipt rút tiền, trước khi request statistics mới hoàn tất; có thể còn loading tại thời điểm chụp. Đồng thời mã thực sự thiếu nhánh error/retry ở một số panel, khiến dấu `…`/Loading còn lại khi request thất bại. Regression browser sẽ kiểm tra cả dữ liệu hoàn tất tải và fault injection API 503; ảnh nghiệm thu chỉ chụp sau điều kiện ổn định.
+
+## Kết quả thực thi mới (giờ Việt Nam)
+
+| Lệnh đã chạy | Kết quả thực tế | Thời gian | Bằng chứng |
+| --- | --- | --- | --- |
+| npm run compile | Đạt | 10:18:08 13/11/2026 → 10:18:09 13/11/2026 | [stdout](evidence/compile-output.txt) |
+| npm run typecheck | Đạt | 10:18:09 13/11/2026 → 10:18:18 13/11/2026 | [stdout](evidence/typecheck-output.txt) |
+| npm run lint | Đạt | 10:18:18 13/11/2026 → 10:18:19 13/11/2026 | [stdout](evidence/lint-output.txt) |
+| npm run test -w @nfticket/contracts | Đạt · 32 kiểm tra | 10:18:19 13/11/2026 → 10:18:22 13/11/2026 | [stdout](evidence/contract-output.txt) |
+| npm run test -w @nfticket/api | Đạt · 21 kiểm tra | 10:18:22 13/11/2026 → 10:18:37 13/11/2026 | [stdout](evidence/api-output.txt) |
+| npm run test:unit -w @nfticket/web | Đạt · 6 kiểm tra | 10:18:37 13/11/2026 → 10:18:38 13/11/2026 | [stdout](evidence/web-unit-output.txt) |
+| npm run build | Đạt | 10:18:38 13/11/2026 → 10:18:43 13/11/2026 | [stdout](evidence/build-output.txt) |
+| npm run test:browser -- --evidence | Đạt · 20 kiểm tra | 10:15:21 13/11/2026 → 10:16:01 13/11/2026 | [stdout](evidence/browser-output.txt) |
+| npm run test:browser:build -- --evidence | Đạt · 20 kiểm tra | 10:16:01 13/11/2026 → 10:16:39 13/11/2026 | [stdout](evidence/browser-build-output.txt) |
+
+Không có test bị xóa hoặc skip để làm kết quả đạt. Giữ toàn bộ 28 contract/18 API/12 điểm browser cũ và bổ sung hồi quy. Các ca browser thêm fault injection lỗi 503, clock cho countdown và automine tắt cho pending; chữ ký, mint, ETH và used vẫn thực thi trên EVM thật. Từng ca có assert/điều kiện chờ, không tự tạo receipt thành công.
+
+## Toàn vẹn và thay đổi
+
+- Hợp đồng EventTicketNFT.sol giữ nguyên SHA-256 so với backup: 495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca. Chỉ thêm hợp đồng tấn công trong thư mục test; ABI NFT chính không thay đổi nghiệp vụ.
+- 46 file MongoDB gốc giữ nguyên SHA-256, không mất dữ liệu. [Đối chiếu](evidence/integrity.json). Các test dùng DB riêng, ca outage dừng/khởi động đúng instance test.
+- Mongoose tắt buffering trước connect; collection/index được khởi tạo tường minh sau connect, giữ nguyên field/index. Đây là sửa vận hành, không migration cấu trúc.
+- Dashboard loading của ảnh cũ có phần do chụp sớm; lỗi thật khi statistics 503 cũng được tái hiện và sửa. Harness mới chờ hết loading của trang trước chụp; không chờ tắt spinner pending vì đó là trạng thái cần chứng minh.
+- Metadata/ABI/address không bị sửa để giả quyền hoặc dùng dữ liệu chain cũ. Không deploy Mainnet/Sepolia, không dùng ETH thật.
+
+## Bảng nghiệm thu
+
+| Hạng mục | Trạng thái | Bằng chứng | Ghi chú |
+| --- | --- | --- | --- |
+| Contract, phân quyền, ownership, nonce, replay, reentrancy | Đã hoàn thành và kiểm chứng | [stdout contract](evidence/contract-output.txt) | 32 test EVM thật; main contract không đổi |
+| API, DB outage/recovery, indexer, validation | Đã hoàn thành và kiểm chứng | [stdout API](evidence/api-output.txt) | 21 test MongoDB/EVM thật |
+| UI dev/production, pending, QR, dashboard/history | Đã hoàn thành và kiểm chứng tự động | [browser-checks.json](evidence/browser-checks.json) | 20 kiểm tra/mode, 390px/768px/desktop |
+| Thông báo camera và validation | Đã hoàn thành và kiểm chứng tự động | [web unit](evidence/web-unit-output.txt) | 6 unit: 4 camera + 2 validation; chưa quét vật lý |
+| UML chuẩn và ảnh Word | Đã hoàn thành và kiểm chứng | [UML.md](UML.md) | 9 nguồn PlantUML, 9 SVG, 9 PNG |
+| Minh chứng ứng dụng/kết quả | Đã hoàn thành và kiểm chứng | [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) | 20 ảnh thật, không AI/ghép UI |
+| Gói source sạch và cài/build độc lập | ZIP cuối đã được kiểm chứng | [Kết quả đóng gói](PACKAGING_REPORT.md), [bằng chứng ZIP cuối](evidence/final-release-check.json) | Liên kết trỏ tới báo cáo và bằng chứng có trong ZIP; receipt/verification mới nhất nằm cạnh ZIP ngoài workspace |
+| MetaMask Extension thật | Đã triển khai nhưng chưa kiểm chứng thủ công | [Checklist 14 ca](MANUAL_ACCEPTANCE.md) | Không có extension có thể điều khiển ở môi trường này; tải binary lớn không hoàn tất |
+| Camera vật lý | Không thể kiểm tra do giới hạn môi trường | [Checklist camera](MANUAL_ACCEPTANCE.md) | Manual JSON đã chạy thật; không suy diễn thành quét vật lý |
+| Sepolia / audit độc lập / refund / IPFS | Chưa hoàn thành, ngoài phạm vi đợt audit | README giới hạn | Không tuyên bố đã triển khai |
+
+## Điều kiện bàn giao
+
+Các luồng local tự động đã đủ tạo event → mua NFT → EIP-712 → check-in → từ chối dùng lại → rút doanh thu. Để ký nghiệm thu với MetaMask/camera thật, người kiểm thử cần thực hiện checklist và bổ sung ảnh/hashes thực. Không tuyên bố hoàn tất 100% hay đã xác minh thủ công.

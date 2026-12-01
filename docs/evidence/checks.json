@@ -1,0 +1,66 @@
+{
+  "node": "v24.12.0",
+  "platform": "win32",
+  "playwright": "1.65.0",
+  "results": [
+    {
+      "name": "compile",
+      "command": "npm run compile",
+      "startedAt": "2026-11-13T18:16:32.276Z",
+      "endedAt": "2026-11-13T18:16:33.947Z",
+      "exitCode": 0,
+      "log": "compile-output.txt"
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "startedAt": "2026-11-13T18:16:33.950Z",
+      "endedAt": "2026-11-13T18:16:43.670Z",
+      "exitCode": 0,
+      "log": "typecheck-output.txt"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "startedAt": "2026-11-13T18:16:43.671Z",
+      "endedAt": "2026-11-13T18:16:45.172Z",
+      "exitCode": 0,
+      "log": "lint-output.txt"
+    },
+    {
+      "name": "contract",
+      "command": "npm run test -w @nfticket/contracts",
+      "startedAt": "2026-11-13T18:16:45.173Z",
+      "endedAt": "2026-11-13T18:16:47.438Z",
+      "exitCode": 0,
+      "passed": 32,
+      "log": "contract-output.txt"
+    },
+    {
+      "name": "api",
+      "command": "npm run test -w @nfticket/api",
+      "startedAt": "2026-11-13T18:16:47.439Z",
+      "endedAt": "2026-11-13T18:17:02.868Z",
+      "exitCode": 0,
+      "passed": 21,
+      "log": "api-output.txt"
+    },
+    {
+      "name": "web-unit",
+      "command": "npm run test:unit -w @nfticket/web",
+      "startedAt": "2026-11-13T18:17:02.868Z",
+      "endedAt": "2026-11-13T18:17:03.734Z",
+      "exitCode": 0,
+      "passed": 6,
+      "log": "web-unit-output.txt"
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "startedAt": "2026-11-13T18:17:03.734Z",
+      "endedAt": "2026-11-13T18:17:09.774Z",
+      "exitCode": 0,
+      "log": "build-output.txt"
+    }
+  ]
+}

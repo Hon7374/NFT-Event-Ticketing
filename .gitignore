@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.cache/
+.local/
+.env
+.env.*
+!.env.example
+coverage/
+artifacts/
+cache/
+typechain-types/
+packages/contracts/types/
+*.log
+test-results/
+dist-submission/
+
+# Python bytecode
+__pycache__/
+*.py[cod]

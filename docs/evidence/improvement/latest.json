@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-14T15:37:26.779Z",
+  "status": "PASS",
+  "requiredChecksComplete": true,
+  "patchSha256": "45b831c3808dc04553f664769dfc21a74aeac578ee330489a97857789bd9c931",
+  "backupDirectory": "D:\\NFT-Event-Ticketing\\.local\\improvement-backup\\20261114-150840",
+  "evidenceDirectory": "docs/evidence/improvement/20261114-150840",
+  "sourceArchiveBeforePatchSha256": "a872607fd46fd048941809bd996d345e2a1b2eeb2f09866287c4b302ac650c4b",
+  "commands": [
+    {
+      "command": "npm run typecheck",
+      "environmentOverrides": {},
+      "startedAt": "2026-11-14T15:31:07.969Z",
+      "endedAt": "2026-11-14T15:31:18.800Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/typecheck-final.txt",
+      "status": "PASS",
+      "logSha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "command": "npm run lint",
+      "environmentOverrides": {},
+      "startedAt": "2026-11-14T15:31:08.001Z",
+      "endedAt": "2026-11-14T15:31:10.114Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/lint-final.txt",
+      "status": "PASS",
+      "logSha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-14T15:16:03.956Z",
+      "endedAt": "2026-11-14T15:16:28.518Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/production-build.txt",
+      "status": "PASS",
+      "logSha256": "6b7375ae70c9bea530813b3e629042e000eeced61de9b5ed3d7fc0e1d7730c19"
+    },
+    {
+      "command": "npm run test -w @nfticket/contracts",
+      "startedAt": "2026-11-14T15:14:38.178Z",
+      "endedAt": "2026-11-14T15:15:04.370Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/contract-tests.txt",
+      "status": "PASS",
+      "logSha256": "54eb56d6f56e6afc20be16181bde1f96f6eacf42b44a8624f5893397cedc35ca"
+    },
+    {
+      "command": "npm run test -w @nfticket/api",
+      "startedAt": "2026-11-14T15:14:38.137Z",
+      "endedAt": "2026-11-14T15:15:21.909Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/api-tests.txt",
+      "status": "PASS",
+      "logSha256": "ec8fcaf578c2a6f476b663bf38f12ee6596d487ffa94b8a5b710dcf62162b488"
+    },
+    {
+      "command": "npm run test:unit -w @nfticket/web",
+      "startedAt": "2026-11-14T15:14:38.140Z",
+      "endedAt": "2026-11-14T15:14:47.238Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/frontend-tests.txt",
+      "status": "PASS",
+      "logSha256": "f8bbf919ee88714414c6023fb0e098ed0e6c0d58b2488b29c0140ba3d51a618c"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-14T15:16:25.677Z",
+      "endedAt": "2026-11-14T15:17:16.010Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/browser-dev.txt",
+      "status": "PASS",
+      "logSha256": "7d16118b28f8cfbbef34c4a6a5f9d56534b9f1e470ec350ec2640b3ec8d7c3cf"
+    },
+    {
+      "command": "npm run test:browser -- --built",
+      "environmentOverrides": {},
+      "startedAt": "2026-11-14T15:18:27.771Z",
+      "endedAt": "2026-11-14T15:19:12.123Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/browser-production.txt",
+      "status": "PASS",
+      "logSha256": "fdd78d6a12bf6ab855f3df6fc268f9878305a60312c06c15abefc943b4f57391"
+    },
+    {
+      "command": "npm run demo:check:test",
+      "startedAt": "2026-11-14T15:12:10.009Z",
+      "endedAt": "2026-11-14T15:12:12.121Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/demo-preflight-unit.txt",
+      "status": "PASS",
+      "logSha256": "04aaff3770a401d4530147b22dd94c5a95adb6f4d03219f57887983ab24f25b5"
+    },
+    {
+      "command": "npm run demo:check",
+      "environmentOverrides": {},
+      "startedAt": "2026-11-14T15:20:05.695Z",
+      "endedAt": "2026-11-14T15:20:06.305Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/demo-check.txt",
+      "status": "PASS",
+      "logSha256": "95638a29218152f2d72e4aaf12f37384cec12f0809efea5c8785f5f39ee54884"
+    },
+    {
+      "command": "npm run demo",
+      "environmentOverrides": {
+        "NFTICKET_API_URL": "http://localhost:4007",
+        "NFTICKET_WEB_URL": "http://localhost:5177"
+      },
+      "startedAt": "2026-11-14T15:20:05.693Z",
+      "endedAt": "2026-11-14T15:20:06.364Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/demo.txt",
+      "status": "PASS",
+      "logSha256": "15aa17df3df36cff18578a0b5bccb00bc10f397fb3f0fb0c610403ddd5118f3d"
+    },
+    {
+      "command": "node --import tsx .local/improvement-native-qr.mjs",
+      "startedAt": "2026-11-14T15:34:05.441Z",
+      "endedAt": "2026-11-14T15:34:19.952Z",
+      "exitCode": 0,
+      "log": "docs/evidence/improvement/20261114-150840/native-metamask-qr.json",
+      "logSha256": "910e869c9d51df39d617db0d0fd430f9c22821393cf02935375d5b84d0c30676",
+      "status": "PASS"
+    }
+  ],
+  "tests": {
+    "contract": 32,
+    "api": 22,
+    "frontend": 6,
+    "browserDevelopment": 27,
+    "browserProduction": 27,
+    "preflightUnit": 2
+  },
+  "nativeMetaMaskQr": {
+    "status": "PASS",
+    "pendingRequestsAfterEightClicks": 1,
+    "rejectedThenRetryApproved": true,
+    "evidence": "docs/evidence/improvement/20261114-150840/native-metamask-qr.json"
+  },
+  "goldenFlow": {
+    "status": "PASS",
+    "evidence": [
+      "docs/evidence/improvement/20261114-150840/browser-dev-results.json",
+      "docs/evidence/improvement/20261114-150840/browser-production-results.json"
+    ],
+    "method": "Real isolated EVM/MongoDB/browser; EIP1193 bridge, genuine transactions/receipts/owner/check-in assertions. Not a claim of fresh MetaMask-native purchase or physical camera scanning."
+  },
+  "receiptRevalidation": "docs/evidence/improvement/20261114-150840/receipt-revalidation.json",
+  "integrity": "docs/evidence/improvement/20261114-150840/integrity.json",
+  "historicalAcceptance": {
+    "total": 19,
+    "metamask": 14,
+    "camera": 5,
+    "status": "PASS",
+    "scope": "Original observations retained unchanged; not a rerun of all 19 cases on this patch"
+  },
+  "manualHumanSignoff": "NOT TESTED",
+  "cameraRetested": false,
+  "contractSourceEdited": false,
+  "mongoReset": false,
+  "chainReset": false,
+  "regressionDefectsFound": [],
+  "testedSourceSha256": {
+    "apps/api/src/services/events.ts": "57f5c45744f3174e79bf35954100e4904e45c4794621acb5b83c7c660874cc52",
+    "apps/web/src/hooks/useRemote.ts": "98d998670e5ada6da2076a57986e505cba3c8f18faa9de4787d4578533f50bda",
+    "apps/web/src/pages/MyTickets.tsx": "6f94180073f1e450655271f7c29c863965d9f0877fd1d01fb18d3e1df3614065",
+    "apps/api/test/event-list-performance.test.ts": "2c9751014f52f473544fdf6f8b9c2d8e51db5314d3610dd04b0e72a89b5de944",
+    "scripts/browser-test.ts": "bdddebe963b7937791d03fbb8ad5b6f890ea50739b0ead7ba60b1f34086a5283",
+    "scripts/demo-preflight.mjs": "2412649c1fe40e77e50e2bccfae7b3b48e4dac38e377d2bf7e6b87d1c79b6e07",
+    "scripts/demo-preflight.test.mjs": "c12547a005227b7cb077aad4f6bc24471d4367be5522b330ae177ff20321d3d1",
+    "scripts/demo.mjs": "29c55ee38f57b5ecd778b577ec1eae2bb272fad2e4504c1cef9b1125cd328b43",
+    "package.json": "1e2d38ba57e03bb60e535165145fafcdf7216196d6a80627860d213650b40ac0",
+    "package-lock.json": "51a19e661748d608181f915cf9e32f6fcb98d30de44c3fa4fac95d70ad8741e7",
+    "packages/shared/src/abi.ts": "1c98b45c4aa0dd5197ed604605e911cc46ba6ac85827acc7a0e38f5308243217"
+  }
+}

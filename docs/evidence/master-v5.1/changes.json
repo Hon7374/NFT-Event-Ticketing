@@ -1,0 +1,707 @@
+[
+  {
+    "path": "README.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "TASKS.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "apps/web/src/components/QrCamera.tsx",
+    "kind": "created",
+    "reason": "QR decoder, wallet export or acquisition lifecycle"
+  },
+  {
+    "path": "apps/web/src/lib/qrImage.ts",
+    "kind": "created",
+    "reason": "QR decoder, wallet export or acquisition lifecycle"
+  },
+  {
+    "path": "apps/web/src/pages/Checkin.tsx",
+    "kind": "modified",
+    "reason": "QR decoder, wallet export or acquisition lifecycle"
+  },
+  {
+    "path": "apps/web/src/pages/MyTickets.tsx",
+    "kind": "modified",
+    "reason": "QR decoder, wallet export or acquisition lifecycle"
+  },
+  {
+    "path": "docs/DEMO_README.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/DEMO_SCRIPT.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/EVIDENCE_INDEX.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/HUMAN_SIGNOFF.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/MANUAL_ACCEPTANCE.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/MANUAL_V5.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/MASTER_V5_1_FINAL_REPORT.md",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/MASTER_V5_FINAL_REPORT.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/REVIEW_V5_QR.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/defense/DEFENSE_OVERVIEW.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/defense/DEMO_SCRIPT.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/defense/LIMITATIONS.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/defense/QUICK_REFERENCE.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/defense/TECHNICAL_QA.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/defense/TROUBLESHOOTING.md",
+    "kind": "modified",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/RELEASE_FREEZE.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/audit.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/build-1795879953.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/built-1795880097.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/ci-1795879890.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/commands.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/dev-1795880017.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/lint-1795879975.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/preflight-1795880015.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/release-1795880015.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/source.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/types-1795879963.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/baseline/unit-1795879979.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/audit-1795881630.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/audit-1795915309.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/build-1795880170.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/build-1795881368.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/build-1795914898.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/build-1795914915.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/build-1795914966.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/built-1795881388.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/built-1795915094.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/ci-1795880099.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/commands.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/demo-1795881619.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/demo-1795915299.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/dev-1795880565.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/dev-1795880711.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/dev-1795880852.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/dev-1795881135.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/dev-1795881276.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/dev-1795914986.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/before-transfer.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/blank.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/checkin.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/download.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/expired.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/invalid-image.txt",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/qr-single-signing-request.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/receipt.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/results-build.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/results.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/ticket.jpeg",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/ticket.webp",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/tickets-polling-retains-content.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/wrong-chain.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/wrong-nonce.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/built/wrong-signer.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/before-transfer.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/blank.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/download.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/expired.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/invalid-image.txt",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/receipt.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/ticket.jpeg",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/ticket.webp",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/wrong-chain.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/wrong-nonce.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/fixtures/dev/wrong-signer.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/hardhat-1795881634.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/hardhat-1795915329.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/integration-1795881511.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/integration-1795915206.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/lint-1795880561.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/lint-1795880678.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/lint-1795880709.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/lint-1795881385.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/lint-1795914868.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/lint-1795914984.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/preflight-1795881509.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/preflight-1795915205.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/process1-1795881541.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/process1-1795915233.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/process2-1795881568.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/process2-1795915262.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/process3-1795881594.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/process3-1795915280.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/prod-1795881632.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/prod-1795915326.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/release-1795881510.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/release-1795915205.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/source.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/tree-1795881633.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/tree-1795915328.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/types-1795880182.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/types-1795880550.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/types-1795880667.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/types-1795880699.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/types-1795881375.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/types-1795914838.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/types-1795914972.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/unit-1795881475.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/unit-1795915166.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/zod-1795881636.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/candidate/zod-1795915330.log",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/changes.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/camera-and-resource.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/encoder-case.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/encoder-retest.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/encoder-test.mjs.txt",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/qr-lifecycle.mjs.txt",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/samples/download.png",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/samples/ticket.jpeg",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/diagnostics/samples/ticket.webp",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/evidence-manifest.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/hardhat-latest.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/prod.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/results.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/evidence/master-v5.1/upstream.json",
+    "kind": "created",
+    "reason": "Current acceptance evidence"
+  },
+  {
+    "path": "docs/uml/v5.1/04-usecase-checkin.png",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/04-usecase-checkin.puml",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/04-usecase-checkin.svg",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/06-activity-checkin.png",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/06-activity-checkin.puml",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/06-activity-checkin.svg",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/08-sequence-qr-checkin.png",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/08-sequence-qr-checkin.puml",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "docs/uml/v5.1/08-sequence-qr-checkin.svg",
+    "kind": "created",
+    "reason": "QR behavior, acceptance or defense documentation"
+  },
+  {
+    "path": "scripts/browser-test.ts",
+    "kind": "modified",
+    "reason": "Automated regression or test fixture"
+  },
+  {
+    "path": "scripts/qr-browser.ts",
+    "kind": "created",
+    "reason": "Automated regression or test fixture"
+  }
+]

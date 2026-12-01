@@ -1,0 +1,40 @@
+# Shared allowlist for packaging and content security inspection. Never touches runtime.
+function Get-SubmissionFiles([string]$Workspace) {
+  $excludedFolders = @('node_modules','.cache','.local','.git','dist','artifacts','cache','coverage','test-results','dist-submission','__pycache__')
+  function Walk-Source([string]$Directory) {
+    foreach ($entry in Get-ChildItem -LiteralPath $Directory -Force) {
+      if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+      $relative = $entry.FullName.Substring($Workspace.Length + 1).Replace('\','/')
+      if ($entry.PSIsContainer) {
+        if ($entry.Name -in $excludedFolders -or $relative -in @('packages/contracts/types','packages/contracts/typechain-types')) { continue }
+        Walk-Source $entry.FullName
+      } else {
+        if ($entry.Name -like '.env*' -and $entry.Name -ne '.env.example') { continue }
+        if ($entry.Extension -in @('.log','.key','.pem','.p12','.pfx','.keystore','.crx','.zip','.jar','.exe','.dll','.pyc')) { continue }
+        $entry
+      }
+    }
+  }
+  $rootFiles = @('package.json','package-lock.json','tsconfig.base.json','eslint.config.js','docker-compose.yml','.env.example','.gitignore','.npmrc','README.md','TASKS.md')
+  $selected = @($rootFiles | ForEach-Object { Get-Item -LiteralPath (Join-Path $Workspace $_) })
+  $selected += @(foreach ($folder in @('apps','packages','scripts','docs','.agents')) { if (Test-Path (Join-Path $Workspace $folder)) { Walk-Source (Join-Path $Workspace $folder) } })
+  $selected | Sort-Object FullName -Unique
+}
+function Test-SubmissionSecrets($Files, [string]$Workspace) {
+  $findings = @()
+  $patterns = @{
+    PrivateKeyBlock = '-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'
+    EthereumPrivateKey = '(?i)(?:private[_ -]?key)\s*["'']?\s*[:=]\s*["'']?(?:0x)?[a-f0-9]{64}(?![a-f0-9])'
+    KnownToken = '\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{32,})\b'
+    DatabasePassword = '(?i)mongodb(?:\+srv)?://[^\s/:"'']+:[^\s/@"'']+@'
+    Mnemonic = '(?i)(?:mnemonic|seed[_ -]?phrase)\s*["'']?\s*[:=]\s*["''](?:[a-z]+\s+){11,23}[a-z]+["'']'
+  }
+  foreach ($file in $Files) {
+    if ($file.Extension -notin @('.ts','.tsx','.js','.mjs','.json','.md','.ps1','.sol','.yml','.yaml','.toml','.txt','.html','.puml','.svg','.example') -and $file.Name -ne '.npmrc') { continue }
+    $content = [IO.File]::ReadAllText($file.FullName)
+    foreach ($rule in $patterns.Keys) {
+      if ([regex]::IsMatch($content,$patterns[$rule])) { $findings += [pscustomobject]@{path=$file.FullName.Substring($Workspace.Length+1).Replace('\','/');rule=$rule} }
+    }
+  }
+  [pscustomobject]@{checkedAt=(Get-Date).ToUniversalTime().ToString('o');files=$Files.Count;rules=@($patterns.Keys);findings=$findings;passed=($findings.Count -eq 0);limitation='Contextual static scan and file allowlist; not a mathematical guarantee that no arbitrary secret exists. No matched secret values are written to output.'}
+}

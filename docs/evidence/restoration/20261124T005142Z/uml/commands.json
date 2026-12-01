@@ -1,0 +1,15 @@
+[
+  {
+    "id": "uml",
+    "command": "npm run uml:render",
+    "startedAt": "2026-11-24T00:55:01.596571+00:00",
+    "endedAt": "2026-11-24T00:55:05.195188+00:00",
+    "seconds": 3.61,
+    "cwd": "D:\\NFT-Event-Ticketing",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "uml.log",
+    "logSha256": "430456765eda684c686e127fa21e77fe1fa773643bc82ddde4b42a2e45e86af5",
+    "passed": null
+  }
+]

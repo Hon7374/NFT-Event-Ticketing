@@ -1,0 +1,59 @@
+param([string]$ArchivePath='D:\NFT-Event-Ticketing-FINAL-SOURCE.zip')
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$archiveFile=Get-Item -LiteralPath $ArchivePath
+$base=$archiveFile.FullName -replace '\.zip$',''
+$started=(Get-Date).ToUniversalTime().ToString('o')
+$history=Join-Path $workspace ('.local/archive-verification-history/' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6))
+New-Item -ItemType Directory -Path $history -Force | Out-Null
+$oldReceipt=$null;$oldVerification=$null
+foreach($suffix in @('.receipt.json','.verification.json')) {
+  $oldPath=$base+$suffix
+  if(Test-Path -LiteralPath $oldPath){
+    Copy-Item -LiteralPath $oldPath -Destination $history
+    if($suffix -eq '.receipt.json'){$oldReceipt=Get-Content -LiteralPath $oldPath -Raw | ConvertFrom-Json}
+    else{$oldVerification=Get-Content -LiteralPath $oldPath -Raw | ConvertFrom-Json}
+  }
+}
+$hashBefore=(Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+$missing=@();$extra=@();$mismatch=@();$duplicates=@();$unsafe=@();$manifestDuplicates=@()
+$zip=[IO.Compression.ZipFile]::OpenRead($archiveFile.FullName)
+try {
+  $entries=@{}
+  foreach($entry in $zip.Entries){
+    if($entries.ContainsKey($entry.FullName)){$duplicates+=$entry.FullName}else{$entries[$entry.FullName]=$entry}
+    if($entry.FullName -match '(^[/\\]|^[a-zA-Z]:|(^|[/\\])\.\.([/\\]|$))'){$unsafe+=$entry.FullName}
+  }
+  $manifestEntry=$zip.GetEntry('SUBMISSION_MANIFEST.json')
+  if(-not $manifestEntry){throw 'SUBMISSION_MANIFEST.json is missing.'}
+  $reader=[IO.StreamReader]::new($manifestEntry.Open())
+  try{$manifest=$reader.ReadToEnd() | ConvertFrom-Json}finally{$reader.Dispose()}
+  $expected=@{'SUBMISSION_MANIFEST.json'=$true}
+  foreach($file in $manifest){
+    if($expected.ContainsKey($file.path)){$manifestDuplicates+=$file.path}else{$expected[$file.path]=$true}
+    if(-not $entries.ContainsKey($file.path)){$missing+=$file.path;continue}
+    $entry=$entries[$file.path]
+    $stream=$entry.Open();$sha=[Security.Cryptography.SHA256]::Create()
+    try{$actual=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose();$stream.Dispose()}
+    if($entry.Length -ne $file.bytes -or $actual -ne $file.sha256 -or $file.sha256 -notmatch '^[0-9a-f]{64}$'){$mismatch+=[pscustomobject]@{path=$file.path;expectedBytes=$file.bytes;actualBytes=$entry.Length;expectedSha256=$file.sha256;actualSha256=$actual}}
+  }
+  foreach($entry in $zip.Entries){if(-not $expected.ContainsKey($entry.FullName)){$extra+=$entry.FullName}}
+  $entryCount=$zip.Entries.Count
+}finally{$zip.Dispose()}
+$hashAfter=(Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+$samePrior=($oldVerification -and $oldVerification.sha256 -eq $hashAfter)
+$passed=($missing.Count -eq 0 -and $extra.Count -eq 0 -and $mismatch.Count -eq 0 -and $duplicates.Count -eq 0 -and $manifestDuplicates.Count -eq 0 -and $unsafe.Count -eq 0 -and $hashBefore -eq $hashAfter -and $entryCount -eq $manifest.Count+1)
+$current=[pscustomobject]@{scope='Current ZIP bytes and internal manifest; ZIP is never edited or repacked.';startedAt=$started;endedAt=(Get-Date).ToUniversalTime().ToString('o');exitCode=$(if($passed){0}else{1});passed=$passed;files=$manifest.Count;zipEntries=$entryCount;matchedFiles=($manifest.Count-$missing.Count-$mismatch.Count);missingFiles=$missing;extraFiles=$extra;hashOrSizeMismatches=$mismatch;duplicateEntries=$duplicates;duplicateManifestPaths=$manifestDuplicates;unsafePaths=$unsafe;archiveUnchanged=($hashBefore -eq $hashAfter);command=('powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-current-archive.ps1 -ArchivePath ' + $archiveFile.FullName)}
+$priorSource=$oldVerification
+if($samePrior -and $oldVerification.buildTestVerification){$priorSource=$oldVerification.buildTestVerification}
+$priorBuild=[pscustomobject]@{rerunThisSession=$false;appliesToCurrentArchive=[bool]$samePrior;verified=$(if($samePrior){[bool]$priorSource.verified}else{$false});commands=$(if($samePrior){@($priorSource.commands)}else{@()});testResults=$(if($samePrior){$priorSource.testResults}else{$null});note='Historical build/test execution is retained only when its SHA-256 is the same as the current ZIP. No npm/build/test command is executed by this integrity checker.'}
+$receipt=[pscustomobject]@{path=$archiveFile.FullName;sha256=$hashAfter;bytes=$archiveFile.Length;MiB=[math]::Round($archiveFile.Length/1MB,4);files=$manifest.Count;zipEntries=$entryCount;archiveLastWriteTimeUtc=$archiveFile.LastWriteTimeUtc.ToString('o');verifiedAt=$current.endedAt;zipRepacked=$false;integrityPassed=$passed;previousMetadataDirectory=$history}
+$verification=[pscustomobject]@{archive=$archiveFile.FullName;sha256=$hashAfter;bytes=$archiveFile.Length;manifestFiles=$manifest.Count;verified=$passed;checkedAt=$current.endedAt;currentIntegrity=$current;buildTestVerification=$priorBuild;manualChecks=[pscustomobject]@{metamaskExtension='NOT TESTED';physicalCamera='NOT TESTED'};documentationNote='Workspace acceptance records may be newer than the immutable ZIP. Current archive integrity and historical build/test runs are different scopes.';previousMetadataDirectory=$history}
+[IO.File]::WriteAllText(($base+'.receipt.json'),($receipt | ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText(($base+'.verification.json'),($verification | ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
+$evidence=Join-Path $workspace 'docs/evidence/current-archive-verification.json'
+[IO.File]::WriteAllText($evidence,($verification | ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
+[pscustomobject]@{sha256=$hashAfter;bytes=$archiveFile.Length;files=$manifest.Count;zipEntries=$entryCount;passed=$passed;missing=$missing.Count;extra=$extra.Count;mismatch=$mismatch.Count;archiveUnchanged=$current.archiveUnchanged;historicalBuildSameZip=[bool]$samePrior;buildRerun=$false} | ConvertTo-Json
+if(-not $passed){exit 1}

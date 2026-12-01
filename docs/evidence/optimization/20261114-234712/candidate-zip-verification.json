@@ -1,0 +1,161 @@
+{
+  "startedAt": "2026-11-14T17:44:30.907009+00:00",
+  "endedAt": "2026-11-14T17:46:00.781458+00:00",
+  "passed": true,
+  "archives": {
+    "source": {
+      "file": "NFT-Event-Ticketing-OPTIMIZED-SOURCE.zip",
+      "sha256": "e770b47a6aa5d2dfda8842761a419a25e57fb84c8dd28b1c0282c07c8ff9cf67",
+      "bytes": 659591,
+      "manifest": "SUBMISSION_MANIFEST.json",
+      "manifestSha256": "65ad1ebe98f8f5390b331c7826cca170e856590176ac7475effc6d3492072062",
+      "status": "PASS",
+      "files": 152,
+      "entries": 153,
+      "missing": [],
+      "extra": [],
+      "hashMismatches": [],
+      "duplicates": [],
+      "unsafePaths": [],
+      "crc": true
+    },
+    "evidence": {
+      "file": "NFT-Event-Ticketing-OPTIMIZED-EVIDENCE.zip",
+      "sha256": "2880ffe214c14e635a58cea458b3c93b704bdfba579ef6fc3040a60a8c92c4ce",
+      "bytes": 23257699,
+      "manifest": "EVIDENCE_MANIFEST.json",
+      "manifestSha256": "c47bf621fa21c80b226570bd92be8e45e5ff5c9a2dfad94745d7b882b161c73e",
+      "status": "PASS",
+      "files": 603,
+      "entries": 604,
+      "missing": [],
+      "extra": [],
+      "hashMismatches": [],
+      "duplicates": [],
+      "unsafePaths": [],
+      "crc": true
+    }
+  },
+  "manifests": {
+    "source": {
+      "status": "PASS",
+      "files": 152,
+      "entries": 153,
+      "missing": [],
+      "extra": [],
+      "hashMismatches": [],
+      "duplicates": [],
+      "unsafePaths": [],
+      "crc": true
+    },
+    "evidence": {
+      "status": "PASS",
+      "files": 603,
+      "entries": 604,
+      "missing": [],
+      "extra": [],
+      "hashMismatches": [],
+      "duplicates": [],
+      "unsafePaths": [],
+      "crc": true
+    }
+  },
+  "links": {
+    "status": "PASS",
+    "localLinksChecked": 140,
+    "broken": [],
+    "scope": "Project Markdown; historical raw .md.txt snapshots and development-tool guides retain original context"
+  },
+  "indexedEvidenceFiles": 602,
+  "historicalEvidenceFilesUnchanged": 284,
+  "protectedFilesUnchanged": 68,
+  "security": {
+    "passed": true,
+    "textFiles": 587,
+    "pngValidated": 168,
+    "pngOCRScanned": 0,
+    "englishBIP39ChecksumScanned": true,
+    "findings": [],
+    "rawOCRSaved": false,
+    "rules": [
+      "private-key-block",
+      "private-key-assignment",
+      "credential-assignment",
+      "provider-token",
+      "npm-auth",
+      "mongodb-password",
+      "session-or-bearer"
+    ],
+    "limitation": "Contextual patterns, English BIP39 checksum and optional English OCR; no finding is not a mathematical guarantee for arbitrary/obscured secrets."
+  },
+  "extractDirectory": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\extracted",
+  "command": "python scripts/release.py verify --rebuild",
+  "exitCode": 0,
+  "buildFromExtractedSource": {
+    "executed": true,
+    "commands": [
+      {
+        "command": "npm ci --no-audit --no-fund",
+        "cwd": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\extracted",
+        "startedAt": "2026-11-14T17:44:46.390717+00:00",
+        "endedAt": "2026-11-14T17:45:41.067135+00:00",
+        "exitCode": 0,
+        "log": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\npm-ci.txt",
+        "logSha256": "348d7a917eb307f4b6c117244e62ca14111f069c2b26b86b0d77423127656b42",
+        "publicLog": "docs/evidence/optimization/20261114-234712/candidate-npm-ci.txt"
+      },
+      {
+        "command": "npm run build",
+        "cwd": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\extracted",
+        "startedAt": "2026-11-14T17:45:41.082910+00:00",
+        "endedAt": "2026-11-14T17:45:48.283681+00:00",
+        "exitCode": 0,
+        "log": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\build.txt",
+        "logSha256": "3e7368014cb8621606dac3366ce29b9dae54aade4da20b3b4e3509c7378545f0",
+        "publicLog": "docs/evidence/optimization/20261114-234712/candidate-build.txt"
+      },
+      {
+        "command": "npm run typecheck",
+        "cwd": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\extracted",
+        "startedAt": "2026-11-14T17:45:48.300567+00:00",
+        "endedAt": "2026-11-14T17:45:57.436771+00:00",
+        "exitCode": 0,
+        "log": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\typecheck.txt",
+        "logSha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4",
+        "publicLog": "docs/evidence/optimization/20261114-234712/candidate-typecheck.txt"
+      },
+      {
+        "command": "npm run test -w @nfticket/contracts",
+        "cwd": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\extracted",
+        "startedAt": "2026-11-14T17:45:57.454772+00:00",
+        "endedAt": "2026-11-14T17:45:59.617884+00:00",
+        "exitCode": 0,
+        "log": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\contract.txt",
+        "logSha256": "579149074667eea5e459e7df35560d5357274c7de08aa90dd93445682bdefa71",
+        "publicLog": "docs/evidence/optimization/20261114-234712/candidate-contract.txt"
+      },
+      {
+        "command": "npm run test:unit -w @nfticket/web",
+        "cwd": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\extracted",
+        "startedAt": "2026-11-14T17:45:59.631886+00:00",
+        "endedAt": "2026-11-14T17:46:00.412885+00:00",
+        "exitCode": 0,
+        "log": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\unit.txt",
+        "logSha256": "ce125aa7372225a85e07f39df29de70314f90c806f4ce6cc69a9152729903f79",
+        "publicLog": "docs/evidence/optimization/20261114-234712/candidate-unit.txt"
+      },
+      {
+        "command": "npm run demo:check:test",
+        "cwd": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\extracted",
+        "startedAt": "2026-11-14T17:46:00.421810+00:00",
+        "endedAt": "2026-11-14T17:46:00.724417+00:00",
+        "exitCode": 0,
+        "log": "D:\\.nfticket-optimized-verification\\239aacd3dbcc47168d57bcbacb1c2c34\\preflight-unit.txt",
+        "logSha256": "df18246984141a626176377b5207a7855d6716000be5970d2ea302524419b76a",
+        "publicLog": "docs/evidence/optimization/20261114-234712/candidate-preflight-unit.txt"
+      }
+    ],
+    "testedSourceUnchangedAfterBuild": true
+  },
+  "scope": "PRE-FINALIZATION CANDIDATE ONLY: source docs/TASKS are updated after this verified candidate. Final published hashes/build results are in external OPTIMIZED.verification.json; historical candidate hashes are not final hashes."
+}

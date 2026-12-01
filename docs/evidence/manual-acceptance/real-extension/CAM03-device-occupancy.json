@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-11-14T04:31:35.143Z",
+  "method": "A separate ffmpeg DirectShow process opens the physical ACER webcam and discards frames to null. No synthetic camera, permission/device error stub or saved video.",
+  "command": "ffmpeg -hide_banner -f dshow -video_size 640x480 -i \"video=ACER HD User Facing\" -t 40 -an -f null -",
+  "physicalCaptureFramesObserved": true,
+  "application": {
+    "error": "Không mở được camera: camera đang được ứng dụng khác sử dụng hoặc không đọc được. Đóng ứng dụng đó hoặc nhập JSON thủ công.",
+    "videos": []
+  },
+  "status": "PASS",
+  "endedAt": "2026-11-14T04:31:38.158Z",
+  "captureExitCode": null
+}

@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-14T03:50:40.962Z",
+  "source": "Actual MetaMask Extension transaction on local EVM",
+  "chainId": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "hash": "0x232fc48fb2a2efe12e5cfa5c916bcd364a8e477639d2b759bb91761a2b9808ce",
+  "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "valueWei": "0",
+  "receipt": {
+    "status": 1,
+    "blockNumber": 3,
+    "blockHash": "0xd536384d7e0e5ecb285a37330801474574c3c53b483b313c4794ef8bb0581872"
+  },
+  "logs": [
+    {
+      "event": "RoleGranted",
+      "args": {
+        "role": "0x5c87c60b7a5ef9b154c83b4116b1c29167f03280f8fc4641227866c21640b884",
+        "account": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      }
+    },
+    {
+      "event": "CheckinStaffUpdated",
+      "args": {
+        "eventId": "1",
+        "staff": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "enabled": true
+      }
+    }
+  ]
+}

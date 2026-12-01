@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-11-14T04:03:02.874Z",
+  "fakeDeviceFlags": false,
+  "permission": "Granted using actual Chromium permission override held by live CDP session; not a fake getUserMedia/QR callback",
+  "videos": [
+    {
+      "width": 640,
+      "height": 480,
+      "readyState": 4,
+      "tracks": [
+        {
+          "label": "ACER HD User Facing (04f2:b76f)",
+          "state": "live",
+          "settings": {
+            "aspectRatio": 1.3333333333333333,
+            "brightness": 0,
+            "colorTemperature": 4600,
+            "contrast": 50,
+            "deviceId": "ae01932bc8fa7d12c88d85ca847265363aedf815710265af3222ef329b6ec37d",
+            "exposureCompensation": 64,
+            "exposureMode": "continuous",
+            "exposureTime": 312.5,
+            "facingMode": "user",
+            "frameRate": 30,
+            "groupId": "7832d58af7c893f0e07ded7f515141e4f210c3a607bd8aa8880badf4ea2c2ad1",
+            "height": 480,
+            "resizeMode": "none",
+            "saturation": 64,
+            "sharpness": 50,
+            "whiteBalanceMode": "continuous",
+            "width": 640
+          }
+        }
+      ]
+    }
+  ]
+}

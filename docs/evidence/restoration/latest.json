@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 1,
+  "run": "20261124T005142Z",
+  "verifiedAt": "2026-11-24T02:01:02.921965+00:00",
+  "requiredChecksPassed": true,
+  "openP0P1": 0,
+  "requiredChecks": [
+    "api",
+    "browser-built",
+    "browser-dev",
+    "build",
+    "compile",
+    "contract",
+    "demo",
+    "frontend",
+    "install",
+    "lint",
+    "preflight-unit",
+    "release-unit",
+    "typecheck"
+  ],
+  "testedFiles": {
+    ".env.example": "7aac2e015727bb2c3525007141c47d62a59f2e6c82d41e0807a61cfec15132de",
+    ".gitignore": "6a5f9117895ef391f02e5001014019562d2cf0846b49d264df900d9da3a4c43e",
+    ".npmrc": "087a78bac82dc4e1cf84b8827894e3124f64d38e5d4ab28be8f504e667bccc4a",
+    "apps/api/.env.example": "fa1ea1402a1a4039198e115b90b066af9dd8d5d7ce9fff9882800227bf7a3d6f",
+    "apps/api/package.json": "8d886e384374d621cc63267590d1d7e5d87c80f1a506969504c6904eec19e2ba",
+    "apps/api/src/app.ts": "33099504f0d6a9fbc87164fce1bad4cb90b605f1907215f35b81aaa849ef5127",
+    "apps/api/src/config/index.ts": "316e703c34e9f0153b416ce467bdbc3127867fc156b1ecceba78a78ee3c4ae1b",
+    "apps/api/src/controllers/auth.ts": "378ef084106de3a8571486ae81d2e393ff96c46cbe7b4495db90e8be43c06159",
+    "apps/api/src/controllers/checkin.ts": "a1af2a773a9a1042624453f475c1d867d56203a7913b907a79e94011f01dc9a6",
+    "apps/api/src/controllers/events.ts": "f51eda261bcd1b5dd2e65ed6167db047af76abbd9bd5675ab0b481ec745d2d48",
+    "apps/api/src/controllers/tickets.ts": "2189a4b72537e187b6fabfb23260160028ce3e1909d176762f5aa1749f193146",
+    "apps/api/src/middlewares/auth.ts": "ee26afd1ac4d45103bf20bac56cc4ad4a80854f580d2864ecc51e06015ca0af5",
+    "apps/api/src/models/index.ts": "83c85096b9a6361d8cbabb7b4d8c0bcec74a2964cfb0fe720875ae0cfe9aad3c",
+    "apps/api/src/routes/index.ts": "8e976816569f025a219cc8ab32e4ef11c101ca593c826bb837a7d5ca8601b7be",
+    "apps/api/src/server.ts": "e99ff93961e74dd5fabd47dbe0e14fd443805a977a8ad1f234b9b85c16465a50",
+    "apps/api/src/services/chain.ts": "907dcde1b2c5a078a61af044db137386e8344c0baaa7580708d86e05d65fa43b",
+    "apps/api/src/services/events.ts": "65d9fe454d67a59821e598f22c603f73bb37868321ff6d9cfeb4c0e55627e8d6",
+    "apps/api/src/services/indexer.ts": "234f90132c9dc5c96b485365dee0de1058b3abaf72f28a7019dbb12dedeeebfb",
+    "apps/api/src/utils/errors.ts": "7468a04eceb008c58575e573dd31270a4776c238dd7dfcf9b61ea1f344214510",
+    "apps/api/src/validators/index.ts": "ec034b22cfd616e9f698c1f544a7492680ce55e89f111107bcc44fc5a659ea9e",
+    "apps/api/test/api.test.ts": "15eed436a5c921188f8fe4f35ceeef5dbfc581f33949f6a706cc5c350093af1f",
+    "apps/api/test/event-list-performance.test.ts": "821d986ec3f68cd9c59a9869fdf08bfcac08c92df7d3d1e053efea04e51375a8",
+    "apps/api/tsconfig.json": "f6b40efeeff39aae27e4be955038443e14abb2fbf53fcc799aa6f8622cac8f34",
+    "apps/api/tsup.config.ts": "a79eb3e41a54764994992759695a932c4cd175511f084ae2a20572d700f1bdcd",
+    "apps/web/.env.example": "471f55798e05f5e1a17a65389a341df1ab78fef0e4919b3a59eaf65df623b749",
+    "apps/web/index.html": "cce8d344283c2a20033dd7d88cda57e141f6e702845b836d960026e19468f0c7",
+    "apps/web/package.json": "db7c8de2374ec88ba082139109830f44a0a8c5e7b3faadfd9c2d7182f730989f",
+    "apps/web/public/favicon.svg": "e50fb6364c426cb6737cc2726ffc458084339bb06663c607ac0be80cf7282055",
+    "apps/web/public/images/academic.svg": "d7c5ba98bbe5242021295b55d0cbc1a3f99f197e1f2d19585208ba90b1b5be85",
+    "apps/web/public/images/music.svg": "0f9e3fa28eb402ed706be4f5dd97bf5ce3b648eae78681894f4543bd2631c3da",
+    "apps/web/public/images/tech.svg": "0f35fc32f930b54c2822c2d5235c77413cbfe38f9e7cf1a79d27333500c431cf",
+    "apps/web/src/App.tsx": "eb924b6a7a24ef939dbacca13ee783432e18b068c52414b3b0dff0d3672de15e",
+    "apps/web/src/components/Layout.tsx": "65c56b4351e086d64aeb7178565c1dceae56f424391e3fb483b1a0494fcb277b",
+    "apps/web/src/components/MetadataForm.tsx": "5cf90ea9fa7422558ae13c6577264c681b75b43ef7339321360120a01a8cb8ea",
+    "apps/web/src/components/UI.tsx": "e87e2d57e1c15cb58939a02b38f1fad88536f3c76f189b88d02b1d05ab7b4320",
+    "apps/web/src/context/Wallet.tsx": "8b1594fafe28c83796cefa98488f6f43a6045da57672a198edd47a5c1ae55a7e",
+    "apps/web/src/hooks/useRemote.ts": "98d998670e5ada6da2076a57986e505cba3c8f18faa9de4787d4578533f50bda",
+    "apps/web/src/hooks/useTransaction.ts": "67f41b6aaf6c1987f8498b48bc7c21708937f02d9a1808c9f98e392b7a4e5469",
+    "apps/web/src/lib/api.ts": "536030788e22227fbb2283a1374e3d7b63d6972791db4d91b142b6016ad1591b",
+    "apps/web/src/lib/camera.ts": "eb12bf40b4c6e6c21376bdddd4f921cb7475665f5e58198787d5097801d78fb0",
+    "apps/web/src/lib/errors.ts": "9d90deef21e5b90e4e29cc2c1ea03c15b2b635b69ea2c5452cad1386bab3527d",
+    "apps/web/src/main.tsx": "7fc8f1d210a1662292f96a2d289d8ab24c3de6ce9dbf27548f2b97ebad19a8c9",
+    "apps/web/src/pages/Admin.tsx": "d2a059b4b3625a30784648daffe7a319922f0e9e283ccbac55a1cac7731fd25a",
+    "apps/web/src/pages/Checkin.tsx": "95409cb6878fabf7b6fe7ad0079fe5d9b52aa6fbee59de1bb2ba274e98a4ee82",
+    "apps/web/src/pages/CreateEvent.tsx": "61b9e736eafc0ff12cef561150a2e785f20b7a25cb52a4e640413b5fa2a46172",
+    "apps/web/src/pages/EventDetail.tsx": "6e6f02b5381657ff66d93bd7f08cbd70d6e21448e68015e0de42ae4a9dbeeb7b",
+    "apps/web/src/pages/Events.tsx": "1da754e4a341fc74d8a5bc11fb30580200ce3a0d7ed8b9c5c8759ab4d9e06108",
+    "apps/web/src/pages/MyTickets.tsx": "6f94180073f1e450655271f7c29c863965d9f0877fd1d01fb18d3e1df3614065",
+    "apps/web/src/styles.css": "315a37054dd556084d2e8325c7f1474a11d6535bda24dc81c81481dfb267fa87",
+    "apps/web/test/camera.test.ts": "8b4da958a9345f9b6e6619eb01efb486230b771b52f6e4903fc5b8e64232604c",
+    "apps/web/test/errors.test.ts": "d47e15f00553268d599573044f90ef9162fd16cb187e3b717a004b273ab36f9f",
+    "apps/web/tsconfig.json": "27a76eaf971eea5a9390031fe14da6b253f6bebe4478171a797992c50b37c286",
+    "apps/web/vite.config.ts": "f0007c9538ee4dc950db1577ec67a686e04341d19b0cd1b1fb499b6ccf838609",
+    "docker-compose.yml": "c67de463762cd673e517225a8b5a47e708504399ce52273456bf8668a4cc1016",
+    "eslint.config.js": "8bbea48fbcc33752daa0307dda1341a6a1dc0b6ce8ffb0e4fbe27f0cfc579785",
+    "package-lock.json": "7496debd9dac1d7bbfa719621b1c5f4cb90fd5c6111b829695cfbe12d018718a",
+    "package.json": "881ba0ff774ddc005e7cef926e1cd4735c642d7164af6bd83afe78d51469b1bb",
+    "packages/contracts/contracts/EventTicketNFT.sol": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+    "packages/contracts/contracts/test/Attackers.sol": "dc2d1ef51e662744746516e5297c1ceb4695b2795c64d89e1427db8d5b2ff4c6",
+    "packages/contracts/hardhat.config.ts": "5c290eb494a4d004c6b2c2f90e1a368ed8164d023c7624e7ac00afe4d958390d",
+    "packages/contracts/package.json": "5986d08adadd278c49f04ea4a1f91198c95dc17260c8ec073d4ed427fd8bd8b4",
+    "packages/contracts/scripts/deploy.ts": "d3fb0d2ea4c39c2ceb66956b3d9611aa988b84be58c8cc5e850ec5ee8b929a82",
+    "packages/contracts/test/EventTicketNFT.ts": "afe44c576fa38c5343a66d036f9b5e1331b558efdd32271a7c7a763bfe1f3ef8",
+    "packages/contracts/tsconfig.json": "6b7a7b871cf5201e511dbe100f505ce5eb617632cd465d4087d7717fd3197e42",
+    "packages/shared/package.json": "dc76481429a3768bff2c84a5921f46f867e4d7f44bf84983020307dc3ce3c243",
+    "packages/shared/src/abi.ts": "1c98b45c4aa0dd5197ed604605e911cc46ba6ac85827acc7a0e38f5308243217",
+    "packages/shared/src/index.ts": "9858c29b57387c123318eca481bf79f5cb872f2a3f46732c536d58ef3b80a85a",
+    "packages/shared/tsconfig.json": "a2c9d111afbf0904ad59fa3f6c16196292e37c146fa3b73cd70affd8ef01ce21",
+    "scripts/benchmark.ts": "9fa9dd22f5a6230ec57c69aab2d4c63381a0d6dab504aed38f8cbc974cb37678",
+    "scripts/browser-test.ts": "744a8bb6739bb185119a3a1e03936dedf29dea9b915157af3997ec58a9013e00",
+    "scripts/checks.mjs": "572a6b5618eaf594121d52f4bcd6be0a0eae188842210ef757d7c4c4806094bb",
+    "scripts/demo-preflight.mjs": "2412649c1fe40e77e50e2bccfae7b3b48e4dac38e377d2bf7e6b87d1c79b6e07",
+    "scripts/demo-preflight.test.mjs": "c12547a005227b7cb077aad4f6bc24471d4367be5522b330ae177ff20321d3d1",
+    "scripts/demo.mjs": "29c55ee38f57b5ecd778b577ec1eae2bb272fad2e4504c1cef9b1125cd328b43",
+    "scripts/grant-organizer.ts": "186338a056571031b0ec5947f9256f07b84a2d1dfdcfbed1da59d506a68614eb",
+    "scripts/handoff.py": "adb67dd79e21033b5e578d0a64bea830afbe4964690cb1898a5936ae713e9ab1",
+    "scripts/handoff_check.py": "44b48e021f005e20c2b8f7db1b048f97f617ac3875bd4a66c97381dab59194de",
+    "scripts/integration.ts": "e34f14ee13a559d6ab8c0f139bb4c3a938c398c767e5838fb0e3a1958b26c209",
+    "scripts/local.ts": "23cc70eb48ecc33d5823546da7ade7deb3da3b8e376fffe654ee552f66f3d7c3",
+    "scripts/measure-web.ts": "36a183ca12e639f941b2349233e14d7c8d5f9c932e4897bc3f0ae7acb37a5cd5",
+    "scripts/mongo.ts": "11c20c34b46eb5040bbd6bf8e2275fcb9d5dba84afa60d5c78a36506d35e5775",
+    "scripts/package-submission.ps1": "1e518aa1f76846d986da4f8cfaa5451a25b5f8b05828c022590e1f23232a9c9c",
+    "scripts/record-checks.mjs": "5b4f377b7648a52a90328e7953140127fcf9c14145d57de4afa81d4589054ff6",
+    "scripts/release.py": "17c2314a9cb4779a760ff87dd10d1147c4cd48170a2fe97ce74e6ab2724128f2",
+    "scripts/release_security.py": "ae7bcf3bd8b156a14acbfa1f8fbb0ac8315ab6960a75ee777ab09ff3dce19e51",
+    "scripts/release_test.py": "52cf3c6f8ce46518ff24f8b89427af68ec898862a775746a7614341d323c9195",
+    "scripts/render-uml.mjs": "09dd4ea7f8fa3b72090f947346bb4cea329af2a207daf055ca20bcf1fdd494ca",
+    "scripts/seed.ts": "58e1d1427ee42c36b25a8677d2c0b0061e69414600bf677d657ff22cff2c4fa4",
+    "scripts/setup-audit-tools.mjs": "bcc657794b262d6b2258dc93be980ae819fb3313581fbb12f330edae44f15295",
+    "scripts/sync-abi.ts": "8206b92860e9b4120dc7950767f94bf81181a5b744aeab61dcf9095ad7ca241f",
+    "scripts/tsconfig.json": "edc0080da74354c202b8bca9f45a36e3853f05395d8abae296fa104f20f193bf",
+    "scripts/verify-acceptance-receipts.mjs": "cc4296eb6269433e928e2c0bdfb23f95d6ebe18b5e198bf5d3bd2ce095118638",
+    "scripts/verify-current-archive.ps1": "c227c3339a78169e0dfa5176d616b3b09317822e1158e01aa4e7b3732966e750",
+    "scripts/verify-demo.mjs": "73a1299f206b79c740752528aab782becf6cdf7f645724aec585d64164938b22",
+    "scripts/verify-submission.ps1": "c5c7b1d6d4708fdd2e8fff270cb1ce3adb0765d6164a2414becb5f47030908e5",
+    "tsconfig.base.json": "11b08aff85819b1acbb019bd5f358d6e574b85d6afca673105e85dca387d3866"
+  },
+  "commandLedgers": [
+    "docs/evidence/restoration/20261124T005142Z/workspace-final/commands.json"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/baseline-sha256.json",
+      "bytes": 104222,
+      "sha256": "4d6d3f2e3273fa2af79009d083e1bc05a28dcbbbe0cc96d42bc8f289da1f1827"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/prior-archive-inventory.json",
+      "bytes": 1169,
+      "sha256": "41a70e4051085f7cf2a9af50d94866d827671e06e1a69a72ae20ff6f801e9401"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/scope-change.json",
+      "bytes": 18985,
+      "sha256": "a3ca891e0b2a673f7bf7bda8dd4ab7dc6fce3250189b14484d49c4710f0c5e36"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/uml/commands.json",
+      "bytes": 411,
+      "sha256": "9e138b19daca1f42b3c84fd75443ba8a526f705df98ce6642734175e47f149e2"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/uml/uml.log",
+      "bytes": 115,
+      "sha256": "430456765eda684c686e127fa21e77fe1fa773643bc82ddde4b42a2e45e86af5"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/api.log",
+      "bytes": 3281,
+      "sha256": "17a2e96c583ee56c3a20417d686420eeb382826c2b3b8984667ccdae14987131"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/01-home.png",
+      "bytes": 277305,
+      "sha256": "b80310de8c05894843a10838ec6de5568fa194031503463a9c5c3b0f72828cbe"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/02-event-list.png",
+      "bytes": 109987,
+      "sha256": "4d02a24b28e8555a1f9cd2e14aced7163355baa5ab6635afa3552531b146e554"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/03-event-detail.png",
+      "bytes": 309987,
+      "sha256": "1b8a56d459145ffcb848bbfc27c304bc06b99a34cc963bfa1bc497756e494c31"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/04-wallet-connected-eip1193.png",
+      "bytes": 309987,
+      "sha256": "1b8a56d459145ffcb848bbfc27c304bc06b99a34cc963bfa1bc497756e494c31"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/05-create-event.png",
+      "bytes": 110152,
+      "sha256": "34b646e0b375d89e5d481cd7df1d965ab9cd56548d7347698715fd39663d74c5"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/06-admin-dashboard-loaded.png",
+      "bytes": 83346,
+      "sha256": "a02f3b8f06409d302b813b044a6c94b7f2db70c5bae4105f84a53433f802acb9"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/07-purchase.png",
+      "bytes": 310088,
+      "sha256": "139bebdcec4fc8eacaf699fe4e0a09bfb71d6df1e56dbc2727a9a455b6162f59"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/08-nft-mint-confirmed.png",
+      "bytes": 320927,
+      "sha256": "da028d0e6c7a0c01fcde44dbaf9e0cb748b1f64de31e8ec0e5108148850dbaab"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/09-owned-nfts.png",
+      "bytes": 105826,
+      "sha256": "769cb3e9a7ef01e1a15493e599dd4b790d820b4c2f02f5b89524738c882fe9ca"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/10-valid-signed-qr.png",
+      "bytes": 132269,
+      "sha256": "8f6cebae39c0724d501f7e7c7a799fa8bffdf36dd0aec526873e02dc4e1847a4"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/11-checkin-scanner-manual.png",
+      "bytes": 86965,
+      "sha256": "83a7d282553af00c70f0c3eb066c2bc2735da2ee32e1f3bb41ea2fd571053be4"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/12-checkin-confirmed.png",
+      "bytes": 108740,
+      "sha256": "10ce67238395fea55ebe10e1f2f451eae605ab957acd262db6fa63d1f2e64a2e"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/13-duplicate-checkin-rejected.png",
+      "bytes": 109931,
+      "sha256": "9215f941e0473b47c8f70da9caee7c53148a1ed7f12c904f7f7506312dae358b"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/14-transaction-history.png",
+      "bytes": 83346,
+      "sha256": "a02f3b8f06409d302b813b044a6c94b7f2db70c5bae4105f84a53433f802acb9"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/15-revenue-statistics.png",
+      "bytes": 83346,
+      "sha256": "a02f3b8f06409d302b813b044a6c94b7f2db70c5bae4105f84a53433f802acb9"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/19-purchase-pending.png",
+      "bytes": 318353,
+      "sha256": "bafc94645bbe1ee9301eadf4742c4e034c2e2aadc4c976d11e6d659908a806b0"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built/20-checkin-pending.png",
+      "bytes": 102960,
+      "sha256": "05b4c994e9a359abe98a67bcada44eb8fc9f83ffbf9d2ecef74764af5ff6c551"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-built.log",
+      "bytes": 2120,
+      "sha256": "2e5a3ccb9e7693daec95632b0e62531a63bbf38779266c337bd746d3acd8a29a"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/browser-dev.log",
+      "bytes": 2101,
+      "sha256": "64bd6d4be6f8ed3c8eea62e16a33762e5abaa44a2518995983365b58407d28e3"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/build.log",
+      "bytes": 2517,
+      "sha256": "93a28237b22e43a4bfa2de404e747b4a5d916f11a3d4ab608590657724eb3ea9"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/commands.json",
+      "bytes": 6287,
+      "sha256": "ffbc4f232b517a711adf8a6bf1701434cb77999b5f14a42eebd2d50336293011"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/compile.log",
+      "bytes": 462,
+      "sha256": "8b1f34d61cdc6edfcdc9dda173a311f412c3cf035cb2f469d4774258d545f514"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/contract.log",
+      "bytes": 2039,
+      "sha256": "1d608fae3e14635739c23f78cf5b94161acb99f781ce050ba9bf57d5d71e797d"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/demo.log",
+      "bytes": 1064,
+      "sha256": "e6fa4098d3bcea6c83716405bf2b004d36c49ce910521db2aadabd4bf85c499d"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/frontend.log",
+      "bytes": 585,
+      "sha256": "d34e0f396496deee5e6253d2a35958fd49cb78fa343dfcaa98f934651d04ee29"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/install.log",
+      "bytes": 682,
+      "sha256": "039693d42895d091ff61fc38bb5c0a01388517ed9c3e566a0c9750327ad11c2c"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/lint.log",
+      "bytes": 35,
+      "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/preflight-unit.log",
+      "bytes": 430,
+      "sha256": "369022f419dc7af54f37891b4a47ddd50f23a1979fa451d429a625ee6cf5f5e3"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/release-unit.log",
+      "bytes": 193,
+      "sha256": "299badbf6711f54a89bbdaecc5a98e855a98ae6868d787eb08be3dff87fac469"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace/typecheck.log",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/api-014630.log",
+      "bytes": 3280,
+      "sha256": "8489a57b2999c740871d0bd20541e9531feda58ea565f272cc1600e12d366cb1"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/api.log",
+      "bytes": 5227,
+      "sha256": "2565db379bb9c2b83431074a02b6145ece5d0e0ded31a56e2cf0a48a3cce717f"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/01-home.png",
+      "bytes": 277301,
+      "sha256": "2493c821a6e475e078b94974415b52ba9635a2186197dbd8522341443e058b01"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/02-event-list.png",
+      "bytes": 109982,
+      "sha256": "6188c0db2421dbd0d0f0ec04e0a4106cea765f1ee078ddcec1770145eda811f7"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/03-event-detail.png",
+      "bytes": 309979,
+      "sha256": "2c7c8484df77e03a6f764a13f08fae8c6619a10ee8ba62bbd3661a9bfe734dc6"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/04-wallet-connected-eip1193.png",
+      "bytes": 309979,
+      "sha256": "2c7c8484df77e03a6f764a13f08fae8c6619a10ee8ba62bbd3661a9bfe734dc6"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/05-create-event.png",
+      "bytes": 110135,
+      "sha256": "5e78b4b2757c1aed2d04e6399d0e4c35ef56276f47ec26df38ae7a24e6807d2c"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/06-admin-dashboard-loaded.png",
+      "bytes": 83245,
+      "sha256": "37d22b153ea33d5cdb7b90da0d365326dfa9481254de6eb9e80a86c797e3b765"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/07-purchase.png",
+      "bytes": 310079,
+      "sha256": "e096c0a707cbab8ccaab2ec91bb92b2ba892751b38e062bcc5516adbb9e1b32a"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/08-nft-mint-confirmed.png",
+      "bytes": 320996,
+      "sha256": "b095f718b8ab697b6ec124412cceeca56be51638a90e476626e742725f8021fd"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/09-owned-nfts.png",
+      "bytes": 105793,
+      "sha256": "3ad54da502642443a752d73b9da7d90e0518761df6112733689471c4b7cea27c"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/10-valid-signed-qr.png",
+      "bytes": 132158,
+      "sha256": "b3e0efd5cbd605d72d1fc00e205ee586498e7914c5679a63c5cccf842b0eedde"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/11-checkin-scanner-manual.png",
+      "bytes": 86965,
+      "sha256": "83a7d282553af00c70f0c3eb066c2bc2735da2ee32e1f3bb41ea2fd571053be4"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/12-checkin-confirmed.png",
+      "bytes": 108784,
+      "sha256": "c41676205d1f3c62cbf1c9eecd7bd06860e0bd52438b7a51d483e7f06d01a802"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/13-duplicate-checkin-rejected.png",
+      "bytes": 110003,
+      "sha256": "ad79a73c01bc1f38e96383f274b179b5f928684f12d2fad6bc005b074eeea15a"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/14-transaction-history.png",
+      "bytes": 83245,
+      "sha256": "37d22b153ea33d5cdb7b90da0d365326dfa9481254de6eb9e80a86c797e3b765"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/15-revenue-statistics.png",
+      "bytes": 83245,
+      "sha256": "37d22b153ea33d5cdb7b90da0d365326dfa9481254de6eb9e80a86c797e3b765"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/19-purchase-pending.png",
+      "bytes": 318497,
+      "sha256": "2def6d51cdbd467d87570afed5ac3e81bf814c5631e068dd4a5f6b26dd3fadbd"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built/20-checkin-pending.png",
+      "bytes": 102903,
+      "sha256": "c4d72ff6cc7cd28c55c633ddc75098a20cb53cd76444ef618e48004b542e1794"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-built.log",
+      "bytes": 2120,
+      "sha256": "2e5a3ccb9e7693daec95632b0e62531a63bbf38779266c337bd746d3acd8a29a"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/browser-dev.log",
+      "bytes": 2101,
+      "sha256": "64bd6d4be6f8ed3c8eea62e16a33762e5abaa44a2518995983365b58407d28e3"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/build.log",
+      "bytes": 2522,
+      "sha256": "957ebe6b4de68bb9391d0de9459d8dcea092b7592d35f7197d371ae7d548aae5"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/commands.json",
+      "bytes": 12124,
+      "sha256": "b44878b994faed56a7a53a325891f1c19cffa9663f3f58419a90b963450131ff"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/compile-014613.log",
+      "bytes": 210,
+      "sha256": "857efed927d4b5b5f82a341516d7789aaeac928f47f8352733d1bfa220ff7305"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/compile.log",
+      "bytes": 462,
+      "sha256": "8b1f34d61cdc6edfcdc9dda173a311f412c3cf035cb2f469d4774258d545f514"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/contract-014628.log",
+      "bytes": 2019,
+      "sha256": "e65f1076df1673619fcd47e41a5bca55a0fedb8c4bc3531a01e19dc7d48660ab"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/contract.log",
+      "bytes": 2019,
+      "sha256": "56505bb232b0ead7c75a87276bc7b4678a9dec5d3d9feaa857c693c07c7fb783"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/demo.log",
+      "bytes": 1064,
+      "sha256": "5dac09071efd390db9bc48588675a38220db6d378ccddad5c2a153312f7225f6"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/dependencies-014626.log",
+      "bytes": 2261,
+      "sha256": "4f786fd916c84a44ade55a33e7eabb7dd56e8f195feaaa9ff57b7ab3e254565e"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/dependencies.log",
+      "bytes": 2261,
+      "sha256": "4f786fd916c84a44ade55a33e7eabb7dd56e8f195feaaa9ff57b7ab3e254565e"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/frontend.log",
+      "bytes": 584,
+      "sha256": "e3797a07e5f18de652b54fe222224bc4dde488a931ca2a8dd454ad7ce24b68f8"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/hardhat-plugins-014627.log",
+      "bytes": 762,
+      "sha256": "3d69ec2fff422798b4d3c54e8230a55a0764a9a8af17ef67e432db30e2c9c457"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/hardhat-plugins.log",
+      "bytes": 762,
+      "sha256": "3d69ec2fff422798b4d3c54e8230a55a0764a9a8af17ef67e432db30e2c9c457"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/install.log",
+      "bytes": 682,
+      "sha256": "039693d42895d091ff61fc38bb5c0a01388517ed9c3e566a0c9750327ad11c2c"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/lint-014625.log",
+      "bytes": 35,
+      "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/lint.log",
+      "bytes": 35,
+      "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/preflight-unit.log",
+      "bytes": 431,
+      "sha256": "4a3a869f7f67cb49b8e4e55182e0323d27fef2f79c92d604c1db05466b2de3cd"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit-015423.log",
+      "bytes": 195,
+      "sha256": "edd62c5a4d75329485c7d3f8d566c1669df3ae8e6445b350f5fe61ddb4212d28"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit-020024.log",
+      "bytes": 195,
+      "sha256": "f61478bb5715a4b41959a94f005abc4b55f999754a32510c9ac4989895a94381"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit-020102.log",
+      "bytes": 195,
+      "sha256": "3405ccaa9e316f7c1c344dc86102fca7afc7073ccd107daff138874a1353ece2"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/release-unit.log",
+      "bytes": 195,
+      "sha256": "5dc8e60bd8450d34fb13fdde6927835be126dbf0791d64b8a60e15994443d83c"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/typecheck-014615.log",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/restoration/20261124T005142Z/workspace-final/typecheck.log",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    }
+  ],
+  "historicalDeviceCases": 19,
+  "historicalDeviceAcceptance": "PRESERVED; NOT RERUN IN RESTORATION",
+  "metamaskExtensionRerun": "NOT TESTED",
+  "physicalCameraRerun": "NOT TESTED",
+  "humanSignoff": "NOT TESTED",
+  "finalWorkspaceTestCounts": {
+    "contract": 32,
+    "api": 31,
+    "frontend": 6,
+    "preflight": 2,
+    "release": 5,
+    "browserDevelopment": 27,
+    "browserProduction": 27,
+    "total": 130
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html><html lang="vi"><meta charset="UTF-8"><title>NFTicket — kết quả thực thi Smart Contract</title><style>body{font:16px 'Segoe UI',sans-serif;color:#233147;background:#f7f9fc;margin:0;padding:42px}main{background:white;padding:32px;border:1px solid #d9e0eb;border-radius:14px}h1{margin:0 0 12px}p{line-height:1.6}code,pre{font-family:Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f4f9;padding:20px;line-height:1.6;font-size:13px}small{color:#56657a}.status{color:#146b45;font-weight:bold}</style><main><h1>NFTicket — Smart Contract</h1><p class="status">Exit code thực: 0 · 32 kiểm tra đạt theo stdout</p><p>Lệnh: <code>npm run test -w @nfticket/contracts</code><br>Bắt đầu: 01:16:45 14/11/2026 (giờ Việt Nam)<br>Kết thúc: 01:16:47 14/11/2026</p><small>Ảnh chụp báo cáo từ stdout thực, không phải ảnh terminal và không phải ảnh ghép. Stdout đầy đủ: contract-output.txt. Browser dùng EIP-1193 với chữ ký/giao dịch EVM thật; không chứng minh MetaMask Extension hoặc camera vật lý.</small><pre>
+&gt; @nfticket/contracts@1.0.0 test
+&gt; hardhat test mocha
+
+No contracts to compile
+
+Running Mocha tests
+
+
+  EventTicketNFT — real EVM admission and payments
+    √ advertises ERC165, ERC721, metadata and enumeration interfaces (47ms)
+    √ rejects NFT transfer and approval by an unapproved third party
+    √ keeps revenue isolated between organizers and events
+    √ blocks reentrancy from the event organizer while withdrawing revenue
+    √ authorized organizer creates an event with validated schedule
+    √ rejects event creation by an unauthorized wallet
+    √ rejects invalid event date ordering and zero supply
+    √ mints the exact quantity to the buyer and exposes ownership/URI
+    √ rejects underpayment and overpayment atomically
+    √ rejects overselling
+    √ rejects zero or unbounded batch quantities
+    √ rejects purchase before sale starts
+    √ rejects purchase after sale ends
+    √ only the corresponding organizer can pause sales or assign staff
+    √ checks in a valid signed proof and increments nonce
+    √ rejects a second check-in with the same ticket
+    √ rejects a forged owner signature
+    √ rejects an expired QR
+    √ rejects proofs with excessive lifetime
+    √ rejects an old nonce after owner invalidates a proof
+    √ rejects unauthorized staff and revoked staff
+    √ rejects old-owner proof after transfer, including transfer back
+    √ rejects an old-owner signature using a current nonce
+    √ rejects a proof for the wrong event and a nonexistent token
+    √ binds signatures to chainId and contract address
+    √ rejects check-in outside the admission window
+    √ allows only one of two competing admission transactions
+    √ locks used tickets against transfer
+    √ rejects unauthorized revenue withdrawal
+    √ withdraws once without changing cumulative revenue
+    √ restores revenue balance if the recipient rejects ETH
+    √ blocks reentrancy through the ERC721 receiver callback
+
+
+  32 passing (246ms)
+
+
+</pre></main></html>

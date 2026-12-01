@@ -1,0 +1,17 @@
+[
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "303100242e95bd74783e50c2c1e833eb9c0d9673fd10240ceb63387befa8fee7",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "process",
+    "command": "node --dns-result-order=ipv4first --input-type=module - < process-acceptance.mjs",
+    "startedAt": "2026-11-27T14:58:14.587333+00:00",
+    "endedAt": "2026-11-27T14:58:37.960200+00:00",
+    "seconds": 23.375,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "process-145814.log",
+    "logSha256": "a065a63cc80a86d2894c5c288c6bb386bf0ef0e8974edb57be8be1fd626289fc"
+  }
+]

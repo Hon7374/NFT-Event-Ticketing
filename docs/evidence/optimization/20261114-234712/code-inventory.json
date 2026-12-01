@@ -1,0 +1,1831 @@
+{
+  "checkedAt": "2026-11-14T17:29:11.659Z",
+  "method": "TypeScript AST static/re-export/dynamic imports, workspace npm CLI entrypoints, router/ABI/deploy review; exact archived bytes compared before removing active copies",
+  "parsedSourceFiles": 65,
+  "imports": [
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "mongoose",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "cors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "helmet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "cookie-parser",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "express-rate-limit",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "./services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "./services/indexer.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "./routes/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "./config/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/app.ts",
+      "target": "./utils/errors.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/config/index.ts",
+      "target": "dotenv",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/config/index.ts",
+      "target": "node:url",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/config/index.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/config/index.ts",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/config/index.ts",
+      "target": "node:fs",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/config/index.ts",
+      "target": "zod",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/config/index.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "../models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "../validators/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "../utils/errors.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "../config/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "../middlewares/auth.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/auth.ts",
+      "target": "../services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "zod",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "../services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "../services/events.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "../services/indexer.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "../models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "../middlewares/auth.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "../utils/errors.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/checkin.ts",
+      "target": "../validators/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "zod",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../services/events.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../services/indexer.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../middlewares/auth.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../validators/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../utils/errors.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/events.ts",
+      "target": "../config/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/tickets.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/tickets.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/tickets.ts",
+      "target": "../services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/tickets.ts",
+      "target": "../services/events.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/controllers/tickets.ts",
+      "target": "../validators/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/middlewares/auth.ts",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/middlewares/auth.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/middlewares/auth.ts",
+      "target": "../models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/middlewares/auth.ts",
+      "target": "../utils/errors.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/middlewares/auth.ts",
+      "target": "../services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/models/index.ts",
+      "target": "mongoose",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "express-rate-limit",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../services/events.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../services/indexer.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../controllers/auth.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../controllers/events.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../controllers/tickets.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../controllers/checkin.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/routes/index.ts",
+      "target": "../middlewares/auth.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/server.ts",
+      "target": "mongoose",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/server.ts",
+      "target": "./app.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/server.ts",
+      "target": "./config/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/server.ts",
+      "target": "./services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/server.ts",
+      "target": "./models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/chain.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/chain.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/chain.ts",
+      "target": "../config/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/chain.ts",
+      "target": "../utils/errors.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/events.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/events.ts",
+      "target": "../models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/events.ts",
+      "target": "./chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/indexer.ts",
+      "target": "../models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/indexer.ts",
+      "target": "./chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/services/indexer.ts",
+      "target": "../config/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/utils/errors.ts",
+      "target": "express",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/utils/errors.ts",
+      "target": "zod",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/validators/index.ts",
+      "target": "zod",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/src/validators/index.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "node:test",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "node:http",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "mongoose",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "supertest",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "mongodb-memory-server",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "hardhat/hre",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "hardhat/types/network",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "../src/app.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "../src/config/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "../src/services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "../src/services/events.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/api.test.ts",
+      "target": "../src/models/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/event-list-performance.test.ts",
+      "target": "node:test",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/event-list-performance.test.ts",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/event-list-performance.test.ts",
+      "target": "../src/services/events.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/event-list-performance.test.ts",
+      "target": "../src/services/chain.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/test/event-list-performance.test.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/api/tsup.config.ts",
+      "target": "tsup",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "react-hot-toast",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./components/Layout",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./components/UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./pages/Events",
+      "kind": "dynamic"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./pages/EventDetail",
+      "kind": "dynamic"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./pages/MyTickets",
+      "kind": "dynamic"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./pages/Admin",
+      "kind": "dynamic"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./pages/CreateEvent",
+      "kind": "dynamic"
+    },
+    {
+      "from": "apps/web/src/App.tsx",
+      "target": "./pages/Checkin",
+      "kind": "dynamic"
+    },
+    {
+      "from": "apps/web/src/components/Layout.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/Layout.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/Layout.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/Layout.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/Layout.tsx",
+      "target": "./UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/MetadataForm.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "react-hot-toast",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/components/UI.tsx",
+      "target": "../hooks/useTransaction",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/context/Wallet.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/context/Wallet.tsx",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/context/Wallet.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/context/Wallet.tsx",
+      "target": "react-hot-toast",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/context/Wallet.tsx",
+      "target": "../lib/api",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/context/Wallet.tsx",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useRemote.ts",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useRemote.ts",
+      "target": "../lib/api",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useRemote.ts",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useTransaction.ts",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useTransaction.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useTransaction.ts",
+      "target": "react-hot-toast",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useTransaction.ts",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useTransaction.ts",
+      "target": "../lib/api",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/hooks/useTransaction.ts",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/lib/errors.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/lib/errors.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/main.tsx",
+      "target": "react-dom/client",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/main.tsx",
+      "target": "./App",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/main.tsx",
+      "target": "./styles.css",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "react-hot-toast",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "../hooks/useRemote",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "../hooks/useTransaction",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "../lib/api",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "../components/UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Admin.tsx",
+      "target": "../components/MetadataForm",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "react-hot-toast",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "../hooks/useRemote",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "../hooks/useTransaction",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "../lib/api",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "../lib/camera",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "../components/UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Checkin.tsx",
+      "target": "html5-qrcode",
+      "kind": "dynamic"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "../lib/api",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "../hooks/useTransaction",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "../components/UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/CreateEvent.tsx",
+      "target": "../components/MetadataForm",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "../hooks/useRemote",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "../hooks/useTransaction",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/EventDetail.tsx",
+      "target": "../components/UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Events.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Events.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Events.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Events.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Events.tsx",
+      "target": "../hooks/useRemote",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Events.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/Events.tsx",
+      "target": "../components/UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "react-router-dom",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "qrcode.react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "lucide-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "react-hot-toast",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "../context/Wallet",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "../lib/api",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "../lib/errors",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "../hooks/useRemote",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/src/pages/MyTickets.tsx",
+      "target": "../components/UI",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/test/camera.test.ts",
+      "target": "node:test",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/test/camera.test.ts",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/test/camera.test.ts",
+      "target": "../src/lib/camera.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/test/errors.test.ts",
+      "target": "node:test",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/test/errors.test.ts",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/test/errors.test.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/test/errors.test.ts",
+      "target": "../src/lib/errors.js",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/vite.config.ts",
+      "target": "vite",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/vite.config.ts",
+      "target": "@vitejs/plugin-react",
+      "kind": "static"
+    },
+    {
+      "from": "apps/web/vite.config.ts",
+      "target": "@tailwindcss/vite",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/hardhat.config.ts",
+      "target": "hardhat/config",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/hardhat.config.ts",
+      "target": "@nomicfoundation/hardhat-ethers",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/hardhat.config.ts",
+      "target": "@nomicfoundation/hardhat-ethers-chai-matchers",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/hardhat.config.ts",
+      "target": "@nomicfoundation/hardhat-mocha",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/hardhat.config.ts",
+      "target": "@nomicfoundation/hardhat-network-helpers",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/hardhat.config.ts",
+      "target": "@nomicfoundation/hardhat-typechain",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/hardhat.config.ts",
+      "target": "dotenv",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/scripts/deploy.ts",
+      "target": "hardhat",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/scripts/deploy.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/scripts/deploy.ts",
+      "target": "node:url",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/test/EventTicketNFT.ts",
+      "target": "chai",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/test/EventTicketNFT.ts",
+      "target": "hardhat",
+      "kind": "static"
+    },
+    {
+      "from": "packages/contracts/test/EventTicketNFT.ts",
+      "target": "../../shared/src/index.js",
+      "kind": "static"
+    },
+    {
+      "from": "packages/shared/src/index.ts",
+      "target": "zod",
+      "kind": "static"
+    },
+    {
+      "from": "packages/shared/src/index.ts",
+      "target": "./abi.js",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "node:os",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "node:perf_hooks",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "mongoose",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "supertest",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "mongodb-memory-server",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "hardhat/hre",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "../apps/api/src/app.js",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "../apps/api/src/services/chain.js",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/benchmark.ts",
+      "target": "../apps/api/src/models/index.js",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "node:fs",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "playwright",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "mongodb-memory-server",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "hardhat/hre",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "vite",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "mongoose",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "node:http",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "../apps/api/src/app.js",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "../apps/api/src/services/chain.js",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "../apps/api/src/models/index.js",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/browser-test.ts",
+      "target": "./measure-web.js",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/checks.mjs",
+      "target": "node:child_process",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/checks.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/checks.mjs",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/checks.mjs",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/demo-preflight.mjs",
+      "target": "node:url",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/demo-preflight.mjs",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/demo-preflight.test.mjs",
+      "target": "node:test",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/demo-preflight.test.mjs",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/demo-preflight.test.mjs",
+      "target": "./demo-preflight.mjs",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/demo.mjs",
+      "target": "./demo-preflight.mjs",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/finalize-reports.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/grant-organizer.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/grant-organizer.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/grant-organizer.ts",
+      "target": "./local.js",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/integration.ts",
+      "target": "node:child_process",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/inventory.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/inventory.mjs",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/inventory.mjs",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/local.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/local.ts",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/local.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/local.ts",
+      "target": "dotenv",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/local.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/measure-web.ts",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/measure-web.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/measure-web.ts",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/measure-web.ts",
+      "target": "node:zlib",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/measure-web.ts",
+      "target": "playwright",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/mongo.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/mongo.ts",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/mongo.ts",
+      "target": "mongodb-memory-server",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/record-checks.mjs",
+      "target": "./checks.mjs",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/render-check-evidence.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-check-evidence.mjs",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-check-evidence.mjs",
+      "target": "node:fs",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-check-evidence.mjs",
+      "target": "playwright",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-uml.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-uml.mjs",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-uml.mjs",
+      "target": "node:child_process",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-uml.mjs",
+      "target": "node:zlib",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-uml.mjs",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/render-uml.mjs",
+      "target": "node:fs",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/seed.ts",
+      "target": "ethers",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/seed.ts",
+      "target": "@nfticket/shared",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/seed.ts",
+      "target": "./local.js",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/setup-audit-tools.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/setup-audit-tools.mjs",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/setup-audit-tools.mjs",
+      "target": "node:crypto",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/setup-audit-tools.mjs",
+      "target": "node:child_process",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/sync-abi.ts",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/sync-abi.ts",
+      "target": "node:url",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/update-audit-report.mjs",
+      "target": "./finalize-reports.mjs",
+      "kind": "dynamic"
+    },
+    {
+      "from": "scripts/update-master-docs.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/verify-acceptance-receipts.mjs",
+      "target": "node:assert/strict",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/verify-acceptance-receipts.mjs",
+      "target": "node:fs/promises",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/verify-acceptance-receipts.mjs",
+      "target": "node:path",
+      "kind": "static"
+    },
+    {
+      "from": "scripts/verify-acceptance-receipts.mjs",
+      "target": "ethers",
+      "kind": "static"
+    }
+  ],
+  "cli": [
+    {
+      "file": "apps/api/package.json",
+      "scripts": {
+        "dev": "tsx watch --include ../../.local/deployment.json src/server.ts",
+        "start": "node dist/server.js",
+        "build": "tsup",
+        "typecheck": "tsc --noEmit",
+        "test": "tsx --test test/*.test.ts"
+      }
+    },
+    {
+      "file": "apps/web/package.json",
+      "scripts": {
+        "dev": "vite --host 127.0.0.1",
+        "build": "tsc --noEmit && vite build",
+        "preview": "vite preview --host 127.0.0.1",
+        "typecheck": "tsc --noEmit",
+        "test:unit": "tsx --test test/*.test.ts"
+      }
+    },
+    {
+      "file": "packages/contracts/package.json",
+      "scripts": {
+        "compile": "hardhat build",
+        "test": "hardhat test mocha",
+        "node": "hardhat node --hostname 127.0.0.1",
+        "deploy": "hardhat run scripts/deploy.ts --network localhost",
+        "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+        "typecheck": "tsc --noEmit"
+      }
+    },
+    {
+      "file": "packages/shared/package.json",
+      "scripts": {}
+    },
+    {
+      "file": "package.json",
+      "scripts": {
+        "chain": "npm run node -w @nfticket/contracts",
+        "compile": "npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts",
+        "deploy": "npm run deploy -w @nfticket/contracts",
+        "deploy:sepolia": "npm run deploy:sepolia -w @nfticket/contracts",
+        "seed": "tsx scripts/seed.ts",
+        "grant": "tsx scripts/grant-organizer.ts",
+        "mongo": "tsx scripts/mongo.ts",
+        "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w @nfticket/api\" \"npm run dev -w @nfticket/web\"",
+        "dev:api": "npm run dev -w @nfticket/api",
+        "dev:web": "npm run dev -w @nfticket/web",
+        "demo:check": "node scripts/demo-preflight.mjs",
+        "demo:check:test": "node --test scripts/demo-preflight.test.mjs",
+        "demo": "node scripts/demo.mjs",
+        "build": "npm run compile && npm run build -w @nfticket/api && npm run build -w @nfticket/web",
+        "typecheck": "tsc --noEmit -p packages/shared && npm run typecheck -w @nfticket/contracts && npm run typecheck -w @nfticket/api && npm run typecheck -w @nfticket/web && tsc --noEmit -p scripts",
+        "lint": "eslint .",
+        "test": "npm run test -w @nfticket/contracts && npm run test -w @nfticket/api && npm run test:unit -w @nfticket/web",
+        "test:integration": "tsx scripts/integration.ts",
+        "test:browser": "tsx scripts/browser-test.ts",
+        "test:browser:build": "npm run build -w @nfticket/web && tsx scripts/browser-test.ts --built",
+        "test:release": "python -m unittest discover -s scripts -p release_test.py",
+        "benchmark": "tsx scripts/benchmark.ts",
+        "verify:record": "node scripts/checks.mjs",
+        "verify": "npm run compile && npm run typecheck && npm run lint && npm test && npm run build",
+        "audit:checks": "node scripts/record-checks.mjs",
+        "audit:browser": "node scripts/record-checks.mjs --browser-only",
+        "uml:render": "node scripts/render-uml.mjs",
+        "submission": "python scripts/release.py pack",
+        "submission:verify": "python scripts/release.py verify"
+      }
+    }
+  ],
+  "moves": [
+    {
+      "source": "scripts/finalize-reports.mjs",
+      "archived": "docs/history/pre-v2/scripts/finalize-reports.mjs.txt",
+      "sha256": "2f540e934b909e98bb2ed146aa5e78ef0cd033a2de3757921f812bf62cb7975e",
+      "bytes": 21159,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    },
+    {
+      "source": "scripts/update-audit-report.mjs",
+      "archived": "docs/history/pre-v2/scripts/update-audit-report.mjs.txt",
+      "sha256": "e647074b97cd3925b2783ea962d91bf46acecdd9cbe82e98aaea29248622a8a9",
+      "bytes": 204,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    },
+    {
+      "source": "scripts/update-master-docs.mjs",
+      "archived": "docs/history/pre-v2/scripts/update-master-docs.mjs.txt",
+      "sha256": "8f8d9dee9cad1eb6bed25ee3d822661799531a8ef406cdba8912936bead68b9a",
+      "bytes": 5023,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    },
+    {
+      "source": "scripts/render-check-evidence.mjs",
+      "archived": "docs/history/pre-v2/scripts/render-check-evidence.mjs.txt",
+      "sha256": "d29b5efc30513fa0eeb602b06a9467efe4ea5e44cfeedc7915356e43cc619a9e",
+      "bytes": 6659,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    },
+    {
+      "source": "scripts/inventory.mjs",
+      "archived": "docs/history/pre-v2/scripts/inventory.mjs.txt",
+      "sha256": "72e3068b19942fe4216829605312fe93560bb87cb8ef7b7cef7e2fea8efd55ff",
+      "bytes": 3186,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    },
+    {
+      "source": "scripts/check-data-integrity.ps1",
+      "archived": "docs/history/pre-v2/scripts/check-data-integrity.ps1.txt",
+      "sha256": "05701da7f34245893feffb0b4af81333559a5f248ae10f5da9dcf5b776d09500",
+      "bytes": 2834,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    },
+    {
+      "source": "scripts/submission-files.ps1",
+      "archived": "docs/history/pre-v2/scripts/submission-files.ps1.txt",
+      "sha256": "115c6b8d6ed48af8d42cda09dbb234fb7c0011f5cfe1b4fad89beda531dffc39",
+      "bytes": 2997,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    },
+    {
+      "source": "scripts/finalize-acceptance-package.py",
+      "archived": "docs/history/pre-v2/scripts/finalize-acceptance-package.py.txt",
+      "sha256": "9641c0af52c9b43d461fd2904aeaaf428d191f5e75ddec5943ebc23b6552141b",
+      "bytes": 43432,
+      "classification": "historical one-off audit/report generator",
+      "activeImportReferences": 0,
+      "packageCliReferences": 0
+    }
+  ],
+  "deletedWithoutArchive": 0,
+  "businessModulesRemoved": 0,
+  "computedImports": [],
+  "notes": "Computed imports in runtime harness/config are retained and reviewed; absence of UI use is not proof an API/ABI endpoint is dead."
+}

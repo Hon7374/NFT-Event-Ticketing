@@ -1,0 +1,3051 @@
+{
+  "pathsRelativeTo": "Common extraction root of SOURCE and EVIDENCE",
+  "selfHash": "Covered by EVIDENCE_MANIFEST.json",
+  "files": [
+    {
+      "path": ".agents/skills/modern-web-guidance/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/NOTICE.md",
+      "bytes": 810,
+      "sha256": "51d5ce90444da8d66cbcfc72e47568b7197e363f196d44a45365ab8d4e55ddeb"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/SKILL.md",
+      "bytes": 9793,
+      "sha256": "37d68a514c25066840299356e5857b750bec3cc27c0cf57dbe88369b051b573e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/accessibility/accessibility.md",
+      "bytes": 51700,
+      "sha256": "752d3998044bbcdd2736262906ba0951fd6e334efeb52ebf1f8f54cbb6e21217"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/accessibility/accessible-error-announcement.md",
+      "bytes": 13642,
+      "sha256": "82b0bc7b4a67cc1aa7d9ddfbbc5c1289560e851bad7597f3fff6db5964ace3c7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/accessibility/accessible-generated-content.md",
+      "bytes": 2215,
+      "sha256": "41f549013461d609d9077250527515422c72acfc8a8743b45442797426baad4b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/accessibility/respect-os-text-scale.md",
+      "bytes": 7224,
+      "sha256": "c6bc60d7b68cb2723dee1ac1cc6b5801bf2fec1b1957c7751a36e05030e38904"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/built-in-ai/language-detection.md",
+      "bytes": 3663,
+      "sha256": "75acb2235f39a5df396ace784ce91aad6ba8d0d4743d5c87c9b4ceda09b49fcf"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/built-in-ai/language-model.md",
+      "bytes": 19418,
+      "sha256": "9edc06cac36c7c6940832678d8f715b7ae199bb1f6811189fbe52962dd5f3830"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/built-in-ai/prompt-api.md",
+      "bytes": 19418,
+      "sha256": "9edc06cac36c7c6940832678d8f715b7ae199bb1f6811189fbe52962dd5f3830"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/built-in-ai/summarizer.md",
+      "bytes": 6360,
+      "sha256": "e867bb8c563bfff29442644debd851762deaa09fdcbc69c458238d6e0fee523c"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/built-in-ai/translator.md",
+      "bytes": 7402,
+      "sha256": "512b221cdc00b2e60a6e2196c3a48d0c595b91e1ae8de1b5aece4bdaa0d1a20f"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md",
+      "bytes": 5809,
+      "sha256": "aec9a5b2ef6dbd742d94f0d39c173c9586d25c87410d54d97217acfd218886c7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/atrule-support-conditionals.md",
+      "bytes": 5775,
+      "sha256": "ec27ce4152550f5bdecf49ec759ce761f6398f705ef40d179114d1007c189627"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/calculate-with-intrinsic-sizes.md",
+      "bytes": 10671,
+      "sha256": "f5f951be8a6a3199048e67bb8ace9abaebaf8d82287b0eee2a4e20d162bf8d23"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/child-state-based-styling.md",
+      "bytes": 4969,
+      "sha256": "003e92ac56029dbf40925e5dc01a6b0362ebaaebae6996755d2c35a6b5dafd3e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/content-based-styling.md",
+      "bytes": 5341,
+      "sha256": "e2f89c713bf0959898ff9d3d83f606a69b248abf572da25f47ba68db02aac3e1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/css-layout.md",
+      "bytes": 21659,
+      "sha256": "c5c8cd89b7fa3a6030b0775bbc8c120efc07aa7a603dc850c73214cc8e8468fe"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/css.md",
+      "bytes": 12546,
+      "sha256": "1a32fb79887417cb93874ff03d02f2e00deff1e88a531c140bb2c61186aaae79"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/design-token-reactivity.md",
+      "bytes": 5922,
+      "sha256": "b01a7c7f3acbe3dac8ecb0e5f46301cc4ca13a6e5cb25d93ca96a59a798fa906"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/dynamic-sibling-styling.md",
+      "bytes": 3689,
+      "sha256": "2aeec9f0bc264365b952180594780a3e9e5d8263232791e8220f0d7f7876d712"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/fluid-scaling.md",
+      "bytes": 3317,
+      "sha256": "8b86dfa13f3b8971ed345b758d488c2130b4ff0a6d05f8b71a9308610f962509"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/individual-transform-properties.md",
+      "bytes": 3693,
+      "sha256": "5dea4d563fe07b39b820feda8683fa25bfa7948a1c6d1ce9de417fb050e2d374"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/overflow-clipping-control.md",
+      "bytes": 8248,
+      "sha256": "db3cb3c57960e7ce4c170b5719ea877c8fc41c07fe79a730ff7838e18da1ce2e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/reduce-style-repetition.md",
+      "bytes": 4011,
+      "sha256": "08250d9f19b128548e317ea95e63f8ed967916e2ffac99edcb161e3002660814"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/responsive-design.md",
+      "bytes": 1885,
+      "sha256": "4bd7f40d677cbaeaebddac90aa2b23a81701ef6c2215b689148906f8d4d2da8f"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/selector-atrule-combinations.md",
+      "bytes": 3650,
+      "sha256": "e26e044839fdf4c62b430438378e27bbac9e91c4527fcb6a4b3d5fa505c11a14"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/size-aware-styling.md",
+      "bytes": 2993,
+      "sha256": "18605ef97e5cd22604ce07be958176ad700c17ac7387790ddeff78ddbce1b7b1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/style-parent-with-has.md",
+      "bytes": 13964,
+      "sha256": "ae79167408e3b708c7c75b67922329e6ffbb7913b8b34185535c585946d27275"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/css/usage-aware-component-variations.md",
+      "bytes": 5270,
+      "sha256": "515b34e7a6f9174fb4a6bbcc6a9af39d1e78d10adecdceb22f56b6b9bc1516d6"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/animated-select-picker.md",
+      "bytes": 8748,
+      "sha256": "ece2590624c8e3e4ef8e3142adfa0e49df7e4face93a299066971f2d473dd2e4"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/autofill-address-form.md",
+      "bytes": 5009,
+      "sha256": "e815c4090a0492773536581db3f4592beba42c8a902596df24d0327cf50e6759"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/autofill-highlight-inputs.md",
+      "bytes": 3628,
+      "sha256": "2bb8fe8ea0028bcc5fe38b0932c57415d294f94036b8d769d1afe9344be29c55"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/autofill-payment-form.md",
+      "bytes": 9970,
+      "sha256": "67a7bb1c11b4d92384d8ab3fb65386bb02507682243ad5d8e16761314222789f"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/autofill-sign-in-form.md",
+      "bytes": 10767,
+      "sha256": "c5a0dffe9ea99f3aa4798e40f2bc5df6d6b89b149ebe39f9900bf285f2b1000b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/autofill-sign-up-form.md",
+      "bytes": 11864,
+      "sha256": "851e3947e64fd12b68c65b4e27a0f4487e9f70042d1a5605271fa73889b646ec"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/brand-consistent-forms.md",
+      "bytes": 8556,
+      "sha256": "3ef632f3834b42f3289a1afd7947494c9ba631c9eae6192c0dd24d1d7d6a463d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/branded-select-styling.md",
+      "bytes": 5785,
+      "sha256": "668c499fd8ff48c6b758e1995caf21468a8b832d71e41055dd0922db7787dcd5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/custom-select-picker-layouts.md",
+      "bytes": 8000,
+      "sha256": "698a394e930ff5402e303849f110f3b827a7712ed766521f96850e87f92c8837"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/form-fields-automatically-fit-contents.md",
+      "bytes": 6042,
+      "sha256": "34f5d124e79b3c438a3ae8541e9974186c628f03ece91a588d19506d1865b502"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/forms.md",
+      "bytes": 19384,
+      "sha256": "520189142652662313fd4107ee20232cddc89f33a9e99dedb8d789275367f9c3"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/ime-safe-enter-submit.md",
+      "bytes": 6440,
+      "sha256": "aa23bca5b8217e00fe1033741d473e1548e140ba4863a5ae7ac7f2c02132430c"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/required-field-feedback.md",
+      "bytes": 14251,
+      "sha256": "ca405c5cd6f67740d92701780c3967c4d27b7bba41f2ff5a6361350feaefecab"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/rich-media-picker.md",
+      "bytes": 10728,
+      "sha256": "a1bc156f539a4537a2c1c9a185d65c7eb9bae55f0a1fe670e0f68aa779ad36ae"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/select-menu-interaction.md",
+      "bytes": 13181,
+      "sha256": "9a1ee8b7111daaf6dc17bec3c6e7c27397d3616e9c5309d64dcefd11c876e83a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/slider.md",
+      "bytes": 6692,
+      "sha256": "1c27649b2088661ac67ba5206ac40b197160f2c19a20b714b78f1a9b68784b0b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/sms-otp-form.md",
+      "bytes": 12806,
+      "sha256": "fb464bcddd10e89b3fead8fa54cadc911f3f64dc6bc2d4491756f11d301767c9"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/switch.md",
+      "bytes": 2595,
+      "sha256": "9251d982dfae5599c5ceb84787af6bebf341e14ca8ef232cb44c17c5a75d060d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/forms/validate-input-after-interaction.md",
+      "bytes": 17625,
+      "sha256": "82a6c3f553225e8d4122ef7d2dba83f0254224943420722ec38032c13b19d6d7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/accessible-web-components.md",
+      "bytes": 5239,
+      "sha256": "352e79a510212b4c1db3b15f1c0c0622d3b9ccd046b5344661e0a4ff49970b10"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/custom-elements.md",
+      "bytes": 9472,
+      "sha256": "164a51a2ec0c5ee15595ce12b71a4b326e84e17992d02b4cc34a7fe00b9f59d5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/form-associated-custom-elements.md",
+      "bytes": 5012,
+      "sha256": "fcd42a21af01cbbe9fcd39130715c13f2bde96267b2face085cfa23259771748"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/html.md",
+      "bytes": 21320,
+      "sha256": "dc036032af7cb0d3e9869722fa143708539b90893ff83efdbaff43541be652b4"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/prerendering-custom-elements.md",
+      "bytes": 3679,
+      "sha256": "f2ca79f7f06265f8ac0cbdcb63301dc6b844c113a45e2f3f26c0411bcc49c06b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/shadow-dom.md",
+      "bytes": 3922,
+      "sha256": "d1fc2affdc23b2747735b0a0c5d4cdc0539d35e9ae25b8aa35deb9bb457746f6"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/styling-web-components.md",
+      "bytes": 8891,
+      "sha256": "4f7091c06baafc5121bcc384e129a7dad9ba705f58c87ae2903dd769d555d8a7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/html/web-components.md",
+      "bytes": 6804,
+      "sha256": "461bda02f56ff44a855180aca8780869b82c3eb9d47cab3efd86a1c3bdfe015e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/js/calculate-event-differentials.md",
+      "bytes": 8465,
+      "sha256": "866733a5e75eb70bfbf57b3529c22f0b27c63bdd6f9a6f3a2b8714d139b61ec7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/js/capture-location-agnostic-data.md",
+      "bytes": 9882,
+      "sha256": "3a1039daa207f3192a530e609a08a5aa575528178160f75c7dc20de9e906db53"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/js/coordinate-global-events.md",
+      "bytes": 4045,
+      "sha256": "9cd071b748235939c90490752555df5a8c14ac9a3f9f9820b7f15ab060e1ce9a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/js/sort-high-precision-timestamps.md",
+      "bytes": 6708,
+      "sha256": "d3ce6cd029606786c215fb19c4971858a03c2c57fa269fcea5598c6cbaa66f2d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/js/support-global-calendar-systems.md",
+      "bytes": 5961,
+      "sha256": "439a247067bef99f4ce760359ad45ac0cdcfa95791d1946eb748913af8ea6470"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/batch-analytics-events.md",
+      "bytes": 6594,
+      "sha256": "4233400a2e90fdb93ecc5de90a947b561fac0cf16eb1284007ed7c2e23117c72"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/break-up-long-tasks.md",
+      "bytes": 2287,
+      "sha256": "98c4326c7dd895e7f90db4eeb2ea6dad2daeb25e8171bd2795d74bdabf27189b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/calculate-total-foreground-time.md",
+      "bytes": 2978,
+      "sha256": "867b01937c2c2734a5165174e712e2d6fcf8f40895e0b8ba752aea4c53654e4d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/conditional-async-dependencies.md",
+      "bytes": 5418,
+      "sha256": "e591b8f7c8bd0d02db56576755b2dd263e62465a8b50d4b37c339ee18878ad87"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/defer-rendering-heavy-content.md",
+      "bytes": 6418,
+      "sha256": "99f4e9b7b376b7be9c9acd22c04ec66d8bb8b50677a31d212c394d84f74adae9"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/defer-work-until-scroll-ends.md",
+      "bytes": 3382,
+      "sha256": "3e69a3fb9e3e8a748bec61392e013839c690322424ea8e84a42b6e1cf178f758"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/deliver-optimized-decorative-images.md",
+      "bytes": 2918,
+      "sha256": "5537b241966ff8a8e9ce99232ed715d887aad8db72965ca77965a328ebc41ab1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/deprioritize-background-fetches.md",
+      "bytes": 1870,
+      "sha256": "14836fc6fc94567c2451ef427c11c381a71b1d348ae57f23b4082eceb9773b12"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/detect-initial-visibility-state.md",
+      "bytes": 4675,
+      "sha256": "0b25ee2c2c22ea9de9122ec7dada3374573bc0f91c002ef74129e44eedb2aa8c"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/efficient-background-processing.md",
+      "bytes": 5141,
+      "sha256": "81b62df212b562faa35210d8e05a64265ae0a58ac10f16d52dc854408de0cb42"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/faster-spa-view-transitions.md",
+      "bytes": 3733,
+      "sha256": "c8a397c7fb5c41a09e3d52ad8af1988b7c89ee45795a6f45df00efe3ade91a85"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/flicker-free-client-side-ab-testing.md",
+      "bytes": 8671,
+      "sha256": "6b12c61733a35960a52c3a16e35d634f991e5ec1e9117f1d41bff8c2caf173db"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/full-session-analytics.md",
+      "bytes": 5842,
+      "sha256": "d0867403f262e8eabd35452a49321b451ea84e6200d236be5cc957168021d172"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/identify-heavy-scripts.md",
+      "bytes": 4333,
+      "sha256": "7b70e9b8e3bcd1cbf142b9242388888888fc922eee9bcad85a01d1a035d70620"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/identify-inp-causes.md",
+      "bytes": 8912,
+      "sha256": "2a2a4c8ce12872a62de18690022b00655cc89ca201dd8d2058b65d81b95fa138"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/improve-next-page-load-performance.md",
+      "bytes": 7337,
+      "sha256": "64747264bc23cf01e46c542097b2975cf94c2aabc2c878147297b7ea01d07b55"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/interaction-paint-timing.md",
+      "bytes": 11508,
+      "sha256": "65c00b9da9b93482a2bb7f09c165693e655493e846b2fb3de0c806b3773b203f"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/interactions-in-complex-layouts.md",
+      "bytes": 3432,
+      "sha256": "32519cb50656ec3188565cf934826f483c1f1ef3075547dc04414f1908deafc3"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/lazy-load-video-and-audio.md",
+      "bytes": 9561,
+      "sha256": "b794c32132b0a14306d1fff07645a563a89a652ea8887ef06f46203c958ff754"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/optimize-image-priority.md",
+      "bytes": 4592,
+      "sha256": "4f1345b87b2e96b3e97185082cd1f38b8fc06f5a2e98f5c66062aa88ed00bc46"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/optimize-preload-priority.md",
+      "bytes": 3357,
+      "sha256": "5239d1bb2718a2698a5288b069018af1cf40385c2a2d997e7ab9d7b49c892bf1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/optimize-script-priority.md",
+      "bytes": 2650,
+      "sha256": "a3b6af33195d56febe9ca9490af06e420b0d3c62f37d9cf3594f89233d5ab41a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/out-of-order-html-streaming.md",
+      "bytes": 12432,
+      "sha256": "f4e437706652abe391fee3105a4f585015fed0cf370a16eeb2de12a5d0b038ab"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/performance.md",
+      "bytes": 21118,
+      "sha256": "7db68366e739251d715c894d747da7e44c2138146308a289a1f4d8c42ea53dae"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/resolution-optimized-pseudo-elements.md",
+      "bytes": 2378,
+      "sha256": "05375d370b54f814e07ce0232f0909ee2a937e03d1a53f7004620dc9e9916fb8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/performance/schedule-tasks-by-priority.md",
+      "bytes": 2315,
+      "sha256": "3a059a8614821195346ba5e757246866e7467fdf46efb668c2aa455ceaaccdfb"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/privacy/privacy.md",
+      "bytes": 11213,
+      "sha256": "0abfb8bbaa1766cd9a986cdf925b05dda21fd7b0d5cf46d52335572cc481e28d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/pwa/install-web-app.md",
+      "bytes": 15335,
+      "sha256": "b9045822a9ba5b62f56035f3a5978b4f3fd8b296d88b3630607c1a71652b86db"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/pwa/migrate-web-app-origin.md",
+      "bytes": 3700,
+      "sha256": "39419f5c9d856f61bd7690b523233107fb4d6c56288b334e15f2ac64b54c54e9"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/client-side-encryption.md",
+      "bytes": 15165,
+      "sha256": "1a086e41d3ebde97688db8ccd1184ca93b7b2d22140fdeb7fd199b7edc357c4a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/digital-signatures.md",
+      "bytes": 10172,
+      "sha256": "70a97e0adc0c6b6edd3633538b31d145b2107eeb263900de4f91c83e272bdca0"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/local-network-access.md",
+      "bytes": 12618,
+      "sha256": "be2f670b85f5ff246671f7b22f1afe9b18c8f0cfb01af0c407e86a1b12687db8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/passkey-authentication.md",
+      "bytes": 11774,
+      "sha256": "8b8e1c551c2b5d7370da843287109632bcd8061ce86a9ab387844552fc311b2d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/passkey-conditional-create.md",
+      "bytes": 8040,
+      "sha256": "9f2b1008c469129de63899ef33ce1864d220fdf25e2e6688883a1474f457cc2b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/passkey-management.md",
+      "bytes": 17759,
+      "sha256": "f2e48785a414f495ae1227a3772783e36f86529d03c828ca0fedd6fd3c7cd5e1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/passkey-reauthentication.md",
+      "bytes": 6512,
+      "sha256": "8f3216220c08732f0b3eeb607d9b3e185c7b07500f3ea7ab272fae4d2be8e7db"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/passkey-registration.md",
+      "bytes": 10583,
+      "sha256": "d1036912a432a7678c3887eab871eda4406a564c501490de9e115809945e07ca"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/passkeys.md",
+      "bytes": 4973,
+      "sha256": "a6535a72edf617fac23d2bbee66a28ccbd130a1d35fa90bfc6686de1e31843fb"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/quick-sign-ins.md",
+      "bytes": 17882,
+      "sha256": "c701ca886234ec43f91a24fbee450a9a3f5dae2b9581f89e48246f4baa82f909"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/restrict-outbound-connections.md",
+      "bytes": 13539,
+      "sha256": "9d857d904cf35040ebaa369c5eb98bf1726a88bea4e319d2562415ddabd17165"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/sanitize-untrusted-html.md",
+      "bytes": 5745,
+      "sha256": "e5fe91dd410e4df88c7fb229b132e33407ef412ed26a05894b51cfcd8a4ae5ef"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/secure-external-subresources.md",
+      "bytes": 14841,
+      "sha256": "fb62fe3352ee0bb72d73bb8c0e47f251d6d2e676ce359fa56a90212cedb99f71"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/security.md",
+      "bytes": 30035,
+      "sha256": "0856fcb72419329397605700895414536cf0d00f1b697afeee5d4aac5fcf80ff"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/trusted-types.md",
+      "bytes": 7437,
+      "sha256": "3b3268a10597554e3f4235cd49bc850d07b8a8e7c19fbfffb290736e512b8af5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/validate-origins.md",
+      "bytes": 13018,
+      "sha256": "26fdd6e817eb891f60750400c574c34a946ba8330c4e2a83820d0f9ee32111f7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/security/verify-email-ownership.md",
+      "bytes": 14874,
+      "sha256": "215ea066291eddc6c0fcd3846c08596ea85df6761000dac46e0c1a52048fb058"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/carousel-slide-effects.md",
+      "bytes": 10358,
+      "sha256": "40d50d25208732d99ed46ebd632a058544b01504131a64716a0f9ff9a7a1621a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/component-specific-light-dark-theme.md",
+      "bytes": 9737,
+      "sha256": "ef4217e0d0bba4fa5c986543d8c8b4fe5c8997f15ec24373ca1157b2a70b2d3f"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/icons.md",
+      "bytes": 18343,
+      "sha256": "2a2af02010b388de90e707b5ecf8f70fa78b5ea67e2c9c063183222515de0eee"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/position-aware-tooltips.md",
+      "bytes": 8460,
+      "sha256": "9bc5546a7ca0eec2b76a3ea59ba99ca90287ba12ea7a63d410a0dbdd3092f717"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/pull-to-reveal.md",
+      "bytes": 5144,
+      "sha256": "b5e707afc815a9db02dadd343c1e436fee55bd77cfd1304af9a6335b67e28ce8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/responsive-table.md",
+      "bytes": 4556,
+      "sha256": "b1b1c84034398b83cda29a04fbd152c94aced38b11151791b3eb1c9d05af7666"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/scroll-position-aware-elements.md",
+      "bytes": 3718,
+      "sha256": "dbe940c9693f31524dff7bda5c0027be520af47bc7b3389a89c60d068ace557a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/scroll-progress-indicator.md",
+      "bytes": 6774,
+      "sha256": "9dd9ed62c88f99c930671dd5ec1a8aaf42ab509adc21d9d57bf16cf7dacd0faa"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/scrollability-affordance-hints.md",
+      "bytes": 12224,
+      "sha256": "bb1c84eeeed46024bfff8bdaae60797e283f565c2f38970cfaaca727e4b20357"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/shrinking-header-on-scroll.md",
+      "bytes": 7191,
+      "sha256": "e5e78dae57b0ff09ced03fa348b2f79dd026dd6dec41915c501446afd0820031"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/single-line-overflow.md",
+      "bytes": 16466,
+      "sha256": "498cb6dd8f5d5a2dfaf2e0b5076cf314834228d6ef98d04e86ed3c229f8f796c"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/state-aware-sticky-headers.md",
+      "bytes": 6885,
+      "sha256": "712fc6c6902c89161518eda7fbf2846ccc2826f133fcfb4d32312547a188d4b3"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-atoms/viewport-aware-dropdowns.md",
+      "bytes": 10157,
+      "sha256": "61b5fad08d3ab539fd3c9e63bf28d2ec058f7606500f34f5418c12e5563a3860"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/2d-panning.md",
+      "bytes": 9427,
+      "sha256": "c1bf693ba5eb1ac7a912be1d46f921d5ba38ea9b79011121661a12cd6841f9d5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/anchor-positioning-tab-underline.md",
+      "bytes": 3130,
+      "sha256": "705ee8bff658a5f12c2904ecf1e31618bcc1bed17d9a8d161ed60b8d55794e98"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/animate-element-entry-exit.md",
+      "bytes": 7840,
+      "sha256": "2bf30ba88fa7d1fbdc3f7c2e3898bb0d37ea0a938912b8e34ed04de5ac485948"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer.md",
+      "bytes": 10942,
+      "sha256": "50e794695584d7571d9e2cd11951ad47854ba8e183926fe35fa1ba6694ea3ce8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/carousel-snap-highlights.md",
+      "bytes": 7678,
+      "sha256": "b5fb101bb1ccb6aad294014e4aaa074f3bcdf9131ce22a1f7b83a3a2184896f7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/consistent-cross-document-transitions.md",
+      "bytes": 14282,
+      "sha256": "44d41ffd57747c9195eff4bdead8284cde55fe606a49d4a29268dd7fce8d9f4d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/cross-document-transitions.md",
+      "bytes": 4555,
+      "sha256": "139ebe0cdf97343631b5cc1ab5f4b29a22c65f94f2d6f794e4646dddef1f077b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/custom-button-actions.md",
+      "bytes": 8363,
+      "sha256": "12bd1141c4059a2a52313c9720e545c55efa6993ae72457192a6887caaa6a9b4"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/declarative-dialog-popover-control.md",
+      "bytes": 7742,
+      "sha256": "80292b68811216186dd30312133249079006df8c8e3f9d676f38a7a62cde9fea"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions.md",
+      "bytes": 5225,
+      "sha256": "0a584ec619b1688a7245b688c54f682c8acc93009a9376dc9281636c8f381e8f"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/drag-and-drop.md",
+      "bytes": 16814,
+      "sha256": "2c01591b2d98b68c961eba4c73b1d7d6650bba7323b14277b607ae0fb12b0df5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/drag.md",
+      "bytes": 6996,
+      "sha256": "ecc3e794629952ab9e1f1435970da0cd5bd5f75919581853b207ae72ac8f3b2c"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/dynamic-sibling-animations.md",
+      "bytes": 2682,
+      "sha256": "cbe8b5078c2b5450af5fb405ea037a733a8fa0e471c8e4fa4a4123e897cd19d8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/dynamic-sort.md",
+      "bytes": 7039,
+      "sha256": "ed8db7fda22262a60fa8e5658ab7fe813bef049508a4af9c35498aa811550f9d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/group-element-transitions.md",
+      "bytes": 6365,
+      "sha256": "a559459cf88a35382775f2c80f61701687639fb531ad4ac02ba6b51d46b451df"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/highlight-text-ranges.md",
+      "bytes": 6525,
+      "sha256": "5d769ceba3ede009799820c5a2fed9656ca06c6ed7038ef85afbf40fcb3d402d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/interactive-content-reveal.md",
+      "bytes": 5846,
+      "sha256": "370ce4169b73a5bc745786dbb2455456c86d43421464a6f7e29cc9135cc730d0"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-action-previews.md",
+      "bytes": 4970,
+      "sha256": "166ecb2a90752b9b1c9d5e9eec0fc497b319a5df5f64c06558b9a97f70345295"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-tooltips.md",
+      "bytes": 20315,
+      "sha256": "0cd448e40c24d18f2f396875bfd62d73b1a2cad46550273010cb9b23b84b81fc"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/light-dismiss-a-dialog.md",
+      "bytes": 4244,
+      "sha256": "7e0a059f72fd761aa2173f13cda52e3e3a6d624e586ebf27b9b0cf5be4ac2e44"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/motion.md",
+      "bytes": 7787,
+      "sha256": "332a13a46a95bcea8f20385f95c19c0eda49aeeb613c29acdde4f11a9ce76824"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/move-dom-element-without-losing-state.md",
+      "bytes": 3855,
+      "sha256": "4cad5bc992b3a0deeb3706850f57d12f2e5b83d5ff4fdb6ca2e72c9b4f0355e6"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects.md",
+      "bytes": 9753,
+      "sha256": "2f464df489cf7289c980c3ade5ff620afb5afecf546e0d8be093ff791067b9a1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/persistent-top-layer-ui.md",
+      "bytes": 2345,
+      "sha256": "bb1610227b1098fc30a4ee28adfc1e943a6f2ade9b97ff991aed2ffcef3a27e6"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/physics-based-easing.md",
+      "bytes": 5954,
+      "sha256": "b1bbe494a75fdf31e36af25d7f37b7af01250394e2b317c3f0f8b517ef51f040"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/platform-controls-dismiss-dialog.md",
+      "bytes": 2680,
+      "sha256": "8dbdbf38a7d6ef02f829a06b708529153e5ce7fc73578db1bab4eb0f2ef3bc51"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/prevent-page-scroll-under-modal-dialog.md",
+      "bytes": 5089,
+      "sha256": "33ef136d35c34a4fc1b6ab3e1f64dd523910cb734e3cd0e4790d135b106c5d2c"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md",
+      "bytes": 8485,
+      "sha256": "2bc5e0af24ad534d4b3ae336aa2afd229da1eb3951101c19ad6c08ac09a974b5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/scoped-component-transitions.md",
+      "bytes": 12024,
+      "sha256": "44352258d7b5e0852f78367045d771d270e733246a7732bb7aa56a29d8924744"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-completion-effects.md",
+      "bytes": 7630,
+      "sha256": "82dbce83a4618efd43bc1be822cc1350fac6f7805b5c9a5bab5995e350fb8d12"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects.md",
+      "bytes": 10057,
+      "sha256": "b33f4197dd98525635e6ecb652a405415658db361001aa421743cea311a0cdb4"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-realtime-feedback.md",
+      "bytes": 10983,
+      "sha256": "67730e2bec02f6ce27ac7641bce5688f17d48cbde95f1f3aeeb8a737fade598f"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-state-sync.md",
+      "bytes": 4954,
+      "sha256": "c6a72cf3bfc4b4ad0d0fbc102f0cf379ac458d111add0d9033026980c77cb7a0"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-target-on-load.md",
+      "bytes": 3439,
+      "sha256": "bec608e66898110683dceaeedcdf1cecb16d1dce9495fec4842c5ad016d7c4fe"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md",
+      "bytes": 9013,
+      "sha256": "7f3a25a84f74a1e31f5a3d9fc1fb93d4b80a24b4e822b59614ed9433f114032d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/search-hidden-content.md",
+      "bytes": 6967,
+      "sha256": "d0f1c0d1e354a485c076d210f3164c97d7e4db9dc4e1bbd8ce9ca45d667a8734"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/sortable-table.md",
+      "bytes": 7893,
+      "sha256": "61f402c7b4b409ae0a2b6eee6a208e3723b09138381c3995e179c9bb1bb3558a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/spatial-navigation.md",
+      "bytes": 6937,
+      "sha256": "edbc7cc716299a9acc810ebfc3fa9607e82aa9ca0d2b832c87890173a612fc67"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/swipe-to-remove.md",
+      "bytes": 34703,
+      "sha256": "9b258a1f9f1233fc88266b512d7bae7048ccc6eff94422762878b49a166511ad"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-behaviors/swipe-to-reveal.md",
+      "bytes": 14518,
+      "sha256": "65d3df7c32c33c3891aaef887b4f72e5eb2cdb19c7ecb47dad17549ac559055e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/accordion.md",
+      "bytes": 15102,
+      "sha256": "3c0bcd860dd992e7ce41877572d061e3b40d846fa2c98b07fecb2624916cde98"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/app-menus.md",
+      "bytes": 16099,
+      "sha256": "6b5eecffdeaf727a5a8f69bec56e31959ddffd0361a52c22222479bde76326a1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/breadcrumbs.md",
+      "bytes": 12640,
+      "sha256": "13fda9a780e85f3bfc3e5922f5f6ec4938eaa16bbdda4b8b0c45a6f0ad2347f7"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/card.md",
+      "bytes": 8413,
+      "sha256": "18099aaca072463e69ad356a1bc4840002d566d4c13e3fa615e0bb899924d3e5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/carousel.md",
+      "bytes": 15462,
+      "sha256": "90aa7c0a2b6f9b77bf7548f65eef37e1246f0af38f263076c8b95517bc5142c5"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/checkbox.md",
+      "bytes": 5878,
+      "sha256": "fd04484f6aef1fd550488d6d6bc9473f09bfc29aa30a37ff10a809b4950c5a76"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/copy-button.md",
+      "bytes": 14896,
+      "sha256": "e50baf93460ba3465cd40cbc9417e6528c8b61b41bd50485020203b34af726e9"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/dark-mode-toggle.md",
+      "bytes": 9388,
+      "sha256": "2a99ef825c4a67a75c2b48f8c1e364bdcc59e5ab2ef0345688a8515b44856211"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/dialog.md",
+      "bytes": 12398,
+      "sha256": "f9d64f0e0f8788834a9bb1a0f674115b141b44f4f6b76d773d349199a972824b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/hovercard.md",
+      "bytes": 21358,
+      "sha256": "54957125b29b582d205f1fb610cc0664faebf14ea15cc740ef93c4961aee341a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/menu.md",
+      "bytes": 31801,
+      "sha256": "9d634b87d91ed72c632c664b7caa8d00d5554ee1d60f24f5bafbe45b3125c10b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/navbar.md",
+      "bytes": 18277,
+      "sha256": "92415e200441f316748103244af8d786ed9a6f939353d46501dffa7f16675750"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/navigation-drawer.md",
+      "bytes": 20826,
+      "sha256": "94597ab44b89e25feb43be3696bca5e420334c25bc236b3f2eed7f39d614dc56"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/persistent-app-tours.md",
+      "bytes": 11505,
+      "sha256": "e5281c7227956fbf6c3cd850ca3aa980304bc51fddb3451b39e2f1f2b3cba996"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/persistent-toast-notifications.md",
+      "bytes": 14092,
+      "sha256": "ddd1a92094f674db9fd2370d3f258d0d53142be13f5f587abe237b43f8a06ff3"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/progress-ring.md",
+      "bytes": 7080,
+      "sha256": "15a2a4a12ffc9d5f77a5d5d2ac373953c17e1bb390dbf69ef26abcdefe0d1ff8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/progress.md",
+      "bytes": 10867,
+      "sha256": "50e3067565662bd56f75b36704982c0c122d5759b00878e502334935a995fc54"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/scrollspy.md",
+      "bytes": 7036,
+      "sha256": "a83db4a958107003caf33d95ffb041e5003855560e7339215526f3120c7f2b19"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/spinner.md",
+      "bytes": 6025,
+      "sha256": "f138ff2df179d3f6e89b48cb75a4724ce853ecd2b874101190f635b64d24c0a8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/stack-drill-down.md",
+      "bytes": 37348,
+      "sha256": "7f85fed871903386daca946372d60f34e413a13a4e1f1bd6c8b3a2337dda26fc"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/tabs.md",
+      "bytes": 22204,
+      "sha256": "9621168dd25f18a89e2018d18de4af5ef7658f8074d0b3247415bc28b4470ae8"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/ui-components/toolbar.md",
+      "bytes": 22057,
+      "sha256": "bb24a1383ef899b586804831b9fb299bcf991408a4f2d07996c75e6ea5a45f88"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/user-experience/content-first-noise-reduction.md",
+      "bytes": 8475,
+      "sha256": "1ddba28c487c7071d2d013d2c7c9f3b4a17604ba43d5115145e865c625775915"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md",
+      "bytes": 6122,
+      "sha256": "41c566c3d88dac28cc7cf552c290c67fc01d733cb60600de790403a892ee7cc1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/user-experience/natural-interactions.md",
+      "bytes": 9981,
+      "sha256": "0bcfc962459dee7865ac16ac2056aee7c7a510934bcaf355900fcbb4a2ff5dcd"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/adapt-scrollbar-to-contrast-preferences.md",
+      "bytes": 3699,
+      "sha256": "5442cdedc522ba1cc8f398449dcbaf2d6d3e1a2c2eb8082623e11fd63fee2421"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/apply-webgl-shaders.md",
+      "bytes": 13404,
+      "sha256": "235cb9db64d8857cd70285e6c0139597556d4f6f578ea6a10f32591a11387b2e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/browser-ui-theming.md",
+      "bytes": 4231,
+      "sha256": "1276ba601bb6c69f2197bb0d50e645017f6cd5825ac63bd579a528944eebd845"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/color.md",
+      "bytes": 4481,
+      "sha256": "6fd4045e552d04b1881bce444cd0306339cb561d18df03da464035ce309b1e7b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/complex-shapes.md",
+      "bytes": 3592,
+      "sha256": "dad784ec45a78656fe6eb3f4be32132f50d6517dd25b087ece2b7b9dcaa6de36"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/contrast-color.md",
+      "bytes": 7263,
+      "sha256": "85a8d26a47550aa89cd62809dd3e1a84d360adc69fe246d81a10a86f86499927"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/custom-text-decorations.md",
+      "bytes": 16762,
+      "sha256": "8cbd1811e61cba144b013c7dc6197d2c518378996aab4595904ae7837c47e82c"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/customize-scrollbar-color-and-thickness.md",
+      "bytes": 2771,
+      "sha256": "c83c679e4aafe20f63dd0901b87e02bd3862c1863826ca345294d0104c9a8b57"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/dark-mode.md",
+      "bytes": 17170,
+      "sha256": "6398deca0a4596e614ef73f463db4459921531e2869f1ee60010ad3e7a351ab4"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/equal-width-text-lines.md",
+      "bytes": 6541,
+      "sha256": "fa9f42daf7fb423d51c8e957c41aab2f05805d219788788e313a24601a197539"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/export-html-media-from-canvas.md",
+      "bytes": 17553,
+      "sha256": "ed64d5e1ce25f5f071691edacfc5a334ef74df59c9eadbd32b5b9e535a867a0d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/expose-canvas-content-to-browser-features.md",
+      "bytes": 20075,
+      "sha256": "dc399df120a3650f55c98842652994059aad56a4b33c5c7f1a1fd2c42ec20b37"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/improve-text-layout-and-legibility.md",
+      "bytes": 5209,
+      "sha256": "dbcab13d1498b7790694953939db201468034ce67bcb9826f9c9b6536d74a9ae"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/interactive-content-in-3d-scenes.md",
+      "bytes": 19627,
+      "sha256": "137337e016db7ebe35ba8263f0dc18c4a191e89a2f5087bd3f34fa4a89d16f31"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/precise-text-alignment.md",
+      "bytes": 4872,
+      "sha256": "c7061a6c41065d52c26b9ad29d1ec4a48edde43e70af2f97a24252840efa56b4"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/shaped-cutouts.md",
+      "bytes": 7311,
+      "sha256": "6de1c4d19bb48b2eb9b14c7708cdf69ab51e33203b41fef7bae90c1b0ee7a569"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/soft-edge-content-fade.md",
+      "bytes": 2659,
+      "sha256": "f9a4607b1e34c271afe47085bea7d0d6fdc00a85fa7b93bb123cd4a99286b17b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/typography.md",
+      "bytes": 3678,
+      "sha256": "f72047c1af0828ba0def676c58900bdc8ba3f9f3205507852172af00eadfc828"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/visual-effects.md",
+      "bytes": 3599,
+      "sha256": "d31952014d77634aaf62dec245991ff92299d61f0de3c96d6548939f418859c1"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/visually-stable-font-fallbacks.md",
+      "bytes": 2978,
+      "sha256": "5abff774ec3f29204e47fa64c29923a7ecaf33968ed8df4d644ccccf85f0369e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts.md",
+      "bytes": 2914,
+      "sha256": "be0e8769f8da79e5ba7758354fbd5ddbda4996fe9240bb25808fbfab1bb36f1e"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/visual-design/visually-texture-content.md",
+      "bytes": 3814,
+      "sha256": "a7607a7d1144fd2883898219e96a13e6276305fecac26a66df9e9f7eb134a39b"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md",
+      "bytes": 8186,
+      "sha256": "9ba5e21faea9a9eb80b7620ea2779ed3ff313976bd0ad31659506b6989f5c97a"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/webmcp/agentic-forms.md",
+      "bytes": 6382,
+      "sha256": "85e2320343299cd20ed511be1b9dc9fa4d44b9fcf822e3351f2ef24f62d49b05"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md",
+      "bytes": 22675,
+      "sha256": "cb5500844c63ee8cf869c33493d3965515a6236df6482daf449abfa74cdcb22d"
+    },
+    {
+      "path": ".agents/skills/modern-web-guidance/guides/webmcp/webmcp.md",
+      "bytes": 4369,
+      "sha256": "ed20a7cb5bb400b186e234ec0f4ffa0d923ded078447777ff42499cce902afa9"
+    },
+    {
+      "path": "dist-submission/latest.json",
+      "bytes": 233,
+      "sha256": "019889642983e04f404c5a93ac4ed077f94b39b981665435deaf290b95311479"
+    },
+    {
+      "path": "dist-submission/verification.json",
+      "bytes": 1512,
+      "sha256": "aaf06ccc22ae0cda5f0ac9eb6175b9f3049dbccca6496a76940dfa49389fa0ae"
+    },
+    {
+      "path": "docs/evidence/01-home.png",
+      "bytes": 277206,
+      "sha256": "f1955958b9b1759fd432724aa1285c4bfcd0085b8311cf64abc6d8cbc06bfe72"
+    },
+    {
+      "path": "docs/evidence/02-event-list.png",
+      "bytes": 109875,
+      "sha256": "41ef7fa8b922baa825326bd70a98734bf6b40f89b3af4a133620b1108e1d06a2"
+    },
+    {
+      "path": "docs/evidence/03-event-detail.png",
+      "bytes": 309682,
+      "sha256": "d1db62686c95c6ecff2d9a5a638fb7c043e107608f9af8d3a4e2290e8f77444a"
+    },
+    {
+      "path": "docs/evidence/04-wallet-connected-eip1193.png",
+      "bytes": 309682,
+      "sha256": "d1db62686c95c6ecff2d9a5a638fb7c043e107608f9af8d3a4e2290e8f77444a"
+    },
+    {
+      "path": "docs/evidence/05-create-event.png",
+      "bytes": 114571,
+      "sha256": "5ce12f6eda6b5c2b50e56cd95b59bfa9862c47e2b703a9c6a3694a78ca118d57"
+    },
+    {
+      "path": "docs/evidence/06-admin-dashboard-loaded.png",
+      "bytes": 83237,
+      "sha256": "1628dfc51e30b0a7c5fa994216347652c2db99b95fe4dcfd9de92e91bea54c7c"
+    },
+    {
+      "path": "docs/evidence/07-purchase.png",
+      "bytes": 309781,
+      "sha256": "fda34a293cf70f85f237868c9ff4b2c383cd3a681f3115034d7ab754547ed7cc"
+    },
+    {
+      "path": "docs/evidence/08-nft-mint-confirmed.png",
+      "bytes": 320625,
+      "sha256": "954d730b68156455c3c955b18f6d4ecf7d609745eb77231ff30201386dc735ca"
+    },
+    {
+      "path": "docs/evidence/09-owned-nfts.png",
+      "bytes": 105703,
+      "sha256": "228f414877ac416dd6b191466d02257aaa08795d05cc2e2d535f390b9034b891"
+    },
+    {
+      "path": "docs/evidence/10-valid-signed-qr.png",
+      "bytes": 147521,
+      "sha256": "24dff8617749a463dc0c81fab17908f93e9d5a5406d523b1f4073d738719de60"
+    },
+    {
+      "path": "docs/evidence/11-checkin-scanner-manual.png",
+      "bytes": 99276,
+      "sha256": "dcb0db368c2b45e47a3e8f5d61421f56fe674d1c3dc8231d7356cb8fdc62cb44"
+    },
+    {
+      "path": "docs/evidence/12-checkin-confirmed.png",
+      "bytes": 120469,
+      "sha256": "0084f840ed75d1e37184c391c347f74a710c503f8acc5f28eddc6bc5cb9739fc"
+    },
+    {
+      "path": "docs/evidence/13-duplicate-checkin-rejected.png",
+      "bytes": 121576,
+      "sha256": "629f703a769ca293cd46b1efcc593a4063d0a1cd9f5e9c2d8e3389eaf9e51d45"
+    },
+    {
+      "path": "docs/evidence/14-transaction-history.png",
+      "bytes": 83237,
+      "sha256": "1628dfc51e30b0a7c5fa994216347652c2db99b95fe4dcfd9de92e91bea54c7c"
+    },
+    {
+      "path": "docs/evidence/15-revenue-statistics.png",
+      "bytes": 83237,
+      "sha256": "1628dfc51e30b0a7c5fa994216347652c2db99b95fe4dcfd9de92e91bea54c7c"
+    },
+    {
+      "path": "docs/evidence/16-smart-contract-tests.html",
+      "bytes": 3161,
+      "sha256": "909e407099da20e51b7a9b1b687c8f7741a70118777615cdf156f507b28c29ca"
+    },
+    {
+      "path": "docs/evidence/16-smart-contract-tests.png",
+      "bytes": 101917,
+      "sha256": "e649280671e4075830f0666f763a24318b2bacb7c64cdcdd77331643e1cacc29"
+    },
+    {
+      "path": "docs/evidence/17-api-tests.html",
+      "bytes": 3362,
+      "sha256": "3ac2e191b24b2fa20e39cafe09ad0687425809c046f3727c5b024e41ad624938"
+    },
+    {
+      "path": "docs/evidence/17-api-tests.png",
+      "bytes": 113243,
+      "sha256": "da55b8aab39249fcf87cf52af33607ef82ef6398162a7b8497d98ad10d4416ec"
+    },
+    {
+      "path": "docs/evidence/18-browser-tests.html",
+      "bytes": 3010,
+      "sha256": "6a52e5d00a136e8db7f10a1110a3a79500f707552a489abdee7ed5f557cf7776"
+    },
+    {
+      "path": "docs/evidence/18-browser-tests.png",
+      "bytes": 94983,
+      "sha256": "eb04d380bac79c0f660f7ec0ab42ce4ff1d5961841e2a2b9aff780b809f4f01b"
+    },
+    {
+      "path": "docs/evidence/19-purchase-pending.png",
+      "bytes": 318067,
+      "sha256": "c3713b55a2e4e872ee1c1031224345353e4f5ac31753e34e34de6e5bc07747f9"
+    },
+    {
+      "path": "docs/evidence/20-checkin-pending.png",
+      "bytes": 115167,
+      "sha256": "5c4ec0d8ccbf2f98105df85d24b03dd9dada516ce9da05576003a7dc1f597278"
+    },
+    {
+      "path": "docs/evidence/EVIDENCE_INDEX.json",
+      "bytes": 60578,
+      "sha256": "1043fde15efed788e4899dbc35f2f3e3d1a1e07097388502f21a5b667c866897"
+    },
+    {
+      "path": "docs/evidence/api-output.txt",
+      "bytes": 2221,
+      "sha256": "8f6b3af5a01769ae9f1efe17d7395d0d3a462d2351c5127fea9389f8fafb9365"
+    },
+    {
+      "path": "docs/evidence/browser-build-output.txt",
+      "bytes": 3787,
+      "sha256": "20abb308cd710fd4ffb34aacb5566855d51d6ee5f1acbe71220fc769140de245"
+    },
+    {
+      "path": "docs/evidence/browser-checks.json",
+      "bytes": 650,
+      "sha256": "3e9189220c648e0fb3dab5deebf242d48b106c2adb76eefac76068bfae7d8d81"
+    },
+    {
+      "path": "docs/evidence/browser-output.txt",
+      "bytes": 1839,
+      "sha256": "f91eb135933461382ca3dd40fd2ea53d779ec38c0235305869136cf39cd4402d"
+    },
+    {
+      "path": "docs/evidence/build-output.txt",
+      "bytes": 2482,
+      "sha256": "9947b7848caedc37d255303d53733ed731ea97b0fc350fa9aabebfa62692fec2"
+    },
+    {
+      "path": "docs/evidence/checks.json",
+      "bytes": 1738,
+      "sha256": "5d8cf2cd9355c0b7d1c8a5f75c557350813a165372c6064709ef0d3229ec3b7c"
+    },
+    {
+      "path": "docs/evidence/compile-output.txt",
+      "bytes": 210,
+      "sha256": "857efed927d4b5b5f82a341516d7789aaeac928f47f8352733d1bfa220ff7305"
+    },
+    {
+      "path": "docs/evidence/contract-output.txt",
+      "bytes": 2019,
+      "sha256": "a7cda3136de21da87e3c235bae30717fabfb832c878225b06ce616f319be515d"
+    },
+    {
+      "path": "docs/evidence/current-archive-verification.json",
+      "bytes": 6932,
+      "sha256": "a00053ef5b3537996957a4f36bf134585bfaa393b14021535bdc13f58f1e0ce7"
+    },
+    {
+      "path": "docs/evidence/dialog-before-output.txt",
+      "bytes": 1212,
+      "sha256": "fb63d2ab162c805ef61644c4276ad837592fe1d8cda68839a8278c2a88645b50"
+    },
+    {
+      "path": "docs/evidence/environment.json",
+      "bytes": 716,
+      "sha256": "07ece41619ab4255feb3c37f347ecea0b8a43b0b07579f16f41ab058f4b9cfcb"
+    },
+    {
+      "path": "docs/evidence/final-release-build-output.txt",
+      "bytes": 2645,
+      "sha256": "e6cf05b88a3d743e7ddf1539ea74d174dbb3f8279648991742f6a57dad90154e"
+    },
+    {
+      "path": "docs/evidence/final-release-check.json",
+      "bytes": 2093,
+      "sha256": "915a2c1b10dab546d7ddb597654ebfd39f04d84820e555b9526612ba85bbea78"
+    },
+    {
+      "path": "docs/evidence/final-release-ci-output.txt",
+      "bytes": 1098,
+      "sha256": "c4a19e568c270777e8e1b6e2ab3e9f6e5fe3524fca9c884e2fdae589b8721df2"
+    },
+    {
+      "path": "docs/evidence/final-release-contract-output.txt",
+      "bytes": 2069,
+      "sha256": "daae836b0f56b021927a80a6746718941cbd4415132ccbad9caae26339b4f6c9"
+    },
+    {
+      "path": "docs/evidence/final-release-typecheck-output.txt",
+      "bytes": 382,
+      "sha256": "e8871c1af5857eb034070fc35e7d4428449d1ddfb8a172a8b2329ba0bce63de5"
+    },
+    {
+      "path": "docs/evidence/final-release-web-unit-output.txt",
+      "bytes": 607,
+      "sha256": "096a83000bdd4866dc8e81b2365cd0cde4abe69cc2b61d50906b56bb4e2dd568"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/NFTicket-IMPROVEMENT.patch",
+      "bytes": 36970,
+      "sha256": "45b831c3808dc04553f664769dfc21a74aeac578ee330489a97857789bd9c931"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/api-tests.json",
+      "bytes": 260,
+      "sha256": "d020e4ea08d3b74e3b084f7ed4cdd2c4c21a895e76c61ad266e412470e32801f"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/api-tests.txt",
+      "bytes": 2440,
+      "sha256": "ec8fcaf578c2a6f476b663bf38f12ee6596d487ffa94b8a5b710dcf62162b488"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-dev-polling.png",
+      "bytes": 105697,
+      "sha256": "7d1dc202631daab57b97be98d63099ed7c7df207d3298757d500406d819c4b64"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-dev-qr-single.png",
+      "bytes": 125561,
+      "sha256": "a54977f54099cfc980a24a28576b27f9b000df54a9c433ee97d8c96effe04903"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-dev-results.json",
+      "bytes": 2382,
+      "sha256": "e189581276d69f74befd7f3f517d36c5b41adef74cb6d902e093deb4947b9de7"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-dev.json",
+      "bytes": 253,
+      "sha256": "451946126ceca30124800c5678cfb702cb3d921a0b8bcb565e018faa7426363b"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-dev.txt",
+      "bytes": 2188,
+      "sha256": "7d16118b28f8cfbbef34c4a6a5f9d56534b9f1e470ec350ec2640b3ec8d7c3cf"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-production-polling.png",
+      "bytes": 105726,
+      "sha256": "f85f8854e81e8a3df3e5e82c7d2957f65e7dc3b02f6ec002b1f5b43d532ba9fa"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-production-qr-single.png",
+      "bytes": 125530,
+      "sha256": "ed93d4f1fcbe0368f6815aaa53e3f54e51b3783c3aaa422216eebcfb0b921691"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-production-results.json",
+      "bytes": 2387,
+      "sha256": "d1dccb9b823e33c4a4dbb873aaf44be8bd240c5198332536a5b77017b8c2553c"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-production.json",
+      "bytes": 301,
+      "sha256": "fd9c7afb4f486fb28e88aab636b6a371733470c329cb56c4e63036cb385d7b09"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/browser-production.txt",
+      "bytes": 2109,
+      "sha256": "fdd78d6a12bf6ab855f3df6fc268f9878305a60312c06c15abefc943b4f57391"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/contract-tests.json",
+      "bytes": 271,
+      "sha256": "36c5aeb89bf74180505a86f5b6ed5c5f3f7e38fe9638a2b7e07b3ee45d6fc795"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/contract-tests.txt",
+      "bytes": 2032,
+      "sha256": "54eb56d6f56e6afc20be16181bde1f96f6eacf42b44a8624f5893397cedc35ca"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/demo-check.json",
+      "bytes": 280,
+      "sha256": "dcf99ad3dcd537a286d89be4abdabb3299d9674f6eb9766e0913f5f568adc430"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/demo-check.txt",
+      "bytes": 399,
+      "sha256": "95638a29218152f2d72e4aaf12f37384cec12f0809efea5c8785f5f39ee54884"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/demo-preflight-unit.json",
+      "bytes": 264,
+      "sha256": "cad6ed12a402e9b2736238c47ff1fb19f2eee30c427c6787599590dbe9a1bb4d"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/demo-preflight-unit.txt",
+      "bytes": 432,
+      "sha256": "04aaff3770a401d4530147b22dd94c5a95adb6f4d03219f57887983ab24f25b5"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/demo-services.json",
+      "bytes": 605,
+      "sha256": "04187dafa9e42196314d073b0160550e1202bdd469f1713fee163b261c207a35"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/demo.json",
+      "bytes": 368,
+      "sha256": "fb39724c27d3b34a68a84f25a1093a62a5d181e5b5ebeae556ffc03f446b8777"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/demo.txt",
+      "bytes": 480,
+      "sha256": "15aa17df3df36cff18578a0b5bccb00bc10f397fb3f0fb0c610403ddd5118f3d"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/frontend-tests.json",
+      "bytes": 270,
+      "sha256": "219374cc2e435721ca98fee231d2c38ce160d252b9c11f29acf7d5a3e3a6c6d4"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/frontend-tests.txt",
+      "bytes": 586,
+      "sha256": "f8bbf919ee88714414c6023fb0e098ed0e6c0d58b2488b29c0140ba3d51a618c"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/integrity.json",
+      "bytes": 37043,
+      "sha256": "79bce7814fd054ebd9b75070fc3dfb3f849c27e77e02d354a353342247aba808"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/lint-final.json",
+      "bytes": 274,
+      "sha256": "8098fa90dfc63e4a38dca9639517700a31b86f118856c6bee7868ecb7c265814"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/lint-final.txt",
+      "bytes": 35,
+      "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/lint.json",
+      "bytes": 238,
+      "sha256": "474ab78191987bf565506f6addc4274912615c33ee07c1debf0fb660d5aede08"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/lint.txt",
+      "bytes": 35,
+      "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/metamask-package-integrity.json",
+      "bytes": 570,
+      "sha256": "344ff8a11e72361dc1e0268a3ba8c083b5e8642d52be58e646cc75569aa61257"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/native-metamask-qr.json",
+      "bytes": 1146,
+      "sha256": "910e869c9d51df39d617db0d0fd430f9c22821393cf02935375d5b84d0c30676"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/native-metamask-retry-signed.png",
+      "bytes": 876889,
+      "sha256": "53e80b52c6a830e876552f577594dcfc89bd6a72f9a3bbf7ac1630ddebc5e992"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/native-metamask-single-pending.png",
+      "bytes": 880177,
+      "sha256": "88d5d0fa3eaf2c51c461e0729a343d62fb6c550e4baad7ed1360a768786673b9"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/production-build.json",
+      "bytes": 251,
+      "sha256": "9e1ecffa56bdde49645dbf3c7f968e19c6044a4354f01635f57ab6234332e10e"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/production-build.txt",
+      "bytes": 2484,
+      "sha256": "6b7375ae70c9bea530813b3e629042e000eeced61de9b5ed3d7fc0e1d7730c19"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/receipt-revalidation.json",
+      "bytes": 13732,
+      "sha256": "dd1979fe436ca73e390beb078677c5c6142805a316298b42ab9b543b7d53f1ab"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/results.json",
+      "bytes": 7573,
+      "sha256": "ab1b0b44712a5b54722842f74baa1076f1ae2859ac73fcce44eff7309a21ce25"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/typecheck-final.json",
+      "bytes": 284,
+      "sha256": "b1eaee9f35f3880aeda3694bf7096deecbba2c68beb6bd4b81b9b35ad5f11604"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/typecheck-final.txt",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/typecheck.json",
+      "bytes": 248,
+      "sha256": "44d71029dc28fae1d27290f5872d1460a3ca6d4f53b9f8a94a8428020081f116"
+    },
+    {
+      "path": "docs/evidence/improvement/20261114-150840/typecheck.txt",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/improvement/latest.json",
+      "bytes": 7573,
+      "sha256": "ab1b0b44712a5b54722842f74baa1076f1ae2859ac73fcce44eff7309a21ce25"
+    },
+    {
+      "path": "docs/evidence/integrity.json",
+      "bytes": 1223,
+      "sha256": "716656ec8254de5947a8b02694402e9f82c54fb58a26c80fd87e80b0e7ba5c28"
+    },
+    {
+      "path": "docs/evidence/lint-output.txt",
+      "bytes": 35,
+      "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/environment.json",
+      "bytes": 4439,
+      "sha256": "a0ddd5945e3fc5d4e57c1ae3c5c4214e5bac7df1e9716682b020f07267eeeeba"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/final-chain-verification.json",
+      "bytes": 1686,
+      "sha256": "ae242bb3fdb013018984e705bba73b1b154ca989fe59379f8de2cdfe245a1612"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/installed-extension.json",
+      "bytes": 89,
+      "sha256": "f1e15d270d7771bf5959864a0bb43553d24bcda791ec6a93050e9ed3efaa53cc"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-attempt-1794630099012.json",
+      "bytes": 258,
+      "sha256": "6b2336d0f3c0cbe1eb6854c8f3852efd785abdcae750a42f9806deb0bb18a718"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-attempt-1794630121175.json",
+      "bytes": 258,
+      "sha256": "980e9156ad3d19c7385c1988735eebaf1722625cd129b9bd7db96b0cae5ef378"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-attempt-1794630142881.json",
+      "bytes": 258,
+      "sha256": "a600bc770542fadcb19fe9448cfa97511f5a2fac7a99df54d6d4e90baa219c61"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-checkin-native-popup.png",
+      "bytes": 40704,
+      "sha256": "0a440100785c8ca2ca700d2c73e93f365e33dea91d70d9ef57106bf8aaa8a225"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-operator-and-display.json",
+      "bytes": 554,
+      "sha256": "fc4c34784e5f1a2918145d44cc1001ab92e55390849cb214ddea97ec76b6cbdc"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physical-checkin-confirmed.png",
+      "bytes": 158464,
+      "sha256": "761df52d6b1e5aaf54be3db7b2db704fb44689fc4bd388e791671457c3d3bb6f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physical-checkin-receipt.json",
+      "bytes": 827,
+      "sha256": "737c5313097d987a77eab65b61b6dfb2091970555fdcf26ba05cb9411bff2caa"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physical-decode.json",
+      "bytes": 432,
+      "sha256": "d29b599b0eb2cbf5f5557570fffda59fe155e4a805fba064017e76b40520023f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physically-decoded.png",
+      "bytes": 136167,
+      "sha256": "ec099d38cbb29c040b717a0f1437ab6687e02de6c948284558967481bc3cd70c"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-scan-start.json",
+      "bytes": 264,
+      "sha256": "8cf5440303011226ce80cae97bc6b399138499dbe025303b75020acea3f5c3c5"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-valid-physical-preflight.png",
+      "bytes": 127503,
+      "sha256": "089a22f281c7ece3dc2617d9b9279b0810b64a78413fd688bc27f95a591a8697"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM02-browser-permission-denied.png",
+      "bytes": 130851,
+      "sha256": "1741fbfa5a54dbfc9774cb018561578e8d55755c8259fc21fc0f9efad9bf161f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM02-native-permission-ui.json",
+      "bytes": 948,
+      "sha256": "e1e9f4376fa4d0fe1d1650a44618993fc2986a6bda6ada0f9a2e10edde85f828"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM02-native-settings-block.png",
+      "bytes": 122276,
+      "sha256": "b0437941109fa72b5993e2e3a18e4c1d5a7862af6c84afbda3baacf396589d51"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM02-native-settings-denied-ui.png",
+      "bytes": 112605,
+      "sha256": "0bd90aa1093d9af54c4e6d842cd85a03c3e0b0a7fb95a87402b4ecc5bb0dcce6"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-actual-device-busy.png",
+      "bytes": 143898,
+      "sha256": "4acdfef31b1dea2964ea43fa6536f2b88268ecd8cbb7e98fb69d0c93d6576075"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-device-occupancy.json",
+      "bytes": 697,
+      "sha256": "bf6944b8c3547a3b6244bea12d0d52ba66e6ec74458576c8909527ad27415997"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-ffmpeg-capture.log",
+      "bytes": 1001,
+      "sha256": "5d82b73e49f286881c11df9da4579c791a22a68524c74deb3c255ce04ad157e1"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-initial-capture-setup.json",
+      "bytes": 584,
+      "sha256": "5bad5ba6fb19207e78f4bccfe2ba3b08723845adf73d7d337aca9f92134e7306"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-initial-capture-setup.log",
+      "bytes": 218,
+      "sha256": "6088cd6b07c285497a813dcf1e415b9ef1c4940399bd8c094e74b6bdc6af555d"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM02-unapproved-site.png",
+      "bytes": 292593,
+      "sha256": "224f4b4ca57672158b69e42b117850a69e2b10f753039f25fc35325daa4fd375"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM03-connected-admin.png",
+      "bytes": 288399,
+      "sha256": "013e24822abbbb830d4e17d94ee8752ee945f657846a7a69b54885db607d1c96"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM03-native-connect-popup.png",
+      "bytes": 36982,
+      "sha256": "a514eae1cda4ac3d9a8d7df6f26210cb69d81d3c9c892cbed52ae8c66a8f1de5"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM04-connect-rejected.png",
+      "bytes": 451409,
+      "sha256": "ee7979839297fa4beba3222b1be082210a6fd941a522d9aa97335e1a60a80704"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM04-reject-connect-popup.png",
+      "bytes": 35972,
+      "sha256": "2561459529b901aa4878013cac3d9381f9267c4518238b07dc31bdced5eca59d"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM05-account-0.png",
+      "bytes": 284982,
+      "sha256": "9a54d87ee0f6c5f1af49557b57a7a18e900aaef61d555b8692789022bb93b611"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM05-account-1.png",
+      "bytes": 285410,
+      "sha256": "2cfacce09f3cf84e44fe42f554490116df3c10ad2716380a88969be48a3ce06c"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM05-account-2.png",
+      "bytes": 285075,
+      "sha256": "0b7733fe84b8bc63dc2d9e09a4aca8a3b5a46e3e3c7e1b7e5d4a570bc63b7310"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM06-network-session-cleared.png",
+      "bytes": 66086,
+      "sha256": "55affffacf5040653d462d76e8e55a5df9b715a55bde2dd7ba998a44b5d4b087"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM07-back-to-local.png",
+      "bytes": 445786,
+      "sha256": "6c673a9e8ad512ec123d71db852813a1ceb1ccb0fd195d083931d8d4b909e876"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM07-wrong-network-buy-blocked.png",
+      "bytes": 449573,
+      "sha256": "a869ae84b59dec766cf3f0a065f6b58a0b934fd55b51654f7ba55f9e55323cdd"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM08-actual-zero-balance.png",
+      "bytes": 457355,
+      "sha256": "dfb76a59c0e2236b0acb5b2987d40c62c986b2a1b649ede095a0c241736c98d7"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM08-connect-zero-wallet.png",
+      "bytes": 36922,
+      "sha256": "14136af38288df641d1f85775c5242c6ec4072c7a2bbb121d0b1ba52348a0ade"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM08-zero-wallet-auth.png",
+      "bytes": 84433,
+      "sha256": "6d0d0ddd3854f788b6f0b8801f694c0e868a1a52c300b8eae33159467c9221df"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM09-reject-transaction-popup.png",
+      "bytes": 42669,
+      "sha256": "2cb06a2aff30f26e0d8ab107bb2db40425ac23451863c582979b7adf59c6faf2"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM09-rejected-purchase.png",
+      "bytes": 454476,
+      "sha256": "0c5a36b4a33d8da7c22b343139b539ec5f1dba8170e032c5b9db56c530dc0236"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM10-genuine-pending.png",
+      "bytes": 455202,
+      "sha256": "187d44103d970675d27144dff86c6ea71505188f3d1ef9939c3366d1e3c7724f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM10-purchase-native-popup.png",
+      "bytes": 42714,
+      "sha256": "64d075b6ddecbfc6bda31c9f8f54d6441e73e885ac78226960a85c9ab5d1990b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-create-event-native-popup.png",
+      "bytes": 41040,
+      "sha256": "fe1171ad61338e849fabeb54ef5bade5cc8552964ea661b84a031559054d153b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-create-event-receipt.json",
+      "bytes": 1455,
+      "sha256": "29d3390254b5a9cc7c3cfbad2b1be09fabf2250fa6939016f358b8da0b43a785"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-event-created.png",
+      "bytes": 76902,
+      "sha256": "2471c4a94fc08ed2073ecfa1a2c4dee2d619b6cfb13871c7f0e1924df110c3e1"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-purchase-confirmed.png",
+      "bytes": 458795,
+      "sha256": "7c03485df01094243a13d96832c585ace08844b5ea3f3254d85ce80bd35c316c"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-purchase-mint-receipt.json",
+      "bytes": 1455,
+      "sha256": "76ae5fb83a9e668b8f2f8a4e46e63e91e50f60e0beff8ea1f5c399e823c91322"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-actual-reverted-ui.png",
+      "bytes": 145400,
+      "sha256": "8377f068a46023f49ed7994fefa1366fbd1ad8809a72507b98b69b51107ee720"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-buyer-typed-data-native-popup.png",
+      "bytes": 52972,
+      "sha256": "ead2bd446ceb9b69486299c20801ca1d0e9c73260c39acc2074e91599527d961"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-checkin-pending-before-expiry.png",
+      "bytes": 145940,
+      "sha256": "77bb24053531851d965ed9c15a709800b8023e733adefedb98be67f41d93defd"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-checkin-reverted-receipt.json",
+      "bytes": 559,
+      "sha256": "d13d153116581d51cccba921be732af6c7a5288ec413dbad6aafb5d9d6ed1897"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-clock-condition.json",
+      "bytes": 279,
+      "sha256": "bde335417d5edbbd9bdedfd5165be99a0ece96a8086790f72e9e74a77feab94b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-initial-condition-not-met.json",
+      "bytes": 552,
+      "sha256": "b0da2634957909bd262b099276508efe5932fa1a9a499b8916eefc4f81e96843"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-retry-buyer-auth.png",
+      "bytes": 81476,
+      "sha256": "bd2f581bd8c3da6dc90042969377a22fba778652030329325cfed0300b265ade"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-retry-buyer-typed-data-popup.png",
+      "bytes": 55079,
+      "sha256": "af5f9865d5b804ab20e2f9b8783c9b7adb06c7483f1b774eeaab380fbdfc3b3d"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-retry-staff-auth.png",
+      "bytes": 81765,
+      "sha256": "19823ff488dbb81f58020f1fed8758363db9b4421f8b120228b19bce6a15b244"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-revert-analysis.json",
+      "bytes": 322,
+      "sha256": "d8a69c546efed8915c7fee6d6c88c55acbf633ebc63cb417c4f2d73a32970783"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-staff-checkin-native-popup.png",
+      "bytes": 40789,
+      "sha256": "0457a93db0f27b9c647d99066d526aca81c8cf1898b5065dbb46159fa2c2112f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM13-admin-auth.png",
+      "bytes": 81542,
+      "sha256": "9746879b9fb71e5274a1708e93677eeaeddbf3b20edc4c97fe1678bcc137c6f3"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM13-admin-dashboard.png",
+      "bytes": 113876,
+      "sha256": "9d7cb025e171595a36e6c2b72020a809d60b1e554cd72961c748f9d1e9258293"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM13-buyer-owned-nfts.png",
+      "bytes": 285424,
+      "sha256": "4f04c56cf09ebdda0e107a82ea0b502b2e6e3ff57c518d4b8b01d107e50bff6b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM14-admin-role-cleared.png",
+      "bytes": 58244,
+      "sha256": "10ce2b6625ba3d3790b7f6ffb3d9c1c1c0d0fbf3d89a9e7ded7738c205b762d9"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/MM14-buyer-auth.png",
+      "bytes": 79358,
+      "sha256": "f21354a5059d7e15beaa34ba85df69dc37b7e33cf50d5fa9dc38b590cb645d09"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/admin-auth.png",
+      "bytes": 82164,
+      "sha256": "368120decdf842eea948fbb90da7d64cdb9088791344e4ac5f5826540a1422d7"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/buy-four-popup.png",
+      "bytes": 43860,
+      "sha256": "ba418f19af69e68e73735f7404e738288f7c8532dc9156348ba9b0645328d7c9"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/buy-four-receipt.json",
+      "bytes": 1665,
+      "sha256": "9b73b710dcb5958cb11fea177673108a162031163b2fefbea6eb0b46db55d671"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/buyer-auth.png",
+      "bytes": 76144,
+      "sha256": "7342798a43684b77913a75c5ff3e5849bc422941fcd2fc9cd67bcc9a0d20853e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/create-event-popup.png",
+      "bytes": 42123,
+      "sha256": "bdf4fb3b9780159ae9d5b94ea99bc193de6df5352cdc9790db004e198e78ae6b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/create-event-receipt.json",
+      "bytes": 1456,
+      "sha256": "1115168003620077d53265b2cd4f78de7756b8d6730b1211ab94a9fca488ff17"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/event-created.png",
+      "bytes": 76866,
+      "sha256": "d6216bc29a69fe7f4d2d35f8be35c180450e23f2319d3b52fcb81010afe9bf4a"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/four-nfts-purchased.png",
+      "bytes": 461105,
+      "sha256": "3e272280f7b84666200b219ad1c1fb0f8f719aa9a284a57b97ef251d4626cd28"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/grant-staff-popup.png",
+      "bytes": 41920,
+      "sha256": "2fa6030c7cde970c923c721a2771abb900236639245c45ff6ba28a0edffd00f1"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/grant-staff-receipt.json",
+      "bytes": 1029,
+      "sha256": "08ce5bced9441802c446dafd70132c21a1164b6874e47c9472a14d9e1054fb28"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/race/camera-setup-buyer-auth.png",
+      "bytes": 92332,
+      "sha256": "bf60e26356a9c75469c2aeb065612d9b795daa74ce63b7acc1cbecf5c4e98dde"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/race/camera-setup-buyer-typed-data.png",
+      "bytes": 55294,
+      "sha256": "3f2dcbd0fae9a378925228bc35baf9e269398bfaef4fd07be481ea235667a730"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/race/camera-setup-staff-auth.png",
+      "bytes": 88204,
+      "sha256": "8fedfe17512a2f338b8f59f21da648e36aa543da84103e53878584431126681b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/race/organizer-auth.png",
+      "bytes": 81461,
+      "sha256": "81749da2ad6d6e40977355fa6f2da7e287acea6c9cb0e78ba0aedf59abd8ea45"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-checkin-native-popup.png",
+      "bytes": 40845,
+      "sha256": "24d61af5cee48c894fec425f44a0f644dd791c1bbf36236134986375a89de16d"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-physical-checkin-confirmed.png",
+      "bytes": 145311,
+      "sha256": "16d6b282675ae445176156f7395dcd0db9ea9a86000a27444615a6d599943ace"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-physical-checkin-receipt.json",
+      "bytes": 828,
+      "sha256": "fce5065ccb011ab6d8c8e91e3c896fdcafedea6bd697534aa11a5ffbf7efe93e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-physical-decode.json",
+      "bytes": 432,
+      "sha256": "9035dfd87771d920eaf2d06ae44b86614e9e418254e0249ad759e130ae4510bc"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-physically-decoded.png",
+      "bytes": 117215,
+      "sha256": "a3c5ffe51a8eccdaf3f2f8be065794a591fc0a67409f8b4946b42fb045ec8c2f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-scan-start.json",
+      "bytes": 1202,
+      "sha256": "dd92a6195c22dc3e8ab62cc39acf3f03defadeac0b06f39ae0ff67a0da772a14"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/CAM01-valid-physical-preflight.png",
+      "bytes": 130908,
+      "sha256": "615d5003aa5b2d91e63ce797a8026d94a56c561ccdc337a100021bda941c55bf"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/camera-setup-buyer-auth.png",
+      "bytes": 81672,
+      "sha256": "2af6dffdf49b46429e862ee6f1d2a1a658c4bf54f9049d02eb0a538ba2cd3bcb"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/camera-setup-buyer-typed-data.png",
+      "bytes": 54782,
+      "sha256": "25a664cb3683a16423495ac018f5f9d186bd4603200ee7b0cbbc3e8f8419b557"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-4/camera-setup-staff-auth.png",
+      "bytes": 81117,
+      "sha256": "9d78eb3bcd1aa71c59bf06c11e7cc8eda65e025e351c4e54afb9994001c6d3c7"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-checkin-native-popup.png",
+      "bytes": 40825,
+      "sha256": "554ffc2a75403df949066c09fc19b779e2560d67a6d8608de2b97cfd0660dc3e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-physical-checkin-confirmed.png",
+      "bytes": 156986,
+      "sha256": "2cc003ed5a1ddee2ba39b63d94fac3c5351be154d6073323de67b1a1266770ab"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-physical-checkin-receipt.json",
+      "bytes": 828,
+      "sha256": "40bf9db1c7e8d15a594aad85535b93481ab8373c2688a74adba44928dad01c1d"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-physical-decode.json",
+      "bytes": 432,
+      "sha256": "2a0cee25c0a20b20ae149bb68af2cb0df12e3a281b0422f0258096d408a63b1b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-physically-decoded.png",
+      "bytes": 130975,
+      "sha256": "49e6e307c884a6880851c0f365cf11817357ca2d579926124f47ed0cd6c6150e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-scan-start.json",
+      "bytes": 1202,
+      "sha256": "a0e9f7a57a775b4b1de6ac0c571453c762f94fc49a4bacc954c6eb0d12657652"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/CAM01-valid-physical-preflight.png",
+      "bytes": 130777,
+      "sha256": "af79f426fa8eba259e7fdef928db1579a35a3b0fae0677feb595f294ca056e65"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/camera-setup-buyer-auth.png",
+      "bytes": 79217,
+      "sha256": "c2b5563a06c5169409c43ad3a5981b29591ef265b5889623760d73fafa6236ca"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/camera-setup-buyer-typed-data.png",
+      "bytes": 54951,
+      "sha256": "1f99d7a882a8f60e3843400aa4306bcccb744c8947ce2850c516694269cc776c"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-5/camera-setup-staff-auth.png",
+      "bytes": 82362,
+      "sha256": "1b230dca520bbc059dbabd0ce4337609b344d815f2344464fd41ab91118f1aeb"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-checkin-native-popup.png",
+      "bytes": 40830,
+      "sha256": "5377b4baa47e5aa9555ca9af1e60ba80fbcc0102e041572c9c45f968af248b45"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-physical-checkin-confirmed.png",
+      "bytes": 168083,
+      "sha256": "c9bf7d37d58ddc942397eef2aa546e4934857a2cff2cc5bfa4b71b45feaadaa4"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-physical-checkin-receipt.json",
+      "bytes": 828,
+      "sha256": "aa0d496536c0fa0b3a262585833f1fb051634835555c0d0b2ae6000c1cdba9d1"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-physical-decode.json",
+      "bytes": 432,
+      "sha256": "2d7959f0e7124a957f0980b654fef2f4f90de939498f415e01e44b2cfd4ccdbd"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-physically-decoded.png",
+      "bytes": 143891,
+      "sha256": "0c1ff5fe5fbcf7e001c41c4b6ceaa4efcb9e77ddd996225e386a614349e4769e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-scan-start.json",
+      "bytes": 1202,
+      "sha256": "fc5a3ce41ce3c0fa6c1a226659d4d607a944c1c3c7b4e1bda45f76b5ea38f89f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/CAM01-valid-physical-preflight.png",
+      "bytes": 154234,
+      "sha256": "eef3d329a53678fbcf6e93bae8931a2890aaa4be85d8f7bc29b65539bfeb7896"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/camera-setup-buyer-auth.png",
+      "bytes": 81444,
+      "sha256": "5e3b2f5d1ab576db0dc2f8b64b529390cb853d37ca0f1ac4b0c2570e479a0339"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/camera-setup-buyer-typed-data.png",
+      "bytes": 56698,
+      "sha256": "dfef2496af4d8d560825fdcf864a8b3fc23d7aafe7fc7e09be9b7dcb098e4467"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-6/camera-setup-staff-auth.png",
+      "bytes": 76512,
+      "sha256": "ecdc70c54cfd12752d03d83359f0eb4b21248d9cee13399781cede746eab0df8"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-checkin-native-popup.png",
+      "bytes": 40643,
+      "sha256": "73ae1dfa4a26e83fd4cea80b562622e7ced7ad8569bcc95d90b6b51825fe4684"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-physical-checkin-confirmed.png",
+      "bytes": 179194,
+      "sha256": "6d52edadde02ae7b86896415c94de45c21147fac03c0dfaeef4c7aed3de3cbea"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-physical-checkin-receipt.json",
+      "bytes": 828,
+      "sha256": "d803de5284bf6469e28c4d4df44ce35d3e8921bd98da95aba90c80561ff4640c"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-physical-decode.json",
+      "bytes": 432,
+      "sha256": "29854b34278421226d9ba00765e4c9a21314bf62b557a97627acbdde6bb9c055"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-physically-decoded.png",
+      "bytes": 157908,
+      "sha256": "7a88b0f208f5accbcf10060e05b1f4b46f9c33a8b0539c21e3de3b8663ede288"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-scan-start.json",
+      "bytes": 1202,
+      "sha256": "dbf2eec1932dc1aafdb5671e5ad6fb04970bb8f2eccb97f8710a155cff0cdf07"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM01-valid-physical-preflight.png",
+      "bytes": 166483,
+      "sha256": "ff16fdbcf9784e8a170cccf14bd8b7fe9f1b5d93604f6945ef18d27dd47a6877"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM04-physical-rescan.json",
+      "bytes": 525,
+      "sha256": "576ab5f3036cf9b7dbe92a5985e4336621bb9fdac5e735abf87d733b6899ffda"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM04-physical-reuse-rejected.png",
+      "bytes": 165429,
+      "sha256": "76d3fbeb9d9d43d66b1d7fa3019932d2d36999ed29933a4b52217ec2b4b5f556"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/camera-setup-buyer-auth.png",
+      "bytes": 79930,
+      "sha256": "580ae27b5dc3cb989cce9b36cf5d94ba9ec625ccc38bd14734cfb792244b6a46"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/camera-setup-buyer-typed-data.png",
+      "bytes": 54670,
+      "sha256": "55c442be977f016916e476d709698914412df877d21143ef3095b9d59311a40d"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/camera-setup-staff-auth.png",
+      "bytes": 81267,
+      "sha256": "e8b8bd785c8bd0c13390f1835af56dda6dc863006095996533fb29790b2334e4"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-actual-hardware-status.png",
+      "bytes": 124150,
+      "sha256": "f07e35dc8e90c9b8ee4bf5e70d7382ae7d8fa825fa48c556518d41c6d535b818"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-current-state.json",
+      "bytes": 417,
+      "sha256": "3d6004e73647239023771236eff1796b0436a8834f927c8601711e9bedac12dc"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-device-diagnostic.json",
+      "bytes": 1944,
+      "sha256": "da473048f90fe2b7261f9d93531ca3d8d10bc96cea8067fd7b99901bb5d19d4f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-hardware-live.json",
+      "bytes": 1158,
+      "sha256": "90881ffbf591d3fee207f901a6823de1badc4fdb0d1968d877ea6b3577dd5983"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-hardware-observation.json",
+      "bytes": 550,
+      "sha256": "632ae564bce39f6d0d833dc3dd753ea5d12a840ac422a83209444ceb9559e3ce"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-profile-handoff.json",
+      "bytes": 492,
+      "sha256": "157c2fa7adbb4073488f7dd1b6d5285b6edcd9c154892eb71105dee50a0e546e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-setup-buyer-auth.png",
+      "bytes": 81056,
+      "sha256": "bafd18f1ffc10e60978fc9c22488ef30a18f987504fd9ca8939e4014bbbcaeb2"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-setup-buyer-typed-data.png",
+      "bytes": 54612,
+      "sha256": "b23d136a53c02492427e778d8216999c1bf923016eeed77d0a645917442714bc"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/camera-setup-staff-auth.png",
+      "bytes": 82516,
+      "sha256": "f46ff23d25247286dcf61101462b3a4170efc8043a67111267db42dece9726eb"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/admin-auth.png",
+      "bytes": 92796,
+      "sha256": "9325acb609368385441f649b3e6c0b2f751ea25029f8c2eca926de5c4c5a5d28"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/buy-four-popup.png",
+      "bytes": 46082,
+      "sha256": "2f4df6a14dc5c3925ed656b5a8f25fd7f97c8abf0c174b9d8b6f406b680dfb05"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/buy-four-receipt.json",
+      "bytes": 1667,
+      "sha256": "da979475124df2f6643d1d327c06611a14c0319fdea8cad077bac1f4bdf53012"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/buyer-auth.png",
+      "bytes": 86146,
+      "sha256": "3d5ededb13052e4c63507539f5104d8a8150cc605225f05b7e6ab3bc04a14e19"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/create-event-popup.png",
+      "bytes": 42423,
+      "sha256": "cc4df38bc84f0ef9f583b3e181e4058344f970835f456644c0181e233bbf9639"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/create-event-receipt.json",
+      "bytes": 1456,
+      "sha256": "71a937a16a6bee005fafb05610561febdf8a4f19c3541f8fcfd5da510a6aabb1"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/event-created.png",
+      "bytes": 76605,
+      "sha256": "5f40f4c0269146775054cf695ff3d8d4ff831585397ec36ce12e44b07a07deb3"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/four-nfts-purchased.png",
+      "bytes": 460043,
+      "sha256": "db2e5db908f85aa39f2d9e2b32585834f5f1157710b46957ccf80c419d9214d9"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/grant-staff-popup.png",
+      "bytes": 42258,
+      "sha256": "31c4c47feffb1c6ef73b49c7802849bbc0377a84dda96364e4422ed6fd59e202"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/afternoon/grant-staff-receipt.json",
+      "bytes": 1029,
+      "sha256": "a0c3a9e269c54e17503d74d1acb04976dc3961f5c58b9bb5a5a0438d049678d6"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/both-preflights-and-pending.json",
+      "bytes": 945,
+      "sha256": "35bc5d8f89f3dcdd6e0ff65feb964aea2f3c2f28facd7539c3e7ed02386dcf3e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/camera-setup-buyer-typed-data.png",
+      "bytes": 55583,
+      "sha256": "798ba06ae289d259164121175a2a2e5760a13cf3615c1e10abaf44f6fe87c7ff"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/camera-setup-staff-auth.png",
+      "bytes": 92823,
+      "sha256": "8712198aced88317adcee0645c8b3c075854c32ed8bfb403c29f6023bf8c3ae8"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-final.png",
+      "bytes": 132720,
+      "sha256": "5a000e17afd56c13248a4425634d84ec13ebb8061851fc522999a6ba74da06b3"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-native-checkin.png",
+      "bytes": 40915,
+      "sha256": "3b0363056a93847df958dcf823564013952ccb5c9bff7606d005236b0980171a"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-physical-decode.json",
+      "bytes": 1421,
+      "sha256": "f81ecb109378d81c891817f98e7eeeb2f5f69e8ac20018ab455019a550cbd852"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-receipt.json",
+      "bytes": 560,
+      "sha256": "1b769e62c00d6504d3aa41425779f7cdbc9ac54db0dae878b1af4caa522078be"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-valid-before-any-confirm.png",
+      "bytes": 122445,
+      "sha256": "91db5222ef47184f5e1e5c79321dc028e3d6be2159a76e4037f8fabb764da97e"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/race-result.json",
+      "bytes": 1519,
+      "sha256": "7f0234a55b4a85270eb38e7c837b24632b969f3552cabc9ced9d6898df188baf"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-final.png",
+      "bytes": 148355,
+      "sha256": "b4264bdb2fa00078886fb3eb95e5789870a8bc715ce188e359f607cf0beb2106"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-native-checkin.png",
+      "bytes": 41247,
+      "sha256": "a27378043718a40fc45210d9e9d0993f082f4cbafdd135a8d2df9abc776e2cee"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-physical-decode.json",
+      "bytes": 2238,
+      "sha256": "039496b38fff94406769b28b69715f367d3e652b4820dbb8b37ded3a1a2e5cc1"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-receipt.json",
+      "bytes": 828,
+      "sha256": "104aef9ac88120370d91a914bdefbeab056bc09cd9164567c88a47775d1996d7"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-valid-before-any-confirm.png",
+      "bytes": 130455,
+      "sha256": "e8377af2b26f318a7a8cdb70546374d506b39be9907e78ffb9721dff693b2d6b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/qr-viewer-check.json",
+      "bytes": 358,
+      "sha256": "ac37021530b33d14c9a438a99d32c0243398bc04679e81fac630958483f83af6"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/race-profile/camera-current-state.json",
+      "bytes": 401,
+      "sha256": "065689d5e2a0f5d49c74349504b71cbb34526d1405f1cdb9bd9bf459c8619692"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/race-profile/camera-device-diagnostic.json",
+      "bytes": 474,
+      "sha256": "e808745381c8ea69fdfa8892fa89a5f1797ac8658ec702e9df894236553ad1e3"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/race-profile/session-ready.json",
+      "bytes": 461,
+      "sha256": "329b8ae13fcead5f91bb53483b28c891f7dcf9ee7316f1b10e24e3ac3d4f8918"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/race-profile/setup-race-organizer-auth.png",
+      "bytes": 92129,
+      "sha256": "716fda8b9bd53a60d1d738089b7df17ce825b6ec611ffbfa77cdefedf72db2f0"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/race-profile/setup-race-organizer-connect.png",
+      "bytes": 37001,
+      "sha256": "7c3ca66e2e1ab92a648a8c908471aab9c5b1dcda6673ea1f48bfe5338b453cf1"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/race-profile/setup-race-organizer-ready.png",
+      "bytes": 124668,
+      "sha256": "13ca918df83062093a097f3fba92b1beaf8c7d533dfe040db2f12f01aadede25"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-add-local-network-popup.png",
+      "bytes": 41623,
+      "sha256": "5ce23cc7aa0f71dc8707c6e9e1ab428f6ca162fb594116eb527dd5fc71fdc8a8"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-admin-auth-signature.png",
+      "bytes": 93351,
+      "sha256": "ca520ac343fa0905d4e3674b539a9fdb47d7aa0d5c81c0c1e0be370b0b38d4df"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-buyer-auth-for-qr.png",
+      "bytes": 79881,
+      "sha256": "9978c83c3734b8208b5b100eafe6780a3ce6cd37756c1d4a467f52bf37de6d82"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-buyer-auth-signature.png",
+      "bytes": 79854,
+      "sha256": "6b118536e725185ce424a3c4edc3aa6e11ca38849d5713da8908c4069a6ebfca"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-grant-staff-popup.png",
+      "bytes": 40653,
+      "sha256": "bf7affe848c2974af977c95fa1b7346c545a6079f42853750c8f3684db67a79d"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-grant-staff-receipt.json",
+      "bytes": 1028,
+      "sha256": "aff279e3f95caa5ce735c16e385fadfb5cf9cad4dd07823ba79c22bd5df10a46"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-reconnect-three.png",
+      "bytes": 36906,
+      "sha256": "308bfb13393148f5be1cad94ffa95f6f5ef789666cea843fc89a397db145ed66"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-staff-auth.png",
+      "bytes": 80613,
+      "sha256": "4c9892888c8b14ea5eace2ec7ff51f429be93f4b5175071e7569d88d98a3c55f"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-staff-granted.png",
+      "bytes": 190404,
+      "sha256": "040f32c1fe8a32a5355a3139a0ef38c2765cba438ff1db88565a385cc19a0cdf"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/setup-wallet-home.png",
+      "bytes": 67696,
+      "sha256": "8c17706f603d028a742d3cdfb7efa901bb7a998e5ad5447492f3c2d5e63046ea"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/token-3/CAM01-scan-start.json",
+      "bytes": 1202,
+      "sha256": "dfd117436cfdd1e814d01842b68281023f31bd309a17a87fd98fd58bdc4ce1ab"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/token-3/camera-setup-buyer-auth.png",
+      "bytes": 81395,
+      "sha256": "c4a5604b27e8cf4ca975d4e5565d4512e18ea1b1ebd3467234d0addb531bf900"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/token-3/camera-setup-buyer-typed-data.png",
+      "bytes": 54917,
+      "sha256": "c4ef746ca4f174a334c09a90507509966748be4e03c0b50ac63e2ff3978b793b"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/real-extension/token-3/camera-setup-staff-auth.png",
+      "bytes": 82318,
+      "sha256": "7b385b5fa80b46361f20154f183f099e5e74c05e72b4d8c484e6fd2d10634b77"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/results.json",
+      "bytes": 37106,
+      "sha256": "4137194f0eb130dc83288d536829bf109669b2d653ed1c58cd94514f99b29629"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/session-integrity.json",
+      "bytes": 1464,
+      "sha256": "100550c3a0b4d4121502a2b54ddfa2db7ef1d25c274de5964eb435afe968b7e7"
+    },
+    {
+      "path": "docs/evidence/manual-acceptance/zip-current-verification.json",
+      "bytes": 3518,
+      "sha256": "b25e53c39d2aaa102be67b97d92d2320d32299536b094e65fcf06687c66c5ab3"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/01-home.png",
+      "bytes": 277143,
+      "sha256": "c3dad90c82fbd15f822a3682aac4267ad6abb552469696667997ca8e90b2b0a3"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/02-event-list.png",
+      "bytes": 109826,
+      "sha256": "652ce59d3ddd5f7a1c8e82a03d78b0636a282e126d3347b3c701dccf66d3c561"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/03-event-detail.png",
+      "bytes": 309397,
+      "sha256": "2cd61bc0f04078022da8ca6ef7630508f9c3c9b83347945d27fb5a5e70dc00bd"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/04-wallet-connected-eip1193.png",
+      "bytes": 309397,
+      "sha256": "2cd61bc0f04078022da8ca6ef7630508f9c3c9b83347945d27fb5a5e70dc00bd"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/05-create-event.png",
+      "bytes": 109686,
+      "sha256": "97b8fae3068c8d0548c4d95e8fcff7ebb471100d70733c8cd97b1485eed771dd"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/06-admin-dashboard-loaded.png",
+      "bytes": 83136,
+      "sha256": "363c1d08f9a47b04f50d9031165aba95e8af4d0001e7a3ff129015f450fd7844"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/07-purchase.png",
+      "bytes": 309497,
+      "sha256": "67025d355b2d7893e793fd48dd5a23178506a48318a247bae70371dc479afa36"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/08-nft-mint-confirmed.png",
+      "bytes": 320330,
+      "sha256": "d97784a08d1f0f0deeb74916095087e8259543abbe69b04af97e859f6b88f666"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/09-owned-nfts.png",
+      "bytes": 105560,
+      "sha256": "10d50f4902676ac3cd1e7a88d18ff1107a8cebbfe0fa2c91c7038c7cacc58034"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/10-valid-signed-qr.png",
+      "bytes": 132259,
+      "sha256": "6b71348d7305490ccfb3e38b7563d93f46597d80528479479debda0f6503d5db"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/11-checkin-scanner-manual.png",
+      "bytes": 86965,
+      "sha256": "83a7d282553af00c70f0c3eb066c2bc2735da2ee32e1f3bb41ea2fd571053be4"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/12-checkin-confirmed.png",
+      "bytes": 111022,
+      "sha256": "9426d61986f2459df7691c93dbacbc14b949fb5b58f2c7e7768b1d5e301bc121"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/13-duplicate-checkin-rejected.png",
+      "bytes": 109773,
+      "sha256": "c6e0bc587003ae15bcf821a74e1450ff329c581a45e3231d1fad42589bc6fb2c"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/14-transaction-history.png",
+      "bytes": 83136,
+      "sha256": "363c1d08f9a47b04f50d9031165aba95e8af4d0001e7a3ff129015f450fd7844"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/15-revenue-statistics.png",
+      "bytes": 83136,
+      "sha256": "363c1d08f9a47b04f50d9031165aba95e8af4d0001e7a3ff129015f450fd7844"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/19-purchase-pending.png",
+      "bytes": 317800,
+      "sha256": "518bf34e3177ba5192a946207d9f709cdc9a600015ced5bed64a28e2d1b9ded0"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/20-checkin-pending.png",
+      "bytes": 102920,
+      "sha256": "8db7da8f3ec01686187c6987af96e8be2acc17d999a8b0c3ed3caa2003553cc1"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/api-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 2814,
+      "sha256": "8b84498c371471ac129b32c9c2d4a7fb069e68fbdcebc6d5f77e157421aa4661"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/api-after.json",
+      "bytes": 7789,
+      "sha256": "bc85dc9e168849ca67822284e44982b47149b6d307ae10038d0d6cccdfebc647"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/api-before.json",
+      "bytes": 8119,
+      "sha256": "f2bc872b06511bb6d0237b1c9d1ac2433bb06d0fa33f522fad16184583db6a06"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/api-clean-1794676189731.json",
+      "bytes": 596,
+      "sha256": "7a191f64852c9b82fa8b7a935110412e7571fc582d845792449f473091b52fa7"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/api-clean-1794676189731.txt",
+      "bytes": 2814,
+      "sha256": "2bf6f48e16d8a05a20cd3d801de4e4172549c7b7ccbb426c69ad7410d6b5a7d5"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/api-clean.json",
+      "bytes": 596,
+      "sha256": "7a191f64852c9b82fa8b7a935110412e7571fc582d845792449f473091b52fa7"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/browser-dev-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 2101,
+      "sha256": "64bd6d4be6f8ed3c8eea62e16a33762e5abaa44a2518995983365b58407d28e3"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/browser-production-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 2210,
+      "sha256": "ec5f59f1569f17b04c34e43a1e46105ef7f70f7eb3d1a29856b232f736861fc2"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/build-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 2514,
+      "sha256": "5c13ec64dafa777e1c35e0d9f3357cc80eff81c5d737abf627a87e06ddf79b73"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/bundle-after.json",
+      "bytes": 4616,
+      "sha256": "17b4dbbf38c3d2d3e1c21670b82e072f845d18c4742340938ebc457c94e67dc2"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/bundle-before.json",
+      "bytes": 4614,
+      "sha256": "21db49b09f4464de13d9bb00e98798d053be855f9f9936e09a7c1e30d1841017"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/candidate-build.txt",
+      "bytes": 2579,
+      "sha256": "3e7368014cb8621606dac3366ce29b9dae54aade4da20b3b4e3509c7378545f0"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/candidate-contract.txt",
+      "bytes": 2019,
+      "sha256": "579149074667eea5e459e7df35560d5357274c7de08aa90dd93445682bdefa71"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/candidate-npm-ci.txt",
+      "bytes": 683,
+      "sha256": "348d7a917eb307f4b6c117244e62ca14111f069c2b26b86b0d77423127656b42"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/candidate-preflight-unit.txt",
+      "bytes": 430,
+      "sha256": "df18246984141a626176377b5207a7855d6716000be5970d2ea302524419b76a"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/candidate-typecheck.txt",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/candidate-unit.txt",
+      "bytes": 586,
+      "sha256": "ce125aa7372225a85e07f39df29de70314f90c806f4ce6cc69a9152729903f79"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/candidate-zip-verification.json",
+      "bytes": 6745,
+      "sha256": "afcfce0fa51174cddd6a6ab27fd867ff44447cfdaec55503a1f9afaf3cd54ddf"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/checks-2026-11-14T17-29-30-272Z.json",
+      "bytes": 5464,
+      "sha256": "e47af12fcdfd756f70deb5bff6ba843fd1de856f0610f265074b12ee8704b7d2"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/code-inventory.json",
+      "bytes": 45867,
+      "sha256": "b8d2f629e802209b2886e19bd67b22d0f823f5c8a90bee28094a4ef4407389d6"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/comparison.json",
+      "bytes": 17761,
+      "sha256": "d688c846beb3635ed1f6bf5175b7be49d49c3507c5d4319c258c82bf6792fd5a"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/compile-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 210,
+      "sha256": "857efed927d4b5b5f82a341516d7789aaeac928f47f8352733d1bfa220ff7305"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/compile-clean-1794676171543.json",
+      "bytes": 574,
+      "sha256": "c63ea33eb578452fc1d88d4b1bd581ccfc53e55c0b256f99ec72b2e38016b31c"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/compile-clean-1794676171543.txt",
+      "bytes": 251,
+      "sha256": "d973f029c1b5d27b4ae68e9bfeee7b0a18eff7304b4fbb7dc57ccce42d09aa90"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/compile-clean.json",
+      "bytes": 574,
+      "sha256": "c63ea33eb578452fc1d88d4b1bd581ccfc53e55c0b256f99ec72b2e38016b31c"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/contract-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 2019,
+      "sha256": "e00475854d92d3c2c22c9d7ba452363d1dabd8cd62e9cc044b53aecd8467d8c4"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/contract-clean-1794676189718.json",
+      "bytes": 612,
+      "sha256": "68b28e6deb4c2e0685c7a625b4d284fb3c169e0d741d7fb45ed245008da403eb"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/contract-clean-1794676189718.txt",
+      "bytes": 2019,
+      "sha256": "43d9692f664cf1446abf9053023fef11b0eabdd97bf07dd9fc0e4f12882ee1ec"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/contract-clean.json",
+      "bytes": 612,
+      "sha256": "68b28e6deb4c2e0685c7a625b4d284fb3c169e0d741d7fb45ed245008da403eb"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/demo-final-1794677686416.json",
+      "bytes": 531,
+      "sha256": "8c1154b2206e191c8a4643b6e048bec10fc59cf66f1b30833ae0c348ce95659c"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/demo-final-1794677686416.txt",
+      "bytes": 480,
+      "sha256": "279ef5fc2e5f8785b39072a5405ef34d5e12b1fc501aefef80eef04d2ae632d5"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/demo-final.json",
+      "bytes": 531,
+      "sha256": "8c1154b2206e191c8a4643b6e048bec10fc59cf66f1b30833ae0c348ce95659c"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/demo-preflight-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 399,
+      "sha256": "95638a29218152f2d72e4aaf12f37384cec12f0809efea5c8785f5f39ee54884"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/dependency-diff.json",
+      "bytes": 2134,
+      "sha256": "d49f2acb4eaff6a7dc1769d023bff0c56d3e5cd4967bfd12b489fa133c91d64b"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/frontend-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 585,
+      "sha256": "07f220da69fd29f5eea1f67c1b032d1d0c0e462938adba424f555b667b9775d5"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/lint-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 35,
+      "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-audit-after-command.json",
+      "bytes": 362,
+      "sha256": "20380069338da5076db1acd6e1e7d3223365e1b23b229a37d6f4f74c677530bb"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-audit-after.json",
+      "bytes": 11232,
+      "sha256": "582140bb50f1e40f76b4b67566fe822d205b14d4017d494b28b6ee54e188f686"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-audit-before-command.json",
+      "bytes": 157,
+      "sha256": "1e90d6a705622d1cf77f7f82870946261139044fcb097c4f73b199d9120052e6"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-audit-before.json",
+      "bytes": 13995,
+      "sha256": "6aaa98f78afbd5b19b37f72353bd396ecf9aeb548c09b7137fa4a2ab99c95496"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-audit-runtime-after-command.json",
+      "bytes": 372,
+      "sha256": "4c91fab9f8c4a1f8049e85c420a17b669bd38aa62bb08620faf73f9e69357d6e"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-audit-runtime-after.json",
+      "bytes": 366,
+      "sha256": "9d44e3443dc49164cd54a07ca528df8ee8ba07b38ed3dcbfb926e14ff9ae7f07"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-audit-runtime-before.json",
+      "bytes": 392,
+      "sha256": "f07012de49d87ab120ee3a7564f039b77e4c7f88db6fe58a62667f7992503978"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-ci-clean.json",
+      "bytes": 540,
+      "sha256": "53df5e281390e9c3eb06c969ace2f67fcf70eb229c3312333b04737045a27454"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/npm-ci-clean.txt",
+      "bytes": 894,
+      "sha256": "e1e5983010761bb0343fc1d0dfc97ae8979214f9b99b4cfe58e5738f871ea547"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/performance-after.json",
+      "bytes": 3356,
+      "sha256": "0c948f763f4f4aa9a0a77beb7b6c2ac0fc9c004ef218b44d5f615969980525f9"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/performance-before.json",
+      "bytes": 3355,
+      "sha256": "486e518c3f1ff7deda9d4d9ba729de12015817fdfd67f5532001947bef50d48d"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/preflight-unit-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 430,
+      "sha256": "ca2eef067a7ffd9fed9d1a035714898422a01889bfe5151f44ced7d784ba4c85"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/preservation.json",
+      "bytes": 17237,
+      "sha256": "c2c2fcd1c34be3f6d54ef0d6669f5ba4416f8f1848ed2a2ab3dfbb84ff258ad1"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/receipt-revalidation.json",
+      "bytes": 13732,
+      "sha256": "c5ea86448278df5d6a83d25489d397ad03f40d22e009417ae2d4938feb7bf7d4"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/regression-clean-1794677369962.json",
+      "bytes": 586,
+      "sha256": "93cdc69b79aafa55c9270cff5924735e30253716795fb92e1a642152b8bfdfcd"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/regression-clean-1794677369962.txt",
+      "bytes": 13937,
+      "sha256": "ac504067c3150e788af7c467c6307323e4723529345168d5b7ce9052c155857d"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/regression-clean.json",
+      "bytes": 586,
+      "sha256": "93cdc69b79aafa55c9270cff5924735e30253716795fb92e1a642152b8bfdfcd"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/release-unit-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 198,
+      "sha256": "3f7c124427303f6b9ce55455c63193ca95cbb05f7aa3627c727796a8b4bf7aaf"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/typecheck-2026-11-14T17-29-30-272Z.txt",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/typecheck-clean-1794676189718.json",
+      "bytes": 580,
+      "sha256": "9a03fccfcc2daf7f60824cc66df45150aec6d33283cd156b4817043545f9e74e"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/typecheck-clean-1794676189718.txt",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/optimization/20261114-234712/typecheck-clean.json",
+      "bytes": 580,
+      "sha256": "9a03fccfcc2daf7f60824cc66df45150aec6d33283cd156b4817043545f9e74e"
+    },
+    {
+      "path": "docs/evidence/optimization/latest.json",
+      "bytes": 67349,
+      "sha256": "3f581a574b07ccb21c1bc6d37d06697ddf873ad0fd38f883eecdbb8996f06d00"
+    },
+    {
+      "path": "docs/evidence/performance-after.json",
+      "bytes": 3355,
+      "sha256": "9ddbc684748753f4510859411b3e8e07b99e590e17969b311ffcb58ae02534bc"
+    },
+    {
+      "path": "docs/evidence/performance-before.json",
+      "bytes": 3360,
+      "sha256": "99510f2e229c7cb80dee27f26a11a44f6dddce97cc3af972ce983347c96c7d60"
+    },
+    {
+      "path": "docs/evidence/personal-chrome/environment.json",
+      "bytes": 5180,
+      "sha256": "60db0e756bcaec1172d8251409441b6ce7dffd930bc89fe49c775b052da4c132"
+    },
+    {
+      "path": "docs/evidence/personal-chrome/preservation.json",
+      "bytes": 425,
+      "sha256": "459380286f4e4c53ba21527096a598c679bea109992b13fbc04e5c7d5ca12870"
+    },
+    {
+      "path": "docs/evidence/personal-chrome/results.json",
+      "bytes": 8779,
+      "sha256": "9f77b40221ab0bb378b18dcacee105c777ca6580c30f8746a9b5b770224d6a82"
+    },
+    {
+      "path": "docs/evidence/personal-chrome/source-baseline.json",
+      "bytes": 9229,
+      "sha256": "7211699b7125850e828612d01cb275940a8aba97ebf56cb2c066a0ea8d36af15"
+    },
+    {
+      "path": "docs/evidence/release/candidate-verification.json",
+      "bytes": 2625,
+      "sha256": "556c94daeec0538d1195e82e3d6e08ef73c50d43dcb63fd0cd75a822be2c0193"
+    },
+    {
+      "path": "docs/evidence/release/input-audit.json",
+      "bytes": 14474,
+      "sha256": "8fe6c9fb21ae0c45245aeb44c5d0a2853955cdbba2c1c0741196d41799166ae1"
+    },
+    {
+      "path": "docs/evidence/release/receipt-revalidation.json",
+      "bytes": 13732,
+      "sha256": "e1bc8d0ac807b0de331ae06ba965d1fd7ee566c9fae59cc72023068c6fc0bf85"
+    },
+    {
+      "path": "docs/evidence/release/security-scan.json",
+      "bytes": 32211,
+      "sha256": "492b1159dda2a336b91589b2b6c6032271f07bc61bbd1773d8014b7a41228baf"
+    },
+    {
+      "path": "docs/evidence/releases/20261114-223755/EVIDENCE_INDEX.json",
+      "bytes": 69989,
+      "sha256": "907eb19de9d1b3268a6258c15506fcba5fd541200e4c9d6f949fad423473a682"
+    },
+    {
+      "path": "docs/evidence/releases/20261114-223755/candidate-verification.json",
+      "bytes": 2625,
+      "sha256": "70aa4a1955594c78189c1118125fb209c1e06c119b560876f323361fa5733cb9"
+    },
+    {
+      "path": "docs/evidence/releases/20261114-223755/input-audit.json",
+      "bytes": 14461,
+      "sha256": "4ecaf4e60d46cbcff0bc1740c210c85093d6caccfd335a4f13d508cc40bb6de4"
+    },
+    {
+      "path": "docs/evidence/releases/20261114-223755/receipt-revalidation.json",
+      "bytes": 14093,
+      "sha256": "f5cbfed30e5bbc37788476ef58331672f3dc4c6c434ff5d826b125f09d52df3c"
+    },
+    {
+      "path": "docs/evidence/releases/20261114-223755/security-scan.json",
+      "bytes": 33497,
+      "sha256": "ada956277b13658d8f74432ab02e219a6d8f03668f004f898c2035020b2590b5"
+    },
+    {
+      "path": "docs/evidence/reproduction-build-output.txt",
+      "bytes": 3198,
+      "sha256": "28c2eb5c43c5299759cfe7d93cd802ac20c085ac3e8975c247d26bd5dcbf35a3"
+    },
+    {
+      "path": "docs/evidence/reproduction-check.json",
+      "bytes": 2944,
+      "sha256": "a433dee168d3199c75b4a040bb01d9c4c30019ff03db589e3ea0ae3f084dcfbb"
+    },
+    {
+      "path": "docs/evidence/reproduction-ci-output.txt",
+      "bytes": 1098,
+      "sha256": "f13a9923373b626da788a95e680bce8e602bdec0a72fa824a26569ff3c9ddd71"
+    },
+    {
+      "path": "docs/evidence/reproduction-contract-output.txt",
+      "bytes": 2069,
+      "sha256": "d92c451eda52c54fd2a079c158c956e2653952937ccd7c6073977a419289b28f"
+    },
+    {
+      "path": "docs/evidence/reproduction-typecheck-output.txt",
+      "bytes": 382,
+      "sha256": "e8871c1af5857eb034070fc35e7d4428449d1ddfb8a172a8b2329ba0bce63de5"
+    },
+    {
+      "path": "docs/evidence/reproduction-web-unit-output.txt",
+      "bytes": 606,
+      "sha256": "5a1cc3bc8424a0a79a23e70741c293c8b8ee90b6018f07f13d0f57c0e8c1bca9"
+    },
+    {
+      "path": "docs/evidence/size-inventory.json",
+      "bytes": 6012,
+      "sha256": "e15224a40f77a41c11eb05f959c18433a90858eb0ed85750fb703afa17df5bbf"
+    },
+    {
+      "path": "docs/evidence/typecheck-output.txt",
+      "bytes": 363,
+      "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "path": "docs/evidence/web-unit-output.txt",
+      "bytes": 586,
+      "sha256": "55a507fcd45c92a58a0282204178d32bc752782a4622599968a68a735c784acf"
+    },
+    {
+      "path": "docs/history/pre-v2/README.md.txt",
+      "bytes": 10711,
+      "sha256": "11f2ca84252b28fb29ac83c70f38d144ac87d03ac4fc69975e71ba521038b80f"
+    },
+    {
+      "path": "docs/history/pre-v2/TASKS.md.txt",
+      "bytes": 16914,
+      "sha256": "1a6bc2668d74542f9ca3b037f0ec722d070438259063804d5488e7db26cda662"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/API.md.txt",
+      "bytes": 5996,
+      "sha256": "f4218a5a392613c372070c982865dba101182193aea00d0dca06696387a8551d"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/ARCHITECTURE.md.txt",
+      "bytes": 5068,
+      "sha256": "cedd789fa22618a9d124031767e6e4de6925a4a70ae3f1c203d6371f32fbf6a2"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/AUDIT_REPORT.md.txt",
+      "bytes": 9315,
+      "sha256": "890b914248ce3f3e1a4c2778b24ee8530531cc093804cc4b885cbb858584d228"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/DATABASE.md.txt",
+      "bytes": 4033,
+      "sha256": "860b4f204297006c136cce7ad8471fcf7bce9a254f2d176700c17dede20b0cf0"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/DEMO_SCRIPT.md.txt",
+      "bytes": 8801,
+      "sha256": "0fda29ef722e5b49d8f06f0ad3ea0dadde7a6122a91c94cd0b4f310f4aa5c8ae"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/DEPLOYMENT.md.txt",
+      "bytes": 7036,
+      "sha256": "6e95b49173d150630a09e4aa046a2d69fc1393290fb0bfbedc2e3e8946de5b5c"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/EVIDENCE_INDEX.md.txt",
+      "bytes": 8647,
+      "sha256": "9af7e6e4074dfe5cfa17a753abb419a4304a518b8b0c5ea8b1c80e01176595ad"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/FINAL_REVIEW.md.txt",
+      "bytes": 20108,
+      "sha256": "5d899431d531bd726d22855e843ea6282b5733d179a31b7e3fdc915205d9d147"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/FINAL_TEST_REPORT.md.txt",
+      "bytes": 24444,
+      "sha256": "deb357f6413c83733bf8c2946c5dac29d0603c109fdf8e2f9388c6b6183141e9"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/IMPROVEMENT_CANDIDATE.md.txt",
+      "bytes": 4151,
+      "sha256": "3a7a3aee3a89d9011e17097b724103c4e62388117af9ac42cecdc0b991e359f3"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/IMPROVEMENT_REPORT.md.txt",
+      "bytes": 5841,
+      "sha256": "cd527782377cdfdc6bd2f7342ad4a140645c1a7cfd774314b2dc60d32e3e2449"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/MANUAL_ACCEPTANCE.md.txt",
+      "bytes": 53609,
+      "sha256": "c2332dacdb4e82ed53fae09d5ea4b420169e0911b0564ad39912ec0310a0b7fa"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/MODERN_WEB_GUIDANCE.md.txt",
+      "bytes": 4520,
+      "sha256": "695c6ae4496765b17c62657833bb582422d6fedcf0c2f1543dc3cd37b0e9e4d0"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/PACKAGING_REPORT.md.txt",
+      "bytes": 20700,
+      "sha256": "d8915dd856aed6753024ec390fd570746464337e1236f64fabeea38da39db748"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/PERFORMANCE_REPORT.md.txt",
+      "bytes": 2591,
+      "sha256": "56a1208218e72ca2fcb349727569d4b736ec1c4b406c820c87375072c90a784e"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/PROJECT_AUDIT.md.txt",
+      "bytes": 5116,
+      "sha256": "a710ac7662980b177fcefa87fe27e24938b8ad5e79ca4af9e92b4bad233c8518"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/REQUIREMENTS.md.txt",
+      "bytes": 3417,
+      "sha256": "8a3fbbc9950f2e32d7b3812b9233119c9715eee0f82fd834574a684b48570a92"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/SMART_CONTRACT.md.txt",
+      "bytes": 4356,
+      "sha256": "d0e03b9e02e562ac18633b0f851ed0b86d4afc2bd96a96c0a91678791910e66f"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/TEST_CASES.md.txt",
+      "bytes": 8106,
+      "sha256": "b96c9804fd7642d949bbc48f117e8386b393faed123927722eb05cd678f9f98e"
+    },
+    {
+      "path": "docs/history/pre-v2/docs/UML.md.txt",
+      "bytes": 5871,
+      "sha256": "5982fb7b308c555f6b6f7018857cb385696b82907f8c7700900842273259c91a"
+    },
+    {
+      "path": "docs/history/pre-v2/manifest.json",
+      "bytes": 7654,
+      "sha256": "b261e1285b5e00113baf6753711f4fe548395a6ef60ffbe6b02a6454b4843c52"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/check-data-integrity.ps1.txt",
+      "bytes": 2834,
+      "sha256": "05701da7f34245893feffb0b4af81333559a5f248ae10f5da9dcf5b776d09500"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/finalize-acceptance-package.py.txt",
+      "bytes": 43432,
+      "sha256": "9641c0af52c9b43d461fd2904aeaaf428d191f5e75ddec5943ebc23b6552141b"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/finalize-reports.mjs.txt",
+      "bytes": 21159,
+      "sha256": "2f540e934b909e98bb2ed146aa5e78ef0cd033a2de3757921f812bf62cb7975e"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/inventory.mjs.txt",
+      "bytes": 3186,
+      "sha256": "72e3068b19942fe4216829605312fe93560bb87cb8ef7b7cef7e2fea8efd55ff"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/package-submission.ps1.txt",
+      "bytes": 3673,
+      "sha256": "332bcd6ccfb5cc139a3a0b6d5f287bc480d38babfcb3239d1eb8d55daa7a7e2b"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/record-checks.mjs.txt",
+      "bytes": 2366,
+      "sha256": "ece49fa19b566cb7d31ea9f6ca183ac922161945721fea5aec7c871d12f1e36e"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/render-check-evidence.mjs.txt",
+      "bytes": 6659,
+      "sha256": "d29b5efc30513fa0eeb602b06a9467efe4ea5e44cfeedc7915356e43cc619a9e"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/submission-files.ps1.txt",
+      "bytes": 2997,
+      "sha256": "115c6b8d6ed48af8d42cda09dbb234fb7c0011f5cfe1b4fad89beda531dffc39"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/update-audit-report.mjs.txt",
+      "bytes": 204,
+      "sha256": "e647074b97cd3925b2783ea962d91bf46acecdd9cbe82e98aaea29248622a8a9"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/update-master-docs.mjs.txt",
+      "bytes": 5023,
+      "sha256": "8f8d9dee9cad1eb6bed25ee3d822661799531a8ef406cdba8912936bead68b9a"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/verify-current-archive.ps1.txt",
+      "bytes": 6189,
+      "sha256": "ad5d78927149c03882037e362268e0774a809d93831773bdeb41bc57c1035ffb"
+    },
+    {
+      "path": "docs/history/pre-v2/scripts/verify-submission.ps1.txt",
+      "bytes": 4141,
+      "sha256": "2bd675f93082a0e832a43d8e07375d182ee536f949ec983dc934b06ebd606097"
+    }
+  ]
+}

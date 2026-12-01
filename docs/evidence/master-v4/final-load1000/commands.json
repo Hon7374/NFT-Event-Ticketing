@@ -1,0 +1,23 @@
+[
+  {
+    "benchmarkConfig": {
+      "NFTICKET_BENCH_CONCURRENCY": "1,10,50",
+      "NFTICKET_BENCH_EVENTS": "1000",
+      "NFTICKET_BENCH_LOAD": "1",
+      "NFTICKET_BENCH_SAMPLES": "12",
+      "NFTICKET_BENCH_WORKLOADS": "page,event,wallet,nft,health"
+    },
+    "sourceManifestSha256": "03a5187d3a04055bdb2be9f322bc17e5a38abcc4362ce125ce8b8064698376e0",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "benchmark",
+    "command": "npm run benchmark -- --label=final-load1000",
+    "startedAt": "2026-11-27T15:00:38.777194+00:00",
+    "endedAt": "2026-11-27T15:03:18.658505+00:00",
+    "seconds": 159.891,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "benchmark-150038.log",
+    "logSha256": "225615e5e9178cc3a75794bd5a6d65eb50b05099893186b0b4c0a8cd4897c863"
+  }
+]

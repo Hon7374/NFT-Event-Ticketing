@@ -1,0 +1,100 @@
+{
+    "archive":  "D:\\NFT-Event-Ticketing-FINAL-SOURCE.zip",
+    "sha256":  "6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861",
+    "bytes":  4709271,
+    "manifestFiles":  404,
+    "verified":  true,
+    "checkedAt":  "2026-11-14T02:40:12.2504881Z",
+    "currentIntegrity":  {
+                             "scope":  "Current ZIP bytes and internal manifest; ZIP is never edited or repacked.",
+                             "startedAt":  "2026-11-14T02:40:12.0484088Z",
+                             "endedAt":  "2026-11-14T02:40:12.2504881Z",
+                             "exitCode":  0,
+                             "passed":  true,
+                             "files":  404,
+                             "zipEntries":  405,
+                             "matchedFiles":  404,
+                             "missingFiles":  [
+
+                                              ],
+                             "extraFiles":  [
+
+                                            ],
+                             "hashOrSizeMismatches":  [
+
+                                                      ],
+                             "duplicateEntries":  [
+
+                                                  ],
+                             "duplicateManifestPaths":  [
+
+                                                        ],
+                             "unsafePaths":  [
+
+                                             ],
+                             "archiveUnchanged":  true,
+                             "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-current-archive.ps1 -ArchivePath D:\\NFT-Event-Ticketing-FINAL-SOURCE.zip"
+                         },
+    "buildTestVerification":  {
+                                  "rerunThisSession":  false,
+                                  "appliesToCurrentArchive":  true,
+                                  "verified":  true,
+                                  "commands":  [
+                                                   {
+                                                       "command":  "ci",
+                                                       "exitCode":  0,
+                                                       "started":  "2026-11-14T02:06:06.0438876Z",
+                                                       "ended":  "2026-11-14T02:06:58.5474949Z",
+                                                       "log":  "D:\\NFT-Event-Ticketing\\.local\\submission-check\\ff1044522ede41a38d760b4b86e62663\\verify-ci.txt"
+                                                   },
+                                                   {
+                                                       "command":  "build",
+                                                       "exitCode":  0,
+                                                       "started":  "2026-11-14T02:06:58.5494930Z",
+                                                       "ended":  "2026-11-14T02:07:07.1842112Z",
+                                                       "log":  "D:\\NFT-Event-Ticketing\\.local\\submission-check\\ff1044522ede41a38d760b4b86e62663\\verify-build.txt"
+                                                   },
+                                                   {
+                                                       "command":  "typecheck",
+                                                       "exitCode":  0,
+                                                       "started":  "2026-11-14T02:07:07.1847154Z",
+                                                       "ended":  "2026-11-14T02:07:17.5460466Z",
+                                                       "log":  "D:\\NFT-Event-Ticketing\\.local\\submission-check\\ff1044522ede41a38d760b4b86e62663\\verify-typecheck.txt"
+                                                   },
+                                                   {
+                                                       "command":  "contract",
+                                                       "exitCode":  0,
+                                                       "started":  "2026-11-14T02:07:17.5460466Z",
+                                                       "ended":  "2026-11-14T02:07:19.7185063Z",
+                                                       "log":  "D:\\NFT-Event-Ticketing\\.local\\submission-check\\ff1044522ede41a38d760b4b86e62663\\verify-contract.txt"
+                                                   },
+                                                   {
+                                                       "command":  "web-unit",
+                                                       "exitCode":  0,
+                                                       "started":  "2026-11-14T02:07:19.7185063Z",
+                                                       "ended":  "2026-11-14T02:07:21.1598746Z",
+                                                       "log":  "D:\\NFT-Event-Ticketing\\.local\\submission-check\\ff1044522ede41a38d760b4b86e62663\\verify-web-unit.txt"
+                                                   }
+                                               ],
+                                  "testResults":  {
+                                                      "contract":  {
+                                                                       "passed":  32,
+                                                                       "failed":  0,
+                                                                       "skipped":  0
+                                                                   },
+                                                      "webUnit":  {
+                                                                      "passed":  6,
+                                                                      "failed":  0,
+                                                                      "skipped":  0
+                                                                  },
+                                                      "apiAndBrowser":  "Not rerun in this phase 11-12 handoff; earlier evidence preserved."
+                                                  },
+                                  "note":  "Historical build/test execution is retained only when its SHA-256 is the same as the current ZIP. No npm/build/test command is executed by this integrity checker."
+                              },
+    "manualChecks":  {
+                         "metamaskExtension":  "NOT TESTED",
+                         "physicalCamera":  "NOT TESTED"
+                     },
+    "documentationNote":  "Workspace acceptance records may be newer than the immutable ZIP. Current archive integrity and historical build/test runs are different scopes.",
+    "previousMetadataDirectory":  "D:\\NFT-Event-Ticketing\\.local\\archive-verification-history\\20261114-094012-a36f40"
+}

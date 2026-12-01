@@ -1,0 +1,39 @@
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+const directory=resolve('docs/evidence');
+const checks=JSON.parse(await readFile(resolve(directory,'checks.json'),'utf8'));
+const browserChecks=JSON.parse(await readFile(resolve(directory,'browser-checks.json'),'utf8'));
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const executable=process.env.CHROME_PATH??['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
+const browser=await chromium.launch({...(executable?{executablePath:executable}:{}),headless:true});
+try {
+  for(const [name,id,title] of [['contract','16-smart-contract-tests','Smart Contract'],['api','17-api-tests','API / MongoDB / EVM'],['browser-build','18-browser-tests','Trình duyệt — production build']]) {
+    const run=[...checks.results,...browserChecks.results].find(r=>r.name===name);
+    if(!run)throw new Error(`Missing executed check: ${name}`);
+    const stdout=await readFile(resolve(directory,run.log),'utf8');
+    const output=name==='browser-build'?stdout.split('\n').filter(line=>line.startsWith('PASS ')).join('\n'):stdout;
+    const html=`<!doctype html><html lang="vi"><meta charset="UTF-8"><title>NFTicket — kết quả thực thi ${title}</title><style>body{font:16px 'Segoe UI',sans-serif;color:#233147;background:#f7f9fc;margin:0;padding:42px}main{background:white;padding:32px;border:1px solid #d9e0eb;border-radius:14px}h1{margin:0 0 12px}p{line-height:1.6}code,pre{font-family:Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f4f9;padding:20px;line-height:1.6;font-size:13px}small{color:#56657a}.status{color:${run.exitCode===0?'#146b45':'#a42a26'};font-weight:bold}</style><main><h1>NFTicket — ${title}</h1><p class="status">Exit code thực: ${run.exitCode} · ${run.passed??'Không có số lượng parse được'} kiểm tra đạt theo stdout</p><p>Lệnh: <code>${escape(run.command)}</code><br>Bắt đầu: ${new Date(run.startedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} (giờ Việt Nam)<br>Kết thúc: ${new Date(run.endedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}</p><small>Ảnh chụp báo cáo từ stdout thực, không phải ảnh terminal và không phải ảnh ghép. ${name==='browser-build'?'Bên dưới trích các dòng PASS; ':''}Stdout đầy đủ: ${escape(run.log)}. Browser dùng EIP-1193 với chữ ký/giao dịch EVM thật; không chứng minh MetaMask Extension hoặc camera vật lý.</small><pre>${escape(output)}</pre></main></html>`;
+    await writeFile(resolve(directory,id+'.html'),html);
+    const page=await browser.newPage({viewport:{width:1300,height:1000}});
+    await page.goto(new URL('file:///'+resolve(directory,id+'.html').replaceAll('\\','/')).href);
+    await page.screenshot({path:resolve(directory,id+'.png'),fullPage:true});await page.close();
+  }
+} finally {await browser.close();}
+const items=[
+ ['01-home','Trang chủ','Ứng dụng thật, fixture local on-chain'],['02-event-list','Danh sách sự kiện','Dữ liệu sự kiện thật từ contract test'],
+ ['03-event-detail','Chi tiết sự kiện','Giá/supply/lịch từ chain'],['04-wallet-connected-eip1193','Kết nối ví','Header ví real EVM qua EIP-1193; không chứng minh extension MetaMask'],
+ ['05-create-event','Form tạo sự kiện','Thông tin trước giao dịch createEvent'],['06-admin-dashboard-loaded','Dashboard sau tải','Đợi tất cả statistics có giá trị, không chụp khi còn dấu …'],
+ ['07-purchase','Giao diện mua vé','Tổng ETH và quyền ví trước ký'],['08-nft-mint-confirmed','Mint NFT đã xác nhận','Receipt status 1 và transaction hash thực'],
+ ['09-owned-nfts','Vé NFT thuộc ví','ownerOf xác minh ví #1'],['10-valid-signed-qr','QR còn hiệu lực','EIP-712 có chữ ký và countdown tại lúc chụp; proof hiện đã hết hạn'],
+ ['11-checkin-scanner-manual','Trang quét QR','Khung camera + JSON thủ công; chưa quét camera vật lý'],['12-checkin-confirmed','Check-in thành công','Sau receipt và isTicketUsed=true trên EVM'],
+ ['13-duplicate-checkin-rejected','Từ chối quét lại','Vé đã dùng; không có giao dịch thành công thứ hai'],['14-transaction-history','Lịch sử giao dịch','Log mua vé đã xác nhận'],
+ ['15-revenue-statistics','Thống kê doanh thu','Đọc số liệu thật từ chain và confirmed logs'],['16-smart-contract-tests','Kết quả Smart Contract test','Ảnh báo cáo từ stdout thực'],
+ ['17-api-tests','Kết quả API test','MongoDB binary và Hardhat server riêng'],['18-browser-tests','Kết quả Browser test','Production bundle, EIP-1193; không thay kết quả extension thật'],
+ ['19-purchase-pending','Mua vé đang pending','Automine tắt; đúng một transaction pending'],['20-checkin-pending','Check-in đang pending','Chưa dùng vé, input/event khóa, chưa báo thành công'],
+];
+const actual=new Set(await readdir(directory));
+const rows=items.map(([id,title,note],i)=>`| ${i+1} | ${title} | ${actual.has(id+'.png')?`[PNG](evidence/${id}.png)`:'Chưa có minh chứng'} | ${note} |`).join('\n');
+await writeFile('docs/EVIDENCE_INDEX.md',`# Minh chứng NFTicket — 14/11/2026\n\nẢnh chụp từ ứng dụng thật và kết quả thực thi; không dùng AI tạo ảnh hoặc ghép UI. Fixture dùng MongoDB/EVM riêng, không chạm database gốc. Các ảnh chính được chụp ở lượt production build với giao dịch và chữ ký thật. MetaMask Extension và camera vật lý vẫn **Chưa xác minh thủ công**; xem [checklist](MANUAL_ACCEPTANCE.md).\n\n| # | Hạng mục | Minh chứng | Phạm vi / ghi chú |\n| --- | --- | --- | --- |\n${rows}\n\nKết quả có thời gian/exit code: [checks.json](evidence/checks.json), [browser-checks.json](evidence/browser-checks.json). Ảnh test 16–18 là trình bày stdout đã ghi nhận, kèm HTML và stdout .txt đầy đủ, không giả làm ảnh chụp cửa sổ terminal. Các kịch bản fault injection 503, clock QR và automine pending có trong scripts/browser-test.ts, được tách rõ khỏi giao dịch thật.\n\nChưa có ảnh popup MetaMask Extension thật và ảnh camera vật lý quét thành công; không tạo ảnh thay thế cho hai hạng mục này.\n`);
+console.log('Evidence index and screenshots of actual check outputs generated.');

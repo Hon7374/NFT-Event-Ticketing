@@ -1,0 +1,8 @@
+{
+  "command": "npm run test -w @nfticket/api",
+  "startedAt": "2026-11-14T15:14:38.137Z",
+  "endedAt": "2026-11-14T15:15:21.909Z",
+  "exitCode": 0,
+  "log": "D:/NFT-Event-Ticketing/docs/evidence/improvement/20261114-150840/api-tests.txt",
+  "status": "PASS"
+}

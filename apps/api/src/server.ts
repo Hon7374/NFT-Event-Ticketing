@@ -1,0 +1,26 @@
+import { createShutdown } from './shutdown.js';
+import mongoose from 'mongoose';
+import { createApp } from './app.js';
+import { env, loadDeployment } from './config/index.js';
+import { ChainService } from './services/chain.js';
+import { initModels } from './models/index.js';
+
+const chain = new ChainService(await loadDeployment());
+await chain.assertReady();
+await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 5000, socketTimeoutMS: 5000, heartbeatFrequencyMS: 1000 });
+await initModels();
+const { app, indexer, beginDrain } = createApp(chain);
+await indexer.sync();
+const server = app.listen(env.PORT, '127.0.0.1', () => { console.log(`NFTicket API http://localhost:${env.PORT}`); });
+const timer = setInterval(() => { void indexer.sync().catch(() => console.error('Indexer sync failed')); }, env.INDEXER_INTERVAL_MS);
+const shutdown = createShutdown(server, {
+  begin: () => { beginDrain(); clearInterval(timer); },
+  stopIndexer: () => indexer.stop(),
+  disconnect: () => mongoose.disconnect(),
+  destroy: () => chain.provider.destroy(),
+  timeoutMs: env.SHUTDOWN_TIMEOUT_MS,
+  forceExit: () => process.exit(1),
+});
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => { void shutdown().then(ok => { if (!ok) process.exitCode = 1; }); });
+}

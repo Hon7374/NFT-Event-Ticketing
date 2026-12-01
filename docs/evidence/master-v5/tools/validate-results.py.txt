@@ -1,0 +1,52 @@
+from pathlib import Path
+import sys,json,collections,re,shutil
+p=Path('D:/NFTicket-V5-20261128');wd=p/'acceptance';ev=wd/'docs/evidence/master-v5';old=ev.parent/'master-v4';orig=Path('D:/NFT-Event-Ticketing')
+sys.path.insert(0,str(orig/'scripts'))
+from release import *
+from handoff import test_gate
+from handoff_check import check_evidence
+s,e=select_files(wd); ledger=test_gate(s,e);hist=check_evidence({**s,**e},ledger)
+historic=[]
+for ref in ledger['allCommandLedgers']:
+ d=(wd/ref).parent
+ for row in read_json(wd/ref):
+  assert sha((d/row['log']).read_bytes())==row['logSha256'],ref
+  assert sha((d/row.get('manifest','source-manifest.json')).read_bytes())==row['sourceManifestSha256'],ref
+  historic.append(row)
+hist['v4AllLedgers']=len(ledger['allCommandLedgers']);hist['v4CommandRows']=len(historic)
+save(ev/'historical-integrity.json',hist)
+comp=read_json(old/'compatibility.json');artifact=read_json(next((wd/'packages/contracts/artifacts/contracts').rglob('EventTicketNFT.json')))
+actual={k:sha((wd/v).read_bytes()) for k,v in {'solidity':'packages/contracts/contracts/EventTicketNFT.sol','sharedAbiSource':'packages/shared/src/abi.ts','databaseModels':'apps/api/src/models/index.ts','typedDataAndSharedSchemas':'packages/shared/src/index.ts'}.items()}
+actual.update(bytecodeSHA256=sha(bytes.fromhex(artifact['bytecode'][2:])),deployedBytecodeSHA256=sha(bytes.fromhex(artifact['deployedBytecode'][2:])),abiSHA256=sha(json.dumps(artifact['abi'],separators=(',',':')).encode()),originalDeploymentFileSha256=sha((orig/'.local/deployment.json').read_bytes()))
+assert all(comp[k]==v for k,v in actual.items()),actual
+save(ev/'compatibility.json',dict(actual=actual,storage='Same compiler build, Solidity and bytecode as V4. No migration.',apiAndUI='All files identical to V4 release manifest.'))
+stats=collections.defaultdict(int); bench=[]
+for tag in ['measured10','measured100','load1000','measured10-p99']:
+ for group,side in [('baseline','before'),('final','after')]:
+  raw=old/(group+'-'+tag)/('load-'+group+'-'+tag+'.json'); dat=read_json(raw); selected=[r for r in read_json(old/'benchmark-summary.json') if r['pair']==tag]
+  assert len(selected)==len(dat['rows'])
+  for r in selected:
+   m=next(q for q in dat['rows'] if all(r[k]==q[k] for k in ['workload','concurrency','round']))
+   assert all(m[k]==v for k,v in r[side].items()); assert len(m['samples'])==r['sampleCount']
+   assert m['errors']==sum(q['timeout'] or not 200<=q['status']<400 for q in m['samples'])
+   stats[side]+=len(m['samples']);stats[side+'Errors']+=m['errors']
+  bench.append(dict(file=raw.relative_to(wd).as_posix(),sha256=sha(raw.read_bytes()),events=dat['count'],levels=dat['levels'],warmups=dat['warmups'],rounds=dat['rounds'],rows=len(selected)))
+save(ev/'benchmark-validation.json',dict(scope='V4 measurements rechecked in V5',samples=stats,files=bench))
+rows=read_json(ev/'commands.json');f=read_json(ev/'candidate.json')
+for r in rows:
+ assert sha((ev/r['log']).read_bytes())==r['logSha256'] and r['sourceManifestSha256']==f['source']
+ assert r['exitCode']==(1 if r['id']=='audit' else 0),r['id']
+by={r['id']:r for r in rows}
+def log(i):return (ev/by[i]['log']).read_text('utf8',errors='replace')
+counts=dict(contract=int(re.search(r'(\d+) passing',log('aggregate'))[1]),api=int(re.findall(r'ℹ pass (\d+)',log('aggregate'))[0]),frontend=int(re.findall(r'ℹ pass (\d+)',log('aggregate'))[1]),preflight=int(re.search(r'ℹ pass (\d+)',log('preflight'))[1]),release=int(re.search(r'Ran (\d+) tests',log('release'))[1]),browserDev=len(re.findall('^PASS ',log('browser-dev'),re.M)),browserBuilt=len(re.findall('^PASS ',log('browser-built'),re.M)))
+assert sum(counts.values())==155
+pv=[]
+for i in ['process1','process2','process3','process-observer']:
+ v=json.loads(log(i).splitlines()[-1]);assert v['completed']['exitCode']==0 and v['deadline']['exitCode']==1 and v['completed']['requestStatus']==200 and v['deadline']['requestStatus']==0 and v['restored']
+ pv.append(dict(id=i,observed=v,command=by[i]))
+snaps=[json.loads(l)['snapshot'] for l in log('process-observer').splitlines() if l.startswith('{"snapshot"')]
+assert len(snaps)==4 and all(s==snaps[0] for s in snaps)
+save(ev/'process-results.json',dict(runs=pv,independentObserver=dict(identicalSnapshots=len(snaps),transactionTuples=len(snaps[0]['tuples']),metadataRows=len(snaps[0]['drafts']),cursor=snaps[0]['cursor']),scope='Windows IPC dispatch to actual Node signal listeners. Elapsed restartAndDrainMs includes restart. Cleanup steps observed collectively via process exits and persistence.'))
+save(ev/'suite-results.json',dict(suites=counts,total=sum(counts.values()),source=f['source'],demo=json.loads(log('demo').splitlines()[-1])))
+for i in ['audit','audit-prod']:save(ev/(i+'.json'),json.loads(log(i)))
+print(stats,counts,hist)

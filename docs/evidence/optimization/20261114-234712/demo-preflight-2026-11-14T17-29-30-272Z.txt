@@ -1,0 +1,9 @@
+
+> nfticket@1.0.0 demo:check
+> node scripts/demo-preflight.mjs
+
+PASS  Backend + MongoDB + Blockchain ready: Health ready
+PASS  Cấu hình hợp đồng: Chain 31337; contract 0x5FbDB2315678afecb367f032d93F642f64180aa3
+PASS  Frontend sẵn sàng: Trang Web trả HTML
+PASS  Hardhat Local + contract bytecode: Chain 31337; contract bytecode hiện diện
+NFTicket local preflight: READY (read-only).

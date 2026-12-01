@@ -1,0 +1,32 @@
+@startuml 03-usecase-buy-nft
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+actor "Người tham dự" as Buyer
+actor "Ví MetaMask" as Wallet
+rectangle "NFTicket — Mua vé NFT" {
+  usecase "Khám phá / xem chi tiết sự kiện" as Browse
+  usecase "Mua vé NFT" as Buy
+  usecase "Đảm bảo ví đúng mạng và phiên hợp lệ" as Auth
+  usecase "Chọn số lượng và tính ETH" as Quantity
+  usecase "Ký buyTicket và chờ receipt" as Send
+  usecase "Kiểm tra sale, supply và exact ETH" as Rules
+  usecase "Mint ERC-721 cho ví mua" as Mint
+  usecase "Xem NFT thuộc ví hiện tại" as Owned
+}
+Buyer -- Browse
+Buyer -- Buy
+Buyer -- Owned
+Wallet -- Auth
+Wallet -- Send
+Buy .> Auth : <<include>>
+Buy .> Quantity : <<include>>
+Buy .> Send : <<include>>
+Send .> Rules : <<include>>
+Buy .> Mint : <<include>>
+note bottom of Mint
+  Mint nằm trong cùng giao dịch buyTicket.
+  Revert hoàn tác ETH, sold và NFT.
+end note
+@enduml

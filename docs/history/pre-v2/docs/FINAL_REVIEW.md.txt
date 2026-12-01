@@ -1,0 +1,113 @@
+<!-- FINAL_SPLIT_RELEASE_START -->
+# Bản nộp cuối gồm source và evidence — 20261114-223755
+
+**Bản vá đã qua kiểm thử hồi quy**: typecheck, ESLint, production build; 32 contract, 22 API, 6 frontend, 27 Browser E2E dev + 27 production, 2 preflight unit tests; demo:check/demo và thử nhấn QR trên MetaMask thật đều PASS. **19/19 ca nghiệm thu trước bản vá được giữ làm bằng chứng lịch sử**, không coi là 19 ca vừa chạy lại. Human signoff hai người độc lập vẫn **NOT TESTED**.
+
+Đã đối chiếu toàn bộ file acceptance tham chiếu: 63 file minh chứng duy nhất; không thiếu, JSON parse được, PNG CRC/giải mã hợp lệ. 17 giao dịch được đối chiếu RPC đọc-only; 11 NFT khớp owner. CAM05: receipt 1 và 0 trong cùng block, cùng proof, khác ví, đúng một TicketCheckedIn. Giữ nguyên final-chain-verification.json gốc.
+
+Bản ứng viên hai ZIP đã được tạo và giải nén độc lập thành công lúc 2026-11-14T15:38:50.320936Z; manifest, chỉ mục và liên kết đều khớp. Bằng chứng ứng viên: docs/evidence/releases/20261114-223755/candidate-verification.json. Sau khi chốt năm tài liệu, hai ZIP cuối được tạo và kiểm tra lại; kết quả cuối, số file/byte và SHA-256 thực tế nằm trong các sidecar bên ngoài ZIP.
+
+Bộ bàn giao: `NFT-Event-Ticketing-FINAL-SOURCE.zip`, `NFT-Event-Ticketing-FINAL-EVIDENCE.zip`, `NFT-Event-Ticketing-FINAL-SOURCE.acceptance.json`, `NFT-Event-Ticketing-FINAL-SOURCE.verification.json` và `NFT-Event-Ticketing-FINAL-VERIFICATION-REPORT.md`. Giải nén cả hai ZIP vào cùng một thư mục trống; evidence giữ nguyên đường dẫn `docs/evidence/...`. Năm tài liệu hiện tại nằm trong ZIP nguồn, minh chứng thật nằm trong ZIP evidence. Hash của chính ZIP chỉ ghi ở sidecar.
+
+[Chỉ mục minh chứng](EVIDENCE_INDEX.md); [kiểm tra đầu vào](evidence/releases/20261114-223755/input-audit.json); [đối chiếu receipt](evidence/releases/20261114-223755/receipt-revalidation.json).
+
+19 ca được kế thừa từ đúng bằng chứng kỹ thuật đã có, không chạy lại hoặc đổi nhãn thành kiểm thử tay. MM01 là người dùng xác nhận, không có ảnh; 13 ca MetaMask dùng UI extension thật, camera dùng thiết bị ACER thật với phương pháp ghi theo từng ca. Hai ví CAM05 do Codex điều khiển; một người giữ điện thoại. Không có bằng chứng hai người vận hành độc lập. Yêu cầu liên kết Chrome/tài khoản Google đã được người dùng bỏ qua.
+
+Chỉ thay ba file code theo patch, thêm kiểm tra hồi quy/lệnh demo và hồ sơ đóng gói. Smart Contract, ABI và package-lock không đổi; không reset/xóa MongoDB hoặc blockchain. [Báo cáo bản vá](IMPROVEMENT_REPORT.md). Các lệnh thực tế, UTC, exit code và stdout nằm trong báo cáo này; chạy tại workspace trước đóng gói, không chạy lại từ ZIP đã giải nén.
+
+**Các khối CURRENT_ACCEPTANCE/PERSONAL_CHROME và số hash bên dưới là lịch sử của những gói/phiên trước.** Kết quả đóng gói hiện tại lấy từ release này và sidecar cuối, không lấy trạng thái chờ của Chrome cá nhân làm trạng thái 19 ca kỹ thuật.
+<!-- FINAL_SPLIT_RELEASE_END -->
+
+<!-- PERSONAL_CHROME_ACCEPTANCE_START -->
+## Chrome cá nhân hiện tại — phiên bổ sung 14/11/2026
+
+**Kết nối điều khiển: BLOCKED. MetaMask/camera trong Chrome cá nhân: 0/19 PASS, 19 NOT TESTED.** Đây là phạm vi mới; 19 ca kỹ thuật đã đạt bên dưới thuộc Chromium profile test riêng và được giữ nguyên, không chuyển thành PASS cho Chrome cá nhân. Không yêu cầu làm lại những bước đã có bằng chứng trong cùng phạm vi.
+
+Công cụ đã thử trước yêu cầu an toàn mới: Chrome DevTools MCP 1.13.0, autoConnect vào Chrome stable 157.0.8103.78, không khởi động Chrome mới. Lệnh `node .local/chrome-handoff/controller/connect-personal-chrome.mjs` kết thúc exit 1 sau 9.9481025 giây, báo không kết nối được DevToolsActivePort / Unexpected server response: 403. Không có log thời gian bắt đầu/kết thúc chính xác của lần này; không suy đoán nguyên nhân 403. Companion Page có page_id=null, document_view=null; chưa có phiên điều khiển MetaMask. Không thử lách lỗi hoặc thay bảo mật Chrome. Theo yêu cầu mới, chuyển sang người dùng thao tác trên Chrome hiện tại và Codex kiểm chứng HTTP/RPC.
+
+Người dùng đã xác nhận cài MetaMask, bật Remote Debugging trước lần thử và hiện tới **màn tạo mật khẩu**; chưa xác nhận hoàn tất ví. Codex chưa nhập mật khẩu/seed/khóa, chưa approve kết nối hoặc giao dịch trên Chrome cá nhân. Không đọc Chrome User Data, mật khẩu, seed, khóa, cookie cá nhân hoặc dữ liệu Google trong phạm vi yêu cầu mới. Không tạo profile khác, cài thêm extension, restart/seed/deploy hoặc sửa app/contract.
+
+Môi trường kiểm tra đọc-only: 6/6 kiểm tra HTTP/config/RPC/trạng thái đạt; 1/1 kiểm tra ZIP đạt. MongoDB, blockchain và indexer ready; chainId 31337, RPC http://127.0.0.1:8545; contract **0x5FbDB2315678afecb367f032d93F642f64180aa3**. Cấu hình qua http://localhost:5173/api/config khớp backend; việc ví native trong Chrome cá nhân đã nhận đúng contract vẫn NOT TESTED. Lệnh `node .local/verify-personal-chrome-environment.mjs`: 2026-11-14T12:07:19.964Z → 2026-11-14T12:07:20.879Z, exit 0. Không chạy npm ci/build/typecheck/tests từ ZIP trong lượt này.
+
+ZIP không nén lại: 4.709.271 byte, SHA-256 **6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861**; không tuyên bố vừa đối chiếu lại manifest. Không có transaction mới, receipt mới, ảnh kết quả thao tác ví hoặc frame/quét camera từ Chrome cá nhân trong phiên này. Không phát hiện lỗi app cần sửa; trở ngại hiện tại là kết nối công cụ và thiết lập ví chưa xong.
+
+Bằng chứng phiên này: [trạng thái Chrome cá nhân](evidence/personal-chrome/results.json), [lệnh và kết quả môi trường](evidence/personal-chrome/environment.json).
+
+<!-- PERSONAL_CHROME_ACCEPTANCE_END -->
+
+<!-- CURRENT_ACCEPTANCE_START -->
+# Nghiệm thu hiện tại — 14/11/2026
+
+**MetaMask 14/14 PASS; camera 5/5 PASS. Tổng PASS 19/19, FAIL 0, BLOCKED 0, NOT TESTED 0.**
+
+Phạm vi nghiệm thu: 19 ca là kiểm chứng kỹ thuật bằng extension/thiết bị thật với mức tự động hóa ghi riêng từng ca. MM01 do người dùng xác nhận; người dùng giữ điện thoại cho các ca quét; Codex thao tác UI ví, quyền native và hai profile độc lập. Buổi hai người tự thao tác ví/thiết bị trực tiếp vẫn **NOT TESTED**; không đồng nhất PASS kỹ thuật với 19 ca do người dùng làm tay.
+
+ZIP hiện tại được kiểm tra trực tiếp, không nén/ghi lại: **4.709.271 byte (4.49 MiB), 404/404 file nguồn + 1 manifest, 405 entries**. Không thiếu, thừa, sai hash/kích thước, trùng hoặc đường dẫn không an toàn. SHA-256: **6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861**. [Verification ZIP hiện tại](evidence/manual-acceptance/zip-current-verification.json). Receipt và verification JSON ở cạnh D:\NFT-Event-Ticketing-FINAL-SOURCE.zip ghi hash của chính file này. verified=true chỉ có nghĩa ZIP/manifest đạt.
+
+Phương pháp PASS: USER_CONFIRMED: 1; AUTOMATED_REAL_EXTENSION: 13; PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION: 2; REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED: 1; PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY: 1; PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED: 1. MM01 do người dùng xác nhận thông báo thật trước khi cài, không có ảnh. Các ca AUTOMATED_REAL_EXTENSION dùng Playwright/CDP điều khiển UI **MetaMask thật** trong Chromium 147.0.7727.15 có cửa sổ, profile test riêng; extension MV3 13.56.0.0 lấy nguyên bản từ Chrome đã cài. Provider do extension cung cấp; nonce, typed data và giao dịch được xác nhận ở popup thật. Không dùng EIP-1193 bridge, signer Node cho giao dịch nghiệm thu, camera giả hoặc receipt giả. Đây là kiểm thử extension thật có tự động hóa, không gán nhãn người dùng đã làm tay trong Chrome Default. Profile Chrome cá nhân của người dùng vẫn ở trạng thái đã báo trước đó; không sửa vault hoặc khôi phục ví cá nhân.
+
+Contract đang được API phục vụ **0x5FbDB2315678afecb367f032d93F642f64180aa3**, chainId 31337; web http://localhost:5173, API http://localhost:4000/api/config, RPC http://127.0.0.1:8545. Dùng deployment do stack nghiệm thu đang chạy cấp, không dùng .local/deployment.json cũ. Event #1 do Admin #0 tạo; Staff #2 đã được Admin cấp quyền bằng giao dịch. Buyer #1 mua NFT #1, #2, #3 với tổng 0.003 ETH. [Receipt tạo event](evidence/manual-acceptance/real-extension/MM11-create-event-receipt.json), [receipt cấp Staff](evidence/manual-acceptance/real-extension/setup-grant-staff-receipt.json), [receipt mua/mint](evidence/manual-acceptance/real-extension/MM11-purchase-mint-receipt.json).
+
+Phiên chiều: sau khi sự kiện sáng đã qua giờ, Admin tạo thêm event #2, cấp Staff #2 và Buyer mua bốn NFT #4, #5, #6, #7 bằng MetaMask thật; giữ nguyên sự kiện và bằng chứng sáng. [Tạo event mới](evidence/manual-acceptance/real-extension/afternoon/create-event-receipt.json), [cấp Staff](evidence/manual-acceptance/real-extension/afternoon/grant-staff-receipt.json), [mua bốn NFT](evidence/manual-acceptance/real-extension/afternoon/buy-four-receipt.json). Đây là chuẩn bị dữ liệu QA mới, không tạo lại dự án, reset chain, xóa DB hoặc sửa contract.
+
+Phiên cuối event #3, NFT #8, #9, #10, #11: [tạo event](evidence/manual-acceptance/real-extension/final-race/afternoon/create-event-receipt.json), [cấp Staff](evidence/manual-acceptance/real-extension/final-race/afternoon/grant-staff-receipt.json), [mua NFT](evidence/manual-acceptance/real-extension/final-race/afternoon/buy-four-receipt.json). [Kết quả cạnh tranh CAM05](evidence/manual-acceptance/real-extension/final-race/race/race-result.json): hai preflight đều valid/unused, hai tx cùng pending, Staff receipt=1, Organizer receipt=0/TicketAlreadyUsed, đúng một TicketCheckedIn. [Đối chiếu RPC cuối](evidence/manual-acceptance/final-chain-verification.json) xác nhận hai tx cùng block, cùng proof ký thật và khác ví. Hai QR được camera ACER đọc thật trong hai profile riêng trước mọi Confirm; một người giữ điện thoại. Đóng tab test cũ để giải phóng camera và dừng track sau đọc để hai profile dùng lần lượt cùng thiết bị. Không dán JSON thay lượt đọc vật lý.
+
+
+Camera thật **ACER HD User Facing (04f2:b76f)** đã mở thành công 640×480, track live; không dùng NVIDIA Broadcast làm bằng chứng thiết bị vật lý. [Quan sát thiết bị](evidence/manual-acceptance/real-extension/camera-hardware-live.json). CAM01 đã có decode vật lý từ điện thoại và receipt thật. CAM02 đã được kiểm chứng bằng UI Site Settings thật của Chromium: Block → getUserMedia denied/thông báo đúng → khôi phục Allow; không dùng override CDP hoặc lỗi giả trong lượt này. Người dùng báo đã chọn Allow, không ghi người dùng đã tự bấm Deny. [Bằng chứng quyền native UI](evidence/manual-acceptance/real-extension/CAM02-native-permission-ui.json). CAM03 đạt nhánh bận thiết bị: ffmpeg thật giữ webcam và nhận frame, NFTicket báo lỗi không đọc được; tiến trình capture đã dừng, không lưu video. [Bằng chứng chiếm thiết bị thật](evidence/manual-acceptance/real-extension/CAM03-device-occupancy.json). Nhánh không có camera chưa thực hiện trên webcam tích hợp. Xem phương pháp của từng ca; không coi các thao tác tự động là người dùng đã làm tay. JSON fallback hoặc ảnh/video đưa vào bộ giải mã không thay cho quét camera.
+
+Tài liệu và bằng chứng nghiệm thu trong workspace mới hơn snapshot ZIP. Phần dưới CURRENT_ACCEPTANCE_END là lịch sử và không phải kết quả hiện tại; giữ nguyên để truy vết. Không nén lại ZIP chỉ để nhúng hash của chính nó. Phiên này **không chạy lại npm ci/build/typecheck/unit/contract từ ZIP**. Năm lệnh đã chạy trước trên cùng SHA được giữ riêng trong buildTestHistory của verification JSON, kèm lệnh, thời gian bắt đầu/kết thúc, exit code và stdout thực tế.
+
+Nguồn trạng thái: [results.json](evidence/manual-acceptance/results.json), [checklist và kết quả từng ca](MANUAL_ACCEPTANCE.md). Có 115 ảnh chụp UI thật trong thư mục evidence/real-extension và các thư mục con; các ảnh này không phải ảnh người dùng chụp tay. Hồ sơ công khai không lưu mật khẩu, seed, private key hoặc proof/signature đầy đủ; ảnh chẩn đoán riêng không thuộc gói nộp. QR trên điện thoại là SVG nguyên bản lấy từ dialog Buyer sau ký ví, giúp giữ độ nét; không sửa proof/deadline hoặc giả dữ liệu video.
+
+Giai đoạn 11 (đóng gói/manifest/build bằng chứng) và 12 (review nguồn/tài liệu) đã hoàn thành trong phạm vi đã ghi. Đã đủ 5 ca camera với phần cứng thật; ký nghiệm thu bằng hai người tự thao tác vẫn NOT TESTED.
+
+MM12 lần đầu chưa tạo đúng điều kiện: host đã chờ nhưng block timestamp còn trước deadline 2 giây; tx thực tế status=1 và vé #1 đã check-in. [Ghi nhận nguyên trạng](evidence/manual-acceptance/real-extension/MM12-initial-condition-not-met.json). Không coi lần đó là revert PASS. Lần tiếp theo dùng vé #2 còn unused, đồng bộ thời gian EVM local tiến tới giờ host bằng evm_setNextBlockTimestamp rồi mine; QR được ký mới thật, Staff Confirm khi còn hạn, giữ tx pending tới quá deadline 5 giây và mine block có timestamp đã hết hạn. [Receipt revert](evidence/manual-acceptance/real-extension/MM12-checkin-reverted-receipt.json), [phân tích](evidence/manual-acceptance/real-extension/MM12-revert-analysis.json): status=0, trace giải mã ProofExpired, UI báo transaction execution reverted, used=false, nonce=0. Automine đã khôi phục. Không sửa contract, storage, JSON proof hoặc chữ ký để tạo kết quả.
+
+<!-- CURRENT_ACCEPTANCE_END -->
+
+
+
+
+
+
+
+
+
+---
+
+> Phần dưới là hồ sơ lịch sử trước đợt nghiệm thu hiện tại.
+
+# Kiểm tra bàn giao cuối — 14/11/2026
+
+Ứng dụng local đã triển khai và kiểm thử tự động theo phạm vi dưới đây. Không tuyên bố hoàn thành 100% nghiệm thu phần cứng/extension hoặc sẵn sàng Mainnet.
+
+| Hạng mục | Trạng thái | Bằng chứng | Thay đổi thực hiện | Vấn đề còn tồn tại |
+| --- | --- | --- | --- | --- |
+| Kiến trúc, phiên bản | Đã kiểm tra | PROJECT_AUDIT.md, evidence/environment.json | Đối chiếu source/lock/config | Workspace không có Git |
+| Smart Contract/ABI | Đã triển khai và kiểm thử | 32 tests; integrity.json | Giữ nguyên contract/ABI | Chưa audit độc lập |
+| Backend/MongoDB | Đã triển khai và kiểm thử | 21 API tests | Không đổi schema; kiểm tra lại outage/recovery/reorg | Indexer một tiến trình; list quy mô lớn chưa tối ưu |
+| React/TypeScript/UX | Đã triển khai và kiểm thử | 6 unit, 24 dev + 24 production | Debounce tìm kiếm, native QR dialog, skip link/title/ARIA | Chưa kiểm tra mọi browser/assistive tech |
+| Performance | Đã đo lab | PERFORMANCE_REPORT.md | Search 11→1 requests | Không có field INP/Lighthouse/thiết bị yếu |
+| Modern Web Guidance | Đã tích hợp và sử dụng | MODERN_WEB_GUIDANCE.md; .agents/skills | Local commit ghim, CLI 1.0.0, tắt telemetry | Không đổi global plugin |
+| QR và giao dịch | Đã triển khai và kiểm thử trên EVM | Contract/API/browser logs | Countdown, inert/focus và pending→receipt | Bản sao QR vẫn có thể được dùng trước |
+| MetaMask Extension | Đã triển khai nhưng chưa kiểm chứng thủ công | MANUAL_ACCEPTANCE.md | Giữ 14 ca thủ công mở | Bridge EIP-1193 không chứng minh popup |
+| Camera vật lý | Không thể kiểm tra do môi trường | MANUAL_ACCEPTANCE.md | Manual JSON và lỗi camera đã kiểm tra | Chưa có scan bằng thiết bị thật |
+| UML | Đã chuẩn hóa và render local | UML.md; uml/render-result.json | Thêm Activity tạo sự kiện; đủ 10 nguồn/20 ảnh | Không gửi nguồn lên server |
+| Minh chứng | Đã thu thập thực | EVIDENCE_INDEX.md | 20 ảnh UI/stdout thật mới | Không có ảnh popup/camera thật |
+| Compile/typecheck/lint/build | Đã kiểm tra, exit 0 | FINAL_TEST_REPORT.md | Chạy toàn bộ scripts | Lần cài mới cần tải công cụ |
+| ZIP bàn giao | Đã kiểm chứng ZIP cuối, năm lệnh exit 0 | [PACKAGING_REPORT](PACKAGING_REPORT.md); [Bằng chứng ZIP cuối](evidence/final-release-check.json); receipt/verification cạnh ZIP | Allowlist, content scan, manifest, extract/ci/build/tests | Metadata lần xuất mới nhất nằm ngoài ZIP |
+| Bảo toàn dữ liệu | Đã kiểm tra | evidence/integrity.json | 46 file MongoDB; contract/ABI/models/lock không đổi hash | Không khởi động DB gốc trong audit |
+| Sepolia/refund/cancel/IPFS/resale | Chưa hoàn thành, ngoài phạm vi | REQUIREMENTS.md, README.md | Không tự triển khai public | Không mô tả như chức năng đã có |
+
+Không phát hiện P0/P1 còn mở trong các luồng đã kiểm thử. Ký nghiệm thu MetaMask và camera thật cần hoàn tất checklist; đây là giới hạn bằng chứng còn ảnh hưởng trực tiếp tới buổi demo. Hướng dẫn 4 terminal/3 ví: README; demo 10–15 phút: DEMO_SCRIPT.md. Dữ liệu, private keys và ETH thật không được dùng trong audit.
+
+## Chốt riêng giai đoạn 11 và 12
+
+| Giai đoạn | Trạng thái có bằng chứng | Kết quả |
+| --- | --- | --- |
+| 11 — đóng gói và tái tạo | Hoàn thành trên ZIP cuối đã kiểm chứng | 404/404 file khớp manifest/SHA-256 trước cập nhật tài liệu; secret scan không phát hiện; npm ci/build/typecheck/32 contract/6 unit exit 0 |
+| 12 — rà soát bàn giao | Hoàn thành trong phạm vi tự động | Đối chiếu tài liệu, giữ nguyên contract/ABI/models/lock và 46 file MongoDB; chỉ đánh dấu những mục có bằng chứng |
+| MetaMask Extension | Chưa kiểm chứng thủ công | Giữ checklist mở, không ghi PASS |
+| Camera vật lý | Chưa kiểm chứng thủ công | Không suy diễn từ JSON/camera-error tests |
+
+Đây là lần hoàn thiện hồ sơ và tái xuất gói; không chạy lại toàn bộ Master Prompt, không thay đổi mã nghiệp vụ, không seed/migration. Mốc kiểm chứng ZIP cuối đã hoàn tất: [final-release-check.json](evidence/final-release-check.json). Lần xuất lại sau cập nhật hồ sơ được kiểm tra độc lập thêm lần nữa; chỉ chấp nhận khi verification JSON cạnh ZIP có verified=true, đủ năm exit code 0 và SHA-256 trùng receipt/ZIP thực.

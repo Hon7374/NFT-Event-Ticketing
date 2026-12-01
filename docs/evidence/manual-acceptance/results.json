@@ -1,0 +1,595 @@
+{
+  "createdAt": "2026-11-14T03:02:12.654Z",
+  "scope": "Actual MetaMask Extension and physical-camera acceptance; no bridge substitution",
+  "operatorConfirmation": {
+    "metamaskReady": false,
+    "metamaskReadinessReported": "Đã cài MetaMask trên Chrome; đang ở onboarding/welcome; chưa xác nhận tạo/mở khóa ví, import tài khoản local và chọn mạng 31337.",
+    "cameraAndSecondDisplayAvailable": true,
+    "provenance": "Explicit user answers in this conversation",
+    "browser": "Chrome",
+    "metamaskInstalled": true,
+    "metamaskVersion": "13.56.0.0 (installed manifest)",
+    "installationConfirmation": {
+      "recordedAt": "2026-11-14T03:12:25.749Z",
+      "source": "User supplied chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/home.html#/onboarding/welcome and confirmed installation; local Default profile manifest version 13.56.0.0."
+    },
+    "automatedTestProfile": {
+      "ready": true,
+      "browser": "Chromium 147.0.7727.15 (headed, isolated persistent profile)",
+      "extension": "Official installed MetaMask MV3 13.56.0.0, unchanged extension files",
+      "chainId": 31337,
+      "accountsReady": [
+        0,
+        1,
+        2
+      ],
+      "personalChromeDefaultProfileModified": false
+    },
+    "physicalPhoneDisplay": {
+      "confirmed": true,
+      "reportedAt": "2026-11-14T04:39:24.102Z",
+      "source": "User explicitly answered both: Đã mở trang mới, đang giữ điện thoại trước camera; QR trên điện thoại, tôi đang đưa trước camera laptop.",
+      "observedMobileDisplayRequest": {
+        "at": "2026-11-14T04:22:30.055Z",
+        "isMobile": true,
+        "deadline": 1794630219
+      },
+      "latestReadinessReports": [
+        "Đã thấy điện thoại trong khung camera",
+        "cả 2 (phone and laptop viewer connected)"
+      ],
+      "scope": "Operator held a real Android phone display before physical ACER camera; no synthesized video or QR injection."
+    },
+    "cameraPermissionUserReply": {
+      "answer": "có cho phép r",
+      "meaning": "User chose Allow, not Deny. CAM02 is supported by separate native Chromium permission UI automation, not a user Deny confirmation."
+    }
+  },
+  "automationAccess": {
+    "status": "READY_REAL_EXTENSION",
+    "browser": "147.0.7727.15",
+    "extensionVersion": "13.56.0.0",
+    "extensionId": "nkbihfbeogaeaoehlefnkodbefgpgknn",
+    "physicalCamera": "Physical ACER HD User Facing stream observed live at 640x480; physical QR acceptance requires actual scan and evidence for each case."
+  },
+  "cases": [
+    {
+      "id": "MM01",
+      "group": "MetaMask",
+      "title": "Không cài extension",
+      "steps": "Trong profile không có MetaMask, mở localhost:5173, bấm Kết nối ví và ghi nguyên văn toast. Nếu profile hiện tại có extension nhưng khóa, dùng profile mới không cài extension cho ca này.",
+      "expected": "Thông báo hướng dẫn cài ví; không có địa chỉ đã kết nối hoặc phiên giả.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": null,
+      "actualResult": "Chưa cài MetaMask. Truy cập metamask.io để cài ví.",
+      "transactionHashes": [],
+      "screenshots": [],
+      "confirmationSource": "User response to request for actual MM01 toast; no screenshot supplied yet.",
+      "reportedAt": "2026-11-14T03:05:18.699Z",
+      "evidenceType": "USER_CONFIRMED",
+      "notes": "No transaction is expected for this case. Exact browser version and screenshot remain unprovided; this is not an automated extension or camera test."
+    },
+    {
+      "id": "MM02",
+      "group": "MetaMask",
+      "title": "Chưa cấp quyền website",
+      "steps": "Sau khi cài/mở khóa, thu hồi riêng quyền kết nối localhost trong MetaMask nếu từng cấp; reload web trước khi approve.",
+      "expected": "Không lấy địa chỉ/quyền của tài khoản chưa được cấp cho website.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:35:16.586Z",
+      "actualResult": "MetaMask Extension thật đã khởi tạo; eth_accounts của localhost trả []; NFTicket chưa hiển thị địa chỉ trước khi cấp quyền.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM02-unapproved-site.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION"
+    },
+    {
+      "id": "MM03",
+      "group": "MetaMask",
+      "title": "Approve kết nối #0",
+      "steps": "Chọn Hardhat Local và Admin #0 trong extension; bấm Kết nối ví trên web, approve popup. Ghi địa chỉ header, chainId, phiên bản trình duyệt và extension.",
+      "expected": "Header khớp Admin #0; chainId 31337; chưa tự suy ra đã đăng nhập API nếu chưa ký nonce.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:38:44.193Z",
+      "actualResult": "Approve popup MetaMask thật; NFTicket hiển thị Admin #0, native eth_accounts đúng 0xf39F…92266 và chainId=31337.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM03-native-connect-popup.png",
+        "real-extension/MM03-connected-admin.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION",
+      "observedAddress": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "observedChainId": 31337
+    },
+    {
+      "id": "MM04",
+      "group": "MetaMask",
+      "title": "Reject kết nối",
+      "steps": "Thu hồi kết nối của localhost để có popup thật; bấm kết nối lại rồi chọn Reject/Cancel trong MetaMask.",
+      "expected": "Có thông báo từ chối, nút hết busy, không có phiên/địa chỉ kết nối mới do thao tác bị từ chối.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:54:31.883Z",
+      "actualResult": "Thu hồi riêng quyền localhost, bấm kết nối và Cancel popup thật: web báo từ chối, eth_accounts=[], header chưa có địa chỉ và nút hết busy.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM04-reject-connect-popup.png",
+        "real-extension/MM04-connect-rejected.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION"
+    },
+    {
+      "id": "MM05",
+      "group": "MetaMask",
+      "title": "Đổi ba tài khoản",
+      "steps": "Approve các tài khoản cần dùng cho localhost, đổi #0 → #1 → #2 trong extension. Quan sát header, Vé của tôi và trang tổ chức/check-in sau mỗi lần; cấp quyền site cho tài khoản mới nếu MetaMask yêu cầu.",
+      "expected": "Hiển thị đúng tài khoản được cấp; NFT và phiên quyền được làm mới; không giữ quyền của ví trước.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:44:51.972Z",
+      "actualResult": "Đổi tài khoản trong MetaMask thật qua Staff #2, Admin #0, Buyer #1, Admin #0; native eth_accounts[0] và header NFTicket cập nhật đúng địa chỉ từng ví.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM05-account-0.png",
+        "real-extension/MM05-account-1.png",
+        "real-extension/MM05-account-2.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION"
+    },
+    {
+      "id": "MM06",
+      "group": "MetaMask",
+      "title": "Đổi mạng",
+      "steps": "Trong extension chuyển khỏi 31337 sang mạng khác, ví dụ Sepolia; chỉ chuyển mạng, không gửi giao dịch trên mạng đó.",
+      "expected": "Web nhận chainChanged, hiển thị sai mạng và không tiếp tục dùng phiên quyền cũ.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:54:16.919Z",
+      "actualResult": "Chuyển native MetaMask từ 31337 sang Ethereum (chỉ đổi mạng, không gửi giao dịch): NFTicket nhận chainChanged, chặn trang quản trị và xóa phiên API (401).",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM06-network-session-cleared.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION",
+      "observedChainId": 1
+    },
+    {
+      "id": "MM07",
+      "group": "MetaMask",
+      "title": "Chặn sai mạng và chuyển lại",
+      "steps": "Khi còn ở mạng khác, mở /admin hoặc /checkin; thử hành động cần đúng mạng, sau đó dùng nút chuyển về Hardhat Local và approve popup.",
+      "expected": "Nghiệp vụ bị chặn khi sai chain; chuyển lại chainId 31337 mới được tiếp tục.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:54:25.554Z",
+      "actualResult": "Sai chain: không có nút mua, chỉ có Chuyển mạng để mua vé; bấm nút gọi MetaMask thật, về chain 31337 thì nút mua xuất hiện lại.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM07-wrong-network-buy-blocked.png",
+        "real-extension/MM07-back-to-local.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION",
+      "observedChainId": 31337
+    },
+    {
+      "id": "MM08",
+      "group": "MetaMask",
+      "title": "Không đủ ETH",
+      "steps": "Tạo thêm một tài khoản test mới trong MetaMask có 0 ETH trên local (ba ví Hardhat mặc định đều có tiền); thử mua vé sự kiện đang mở. Ghi địa chỉ công khai và thông báo.",
+      "expected": "Thiếu tiền/gas được báo rõ; không mint NFT hoặc tăng sold/revenue. Không chuyển tài sản thật để thực hiện ca này.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:58:30.874Z",
+      "actualResult": "Tạo riêng ví test mới có balance=0 trên local, import qua UI MetaMask thật, ký nonce và thử mua: web báo thiếu ETH, hết busy, không gửi giao dịch/mint và totalSupply không tăng.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM08-connect-zero-wallet.png",
+        "real-extension/MM08-zero-wallet-auth.png",
+        "real-extension/MM08-actual-zero-balance.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION",
+      "observedAddress": "0x2a013430A29096E54E285bBe81bDA31137629E61",
+      "observedBalanceWei": "0"
+    },
+    {
+      "id": "MM09",
+      "group": "MetaMask",
+      "title": "Reject giao dịch",
+      "steps": "Buyer #1 mở sự kiện đang bán; bấm mua, khi popup giao dịch hiện thì Reject. Có thể lặp với popup check-in sau preflight hợp lệ.",
+      "expected": "Web báo từ chối, hết pending/busy; không có receipt thành công hoặc NFT/used mới. Chữ ký đăng nhập và popup giao dịch là hai bước khác nhau.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:51:04.163Z",
+      "actualResult": "Buyer #1 từ chối giao dịch mua trong popup MetaMask thật; web báo từ chối, hết busy, totalSupply không đổi.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM09-reject-transaction-popup.png",
+        "real-extension/MM09-rejected-purchase.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION"
+    },
+    {
+      "id": "MM10",
+      "group": "MetaMask",
+      "title": "Pending thực tế",
+      "steps": "Khi sẵn sàng, chạy node .local/manual-acceptance-tools.mjs pending-on. Buyer #1 mua 3 vé qua web và Confirm trong MetaMask. Chưa mine; lưu hash, ảnh trạng thái pending và thử nhấn lặp.",
+      "expected": "Có hash pending; nút bị khóa; chưa có receipt status=1 và chưa có NFT mới. Đây là tx MetaMask thật trên EVM local, không dùng bridge.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:51:37.768Z",
+      "actualResult": "Giao dịch mua 3 vé được Confirm bằng MetaMask thật; automine tạm tắt: có hash pending, receipt=null, totalSupply chưa tăng và nút mua bị khóa.",
+      "transactionHashes": [
+        "0xd90de1b48ce3d88c5e5bf91657c5ff953e238d42d8150430534db0d43ee66675"
+      ],
+      "screenshots": [
+        "real-extension/MM10-purchase-native-popup.png",
+        "real-extension/MM10-genuine-pending.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION"
+    },
+    {
+      "id": "MM11",
+      "group": "MetaMask",
+      "title": "Confirmed và mint thật",
+      "steps": "Admin tạo event qua UI như bước chuẩn bị và lưu hash EventCreated. Sau MM10 chạy node .local/manual-acceptance-tools.mjs mine. Chờ web xác nhận, ghi hash mua và tokenId; kiểm tra bằng công cụ tx.",
+      "expected": "Receipt status=1; log EventCreated/TicketPurchased và Transfer mint (from zero) đúng contract. NFT thuộc Buyer #1; không thông báo thành công sớm.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:52:05.707Z",
+      "actualResult": "EventCreated và giao dịch mua 3 vé đều receipt status=1 trên contract hiện tại; có 3 Transfer mint ERC-721 từ zero address, owner đều Buyer #1.",
+      "transactionHashes": [
+        "0xb5325327176a488a7b232e0383f77d4d95badd40842b674dea9d843edfaa67c0",
+        "0xd90de1b48ce3d88c5e5bf91657c5ff953e238d42d8150430534db0d43ee66675"
+      ],
+      "screenshots": [
+        "real-extension/MM11-create-event-native-popup.png",
+        "real-extension/MM11-event-created.png",
+        "real-extension/MM11-purchase-confirmed.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION",
+      "tokenIds": [
+        "1",
+        "2",
+        "3"
+      ],
+      "receiptFiles": [
+        "real-extension/MM11-create-event-receipt.json",
+        "real-extension/MM11-purchase-mint-receipt.json"
+      ]
+    },
+    {
+      "id": "MM12",
+      "group": "MetaMask",
+      "title": "Contract revert thật",
+      "steps": "Dùng vé chưa sử dụng: Buyer ký QR mới, Staff #2 preflight. Tắt automine, Staff Confirm check-in trong MetaMask khi QR vẫn còn hạn. Để tx pending cho đến quá deadline ít nhất 5 giây rồi chạy mine; không sửa JSON hoặc signature.",
+      "expected": "Receipt của tx thực tế status=0 (ví dụ ProofExpired), UI báo lỗi; vé vẫn chưa used, nonce không bị tiêu thụ. Nếu ví chặn gửi hoặc chưa có receipt=0, ghi BLOCKED/NOT TESTED, không suy ra PASS từ cảnh báo.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T04:01:00.884Z",
+      "actualResult": "Giao dịch check-in được Staff Confirm qua MetaMask khi QR còn hạn, giữ pending đến quá hạn thật, đồng bộ timestamp block local tới giờ host rồi mine: receipt status=0, trace giải mã ProofExpired; UI báo lỗi, used=false và nonce=0.",
+      "transactionHashes": [
+        "0xaa248eddd520f9d26af71fe11264bb4be0f43fc07382b5d86c67659101c182f4"
+      ],
+      "screenshots": [
+        "real-extension/MM12-retry-buyer-typed-data-popup.png",
+        "real-extension/MM12-staff-checkin-native-popup.png",
+        "real-extension/MM12-checkin-pending-before-expiry.png",
+        "real-extension/MM12-actual-reverted-ui.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION",
+      "receiptFiles": [
+        "real-extension/MM12-checkin-reverted-receipt.json",
+        "real-extension/MM12-revert-analysis.json"
+      ]
+    },
+    {
+      "id": "MM13",
+      "group": "MetaMask",
+      "title": "Vé của tôi và dashboard",
+      "steps": "Sau mua confirmed, Buyer mở /my-tickets, Admin mở dashboard và quản lý đúng event. Đối chiếu tokenId/owner, số vé bán, doanh thu và withdrawable với chain.",
+      "expected": "NFT hiện tự động; số liệu đúng giao dịch đã xác nhận. Ví dụ mua 3 vé giá 0.001 ETH thì sold tăng 3 và revenue tăng 0.003 ETH.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:53:17.470Z",
+      "actualResult": "Ví của tôi hiển thị đủ 3 NFT thuộc Buyer #1; dashboard Admin hiển thị 3 vé bán và 0.003 ETH, khớp receipt mint và contract.",
+      "transactionHashes": [
+        "0xd90de1b48ce3d88c5e5bf91657c5ff953e238d42d8150430534db0d43ee66675"
+      ],
+      "screenshots": [
+        "real-extension/MM13-buyer-owned-nfts.png",
+        "real-extension/MM13-admin-dashboard.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION"
+    },
+    {
+      "id": "MM14",
+      "group": "MetaMask",
+      "title": "Thu hồi quyền khi đổi ví",
+      "steps": "Ở /admin bằng Admin hoặc /checkin bằng Staff đã xác thực, đổi sang Buyer #1 trong extension rồi thử tiếp tục thao tác đặc quyền.",
+      "expected": "Quyền phiên cũ không còn áp dụng; frontend/API/contract từ chối thao tác thiếu quyền.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T03:53:53.725Z",
+      "actualResult": "Đổi Admin đã xác thực sang Buyer qua MetaMask thật: dashboard bị gỡ, API trả 401 trước xác thực; sau ký nonce Buyer, UI chặn quyền tổ chức và API quản lý event #1 trả 403. API overview chỉ trả thống kê riêng của Buyer.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/MM14-admin-role-cleared.png"
+      ],
+      "confirmationSource": "Actual MetaMask MV3 UI through headed Chromium persistent context; native provider, real signatures and local receipts; no wallet bridge.",
+      "evidenceType": "AUTOMATED_REAL_EXTENSION",
+      "observedHttpStatus": [
+        401,
+        403
+      ]
+    },
+    {
+      "id": "CAM01",
+      "group": "Camera",
+      "title": "Cho phép camera, quét QR thật",
+      "steps": "Dùng profile Buyer riêng để ký QR 90 giây và hiển thị trên màn hình phụ. Trong profile Staff #2 mở /checkin, chọn event, bật camera và Allow. Đưa QR vật lý vào khung; không dán JSON cho ca này. Bấm kiểm tra, Confirm tx trong MetaMask và lưu hash.",
+      "expected": "Camera thật đọc được QR; preflight đúng owner/event/nonce; chỉ receipt status=1 mới ghi used=true. Ảnh phải thể hiện thao tác/khung camera thực tế, không phải ảnh bridge.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T04:23:25.720Z",
+      "actualResult": "Camera ACER thật đọc QR được hiển thị trên điện thoại; textarea ban đầu trống, callback html5-qrcode tự điền đúng proof, preflight hợp lệ; Staff Confirm bằng MetaMask thật, receipt=1 và used=true.",
+      "transactionHashes": [
+        "0xfb972219c7b65116b740a41be9998231616a3c0d4c468b00e45791ebb0c07ebe"
+      ],
+      "screenshots": [
+        "real-extension/CAM01-physically-decoded.png",
+        "real-extension/CAM01-valid-physical-preflight.png",
+        "real-extension/CAM01-checkin-native-popup.png",
+        "real-extension/CAM01-physical-checkin-confirmed.png"
+      ],
+      "confirmationSource": "User explicitly confirmed QR displayed on phone and physically held before laptop camera; unmodified ACER/html5-qrcode decode observed, then actual MetaMask check-in receipt verified.",
+      "evidenceType": "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION",
+      "receiptFiles": [
+        "real-extension/CAM01-scan-start.json",
+        "real-extension/CAM01-physical-decode.json",
+        "real-extension/CAM01-physical-checkin-receipt.json",
+        "real-extension/CAM01-operator-and-display.json"
+      ],
+      "additionalPhysicalRuns": [
+        {
+          "testedAt": "2026-11-14T09:55:28.896Z",
+          "tokenId": "4",
+          "actualResult": "Camera ACER thật đọc QR được hiển thị trên điện thoại; textarea ban đầu trống, callback html5-qrcode tự điền đúng proof, preflight hợp lệ; Staff Confirm bằng MetaMask thật, receipt=1 và used=true.",
+          "evidenceType": "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION",
+          "confirmationSource": "User confirmed phone display accessible and was instructed to physically hold it before ACER camera; actual unmodified camera decoder and local transaction observed by Codex.",
+          "transactionHashes": [
+            "0xa4512751caebe2efbcc4747d5c83a7c913478495c69daac081019a1613e85d7f"
+          ],
+          "screenshots": [
+            "real-extension/afternoon/reuse-token-4/CAM01-physically-decoded.png",
+            "real-extension/afternoon/reuse-token-4/CAM01-valid-physical-preflight.png",
+            "real-extension/afternoon/reuse-token-4/CAM01-checkin-native-popup.png",
+            "real-extension/afternoon/reuse-token-4/CAM01-physical-checkin-confirmed.png"
+          ],
+          "receiptFiles": [
+            "real-extension/afternoon/reuse-token-4/CAM01-scan-start.json",
+            "real-extension/afternoon/reuse-token-4/CAM01-physical-decode.json",
+            "real-extension/afternoon/reuse-token-4/CAM01-physical-checkin-receipt.json"
+          ]
+        },
+        {
+          "testedAt": "2026-11-14T09:59:20.855Z",
+          "tokenId": "5",
+          "actualResult": "Camera ACER thật đọc QR được hiển thị trên điện thoại; textarea ban đầu trống, callback html5-qrcode tự điền đúng proof, preflight hợp lệ; Staff Confirm bằng MetaMask thật, receipt=1 và used=true.",
+          "evidenceType": "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION",
+          "confirmationSource": "User confirmed phone display accessible and was instructed to physically hold it before ACER camera; actual unmodified camera decoder and local transaction observed by Codex.",
+          "transactionHashes": [
+            "0x4d94edb4651f34fecc43e66743ad5a61e93fa9eec6387f9b426f48776cfa1a0a"
+          ],
+          "screenshots": [
+            "real-extension/afternoon/reuse-token-5/CAM01-physically-decoded.png",
+            "real-extension/afternoon/reuse-token-5/CAM01-valid-physical-preflight.png",
+            "real-extension/afternoon/reuse-token-5/CAM01-checkin-native-popup.png",
+            "real-extension/afternoon/reuse-token-5/CAM01-physical-checkin-confirmed.png"
+          ],
+          "receiptFiles": [
+            "real-extension/afternoon/reuse-token-5/CAM01-scan-start.json",
+            "real-extension/afternoon/reuse-token-5/CAM01-physical-decode.json",
+            "real-extension/afternoon/reuse-token-5/CAM01-physical-checkin-receipt.json"
+          ]
+        },
+        {
+          "testedAt": "2026-11-14T10:11:39.530Z",
+          "tokenId": "6",
+          "actualResult": "Camera ACER thật đọc QR được hiển thị trên điện thoại; textarea ban đầu trống, callback html5-qrcode tự điền đúng proof, preflight hợp lệ; Staff Confirm bằng MetaMask thật, receipt=1 và used=true.",
+          "evidenceType": "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION",
+          "confirmationSource": "User confirmed phone display accessible and was instructed to physically hold it before ACER camera; actual unmodified camera decoder and local transaction observed by Codex.",
+          "transactionHashes": [
+            "0x0a27d9dc934a12106f9657087919789b81649acddf91cf912e6778bd168b14a4"
+          ],
+          "screenshots": [
+            "real-extension/afternoon/reuse-token-6/CAM01-physically-decoded.png",
+            "real-extension/afternoon/reuse-token-6/CAM01-valid-physical-preflight.png",
+            "real-extension/afternoon/reuse-token-6/CAM01-checkin-native-popup.png",
+            "real-extension/afternoon/reuse-token-6/CAM01-physical-checkin-confirmed.png"
+          ],
+          "receiptFiles": [
+            "real-extension/afternoon/reuse-token-6/CAM01-scan-start.json",
+            "real-extension/afternoon/reuse-token-6/CAM01-physical-decode.json",
+            "real-extension/afternoon/reuse-token-6/CAM01-physical-checkin-receipt.json"
+          ]
+        },
+        {
+          "testedAt": "2026-11-14T10:14:57.312Z",
+          "tokenId": "7",
+          "actualResult": "Camera ACER thật đọc QR được hiển thị trên điện thoại; textarea ban đầu trống, callback html5-qrcode tự điền đúng proof, preflight hợp lệ; Staff Confirm bằng MetaMask thật, receipt=1 và used=true.",
+          "evidenceType": "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION",
+          "confirmationSource": "User confirmed phone display accessible and was instructed to physically hold it before ACER camera; actual unmodified camera decoder and local transaction observed by Codex.",
+          "transactionHashes": [
+            "0x9803c293e3966a643b00d57c52ca803f0d6e8e005cc9da18ab967e2640998bdd"
+          ],
+          "screenshots": [
+            "real-extension/afternoon/reuse-token-7/CAM01-physically-decoded.png",
+            "real-extension/afternoon/reuse-token-7/CAM01-valid-physical-preflight.png",
+            "real-extension/afternoon/reuse-token-7/CAM01-checkin-native-popup.png",
+            "real-extension/afternoon/reuse-token-7/CAM01-physical-checkin-confirmed.png"
+          ],
+          "receiptFiles": [
+            "real-extension/afternoon/reuse-token-7/CAM01-scan-start.json",
+            "real-extension/afternoon/reuse-token-7/CAM01-physical-decode.json",
+            "real-extension/afternoon/reuse-token-7/CAM01-physical-checkin-receipt.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM02",
+      "group": "Camera",
+      "title": "Từ chối quyền camera",
+      "steps": "Trong profile Staff đã đăng nhập, đặt quyền camera của localhost về Ask hoặc Block rồi mở scanner và chọn Block/Deny. Lưu thông báo; sau đó đổi về Allow để tiếp tục ca khác.",
+      "expected": "Thông báo quyền bị từ chối; có thể dùng JSON fallback. Fallback không được tính là quét camera thành công.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T09:11:19.203Z",
+      "actualResult": "Đổi quyền Camera của localhost sang Block bằng chính UI Site Settings của Chromium: NFTicket gọi getUserMedia thật, nhận permission=denied và báo đúng lỗi; JSON fallback còn dùng được. Sau đó đã khôi phục Allow. Codex thao tác UI, không ghi người dùng đã bấm Deny.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/CAM02-native-settings-block.png",
+        "real-extension/CAM02-native-settings-denied-ui.png"
+      ],
+      "confirmationSource": "Actual Chromium Site Settings Camera select control changed to Block through UI, then unmodified NFTicket getUserMedia tested. No Browser.setPermission/resetPermissions, mock API, fake camera, synthetic NotAllowedError or QR substitution in this action. Automation operates real browser settings; user did not manually click Deny.",
+      "partialEvidence": {
+        "method": "Actual browser camera permission set denied through CDP; application getUserMedia returned NotAllowedError and displayed denial message; granted afterward and physical ACER stream opened. No synthetic device/error injection.",
+        "screenshot": "real-extension/CAM02-browser-permission-denied.png",
+        "hardware": "real-extension/camera-hardware-live.json",
+        "manualAcceptance": "Still NOT TESTED until the requested hands-on denial scenario is confirmed; this partial automated check is not a physical scan PASS.",
+        "historicalOnly": true,
+        "supersededBy": "real-extension/CAM02-native-permission-ui.json"
+      },
+      "evidenceType": "REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED",
+      "userManuallyClickedDeny": false,
+      "receiptFiles": [
+        "real-extension/CAM02-native-permission-ui.json"
+      ]
+    },
+    {
+      "id": "CAM03",
+      "group": "Camera",
+      "title": "Thiếu camera hoặc camera đang bận",
+      "steps": "Với webcam USB, rút thiết bị rồi mở scanner; hoặc để ứng dụng khác thật sự giữ thiết bị độc quyền rồi thử. Nếu hệ điều hành chia sẻ camera cho nhiều ứng dụng, ghi rõ nhánh busy chưa tái hiện, không giả lập lỗi.",
+      "expected": "Có thông báo đúng thiếu/bận thiết bị; không loading vô hạn, JSON fallback vẫn có. Ghi chính xác nhánh nào đã thực hiện.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T04:31:38.144Z",
+      "actualResult": "Tiến trình ffmpeg thực sự giữ webcam ACER và đã nhận frame; NFTicket mở scanner trong lúc đó báo camera đang được ứng dụng khác sử dụng hoặc không đọc được, có JSON fallback. Không dùng camera/exception giả.",
+      "transactionHashes": [],
+      "screenshots": [
+        "real-extension/CAM03-actual-device-busy.png"
+      ],
+      "confirmationSource": "Real ACER DirectShow capture in an independent process and actual NFTicket getUserMedia error; hardware test automated under user-authorized camera acceptance.",
+      "evidenceType": "PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY",
+      "receiptFiles": [
+        "real-extension/CAM03-device-occupancy.json",
+        "real-extension/CAM03-ffmpeg-capture.log"
+      ],
+      "testedBranch": "Physical camera busy; no-camera branch not performed on integrated webcam"
+    },
+    {
+      "id": "CAM04",
+      "group": "Camera",
+      "title": "Quét lại vé đã used",
+      "steps": "Ngay sau CAM01 và khi cùng QR vẫn còn hạn, đưa lại đúng QR đó vào camera, xác minh lần nữa. Ghi tokenId/hash check-in lần đầu, thông báo lần sau và ảnh.",
+      "expected": "Bị từ chối do vé đã sử dụng; không có giao dịch check-in thành công thứ hai. Chỉ thấy QR hết hạn không đủ để PASS ca dùng trùng.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T10:15:05.127Z",
+      "actualResult": "Camera thật quét lại đúng QR đã dùng khi mã còn hạn: API 409 TICKET_USED, UI báo Vé đã được sử dụng; chỉ có một TicketCheckedIn cho token, không có check-in thành công thứ hai.",
+      "transactionHashes": [
+        "0x9803c293e3966a643b00d57c52ca803f0d6e8e005cc9da18ab967e2640998bdd"
+      ],
+      "screenshots": [
+        "real-extension/afternoon/reuse-token-7/CAM04-physical-reuse-rejected.png"
+      ],
+      "confirmationSource": "Actual second decode of same proof through physical ACER camera; operator holds phone display; no JSON substitute.",
+      "notes": "Không tính QR_EXPIRED là PASS quét trùng. Cần quét và quét lại liên tiếp trong một QR còn hạn.",
+      "evidenceType": "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION",
+      "receiptFiles": [
+        "real-extension/afternoon/reuse-token-7/CAM04-physical-rescan.json"
+      ]
+    },
+    {
+      "id": "CAM05",
+      "group": "Camera",
+      "title": "Hai người check-in cùng vé",
+      "steps": "Chọn NFT khác chưa dùng. Hai người dùng hai profile/thiết bị độc lập: Staff #2 và Admin #0 (Organizer cũng có quyền check-in). Cả hai quét vật lý cùng QR còn hạn và preflight trước khi ai Confirm. Có thể tắt automine, cả hai Confirm rồi mine. Lưu cả hai kết quả/hash nếu được broadcast.",
+      "expected": "Tối đa một tx thành công và một TicketCheckedIn cho token; bên kia nhận lỗi/revert. Hai tab cùng profile hoặc hai thao tác tuần tự sau khi vé đã used không đủ để chứng minh cạnh tranh thật.",
+      "status": "PASS",
+      "blockReason": null,
+      "testedAt": "2026-11-14T10:19:51.017Z",
+      "actualResult": "Hai profile thật độc lập Staff #2 và Organizer #0 cùng quét QR vật lý, đều preflight khi vé chưa dùng; hai giao dịch MetaMask thật cùng pending trước mine. Kết quả đúng một receipt=1, một receipt=0 TicketAlreadyUsed và một TicketCheckedIn. Hai ví do Codex điều khiển, một người giữ điện thoại; không tuyên bố hai người đã thao tác tay.",
+      "transactionHashes": [
+        "0x6b97b03009d5e627970c229602ca1d9051c58d45fcf0b70dcfb599a27182fde0",
+        "0xa0b2b80fa6fd195573d0b5027d1c7da9647a992020967f1d249aa761c20c4e7b"
+      ],
+      "screenshots": [
+        "real-extension/final-race/race/staff-valid-before-any-confirm.png",
+        "real-extension/final-race/race/organizer-valid-before-any-confirm.png",
+        "real-extension/final-race/race/staff-native-checkin.png",
+        "real-extension/final-race/race/organizer-native-checkin.png",
+        "real-extension/final-race/race/staff-final.png",
+        "real-extension/final-race/race/organizer-final.png"
+      ],
+      "confirmationSource": "Two real isolated MetaMask/API/browser profiles driven by automation; one human displays QR to actual ACER camera; both physical reads and valid preflights occur before either confirmation, both actual transactions pending together before mining.",
+      "evidenceType": "PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED",
+      "receiptFiles": [
+        "real-extension/final-race/race/organizer-physical-decode.json",
+        "real-extension/final-race/race/staff-physical-decode.json",
+        "real-extension/final-race/race/both-preflights-and-pending.json",
+        "real-extension/final-race/race/race-result.json",
+        "real-extension/final-race/race/staff-receipt.json",
+        "real-extension/final-race/race/organizer-receipt.json"
+      ],
+      "manualTwoHumanWalletOperators": false
+    }
+  ],
+  "updatedAt": "2026-11-14T10:30:56.447Z",
+  "summary": {
+    "PASS": 19,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT TESTED": 0
+  },
+  "evidenceMethodCounts": {
+    "USER_CONFIRMED": 1,
+    "AUTOMATED_REAL_EXTENSION": 13,
+    "PHYSICAL_CAMERA_WITH_OPERATOR_AND_REAL_EXTENSION": 2,
+    "REAL_NATIVE_BROWSER_CAMERA_PERMISSION_UI_AUTOMATED": 1,
+    "PHYSICAL_CAMERA_WITH_REAL_DEVICE_OCCUPANCY": 1,
+    "PHYSICAL_CAMERA_TWO_REAL_PROFILES_AUTOMATED": 1
+  },
+  "manualHumanSignoff": {
+    "status": "NOT TESTED",
+    "affectsTechnicalCaseCount": false,
+    "scope": "Separate from the 19 device/extension integration checks: a session where two human staff independently operate their own wallets/devices has not been performed. Codex automated both real MetaMask profiles; one human held the QR display. User has not manually repeated MM02–MM14 or the native browser Deny setting.",
+    "userPhoneCameraAssistance": "CONFIRMED",
+    "noClaimAllNineteenWerePerformedByHumans": true
+  },
+  "displayFixture": {
+    "source": "Unmodified QR SVG extracted from actual Buyer dialog after real MetaMask typed-data approval",
+    "reason": "Preserve original vector sharpness on physical Android display; PNG capture of padded container was harder to decode",
+    "proofOrDeadlineEdited": false,
+    "fakeVideoOrDecoderInjection": false,
+    "temporaryViewerOnly": true,
+    "appSourceChanged": false
+  }
+}

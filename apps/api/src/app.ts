@@ -1,0 +1,62 @@
+import express from 'express';
+import mongoose from 'mongoose';
+import cors from 'cors';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import rateLimit from 'express-rate-limit';
+import type { ChainService } from './services/chain.js';
+import { Indexer } from './services/indexer.js';
+import { apiRouter } from './routes/index.js';
+import { env } from './config/index.js';
+import { errorHandler } from './utils/errors.js';
+
+export function createApp(chain: ChainService) {
+  const app = express();
+  const indexer = new Indexer(chain);
+  let draining = false;
+  app.get('/api/live', (_req, res) => { res.json({ live: true }); });
+  app.use('/api', (_req, res, next) => {
+    if (draining) {
+      res.status(503).json({ ready: false, error: { code: 'SERVICE_DRAINING', message: 'API đang dừng.' } }); return;
+    }
+    next();
+  });
+  app.disable('x-powered-by');
+  app.use(helmet());
+  app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
+  app.use((req, res, next) => {
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.headers.origin && req.headers.origin !== env.WEB_ORIGIN) {
+      res.status(403).json({ error: { code: 'ORIGIN_DENIED', message: 'Nguồn yêu cầu không được phép.' } }); return;
+    }
+    next();
+  });
+  app.use(express.json({ limit: '24kb' }));
+  app.use(cookieParser());
+  app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu. Thử lại sau.' } } }));
+  app.get('/api/health', async (_req, res) => {
+    const db = mongoose.connection.db;
+    const mongoReady = mongoose.connection.readyState === 1 && db &&
+      await db.command({ ping: 1 }, { timeoutMS: 1500 }).then(() => true, () => false);
+    if (!mongoReady) {
+      res.status(503).json({ ready: false, mongo: false, blockchain: 'unchecked', indexer: 'waiting-for-database' }); return;
+    }
+    await chain.assertReady();
+    const ready = mongoose.connection.readyState === 1 && !indexer.lastError;
+    res.status(ready ? 200 : 503).json({ ready, mongo: mongoose.connection.readyState === 1, blockchain: true, indexer: indexer.lastError ? 'error' : indexer.syncing ? 'syncing' : 'ready' });
+  });
+  app.get('/api/config', async (_req, res) => {
+    await chain.assertReady();
+    // RPC credentials must never be sent to the browser. Local public RPC is safe to expose.
+    const { rpcUrl: _rpcUrl, ...deployment } = chain.deployment;
+    res.json({ deployment: { ...deployment, ...(deployment.chainId === 31337 ? { rpcUrl: 'http://127.0.0.1:8545' } : {}) }, proofTtl: 90, confirmations: env.CONFIRMATIONS });
+  });
+  app.use('/api', (_req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+      res.status(503).json({ error: { code: 'DATABASE_UNAVAILABLE', message: 'MongoDB tạm mất kết nối. Dữ liệu được giữ nguyên; hãy thử lại sau khi kết nối phục hồi.' } }); return;
+    }
+    next();
+  }, apiRouter(chain, indexer));
+  app.use((_req, res) => { res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Không tìm thấy endpoint.' } }); });
+  app.use(errorHandler);
+  return { app, indexer, beginDrain: () => { draining = true; } };
+}

@@ -1,0 +1,34 @@
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$manifest=Get-Content (Join-Path $workspace '.local/backups/mongodb-before-audit.json') -Raw | ConvertFrom-Json
+$changed=@()
+foreach($file in $manifest) { if(-not (Test-Path -LiteralPath $file.Path) -or (Get-FileHash -LiteralPath $file.Path -Algorithm SHA256).Hash -ne $file.Hash) { $changed += $file.Path } }
+$beforeZip=Get-ChildItem (Join-Path $workspace '.local/backups') -Filter 'source-before-audit-*.zip' | Sort-Object Name | Select-Object -Last 1
+$zip=[IO.Compression.ZipFile]::OpenRead($beforeZip.FullName)
+try {
+  $entry=$zip.GetEntry('packages/contracts/contracts/EventTicketNFT.sol')
+  if(-not $entry) { throw 'Contract missing from pre-audit backup.' }
+  $stream=$entry.Open(); $sha=[Security.Cryptography.SHA256]::Create()
+  try { $previous=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose(); $stream.Dispose() }
+} finally { $zip.Dispose() }
+$current=(Get-FileHash (Join-Path $workspace 'packages/contracts/contracts/EventTicketNFT.sol') -Algorithm SHA256).Hash.ToLowerInvariant()
+$latestBackup=Get-Content (Join-Path $workspace '.local/backups/master-before-20261114/latest.json') -Raw | ConvertFrom-Json
+$baseline=[IO.Compression.ZipFile]::OpenRead($latestBackup.path)
+$protectedFiles=@()
+try {
+  foreach($relative in @('packages/shared/src/abi.ts','apps/api/src/models/index.ts','package-lock.json')) {
+    $entry=$baseline.GetEntry($relative)
+    if(-not $entry) { throw ('Missing protected baseline: ' + $relative) }
+    $stream=$entry.Open();$sha=[Security.Cryptography.SHA256]::Create()
+    try { $oldHash=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant() } finally {$sha.Dispose();$stream.Dispose()}
+    $newHash=(Get-FileHash -LiteralPath (Join-Path $workspace $relative) -Algorithm SHA256).Hash.ToLowerInvariant()
+    $protectedFiles += [pscustomobject]@{path=$relative;unchanged=($oldHash -eq $newHash);sha256=$newHash}
+  }
+} finally { $baseline.Dispose() }
+$report=[pscustomobject]@{checkedAt=(Get-Date).ToUniversalTime().ToString('o');mongodbFiles=$manifest.Count;mongodbUnchanged=($changed.Count -eq 0);changedFiles=$changed;mainContractUnchanged=($previous -eq $current);mainContractSha256=$current}
+$report | Add-Member -NotePropertyName protectedFiles -NotePropertyValue $protectedFiles
+[IO.File]::WriteAllText((Join-Path $workspace 'docs/evidence/integrity.json'),($report | ConvertTo-Json -Depth 4),[Text.UTF8Encoding]::new($false))
+$report | ConvertTo-Json -Depth 4
+if($changed.Count -gt 0 -or $previous -ne $current -or @($protectedFiles | Where-Object unchanged -eq $false).Count -gt 0) { exit 1 }

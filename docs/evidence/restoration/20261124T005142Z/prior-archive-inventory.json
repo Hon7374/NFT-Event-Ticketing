@@ -1,0 +1,31 @@
+{
+  "run": "20261124T005142Z",
+  "work": "D:\\NFTicket-Restoration-Checks\\20261124T005142Z",
+  "checkout": "D:\\NFTicket-Restoration-Checks\\20261124T005142Z\\checkout",
+  "backup": "D:\\NFTicket-Restoration-Checks\\20261124T005142Z\\baseline",
+  "source": 152,
+  "historicalPublicFiles": 610,
+  "protected": 762,
+  "filesInStandardTemp": "D:\\ocr_workspace\\temp",
+  "NFT-Event-Ticketing-OPTIMIZED-SOURCE.zip": {
+    "entries": 153,
+    "sha256": "7ea3eb8ceff5451b3fb7227c56ee832947bd271612b0dcfd2c1e240afc3e4c6d"
+  },
+  "NFT-Event-Ticketing-OPTIMIZED-EVIDENCE.zip": {
+    "entries": 611,
+    "sha256": "297c4d87209d32d4218fcdd69d7d0541fb20b47ca704f22dfa85da4634166cf7"
+  },
+  "NFT-Event-Ticketing-FINAL-SOURCE.zip": {
+    "entries": 362,
+    "sha256": "f81448e3727206cd17f53e9f2d3a652d013aa4afc77861b8d99aed9dd4c5c968"
+  },
+  "demoCandidates": [
+    {
+      "path": "D:\\ocr_workspace\\temp\\nfticket-chat-6a1b5d36dbf94ea6a5920087bb08e26e\\NFTicket-SanPham.zip",
+      "entries": 71,
+      "containsTests": false,
+      "containsUml": false,
+      "sha256": "098ff0c0d8ae392ab03d62064c7bae9e17488a0c6287559a26f212e0ceeb1daf"
+    }
+  ]
+}

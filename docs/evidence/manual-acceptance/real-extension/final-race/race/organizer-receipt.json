@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-14T10:19:46.289Z",
+  "source": "Actual MetaMask Extension transaction on local EVM",
+  "chainId": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "hash": "0xa0b2b80fa6fd195573d0b5027d1c7da9647a992020967f1d249aa761c20c4e7b",
+  "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "valueWei": "0",
+  "receipt": {
+    "status": 0,
+    "blockNumber": 27,
+    "blockHash": "0x5e71e2cbd7f8dffc3dc250906ea0038ba470f167385227712b852f64b0e02c5c"
+  },
+  "logs": []
+}

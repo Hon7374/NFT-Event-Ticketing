@@ -1,0 +1,38 @@
+@startuml 09-component
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+package "Trình duyệt" {
+  [React / Router / Tailwind] as Web
+  [QRCodeSVG / Html5Qrcode] as QR
+  [Ethers BrowserProvider] as Ethers
+  [MetaMask Extension] as MM
+  Web --> QR
+  Web --> Ethers
+  Ethers --> MM
+}
+package "Node.js API" {
+  [Express routes + wallet session] as Routes
+  [Controllers / Zod] as Controllers
+  [ChainService / EventService] as Services
+  [Confirmed log indexer] as Indexer
+  Routes --> Controllers
+  Controllers --> Services
+  Controllers --> Indexer
+}
+package "EVM" {
+  [EventTicketNFT ERC-721 / AccessControl / EIP-712] as Contract
+}
+database "MongoDB metadata, sessions, log projections" as DB
+[Shared ABI / DTO / typed data] as Shared
+Web --> Routes : REST + HttpOnly cookie
+MM --> Contract : Giao dịch đã ký / RPC
+Services --> Contract : Read / eth_call
+Indexer --> Contract : Confirmed event logs
+Controllers --> DB : Metadata / auth / audit
+Services --> DB : Metadata theo deployment và sự kiện
+Indexer --> DB : Idempotent projection + cursor
+Web ..> Shared
+Services ..> Shared
+@enduml

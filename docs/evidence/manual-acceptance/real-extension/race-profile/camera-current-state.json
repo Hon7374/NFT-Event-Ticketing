@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-11-14T09:27:02.068Z",
+  "url": "http://localhost:5173/checkin",
+  "permission": "prompt",
+  "error": "Không mở được camera: camera đang được ứng dụng khác sử dụng hoặc không đọc được. Đóng ứng dụng đó hoặc nhập JSON thủ công.",
+  "videos": [],
+  "qrFieldEmpty": true,
+  "scope": "Read-only observation, not a new acceptance PASS"
+}

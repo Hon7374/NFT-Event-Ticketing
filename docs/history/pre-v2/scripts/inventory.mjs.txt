@@ -1,0 +1,34 @@
+import { readdir, lstat, readFile, writeFile } from 'node:fs/promises';
+import { resolve, relative, join } from 'node:path';
+import { createHash } from 'node:crypto';
+const root = resolve('.');
+const files = [], directories = [];
+async function walk(path) {
+  let bytes = 0;
+  for (const item of await readdir(path, { withFileTypes: true })) {
+    if (item.isSymbolicLink()) continue;
+    const target = join(path, item.name);
+    if (item.isDirectory()) bytes += await walk(target);
+    else if (item.isFile()) {
+      const stat = await lstat(target); const entry = { path: relative(root, target).replaceAll('\\', '/'), bytes: stat.size };
+      files.push(entry); bytes += stat.size;
+    }
+  }
+  directories.push({ path: relative(root, path).replaceAll('\\', '/') || '.', bytes });
+  return bytes;
+}
+await walk(root);
+const directory = name => directories.find(d => d.path === name)?.bytes ?? 0;
+const sumFiles = predicate => files.filter(f => predicate(f.path)).reduce((sum, f) => sum + f.bytes, 0);
+const result = { measuredAt: new Date().toISOString(), totalBytes: directory('.'), files: files.length,
+  categories: { dependencies: sumFiles(p => /(^|\/)node_modules\//.test(p)), rootDependencies: directory('node_modules'),
+    build: directory('apps/web/dist') + directory('apps/api/dist') + directory('packages/contracts/artifacts') + directory('packages/contracts/cache') + directory('packages/contracts/types'),
+    cache: directory('.cache'), mongoRuntime: directory('.local/mongo'), temporaryAuditAndBackups: directory('.local') - directory('.local/mongo'),
+    images: sumFiles(p => !/^(node_modules|\.cache|\.local|dist-submission)\//.test(p) && /\.(png|svg|jpg|webp)$/i.test(p)), documents: directory('docs'), guidance: directory('.agents') },
+  top20Directories: directories.filter(d => d.path !== '.').sort((a,b) => b.bytes-a.bytes).slice(0,20), top20Files: files.sort((a,b) => b.bytes-a.bytes).slice(0,20),
+  note: 'Logical bytes, not disk allocation. Directory totals are cumulative and overlap; category images includes UML/evidence inside documents. No deletion performed.' };
+await writeFile('docs/evidence/size-inventory.json', JSON.stringify(result, null, 2));
+const lock = await readFile('package-lock.json'); const data = JSON.parse(lock);
+const names = ['typescript','react','react-dom','vite','tailwindcss','express','mongoose','ethers','hardhat','@openzeppelin/contracts','playwright','html5-qrcode','qrcode.react','zod','lucide-react'];
+await writeFile('docs/evidence/environment.json', JSON.stringify({ checkedAt: new Date().toISOString(), node: process.version, npm: process.env.npm_config_user_agent ?? '11.12.1 (CLI measured)', platform: `${process.platform}/${process.arch}`, solidity: '0.8.28', evmVersion: 'cancun', mongodbTest: '8.0.17', lockfileSha256: createHash('sha256').update(lock).digest('hex'), packages: Object.fromEntries(names.map(name => [name, data.packages[`node_modules/${name}`]?.version])) }, null, 2));
+console.log(JSON.stringify({ totalMiB: result.totalBytes/1048576, files: files.length, categoriesMiB: Object.fromEntries(Object.entries(result.categories).map(([name,bytes]) => [name, Number((bytes/1048576).toFixed(2))])) }));

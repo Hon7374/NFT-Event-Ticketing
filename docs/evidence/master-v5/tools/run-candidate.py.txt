@@ -1,0 +1,32 @@
+﻿from pathlib import Path
+import hashlib,sys,shutil,json,os,subprocess,datetime,time
+h=Path('D:/NFTicket-V5-20261128');wd=h/'acceptance';out=wd/'docs/evidence/master-v5'
+sys.path.insert(0,str(wd/'scripts'));from release import select_files,sha,read_json,save
+finger=read_json(out/'candidate.json')
+node=shutil.which('node');npm=str(Path(node).parent/'node_modules/npm/bin/npm-cli.js')
+o=Path('D:/NFT-Event-Ticketing')
+env={**os.environ,'MONGOMS_SYSTEM_BINARY':str(o/'.cache/mongodb/mongod-x64-win32-8.0.17.exe'),'CHROME_PATH':'C:/Program Files/Google/Chrome/Application/chrome.exe','NFTICKET_NPM_CLI':npm,'npm_config_cache':str(o/'.cache/npm'),'NO_COLOR':'1','MONGOMS_DISABLE_POSTINSTALL':'1','PYTHONDONTWRITEBYTECODE':'1','NODE_OPTIONS':'--unhandled-rejections=strict'}
+for k in ('PROJECT_ROOT','MONGODB_URI','RPC_URL','DEPLOYER_PRIVATE_KEY','SEPOLIA_RPC_URL'):env.pop(k,None)
+cmds={'install':'ci','compile':'run compile','build':'run build','typecheck':'run typecheck','lint':'run lint','aggregate':'test','integration':'run test:integration','browser-dev':'run test:browser','browser-built':'run test:browser:build','preflight':'run demo:check:test','release':'run test:release','audit':'audit --json','audit-prod':'audit --omit=dev --json','tree':'ls --all','hardhat':'explain hardhat','zod':'explain zod','hardhat-latest':'view hardhat@latest version dependencies.zod --json','plugin-latest':'view @nomicfoundation/hardhat-ethers@latest version dependencies.zod --json','zod3':'view zod@3 version --json'}
+def check():
+ mat=read_json(out/'source-manifest.json')
+ actual={n:sha(p.read_bytes()) for n,p in select_files(wd)[0].items() if not n.startswith('docs/') and n not in ['README.md','TASKS.md']}
+ assert actual==mat,'Candidate changed'
+for k in sys.argv[1:]:
+ check()
+ start=datetime.datetime.now(datetime.timezone.utc);clock=time.monotonic()
+ stdin=None
+ if k.startswith('process') or k=='demo':
+  src=h/'process-acceptance.mjs' if k.startswith('process') else wd/'scripts/verify-demo.mjs'
+  stdin=src.read_bytes()
+  if k.startswith('process'):assert sha(stdin)==finger['processHarness']
+  argv=[node,'--dns-result-order=ipv4first','--input-type=module','-'];label='node --dns-result-order=ipv4first --input-type=module - < '+str(src)
+ else:argv=[node,npm,*cmds[k].split()];label='npm '+cmds[k]
+ path=out/(k+'-'+start.strftime('%H%M%S')+'.log')
+ with path.open('wb') as stream:
+  p=subprocess.run(argv,cwd=wd,env=env,input=stdin,stdout=stream,stderr=subprocess.STDOUT,timeout=900)
+ check()
+ row=dict(id=k,command=label,cwd=str(wd),environmentScope='Isolated V5 checkout / loopback EVM and real mongod / Chromium EIP1193 bridge where applicable',startedAt=start.isoformat(),endedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),seconds=round(time.monotonic()-clock,3),exitCode=p.returncode,status='PASS' if p.returncode==0 else 'FAIL',log=path.name,logSha256=sha(path.read_bytes()),sourceManifestSha256=finger['source'],runtimeSha256=finger['groups']['runtime']['sha256'],dependencySha256=finger['groups']['dependency']['sha256'],harnessSha256=sha(stdin) if stdin else finger['groups']['testHarness']['sha256'])
+ ledger=out/'commands.json';rows=read_json(ledger) if ledger.exists() else [];rows.append(row);save(ledger,rows)
+ print(k,p.returncode,flush=True)
+ if k=='install' and p.returncode:break

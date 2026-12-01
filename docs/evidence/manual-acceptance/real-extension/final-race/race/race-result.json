@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-11-14T10:18:39.717Z",
+  "eventId": "3",
+  "tokenId": "8",
+  "profiles": [
+    ".local/manual-acceptance/real-extension/browser-profile",
+    ".local/manual-acceptance/real-extension-race/browser-profile"
+  ],
+  "physicalDevice": "ACER HD User Facing",
+  "fakeDevice": false,
+  "manualPhoneOperatorCount": 1,
+  "walletUiAutomation": true,
+  "deadline": 1794651625,
+  "proofSha256": "699ee0b0db30c3da7b4618c83aff2704d72a8d79e01c9770e9ec3570904b3845",
+  "preflights": {
+    "organizer": {
+      "status": 200,
+      "valid": true,
+      "tokenId": "8",
+      "used": false
+    },
+    "staff": {
+      "status": 200,
+      "valid": true,
+      "tokenId": "8",
+      "used": false
+    }
+  },
+  "hashes": {
+    "staff": "0x6b97b03009d5e627970c229602ca1d9051c58d45fcf0b70dcfb599a27182fde0",
+    "organizer": "0xa0b2b80fa6fd195573d0b5027d1c7da9647a992020967f1d249aa761c20c4e7b"
+  },
+  "bothTransactionsPendingBeforeMining": true,
+  "result": {
+    "winner": "staff",
+    "loser": "organizer",
+    "statuses": {
+      "staff": 1,
+      "organizer": 0
+    },
+    "loserRevert": "TicketAlreadyUsed",
+    "ticketCheckedInLogs": 1,
+    "used": true,
+    "completedAt": "2026-11-14T10:19:50.651Z",
+    "manualTwoHumanWalletOperators": false,
+    "method": "Two real isolated MetaMask/API/browser profiles driven by automation; one human displays QR to actual ACER camera; both physical reads and valid preflights occur before either confirmation, both actual transactions pending together before mining."
+  }
+}

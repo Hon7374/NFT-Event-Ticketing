@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-11-14T10:19:22.299Z",
+  "role": "organizer",
+  "tokenId": "8",
+  "eventId": "3",
+  "proofSha256": "699ee0b0db30c3da7b4618c83aff2704d72a8d79e01c9770e9ec3570904b3845",
+  "secondsRemaining": 63,
+  "observation": {
+    "startedAt": "2026-11-14T10:18:48.081Z",
+    "rawEmptyAtStart": true,
+    "states": [
+      {
+        "at": "2026-11-14T10:18:48.092Z",
+        "videos": [],
+        "rawNonempty": false
+      },
+      {
+        "at": "2026-11-14T10:18:49.884Z",
+        "videos": [
+          {
+            "width": 0,
+            "height": 0,
+            "tracks": [
+              {
+                "label": "ACER HD User Facing (04f2:b76f)",
+                "state": "live"
+              }
+            ]
+          }
+        ],
+        "rawNonempty": false
+      },
+      {
+        "at": "2026-11-14T10:18:50.027Z",
+        "videos": [
+          {
+            "width": 640,
+            "height": 480,
+            "tracks": [
+              {
+                "label": "ACER HD User Facing (04f2:b76f)",
+                "state": "live"
+              }
+            ]
+          }
+        ],
+        "rawNonempty": false
+      },
+      {
+        "at": "2026-11-14T10:19:22.284Z",
+        "videos": [],
+        "rawNonempty": true
+      }
+    ]
+  },
+  "method": "Actual physical ACER/html5-qrcode decode into initially empty field in independent profile; no JSON fill, fake device or decoder injection."
+}

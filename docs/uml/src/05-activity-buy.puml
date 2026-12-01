@@ -1,0 +1,38 @@
+@startuml 05-activity-buy
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+start
+:Xem sự kiện và số vé còn lại từ chain;
+if (Ví đã kết nối đúng mạng?) then (chưa)
+  :Kết nối / chuyển mạng qua MetaMask;
+  if (Người dùng từ chối?) then (có)
+    :Thông báo từ chối;
+    stop
+  endif
+endif
+:Chọn 1–10 vé và tính tổng wei;
+:Đảm bảo phiên chữ ký ví hợp lệ;
+:Yêu cầu MetaMask gửi buyTicket;
+if (Chấp thuận giao dịch?) then (không)
+  :Hiển thị từ chối, không báo thành công;
+  stop
+endif
+partition "Smart Contract / EVM" {
+  :Kiểm tra sale, supply, quantity, exact ETH;
+  if (Điều kiện hợp lệ?) then (không)
+    :Revert toàn bộ giao dịch;
+    stop
+  endif
+  :Cập nhật sold, revenue, withdrawable;
+  :Safe mint ERC-721 cho buyer;
+  :Phát TicketPurchased;
+}
+:Chờ receipt đủ confirmations;
+if (Receipt status = 1?) then (có)
+  :Hiển thị hash và thành công;
+  :Đồng bộ log và làm mới Vé của tôi;
+else (không)
+  :Hiển thị giao dịch thất bại;
+endif
+stop
+@enduml

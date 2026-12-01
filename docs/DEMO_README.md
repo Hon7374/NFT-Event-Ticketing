@@ -1,0 +1,42 @@
+# Chạy NFTicket trên máy cá nhân
+
+## V5.1 · QR ảnh và camera
+
+Buyer mở Vé của tôi → tạo mã → Tải ảnh QR (PNG). Staff chọn sự kiện → Chọn ảnh QR từ máy → Kiểm tra vé → Xác nhận check-in. Chuẩn bị màn hình Staff trước khi ký vì proof có hạn 90 giây. PNG, JPEG và WebP tĩnh tối đa 10 MiB, 24 triệu pixel, mỗi chiều tối đa 8192. Có thể quét camera hoặc dán JSON. Nếu ảnh hết hạn, ký và tải file mới.
+
+
+NFTicket cho phép nhà tổ chức tạo sự kiện, người mua nhận vé ERC-721 và nhân viên quét QR để check-in. Thư mục `apps/web` chứa giao diện, `apps/api` chứa API và các thư mục `packages/contracts`, `packages/shared` chứa hợp đồng Solidity cùng ABI và kiểu dữ liệu dùng chung.
+
+## Chuẩn bị
+
+Giải nén ZIP, mở thư mục gốc vừa giải nén có `package.json`. Dùng Node.js 24 và npm. Các lệnh dưới đây dành cho PowerShell trên Windows. Trên macOS hoặc Linux, dùng `npm` ở chỗ ghi `npm.cmd` và `cp` ở chỗ ghi `Copy-Item`. Lần đầu cần mạng để tải thư viện, trình biên dịch Solidity và MongoDB.
+
+Trong thư mục vừa giải nén, chạy ba lệnh sau một lần.
+
+```powershell
+npm.cmd ci
+Copy-Item .env.example .env
+npm.cmd run build
+```
+
+## Chạy phiên demo local
+
+Mở các terminal trong cùng thư mục `NFTicket`. Các cổng mặc định là 27017 cho MongoDB, 8545 cho Hardhat, 4000 cho API và 5173 cho web.
+
+1. **Terminal 1** — chạy `npm.cmd run mongo`. Chờ dòng `MongoDB thật` và giữ terminal mở. Nếu đã có MongoDB local tại cổng 27017, cấu hình `MONGODB_URI` trong `.env` đến một cơ sở dữ liệu riêng cho demo rồi dùng dịch vụ đó.
+2. **Terminal 2** — chạy `npm.cmd run chain` rồi giữ terminal mở. Lệnh này khởi động Hardhat Local với chain ID `31337`. Dùng một phiên Hardhat riêng cho demo này.
+3. **Terminal 3** — khi Hardhat sẵn sàng, chạy `npm.cmd run deploy`. Sau khi thấy `Deployed`, chạy `npm.cmd run dev` và giữ terminal mở để phục vụ API và web.
+4. **Terminal 4** — chạy `npm.cmd run demo:check`. Khi thấy `READY`, chạy `npm.cmd run seed` để tạo ba sự kiện mẫu và cấp quyền check-in cho ví Staff.
+
+Mở [trang NFTicket](http://localhost:5173). Có thể xem trạng thái dịch vụ ở [API health](http://localhost:4000/api/health).
+
+## Thử mua vé và check-in
+
+Trong MetaMask dành cho thử nghiệm, thêm mạng Hardhat Local với RPC `http://127.0.0.1:8545`, chain ID `31337` và đơn vị `ETH`. Để dùng đúng tài khoản, nhập các tài khoản local #0, #1, #2 mà Hardhat hiển thị ở terminal 2 vào ví thử nghiệm trên máy. Khóa của những tài khoản Hardhat này là khóa phát triển công khai, chỉ dùng với ETH local.
+
+1. **Buyer #1** (`0x7099…79C8`) mua một vé **EPU Web3 Summit**, chờ giao dịch được xác nhận, mở **Vé của tôi** và ký tạo QR.
+2. **Staff #2** (`0x3C44…93BC`) mở **Check-in**, xác thực ví và chọn cùng sự kiện. Bấm **Chọn ảnh QR từ máy** để mở PNG Buyer vừa tải. Cũng có thể quét bằng camera hoặc nhập JSON. Mã có hiệu lực khoảng 90 giây.
+3. Bấm **Kiểm tra vé**, sau đó **Xác nhận check-in qua MetaMask**. Chờ giao dịch thành công và xem mã giao dịch trong lịch sử. **Admin #0** (`0xf39F…2266`) quản lý sự kiện ở mục **Tổ chức**.
+
+Giữ Hardhat chạy suốt phiên thử vì blockchain local lưu trong bộ nhớ. Nếu đã có phiên demo đang sử dụng các cổng trên, hoàn tất phiên đó trước khi khởi động một phiên mới.
+

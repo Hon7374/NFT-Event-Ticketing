@@ -1,0 +1,47 @@
+@startuml 08-sequence-qr-checkin
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+actor "Chủ NFT" as Owner
+participant "React Web" as Web
+participant "MetaMask chủ vé" as OwnerWallet
+actor Staff
+participant "MetaMask Staff" as StaffWallet
+participant "Express API" as API
+participant EventTicketNFT as Chain
+database MongoDB as DB
+Owner -> Web : Tạo QR
+Web -> API : GET /api/tickets/:tokenId
+API -> Chain : getTicketStatus / tokenURI
+API --> Web : Owner, eventId, nonce, used
+Web -> OwnerWallet : eth_signTypedData_v4
+note over Web,OwnerWallet
+  CheckIn(tokenId,eventId,nonce,deadline=now+90)
+  Domain: NFTicket/1/chainId/verifyingContract
+end note
+OwnerWallet --> Web : Chữ ký EIP-712
+Web -> API : GET /api/tickets/:tokenId sau khi ký
+Web --> Owner : QR + countdown
+Owner --> Staff : Xuất trình QR
+Staff -> Web : Chọn event, quét camera / nhập JSON
+Web -> API : POST /api/checkin/verify, phiên staff
+API -> Chain : Quyền staff, owner, event, nonce, used
+API -> API : Xác minh deadline/domain/signature
+API -> DB : Audit verified hoặc lỗi (không lưu signature)
+API --> Web : Preflight hợp lệ, chưa dùng vé
+Staff -> Web : Xác nhận check-in
+Web -> API : POST /api/checkin/verify lần nữa
+Web -> StaffWallet : checkInWithProof(..., ownerSignature)
+StaffWallet -> Chain : Giao dịch do staff ký
+Chain -> Chain : Tự kiểm tra quyền, owner, nonce, deadline, used, admission và EIP-712
+alt Không hợp lệ hoặc vé đã dùng
+  Chain --> Web : Revert
+  Web --> Staff : Thông báo từ chối
+else Giao dịch hợp lệ
+  Chain -> Chain : used=true; nonce++
+  Chain --> Web : Receipt status 1 + TicketCheckedIn
+  Web -> API : POST /api/sync
+  API -> Chain : Đọc log confirmed
+  API -> DB : Upsert confirmed check-in
+  Web --> Staff : Check-in thành công
+end
+@enduml

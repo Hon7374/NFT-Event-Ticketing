@@ -1,0 +1,97 @@
+# Kịch bản demo học phần EPU
+
+## Khung trình bày 10–15 phút (bản 14/11/2026)
+
+Các bước có MetaMask Extension và camera thật dưới đây là kịch bản để người kiểm thử thực hiện; trạng thái thủ công vẫn là **Chưa xác minh thủ công**, xem [MANUAL_ACCEPTANCE.md](MANUAL_ACCEPTANCE.md). Bộ tự động dùng EIP-1193 và EVM thật được báo cáo riêng.
+
+| Thời gian | Bước | Thao tác và kết quả mong đợi |
+| --- | --- | --- |
+| 0:00–0:40 | 1. Giới thiệu NFTicket | Mở trang chủ, giải thích vé ERC-721 và mục đích đồ án EPU |
+| 0:40–1:20 | 2. Kiến trúc | Mở UML Component: Web, MetaMask, API, MongoDB và EVM; ownership/used nằm trên chain |
+| 1:20–2:10 | 3. Đăng nhập MetaMask | Ví #0, mạng local 31337; connect và ký thông điệp nonce |
+| 2:10–3:40 | 4. Admin tạo sự kiện | Supply 5, giá 0.01 ETH, bắt đầu +30 phút; đợi receipt EventCreated |
+| 3:40–5:10 | 5. Người dùng mua vé | Đổi ví #1, mua 2 vé, approve giao dịch; không nhấn lặp khi pending |
+| 5:10–5:50 | 6. Giao dịch Blockchain | Chỉ rõ hash, receipt status và log TicketPurchased; local không tạo explorer giả |
+| 5:50–6:30 | 7. NFT đã mint | Vé của tôi hiển thị tokenId và owner ví #1 từ chain |
+| 6:30–7:30 | 8. QR có chữ ký | Ký EIP-712, chỉ rõ domain và countdown 90 giây; QR hết hạn thì tạo mới |
+| 7:30–8:10 | 9. Staff quét QR | Ví #2 đã được cấp quyền; camera hoặc dán JSON thủ công |
+| 8:10–9:10 | 10. Check-in | Preflight hợp lệ chưa dùng vé; staff ký giao dịch và đợi receipt |
+| 9:10–9:40 | 11. Thử lại QR | Dán/quét lại đúng proof vừa dùng |
+| 9:40–10:10 | 12. Từ chối vé dùng rồi | Thông báo Vé đã được sử dụng; không có giao dịch thành công thứ hai |
+| 10:10–11:20 | 13. Dashboard/doanh thu | Ví #0 thấy sold 2, checked-in 1, revenue 0.02 ETH; rút tiền, withdrawable về 0 |
+| 11:20–12:40 | 14. Contract và test | Mở AccessControl/EIP712/CEI, kết quả test mới và minh chứng có thời gian chạy |
+| 12:40–13:10 | 15. Kết luận | Nêu kết quả và giới hạn: MetaMask/camera cần xác minh, QR có thể bị sao chép trong thời hạn |
+
+Dự phòng 1–2 phút cho popup ví và thời gian mine. Không nhập private key vào web. Các tài khoản Hardhat công khai chỉ dùng cho thử nghiệm local.
+
+Lệnh thu thập lại kết quả: `npm run audit:checks`, `npm run audit:browser`. Sau khi hoàn tất sửa source: `npm run submission`, `npm run submission:verify`.
+
+## Chuẩn bị trước giờ báo cáo
+
+1. Cài dependencies, compile, chạy MongoDB và Hardhat node theo README.
+2. Deploy → chạy API → seed → chạy web. Kiểm tra `/api/health` trả `ready:true` và trang chủ có ít nhất ba sự kiện.
+3. Mở MetaMask với ba tài khoản local #0 Admin, #1 Buyer, #2 Staff. Dùng ba browser profile/cửa sổ riêng nếu muốn quét QR bằng camera; hoặc chuyển tài khoản trong cùng MetaMask và sao chép JSON thủ công.
+4. Dùng event seed đầu tiên khi còn mở bán; event này bắt đầu 30 phút sau lúc seed và check-in mở trước 1 giờ. Nếu quá hạn, tạo event mới hoặc `npm run seed -- --fresh` cho một đợt mới.
+5. Chạy `npm test`, `npm run test:browser`, `npm run typecheck`, `npm run lint`, `npm run build`. Các bài test tách khỏi dữ liệu demo.
+
+## 1. Giới thiệu kiến trúc (1 phút)
+
+Mở trang chủ và `docs/UML.md`. Giải thích React gọi API lấy metadata; giao dịch được MetaMask gửi tới contract. MongoDB không quyết định ownership/check-in. Chỉ blockchain có quyền xác nhận các giá trị này.
+
+## 2. Tạo sự kiện bằng admin (2 phút)
+
+1. Chọn ví #0, kết nối, mở `/admin` và ký thông điệp đăng nhập.
+2. “Tạo sự kiện”: nhập tên, mô tả, địa điểm, ảnh, giá `0.01`, supply `5`.
+3. Thời gian: mở bán hiện tại hoặc trước đó, đóng bán +15 phút, bắt đầu +30 phút, kết thúc +2 giờ. Form theo giờ của thiết bị; trang chi tiết hiển thị giờ Việt Nam.
+4. Nhấn tạo, chỉ rõ hai thao tác khác nhau: lưu metadata draft ở API; MetaMask ký giao dịch tạo event trên chain.
+5. Đợi receipt thành công, mở sự kiện. Đối chiếu transaction hash trong UI với terminal Hardhat. Local không có block explorer nên không tạo link giả.
+
+## 3. Phân quyền theo sự kiện (1 phút)
+
+Trong quản trị, nhấn Quản lý → nhập ví #2 → cấp quyền → ký giao dịch. Nhấn kiểm tra quyền để xác nhận. Nhấn thu hồi rồi cấp lại nếu muốn minh họa role thay đổi trên chain. Một organizer khác không được quản lý event này dù có quyền tạo event riêng.
+
+## 4. Mua NFT bằng ví khác (2 phút)
+
+1. Chuyển MetaMask sang #1. Web làm mới địa chỉ, dữ liệu và phiên đăng nhập.
+2. Mở sự kiện, chọn 2 vé, tổng `0.02 ETH` chưa gồm gas.
+3. Xác thực ví nếu cần và chấp thuận giao dịch mua. Cho thấy trạng thái chờ ví, transaction hash, pending và thành công sau receipt.
+4. Mở `/my-tickets`; hiển thị 2 tokenId, owner ví #1 và chưa sử dụng.
+5. Trong contract, giải thích exact msg.value, sold/supply và safe mint. Thử mua thêm 10 vé khi chỉ còn 3: contract sẽ từ chối vượt supply (UI cũng giới hạn).
+
+## 5. QR EIP-712 (1 phút)
+
+Chọn một vé → “Tạo mã QR check-in” → MetaMask ký typed data. Chỉ rõ tokenId/eventId/nonce/deadline và domain chainId/contract. QR có countdown 90 giây. Không có private key trong QR. Dùng “Sao chép dữ liệu QR” nếu chỉ có một máy; có thể mở phần dữ liệu và sao chép thủ công khi clipboard bị trình duyệt chặn.
+
+## 6. Check-in và chống dùng lại (2 phút)
+
+1. Chuyển sang ví #2, `/checkin`, xác thực ví và chọn đúng event.
+2. Quét camera hoặc dán JSON còn hạn. “Kiểm tra vé” chỉ là preflight; chưa thay đổi used.
+3. Nhấn “Xác nhận check-in qua MetaMask”, ký và đợi receipt.
+4. Hiển thị thành công cùng lịch sử `confirmed`. Chuyển lại ví #1 hoặc làm mới Vé của tôi để thấy “Đã sử dụng”.
+5. Quét/dán lại proof đó: báo “Vé đã được sử dụng”. Hai giao dịch cạnh tranh không thể cùng thành công; có test tự động minh chứng.
+
+Nếu hết 90 giây trong lúc chuyển tài khoản, chủ vé tạo QR mới. Không sửa deadline của JSON: chữ ký sẽ sai.
+
+## 7. Dashboard và rút doanh thu (1 phút)
+
+Ví #0 mở `/admin`: đối chiếu sold 2, doanh thu `0.02 ETH`, checkedIn 1 và giao dịch mua. Quản lý → rút tiền về ví, chấp thuận giao dịch. Sau xác nhận, tổng revenue vẫn `0.02 ETH`, withdrawable bằng 0. Nút rút không cho rút tiếp cùng số dư.
+
+## 8. Tình huống lỗi để giải thích
+
+| Tình huống | Kết quả mong đợi |
+| --- | --- |
+| Ví không có quyền tạo sự kiện | API và contract từ chối |
+| Staff ví khác hoặc bị thu hồi | Không được xác minh/check-in event |
+| QR hết hạn | Từ chối, yêu cầu chủ vé tạo mới |
+| Thay event/nonce/deadline/signature trong JSON | Sai event/nonce/chữ ký, không check-in |
+| NFT đã chuyển chủ | Nonce cũ và chữ ký chủ cũ bị từ chối |
+| Mua ngoài thời gian bán, khi pause hoặc hết vé | Không mint, không ghi thành công |
+| Người dùng từ chối MetaMask | Hiển thị từ chối; không báo thành công |
+| Chuyển sai mạng | Banner yêu cầu chuyển mạng, không gửi nghiệp vụ |
+| Camera không dùng được | Dùng nhập JSON thủ công |
+
+Kết quả tự động hiện tại: 32 contract + 21 API + 6 unit web; 24 browser dev và 24 production. Mở [FINAL_TEST_REPORT](FINAL_TEST_REPORT.md), [10 UML](UML.md), [20 ảnh](EVIDENCE_INDEX.md), [đo search 11→1](PERFORMANCE_REPORT.md).
+
+## Điểm cần nói rõ với giảng viên
+
+Ethereum local vẫn thực thi Solidity/EVM và log giao dịch thật; ETH không có giá trị thật. QR ngắn hạn không chống chụp màn hình tuyệt đối, người có bản sao có thể dùng trước trong thời hạn. Dự án chưa có refund/cancel, IPFS, public deployment hoặc audit độc lập. Automated browser test dùng EIP-1193 bridge ký giao dịch thật; hộp thoại MetaMask và camera thật vẫn cần trình diễn bằng thao tác thủ công trên máy người dùng.

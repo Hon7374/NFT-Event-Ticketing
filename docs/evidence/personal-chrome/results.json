@@ -1,0 +1,251 @@
+{
+  "updatedAt": "2026-11-14T12:10:23.502Z",
+  "scope": "User current personal Google Chrome only; separate from previous isolated Chromium acceptance",
+  "status": "AWAITING_USER_WALLET_SETUP",
+  "connection": {
+    "status": "BLOCKED",
+    "candidate": "Official Chrome DevTools MCP 1.13.0 --autoConnect --channel=stable",
+    "actualPersonalChromeControl": false,
+    "actualMetaMaskControl": false,
+    "lastAttempt": {
+      "command": "node .local/chrome-handoff/controller/connect-personal-chrome.mjs",
+      "exitCode": 1,
+      "wallTimeSeconds": 9.9481025,
+      "exactStartAndEndTimesRecorded": false,
+      "evidence": "Observed tool output before the current attached request; no successful connection",
+      "error": "Could not connect to Chrome. Could not find DevToolsActivePort for chrome. Cause: Unexpected server response: 403",
+      "reasonFor403": "UNKNOWN; do not infer a specific policy or wallet permission failure"
+    },
+    "companionSnapshot": {
+      "page_id": null,
+      "document_view": null,
+      "grantsBrowserControl": false
+    },
+    "currentAvailableTools": "Shell and web research; document-control tools are limited to connected supported documents, not general Chrome/MetaMask automation",
+    "continuation": "Manual user interaction on existing Chrome; read-only API/RPC verification by Codex",
+    "noFurtherRemoteDebuggingAttemptAfterNewRestrictions": true
+  },
+  "userActions": [
+    {
+      "action": "MetaMask installed in personal Chrome",
+      "evidence": "User report and attached onboarding screenshot",
+      "status": "USER_REPORTED"
+    },
+    {
+      "action": "Remote Debugging enabled",
+      "evidence": "User response before connection attempt",
+      "status": "USER_REPORTED"
+    },
+    {
+      "action": "Reached create-password screen",
+      "evidence": "Latest user response",
+      "status": "USER_REPORTED",
+      "walletSetupComplete": false
+    }
+  ],
+  "codexActionsThisScope": [
+    "Read user instructions and inspect available tool metadata",
+    "Verify existing services/config/contract through read-only HTTP/RPC",
+    "Hash existing final ZIP",
+    "Prepare manual instructions and document profile-specific pending acceptance"
+  ],
+  "personalChromeCases": [
+    {
+      "id": "MM01",
+      "title": "Không cài extension",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM02",
+      "title": "Chưa cấp quyền website",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM03",
+      "title": "Approve kết nối #0",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM04",
+      "title": "Reject kết nối",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM05",
+      "title": "Đổi ba tài khoản",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM06",
+      "title": "Đổi mạng",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM07",
+      "title": "Chặn sai mạng và chuyển lại",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM08",
+      "title": "Không đủ ETH",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM09",
+      "title": "Reject giao dịch",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM10",
+      "title": "Pending thực tế",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM11",
+      "title": "Confirmed và mint thật",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM12",
+      "title": "Contract revert thật",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM13",
+      "title": "Vé của tôi và dashboard",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "MM14",
+      "title": "Thu hồi quyền khi đổi ví",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "CAM01",
+      "title": "Cho phép camera, quét QR thật",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "CAM02",
+      "title": "Từ chối quyền camera",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "CAM03",
+      "title": "Thiếu camera hoặc camera đang bận",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "CAM04",
+      "title": "Quét lại vé đã used",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    },
+    {
+      "id": "CAM05",
+      "title": "Hai người check-in cùng vé",
+      "status": "NOT TESTED",
+      "actualResult": "No observed execution in the user current personal Chrome session",
+      "historicalResultIsSeparate": true
+    }
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT TESTED": 19
+  },
+  "connectionBlockerCount": 1,
+  "historicalAcceptance": {
+    "source": "../manual-acceptance/results.json",
+    "scope": "Previous isolated Chromium with real MetaMask and physical camera",
+    "notTransferredToPersonalChrome": true
+  },
+  "environment": {
+    "evidence": "environment.json",
+    "exitCode": 0,
+    "checksPassed": 7,
+    "checksFailed": 0
+  },
+  "newTransactionsSubmitted": [],
+  "newCameraObservations": [],
+  "applicationDefectsIdentified": [],
+  "manualSetup": {
+    "stage": "CREATE_PASSWORD",
+    "accountPublicAddressesNeededLater": true,
+    "secretsMustRemainInUserMetaMask": true,
+    "network": {
+      "name": "Hardhat Local",
+      "rpcUrl": "http://127.0.0.1:8545",
+      "chainId": 31337,
+      "currencySymbol": "ETH",
+      "explorer": null
+    },
+    "roleWarning": "Names alone do not grant on-chain roles. A fresh wallet is not the deployed Admin #0; verify public addresses and role/funding before admin/buyer/staff tests.",
+    "expectedLocalAccounts": [
+      {
+        "role": "Admin #0",
+        "address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "balanceETH": "9999.994701065019211771",
+        "hasOrganizerRole": true
+      },
+      {
+        "role": "Buyer #1",
+        "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "balanceETH": "9999.986601193505087976",
+        "hasOrganizerRole": false
+      },
+      {
+        "role": "Staff #2",
+        "address": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+        "balanceETH": "9999.998822957689419959",
+        "hasOrganizerRole": false
+      }
+    ]
+  },
+  "changes": {
+    "applicationSourceEdited": false,
+    "contractEdited": false,
+    "chromeProfileModifiedByCodexThisScope": false,
+    "newProfileCreated": false,
+    "databaseDeletedOrSeeded": false,
+    "secretsReadOrSavedThisScope": false,
+    "archiveRepackaged": false,
+    "buildOrTestsRerun": false
+  }
+}

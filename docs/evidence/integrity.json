@@ -1,0 +1,27 @@
+{
+    "checkedAt":  "2026-11-14T01:58:06.2578550Z",
+    "mongodbFiles":  46,
+    "mongodbUnchanged":  true,
+    "changedFiles":  [
+
+                     ],
+    "mainContractUnchanged":  true,
+    "mainContractSha256":  "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+    "protectedFiles":  [
+                           {
+                               "path":  "packages/shared/src/abi.ts",
+                               "unchanged":  true,
+                               "sha256":  "1c98b45c4aa0dd5197ed604605e911cc46ba6ac85827acc7a0e38f5308243217"
+                           },
+                           {
+                               "path":  "apps/api/src/models/index.ts",
+                               "unchanged":  true,
+                               "sha256":  "83c85096b9a6361d8cbabb7b4d8c0bcec74a2964cfb0fe720875ae0cfe9aad3c"
+                           },
+                           {
+                               "path":  "package-lock.json",
+                               "unchanged":  true,
+                               "sha256":  "51a19e661748d608181f915cf9e32f6fcb98d30de44c3fa4fac95d70ad8741e7"
+                           }
+                       ]
+}

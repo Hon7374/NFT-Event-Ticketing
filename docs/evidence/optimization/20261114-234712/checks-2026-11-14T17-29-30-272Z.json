@@ -1,0 +1,145 @@
+{
+  "node": "v24.12.0",
+  "results": [
+    {
+      "name": "compile",
+      "command": "npm run compile",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:29:30.274Z",
+      "endedAt": "2026-11-14T17:29:31.933Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "compile-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "857efed927d4b5b5f82a341516d7789aaeac928f47f8352733d1bfa220ff7305"
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:29:31.936Z",
+      "endedAt": "2026-11-14T17:29:42.110Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "typecheck-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:29:42.110Z",
+      "endedAt": "2026-11-14T17:29:44.547Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "lint-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+    },
+    {
+      "name": "contract",
+      "command": "npm run test -w @nfticket/contracts",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:29:44.548Z",
+      "endedAt": "2026-11-14T17:29:46.292Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "contract-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "e00475854d92d3c2c22c9d7ba452363d1dabd8cd62e9cc044b53aecd8467d8c4",
+      "passed": 32
+    },
+    {
+      "name": "api",
+      "command": "npm run test -w @nfticket/api",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:29:46.294Z",
+      "endedAt": "2026-11-14T17:30:02.284Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "api-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "8b84498c371471ac129b32c9c2d4a7fb069e68fbdcebc6d5f77e157421aa4661",
+      "passed": 26
+    },
+    {
+      "name": "frontend",
+      "command": "npm run test:unit -w @nfticket/web",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:30:02.285Z",
+      "endedAt": "2026-11-14T17:30:03.211Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "frontend-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "07f220da69fd29f5eea1f67c1b032d1d0c0e462938adba424f555b667b9775d5",
+      "passed": 6
+    },
+    {
+      "name": "preflight-unit",
+      "command": "npm run demo:check:test",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:30:03.212Z",
+      "endedAt": "2026-11-14T17:30:03.574Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "preflight-unit-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "ca2eef067a7ffd9fed9d1a035714898422a01889bfe5151f44ced7d784ba4c85",
+      "passed": 2
+    },
+    {
+      "name": "release-unit",
+      "command": "npm run test:release",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:30:03.575Z",
+      "endedAt": "2026-11-14T17:30:04.160Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "release-unit-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "3f7c124427303f6b9ce55455c63193ca95cbb05f7aa3627c727796a8b4bf7aaf",
+      "passed": 3
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:30:04.162Z",
+      "endedAt": "2026-11-14T17:30:09.744Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "build-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "5c13ec64dafa777e1c35e0d9f3357cc80eff81c5d737abf627a87e06ddf79b73"
+    },
+    {
+      "name": "browser-dev",
+      "command": "npm run test:browser",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:30:09.745Z",
+      "endedAt": "2026-11-14T17:30:59.256Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "browser-dev-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "64bd6d4be6f8ed3c8eea62e16a33762e5abaa44a2518995983365b58407d28e3",
+      "passed": 27
+    },
+    {
+      "name": "browser-production",
+      "command": "npm run test:browser -- --built --evidence --performance=after",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:30:59.256Z",
+      "endedAt": "2026-11-14T17:32:02.272Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "browser-production-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "ec5f59f1569f17b04c34e43a1e46105ef7f70f7eb3d1a29856b232f736861fc2",
+      "passed": 27
+    },
+    {
+      "name": "demo-preflight",
+      "command": "npm run demo:check",
+      "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+      "startedAt": "2026-11-14T17:32:02.273Z",
+      "endedAt": "2026-11-14T17:32:03.220Z",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "demo-preflight-2026-11-14T17-29-30-272Z.txt",
+      "logSha256": "95638a29218152f2d72e4aaf12f37384cec12f0809efea5c8785f5f39ee54884"
+    }
+  ],
+  "complete": true
+}

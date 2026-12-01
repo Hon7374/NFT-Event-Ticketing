@@ -1,0 +1,36 @@
+# Modern Web Guidance — tích hợp và áp dụng
+
+Ngày kiểm tra: 14/11/2026 (giờ Việt Nam). Nguồn chính thức: [GoogleChrome repository](https://github.com/GoogleChrome/modern-web-guidance), [Chrome get started](https://developer.chrome.com/docs/modern-web-guidance/get-started), [OpenAI Docs: local skills](https://learn.chatgpt.com/docs/build-skills).
+
+## Trạng thái
+
+Chưa có skill hoạt động trong project/user skill directories trước audit. Máy có Codex CLI **0.118.0**, Node **24.12.0**, npm **11.12.1**. Registry xác nhận CLI `modern-web-guidance@1.0.0` yêu cầu Node >=22; không có dependency ứng dụng nào được thêm hoặc đổi lockfile.
+
+Hướng dẫn Chrome nêu Codex plugin marketplace. Để tuân thủ phạm vi dự án và không đổi config/plugin toàn cục, đã dùng cơ chế local skill được OpenAI Docs hỗ trợ: helper `skill-installer/scripts/install-skill-from-github.py`, `--repo GoogleChrome/modern-web-guidance --path skills/modern-web-guidance --dest D:/NFT-Event-Ticketing/.agents/skills --ref 4dd968349e54ca45a05dd5c818fb035c9054b022`.
+
+Skill được phát hiện trong catalog sau cài; CLI search/retrieve đã thực thi thành công. Repository chứa SKILL.md và guides, không chứa `modern-web.mjs`; CLI thực thi qua **npx.cmd**, không giả định script đó có trong skill directory. Không dùng global plugin install và không tự bật auto-update. Khi chuyển máy, mở lại Codex tại root để khám phá `.agents/skills`.
+
+Tất cả lần gọi search/retrieve đặt `DISABLE_TELEMETRY=1` trong process. Chỉ tải tài liệu/công cụ công khai, không gửi source ứng dụng, DB, khóa hoặc user prompt ra dịch vụ ngoài. Ghim CLI và commit để kết quả có thể tái tạo; khi cập nhật cần kiểm tra lại nguồn.
+
+```powershell
+$env:DISABLE_TELEMETRY = '1'
+npx.cmd --yes modern-web-guidance@1.0.0 search "modal dialog focus"
+npx.cmd --yes modern-web-guidance@1.0.0 search "measure page performance"
+npx.cmd --yes modern-web-guidance@1.0.0 retrieve "dialog,performance,accessibility"
+```
+
+## Đề xuất áp dụng vào NFTicket
+
+| Guide | Phát hiện / quyết định | Kiểm chứng |
+| --- | --- | --- |
+| `dialog` | Native `showModal()` làm nền inert và phục hồi focus; bỏ focus trap tự viết và redundant role/aria-modal. `closedby=any` kèm pointer fallback chỉ khi thiếu API; kiểm tra tọa độ cả press/release để drag chọn text không đóng nhầm. `dialog:modal`/`::backdrop` có overscroll containment, không khóa root scrollbar | Browser regression nền, Tab/Shift+Tab, Escape, focus về nút mở và backdrop |
+| `performance` | Debounce input 250 ms, không trì hoãn chữ người dùng nhập. Giữ dynamic route/scanner imports, vendor chunks, SVG nội bộ; không thêm worker/memo/service worker khi chưa có bằng chứng cần thiết. Không cache ownership/used/role | 5 production lab samples trước/sau, request count + bundle raw/gzip |
+| `accessibility` | Skip link tới main có tabIndex=-1; cập nhật title theo SPA route; aria-pressed bộ lọc, kết quả search role=status sau debounce; lỗi tải role=alert | Browser kiểm tra skip/title/toggle và các luồng lỗi cũ |
+
+Trích quy tắc ảnh hưởng trực tiếp: dialog “DON'T set `display` on `dialog` unconditionally”; performance “DO debounce or throttle rapid event listeners”; accessibility “Provide skip links”. Giữ CSS chỉ hiển thị dialog khi native open; không để style của overlay cũ làm dialog đóng vẫn hiện.
+
+## Giới hạn và quyết định không áp dụng
+
+`closedby` và overscroll containment trên backdrop khác nhau giữa browser. ShowModal/Escape/nút đóng là phần cốt lõi; scroll containment là progressive enhancement. Không thêm invoker polyfill vì React mở bằng ref, không cần dependency mới. Chrome/Edge local được kiểm thử; Safari/Firefox, screen reader và kiểm tra WCAG toàn diện vẫn chưa thực hiện. Không khẳng định đạt chứng nhận WCAG 2.2 AA.
+
+Không dùng auto-scan như một chứng minh an toàn hoặc ép toàn bộ đề xuất vào app. Không đổi kiến trúc/contract/schema, không preload bừa, không content-visibility trên trang nhỏ, không ghi analytics ra mạng. Mọi con số performance là lab local; không phải field Core Web Vitals hoặc số Lighthouse.

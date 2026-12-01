@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-11-14T09:11:08.391Z",
+  "settingsUrl": "chrome://settings/content/siteDetails?site=http%3A%2F%2Flocalhost%3A5173",
+  "site": "http://localhost:5173",
+  "settingBefore": "default",
+  "permissionBefore": "granted",
+  "operatorClickedDeny": false,
+  "method": "Actual Chromium Site Settings Camera select control changed to Block through UI, then unmodified NFTicket getUserMedia tested. No Browser.setPermission/resetPermissions, mock API, fake camera, synthetic NotAllowedError or QR substitution in this action. Automation operates real browser settings; user did not manually click Deny.",
+  "permissionDenied": "denied",
+  "actualResult": "Không mở được camera: bạn đã từ chối quyền truy cập. Cho phép camera trong trình duyệt hoặc nhập JSON thủ công.",
+  "fallbackAvailable": true,
+  "settingRestored": "allow",
+  "permissionAfterRestore": "granted",
+  "endedAt": "2026-11-14T09:11:19.164Z"
+}

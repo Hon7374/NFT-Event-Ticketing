@@ -1,0 +1,8 @@
+{
+  "command": "npm run test:unit -w @nfticket/web",
+  "startedAt": "2026-11-14T15:14:38.140Z",
+  "endedAt": "2026-11-14T15:14:47.238Z",
+  "exitCode": 0,
+  "log": "D:/NFT-Event-Ticketing/docs/evidence/improvement/20261114-150840/frontend-tests.txt",
+  "status": "PASS"
+}

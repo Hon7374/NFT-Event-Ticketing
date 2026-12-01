@@ -1,0 +1,562 @@
+"""Package public source/evidence separately; verify both before publishing.
+
+Uses Python stdlib, installed Pillow and installed Tesseract. Does not start
+services, access browser profiles, sign transactions, or read private .local data.
+"""
+from __future__ import annotations
+
+import concurrent.futures
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import struct
+import subprocess
+import time
+from urllib.parse import unquote
+import zipfile
+import zlib
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / 'docs/evidence'
+MANUAL = PUBLIC / 'manual-acceptance'
+PARENT = ROOT.parent
+SOURCE_NAME = 'NFT-Event-Ticketing-FINAL-SOURCE.zip'
+EVIDENCE_NAME = 'NFT-Event-Ticketing-FINAL-EVIDENCE.zip'
+PREFIX = 'NFT-Event-Ticketing-FINAL-SOURCE'
+DOCS = ['docs/MANUAL_ACCEPTANCE.md', 'docs/FINAL_REVIEW.md', 'docs/FINAL_TEST_REPORT.md', 'docs/PACKAGING_REPORT.md', 'TASKS.md']
+START = '<!-- FINAL_SPLIT_RELEASE_START -->'
+END = '<!-- FINAL_SPLIT_RELEASE_END -->'
+SKIP_DIRS = {'node_modules', '.cache', '.local', '.git', 'dist', 'artifacts', 'cache', 'coverage', 'test-results', 'dist-submission', '__pycache__', '.pytest_cache'}
+SKIP_EXTS = {'.key', '.pem', '.p12', '.pfx', '.keystore', '.crx', '.zip', '.jar', '.exe', '.dll', '.pyc'}
+TEXT_EXTS = {'.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.md', '.ps1', '.py', '.sol', '.yml', '.yaml', '.toml', '.txt', '.html', '.puml', '.svg', '.example', '.log', '.css', '.patch'}
+ROOT_FILES = ['package.json', 'package-lock.json', 'tsconfig.base.json', 'eslint.config.js', 'docker-compose.yml', '.env.example', '.gitignore', '.npmrc', 'README.md', 'TASKS.md']
+TESSERACT = Path('C:/Program Files/Tesseract-OCR/tesseract.exe')
+RELEASE_REL = ''
+IMPROVEMENT = None
+
+
+def utc():
+    return dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def save(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def checked(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def rel(path):
+    return Path(path).relative_to(ROOT).as_posix()
+
+
+def eligible(path):
+    parts = path.relative_to(ROOT).parts
+    return (not path.is_symlink() and not any(part in SKIP_DIRS for part in parts)
+            and not any(part in {'types', 'typechain-types'} for part in parts[1:] if parts[:2] == ('packages', 'contracts'))
+            and not (path.name.startswith('.env') and path.name != '.env.example')
+            and not re.search(r'(?i)(?:\.private\.|credentials|browser-profile|secret-recovery|physical-proof)', path.name)
+            and path.suffix.lower() not in SKIP_EXTS)
+
+
+def selected_files():
+    source, evidence = {}, {}
+    for name in ROOT_FILES:
+        checked((ROOT / name).is_file(), 'Required source file missing: ' + name)
+        source[name] = ROOT / name
+    for directory in ['apps', 'packages', 'scripts', 'docs', '.agents']:
+        base = ROOT / directory
+        if not base.exists():
+            continue
+        for current, dirs, files in os.walk(base, followlinks=False):
+            dirs[:] = [name for name in dirs if name not in SKIP_DIRS and not (Path(current) / name).is_symlink()]
+            for name in files:
+                path = Path(current) / name
+                if not eligible(path):
+                    continue
+                relative = rel(path)
+                if relative.startswith('docs/evidence/'):
+                    evidence[relative] = path
+                elif path.suffix.lower() != '.log':
+                    source[relative] = path
+    # Preserve the existing AUDIT_REPORT link without packaging old ZIPs/runtime.
+    for name in ['verification.json', 'latest.json']:
+        path = ROOT / 'dist-submission' / name
+        if path.is_file():
+            evidence[rel(path)] = path
+    return source, evidence
+
+
+def strip_current(text):
+    if START not in text:
+        return text
+    begin = text.index(START)
+    finish = text.index(END, begin) + len(END)
+    return text[:begin] + text[finish:].lstrip('\r\n')
+
+
+def validate_png(data):
+    checked(data[:8] == b'\x89PNG\r\n\x1a\n', 'Invalid PNG signature')
+    offset, compressed, kinds = 8, [], []
+    while offset < len(data):
+        size = struct.unpack('>I', data[offset:offset + 4])[0]
+        kind = data[offset + 4:offset + 8]
+        payload = data[offset + 8:offset + 8 + size]
+        crc = struct.unpack('>I', data[offset + 8 + size:offset + 12 + size])[0]
+        checked(zlib.crc32(kind + payload) & 0xffffffff == crc, 'PNG CRC mismatch')
+        if kind == b'IDAT':
+            compressed.append(payload)
+        kinds.append(kind)
+        offset += size + 12
+    checked(kinds[0] == b'IHDR' and kinds[-1] == b'IEND' and offset == len(data), 'Incomplete PNG')
+    zlib.decompress(b''.join(compressed))
+
+
+RULES = {
+    'privateKeyBlock': r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
+    'ethereumPrivateKeyAssignment': r'(?i)(?:private[_ -]?key)\s*["\x27]?\s*[:=]\s*["\x27]?(?:0x)?[a-f0-9]{64}(?![a-f0-9])',
+    'credentialAssignment': r'(?i)"(?:password|secretRecoveryPhrase|secretRecoveryPhraseForLocalTestOnly|mnemonic|seedPhrase|seed_phrase|privateKey|private_key|access_token|refresh_token)"\s*:\s*"(?!\[|REDACTED|HIDDEN|NOT |<|\*|$)[^"\r\n]{8,}"',
+    'knownToken': r'\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{32,})\b',
+    'databaseCredentials': r'(?i)mongodb(?:\+srv)?://[^\s/:"\x27]+:[^\s/@"\x27]+@',
+    'bearerOrSessionCredential': r'(?i)(?:authorization\s*[:=]\s*["\x27]?Bearer\s+[A-Za-z0-9_.-]{30,}|(?:set-cookie|cookie)\s*[:=]\s*["\x27]?(?:session|token|jwt|sid)=[A-Za-z0-9_.%-]{24,})',
+}
+
+
+def wordlist():
+    command = ['node', '--input-type=module', '-e', "import {wordlists} from 'ethers'; console.log(JSON.stringify(Array.from({length:2048},(_,i)=>wordlists.en.getWord(i))));"]
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True)
+    return {word: index for index, word in enumerate(json.loads(result.stdout))}
+
+
+def contains_mnemonic(text, words):
+    tokens = re.findall(r'[a-z]+', text.lower())
+    run = []
+    for token in tokens:
+        if token not in words:
+            run.clear()
+            continue
+        run.append(words[token])
+        if len(run) > 24:
+            run.pop(0)
+        for count in [12, 15, 18, 21, 24]:
+            if len(run) < count:
+                continue
+            bits = ''.join(f'{index:011b}' for index in run[-count:])
+            checksum_bits = count // 3
+            entropy = int(bits[:-checksum_bits], 2).to_bytes((len(bits) - checksum_bits) // 8, 'big')
+            expected = f'{int.from_bytes(hashlib.sha256(entropy).digest(), "big"):0256b}'[:checksum_bits]
+            if bits[-checksum_bits:] == expected:
+                return True
+    return False
+
+
+def inspect_text(text, words):
+    findings = [name for name, pattern in RULES.items() if re.search(pattern, text)]
+    if contains_mnemonic(text, words):
+        findings.append('checksumValidEnglishBIP39Sequence')
+    return findings
+
+
+def security_scan(files, words, ocr_cache):
+    findings, pngs, text_count = [], [], 0
+    for name, path in sorted(files.items()):
+        checked(eligible(ROOT / name) or name.startswith('dist-submission/'), 'Forbidden input: ' + name)
+        data = path.read_bytes()
+        if path.suffix.lower() in TEXT_EXTS or path.name == '.npmrc':
+            text_count += 1
+            for rule in inspect_text(data.decode('utf-8-sig', errors='replace'), words):
+                findings.append({'path': name, 'rule': rule})
+        if path.suffix.lower() == '.json':
+            json.loads(data.decode('utf-8-sig'))
+        if path.suffix.lower() == '.png':
+            validate_png(data)
+            with Image.open(path) as image:
+                image.verify()
+            pngs.append((name, path, sha(data)))
+
+    def ocr(item):
+        name, path, digest = item
+        if digest in ocr_cache:
+            return name, digest, ocr_cache[digest]
+        env = {**os.environ, 'OMP_THREAD_LIMIT': '1'}
+        command = [str(TESSERACT), str(path), 'stdout', '-l', 'eng', '--psm', '11']
+        result = subprocess.run(command, capture_output=True, env=env, timeout=90)
+        checked(result.returncode == 0, 'OCR failed: ' + name)
+        # Raw recognized text stays in memory only; never write or print it.
+        text = result.stdout.decode('utf-8', errors='replace')
+        detected = inspect_text(text, words)
+        return name, digest, {'exitCode': 0, 'findings': detected, 'recognizedCharacters': len(text)}
+
+    checked(TESSERACT.is_file(), 'Installed Tesseract is required for screenshot inspection')
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+        for count, (name, digest, result) in enumerate(executor.map(ocr, pngs), 1):
+            ocr_cache[digest] = result
+            for rule in result['findings']:
+                findings.append({'path': name, 'rule': 'OCR:' + rule})
+            if count % 20 == 0:
+                print(json.dumps({'phase': 'image-security-scan', 'checked': count, 'total': len(pngs)}), flush=True)
+    report = {
+        'checkedAt': utc(), 'passed': not findings, 'textFilesScanned': text_count,
+        'pngFilesValidatedAndOCRScanned': len(pngs), 'rules': list(RULES) + ['checksumValidEnglishBIP39Sequence'],
+        'findings': findings, 'rawOCRTextSaved': False,
+        'images': [{'path': name, 'sha256': digest, 'ocrExitCode': ocr_cache[digest]['exitCode']} for name, _, digest in pngs],
+        'limitation': 'Allowlist, contextual patterns, BIP39 checksum scan and English OCR; OCR may miss obscured/misrecognized text. This is an observed no-findings result, not a mathematical guarantee for arbitrary secrets.',
+    }
+    checked(not findings, 'Security scan findings; only paths/rules are recorded: ' + json.dumps(findings))
+    return report
+
+
+def acceptance_references(acceptance):
+    edges = []
+    for case in acceptance['record']['cases']:
+        for field in ['screenshots', 'receiptFiles']:
+            for value in case.get(field, []):
+                edges.append((case['id'], 'docs/evidence/manual-acceptance/' + value))
+        for field in ['screenshot', 'hardware', 'supersededBy']:
+            value = case.get('partialEvidence', {}).get(field)
+            if value:
+                edges.append((case['id'] + '.historicalPartial', 'docs/evidence/manual-acceptance/' + value))
+    edges.append(('finalChainVerification', 'docs/evidence/manual-acceptance/final-chain-verification.json'))
+    return edges
+
+
+def update_docs(release_id, input_audit, receipt_check, preflight=None):
+    technical = 'MetaMask **14/14 PASS**, camera **5/5 PASS**; tổng **19/19 nghiệm thu kỹ thuật PASS**. Human signoff hai người tự thao tác ví/thiết bị độc lập: **NOT TESTED**.'
+    if IMPROVEMENT:
+        technical = ('**Bản vá đã qua kiểm thử hồi quy**: typecheck, ESLint, production build; 32 contract, 22 API, 6 frontend, 27 Browser E2E dev + 27 production, 2 preflight unit tests; demo:check/demo và thử nhấn QR trên MetaMask thật đều PASS. '
+                     '**19/19 ca nghiệm thu trước bản vá được giữ làm bằng chứng lịch sử**, không coi là 19 ca vừa chạy lại. Human signoff hai người độc lập vẫn **NOT TESTED**.')
+    actual = ('Đã đối chiếu toàn bộ file acceptance tham chiếu: ' + str(len(input_audit['files'])) + ' file minh chứng duy nhất; không thiếu, JSON parse được, PNG CRC/giải mã hợp lệ. '
+              + str(receipt_check['storedReceiptCount']) + ' giao dịch được đối chiếu RPC đọc-only; ' + str(receipt_check['mintTransfersOwnerMatched']) + ' NFT khớp owner. '
+              'CAM05: receipt 1 và 0 trong cùng block, cùng proof, khác ví, đúng một TicketCheckedIn. Giữ nguyên final-chain-verification.json gốc.\n\n')
+    phase = ('Bản ứng viên hai ZIP đã được tạo và giải nén độc lập thành công lúc ' + preflight['endedAt'] + '; manifest, chỉ mục và liên kết đều khớp. '
+             'Bằng chứng ứng viên: ' + RELEASE_REL + '/candidate-verification.json. Sau khi chốt năm tài liệu, hai ZIP cuối được tạo và kiểm tra lại; kết quả cuối, số file/byte và SHA-256 thực tế nằm trong các sidecar bên ngoài ZIP.\n\n') if preflight else (
+             'Các đầu vào đã kiểm chứng; kết quả giải nén/manifest của hai ZIP sẽ được ghi sau khi chạy đóng gói. Không suy ra kết quả ZIP từ lần kiểm tra đầu vào.\n\n')
+    for name in DOCS:
+        path = ROOT / name
+        old = strip_current(path.read_text(encoding='utf-8-sig'))
+        prefix = 'docs/' if name == 'TASKS.md' else ''
+        # Keep link construction explicit for root TASKS versus docs/*.md.
+        index_link = 'docs/EVIDENCE_INDEX.md' if name == 'TASKS.md' else 'EVIDENCE_INDEX.md'
+        evidence_link = prefix + RELEASE_REL.removeprefix('docs/') + '/input-audit.json'
+        receipt_link = prefix + RELEASE_REL.removeprefix('docs/') + '/receipt-revalidation.json'
+        block = (START + '\n# Bản nộp cuối gồm source và evidence — ' + release_id + '\n\n' + technical + '\n\n' + actual + phase
+                 + 'Bộ bàn giao: `NFT-Event-Ticketing-FINAL-SOURCE.zip`, `NFT-Event-Ticketing-FINAL-EVIDENCE.zip`, `NFT-Event-Ticketing-FINAL-SOURCE.acceptance.json`, `NFT-Event-Ticketing-FINAL-SOURCE.verification.json` và `NFT-Event-Ticketing-FINAL-VERIFICATION-REPORT.md`. '
+                 'Giải nén cả hai ZIP vào cùng một thư mục trống; evidence giữ nguyên đường dẫn `docs/evidence/...`. Năm tài liệu hiện tại nằm trong ZIP nguồn, minh chứng thật nằm trong ZIP evidence. '
+                 'Hash của chính ZIP chỉ ghi ở sidecar.\n\n'
+                 + f'[Chỉ mục minh chứng]({index_link}); [kiểm tra đầu vào]({evidence_link}); [đối chiếu receipt]({receipt_link}).\n\n'
+                 + '19 ca được kế thừa từ đúng bằng chứng kỹ thuật đã có, không chạy lại hoặc đổi nhãn thành kiểm thử tay. MM01 là người dùng xác nhận, không có ảnh; 13 ca MetaMask dùng UI extension thật, camera dùng thiết bị ACER thật với phương pháp ghi theo từng ca. '
+                 'Hai ví CAM05 do Codex điều khiển; một người giữ điện thoại. Không có bằng chứng hai người vận hành độc lập. Yêu cầu liên kết Chrome/tài khoản Google đã được người dùng bỏ qua.\n\n'
+                 + ('Chỉ thay ba file code theo patch, thêm kiểm tra hồi quy/lệnh demo và hồ sơ đóng gói. Smart Contract, ABI và package-lock không đổi; không reset/xóa MongoDB hoặc blockchain. [Báo cáo bản vá](' + ('docs/' if name == 'TASKS.md' else '') + 'IMPROVEMENT_REPORT.md). Các lệnh thực tế, UTC, exit code và stdout nằm trong báo cáo này; chạy tại workspace trước đóng gói, không chạy lại từ ZIP đã giải nén.\n\n' if IMPROVEMENT else
+                    'Không thay nghiệp vụ/app/contract, không xóa hoặc seed MongoDB, không thao tác Chrome cá nhân. Không chạy npm ci/build/typecheck/unit/contract tests trong lượt đóng gói này. Các stdout kiểm tra build/test cũ trong evidence chỉ là lịch sử, không chứng minh build lại trên hash ZIP mới.\n\n'))
+        if name == 'TASKS.md':
+            block += ('- [x] Kiểm tra ảnh/receipt/final-chain được acceptance tham chiếu; đối chiếu receipt với RPC.\n'
+                      '- [x] Đồng bộ năm tài liệu; chuẩn bị chỉ mục đường dẫn portable và tách evidence.\n'
+                      + ('- [x]' if preflight else '- [ ]') + ' Tạo và giải nén ứng viên source/evidence, đối chiếu manifest/liên kết.\n'
+                      '- [ ] Human signoff: hai người tự vận hành ví/thiết bị độc lập — NOT TESTED.\n\n')
+        block += ('**Các khối CURRENT_ACCEPTANCE/PERSONAL_CHROME và số hash bên dưới là lịch sử của những gói/phiên trước.** '
+                  'Kết quả đóng gói hiện tại lấy từ release này và sidecar cuối, không lấy trạng thái chờ của Chrome cá nhân làm trạng thái 19 ca kỹ thuật.\n' + END + '\n\n')
+        path.write_text(block + old, encoding='utf-8')
+
+
+def create_index(source, evidence, acceptance, release_id):
+    index_path = RELEASE_REL + '/EVIDENCE_INDEX.json'
+    evidence.pop(index_path, None)
+    entries = [{'path': name, 'bytes': path.stat().st_size, 'sha256': sha(path.read_bytes())} for name, path in sorted(evidence.items())]
+    by_name = {item['path']: item for item in entries}
+    cases = []
+    for item in acceptance['record']['cases']:
+        paths = ['docs/evidence/manual-acceptance/' + value for field in ['screenshots', 'receiptFiles'] for value in item.get(field, [])]
+        for path in paths:
+            checked(path in by_name, 'Case evidence missing from package: ' + path)
+        cases.append({'id': item['id'], 'title': item['title'], 'status': item['status'], 'evidenceType': item.get('evidenceType'), 'files': paths,
+                      'limitation': 'User-confirmed observation; no screenshot or exact test timestamp supplied' if item['id'] == 'MM01' else None})
+    index = {'schemaVersion': 1, 'releaseId': release_id, 'pathsRelativeTo': 'Common extraction root of both ZIPs',
+             'humanSignoff': 'NOT TESTED', 'technicalSummary': acceptance['technicalSummary'],
+             'indexSelfHash': 'Excluded to avoid self-reference; covered by EVIDENCE_MANIFEST.json',
+             'finalChainVerification': 'docs/evidence/manual-acceptance/final-chain-verification.json',
+             'cases': cases, 'files': entries}
+    save(ROOT / index_path, index)
+    evidence[index_path] = ROOT / index_path
+    lines = ['# Chỉ mục minh chứng NFTicket', '', 'Release `' + release_id + '`. Giải nén source ZIP và evidence ZIP vào cùng thư mục.', '',
+             ('**19/19 ca gốc được giữ nguyên làm lịch sử trước bản vá; kiểm tra bản vá nằm trong [IMPROVEMENT_REPORT.md](IMPROVEMENT_REPORT.md). Human signoff: NOT TESTED.**' if IMPROVEMENT else '**19/19 ca kỹ thuật PASS; human signoff hai người độc lập: NOT TESTED.** Không coi toàn bộ 19 ca là người dùng đã thao tác tay.'), '',
+             '[Chỉ mục đầy đủ và SHA-256 từng file](' + index_path.removeprefix('docs/') + '). Chỉ mục không tự hash chính nó; manifest evidence bảo vệ file chỉ mục.', '',
+             '| Ca | Phương pháp | File minh chứng |', '| --- | --- | --- |']
+    for item in cases:
+        links = ', '.join(f'[{PurePosixPath(path).name}]({path.removeprefix("docs/")})' for path in item['files']) or 'Người dùng xác nhận; không có ảnh, không tạo ảnh thay thế.'
+        lines.append(f'| {item["id"]} | {item["evidenceType"]} | {links} |')
+    lines += ['', '[Final chain verification gốc](evidence/manual-acceptance/final-chain-verification.json); [đối chiếu receipt mới](' + RELEASE_REL.removeprefix('docs/') + '/receipt-revalidation.json).', '',
+              'Các trường runtime/profile/log path trong JSON lịch sử là metadata mô tả môi trường cũ, không phải đường dẫn tải file trong bộ nộp. Các liên kết ở chỉ mục này và mảng `files` là đường dẫn bàn giao được xác minh sau giải nén.', '',
+              'Có cả minh chứng kiểm thử cũ trong cùng gói evidence để giữ các liên kết tài liệu hoạt động. `.local`, MongoDB, browser profiles, thông tin ví và ảnh chẩn đoán riêng không thuộc gói nộp.', '']
+    (ROOT / 'docs/EVIDENCE_INDEX.md').write_text('\n'.join(lines), encoding='utf-8')
+    source['docs/EVIDENCE_INDEX.md'] = ROOT / 'docs/EVIDENCE_INDEX.md'
+    return index
+
+
+def package(files, target, manifest_name):
+    entries = []
+    with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for name, path in sorted(files.items()):
+            data = path.read_bytes()
+            archive.writestr(name, data)
+            entries.append({'path': name, 'bytes': len(data), 'sha256': sha(data)})
+        manifest = (json.dumps(entries, ensure_ascii=False, indent=2) + '\n').encode()
+        archive.writestr(manifest_name, manifest)
+    return {'file': target.name, 'bytes': target.stat().st_size, 'sha256': sha(target.read_bytes()),
+            'files': len(entries), 'zipEntries': len(entries) + 1, 'manifest': manifest_name, 'manifestSha256': sha(manifest)}
+
+
+def verify_archive(path, destination, manifest_name):
+    destination.mkdir(parents=True, exist_ok=False)
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        checked(len(names) == len(set(names)), 'Duplicate ZIP entries')
+        checked(len(names) == len({name.casefold() for name in names}), 'Case-insensitive ZIP collision')
+        for info in archive.infolist():
+            name = info.filename
+            checked('\\' not in name and not PurePosixPath(name).is_absolute() and '..' not in PurePosixPath(name).parts and ':' not in name, 'Unsafe ZIP path')
+            checked((info.external_attr >> 16) & 0o170000 != 0o120000, 'ZIP symlink forbidden')
+        checked(archive.testzip() is None, 'ZIP CRC failure')
+        manifest = json.loads(archive.read(manifest_name))
+        expected = [item['path'] for item in manifest] + [manifest_name]
+        checked(len(expected) == len(set(expected)) and set(names) == set(expected), 'Manifest missing/extra entries')
+        archive.extractall(destination)
+    extracted = {item.relative_to(destination).as_posix() for item in destination.rglob('*') if item.is_file()}
+    checked(extracted == set(expected), 'Extracted files differ from manifest')
+    for item in manifest:
+        data = (destination / item['path']).read_bytes()
+        checked(len(data) == item['bytes'] and sha(data) == item['sha256'], 'Extracted hash/size mismatch: ' + item['path'])
+    return {'status': 'PASS', 'files': len(manifest), 'zipEntries': len(expected), 'matchedFiles': len(manifest),
+            'missing': [], 'extra': [], 'hashMismatches': [], 'sizeMismatches': [], 'duplicates': [], 'unsafePaths': [], 'crcPassed': True, 'extractDirectory': str(destination)}
+
+
+def verify_links(root, index):
+    checked_count = 0
+    for path in [root / 'README.md', root / 'TASKS.md'] + sorted((root / 'docs').glob('*.md')):
+        text = path.read_text(encoding='utf-8-sig')
+        for match in re.finditer(r'!?\[[^\]\n]*\]\(([^)\n]+)\)', text):
+            target = match.group(1).strip().strip('<>')
+            if re.match(r'^(?:https?:|mailto:|#)', target):
+                continue
+            target = unquote(target.split('#')[0])
+            resolved = (path.parent / target).resolve()
+            checked(resolved.is_relative_to(root.resolve()) and resolved.exists(), 'Broken/escaping Markdown link: ' + path.name + ' -> ' + target)
+            checked_count += 1
+    for item in index['files']:
+        path = root / item['path']
+        data = path.read_bytes()
+        checked(len(data) == item['bytes'] and sha(data) == item['sha256'], 'Evidence index mismatch: ' + item['path'])
+    return {'status': 'PASS', 'markdownLocalLinksChecked': checked_count, 'indexedEvidenceFilesChecked': len(index['files']), 'missing': [], 'hashMismatches': [],
+            'scope': 'All local Markdown links in root README/TASKS and docs/*.md; every indexed delivery file and case reference. Historical runtime path strings are not package download references.'}
+
+
+def verify_pair(folder, work, index, files, words, ocr_cache):
+    started = utc()
+    source_root, evidence_root, combined = work / 'source', work / 'evidence', work / 'combined'
+    source = verify_archive(folder / SOURCE_NAME, source_root, 'SUBMISSION_MANIFEST.json')
+    evidence = verify_archive(folder / EVIDENCE_NAME, evidence_root, 'EVIDENCE_MANIFEST.json')
+    combined.mkdir(parents=True)
+    for directory in [source_root, evidence_root]:
+        for path in directory.rglob('*'):
+            if path.is_file():
+                target = combined / path.relative_to(directory)
+                checked(not target.exists(), 'Source/evidence path overlap: ' + str(path.relative_to(directory)))
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)
+    links = verify_links(combined, index)
+    for name in DOCS:
+        checked((combined / name).read_bytes() == (ROOT / name).read_bytes(), 'Latest documentation not synchronized: ' + name)
+    for name, path in files.items():
+        checked((combined / name).read_bytes() == path.read_bytes(), 'Packaged payload differs from workspace: ' + name)
+    return {'startedAt': started, 'endedAt': utc(), 'passed': True, 'source': source, 'evidence': evidence,
+            'links': links, 'documentationSynchronized': DOCS, 'combinedExtractDirectory': str(combined)}
+
+
+def main():
+    global RELEASE_REL, IMPROVEMENT
+    started = utc()
+    release_id = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime('%Y%m%d-%H%M%S')
+    RELEASE_REL = 'docs/evidence/releases/' + release_id
+    improvement_pointer = PUBLIC / 'improvement/latest.json'
+    IMPROVEMENT = load(improvement_pointer) if improvement_pointer.is_file() else None
+    if IMPROVEMENT:
+        checked(IMPROVEMENT['status'] == 'PASS' and IMPROVEMENT['requiredChecksComplete'], 'Required patch checks have not all passed; do not publish')
+        for name, expected in IMPROVEMENT['testedSourceSha256'].items():
+            checked(sha((ROOT / name).read_bytes()) == expected, 'Source changed after required checks: ' + name)
+        for command in IMPROVEMENT['commands']:
+            checked(command['exitCode'] == 0 and sha((ROOT / command['log']).read_bytes()) == command['logSha256'], 'Check stdout/evidence changed')
+        old_evidence = load(ROOT / IMPROVEMENT['integrity'])['originalEvidenceSha256']
+        for name, expected in old_evidence.items():
+            checked(sha((ROOT / name).read_bytes()) == expected, 'Historical evidence changed: ' + name)
+    work = ROOT / '.local/final-delivery' / release_id
+    history = work / 'previous-artifacts'
+    history.mkdir(parents=True, exist_ok=False)
+    for path in PARENT.glob('NFT-Event-Ticketing-FINAL-*'):
+        if path.is_file() and '.previous-' not in path.name:
+            shutil.copy2(path, history / path.name)
+    previous = load(history / (PREFIX + '.acceptance.json'))
+    record = load(MANUAL / 'results.json')
+    checked(len(record['cases']) == 19 and all(item['status'] == 'PASS' for item in record['cases']), 'Technical acceptance record is not 19/19 PASS')
+    checked(previous['record']['cases'] == record['cases'], 'External acceptance case record differs from canonical evidence')
+    checked(record['manualHumanSignoff']['status'] == 'NOT TESTED', 'Human signoff must remain NOT TESTED')
+    original_docs = {name: strip_current((ROOT / name).read_text(encoding='utf-8-sig')) for name in DOCS}
+    original_payload = {name: sha(path.read_bytes()) for name, path in selected_files()[0].items() if name.startswith(('apps/', 'packages/')) or name in ['package.json', 'package-lock.json']}
+    referenced = acceptance_references(previous)
+    input_files = []
+    for name in sorted({name for _, name in referenced}):
+        path = ROOT / name
+        checked(path.is_file(), 'Acceptance reference does not exist: ' + name)
+        data = path.read_bytes()
+        if path.suffix == '.png':
+            validate_png(data)
+        if path.suffix == '.json':
+            json.loads(data.decode('utf-8-sig'))
+        input_files.append({'path': name, 'bytes': len(data), 'sha256': sha(data)})
+    input_by_path = {item['path']: item for item in input_files}
+    for item in previous.get('evidenceFiles', []):
+        checked(item['path'] in input_by_path and input_by_path[item['path']]['sha256'] == item['sha256'], 'Historical acceptance evidence differs from prior hash: ' + item['path'])
+    checked((ROOT / previous['finalChainVerification']).resolve() == (MANUAL / 'final-chain-verification.json').resolve(), 'Unexpected final-chain reference')
+    release = ROOT / RELEASE_REL
+    release.mkdir(parents=True, exist_ok=True)
+    input_audit = {'checkedAt': utc(), 'scope': 'All screenshot/receipt/partial-evidence/final-chain references in the prior acceptance record', 'referenceEdges': len(referenced), 'files': input_files,
+                   'missing': [], 'invalidJSON': [], 'invalidPNG': [], 'passed': True,
+                   'priorArtifactSha256': previous['archiveSha256'],
+                   'priorImageHashBaselineAvailable': bool(previous.get('evidenceFiles')),
+                   'priorEvidenceHashEntriesMatched': len(previous.get('evidenceFiles', [])),
+                   'integrityLimitation': 'Existing per-file baseline hashes are checked when present; all evidence must also match the final extracted files. No invented retrospective baseline.'}
+    save(release / 'input-audit.json', input_audit)
+    receipt_check = load(ROOT / IMPROVEMENT['receiptRevalidation']) if IMPROVEMENT else load(PUBLIC / 'release/receipt-revalidation.json')
+    save(release / 'receipt-revalidation.json', receipt_check)
+    checked(receipt_check['passed'] is True and receipt_check['exitCode'] == 0, 'Read-only receipt revalidation must pass before packaging')
+    update_docs(release_id, input_audit, receipt_check)
+    source, evidence = selected_files()
+    words, ocr_cache = wordlist(), {}
+    print(json.dumps({'phase': 'security-and-image-audit', 'sourceFiles': len(source), 'evidenceFiles': len(evidence)}), flush=True)
+    security = security_scan({**source, **evidence}, words, ocr_cache)
+    save(release / 'security-scan.json', security)
+    source, evidence = selected_files()
+    index = create_index(source, evidence, previous, release_id)
+    candidate = work / 'candidate'
+    candidate.mkdir()
+    candidate_source = package(source, candidate / SOURCE_NAME, 'SUBMISSION_MANIFEST.json')
+    candidate_evidence = package(evidence, candidate / EVIDENCE_NAME, 'EVIDENCE_MANIFEST.json')
+    candidate_verified = verify_pair(candidate, work / 'candidate-verification', index, {**source, **evidence}, words, ocr_cache)
+    candidate_proof = {'scope': 'Actual pre-final candidate pair; final pair is rebuilt after documentation freeze and independently verified again',
+                       'command': 'python scripts/finalize-acceptance-package.py', 'phase': 'candidate', 'phaseSucceeded': True,
+                       'archives': {'source': candidate_source, 'evidence': candidate_evidence}, **candidate_verified}
+    save(release / 'candidate-verification.json', candidate_proof)
+    update_docs(release_id, input_audit, receipt_check, candidate_proof)
+    source, evidence = selected_files()
+    security = security_scan({**source, **evidence}, words, ocr_cache)
+    save(release / 'security-scan.json', security)
+    source, evidence = selected_files()
+    index = create_index(source, evidence, previous, release_id)
+    final = work / 'final'
+    final.mkdir()
+    archives = {'source': package(source, final / SOURCE_NAME, 'SUBMISSION_MANIFEST.json'), 'evidence': package(evidence, final / EVIDENCE_NAME, 'EVIDENCE_MANIFEST.json')}
+    verified = verify_pair(final, work / 'final-verification', index, {**source, **evidence}, words, ocr_cache)
+    # Scan the final extracted payload. OCR results are reused only for identical
+    # SHA-256 image bytes; text content is freshly scanned after extraction.
+    combined = Path(verified['combinedExtractDirectory'])
+    extracted = {name: combined / name for name in {**source, **evidence}}
+    final_security = security_scan(extracted, words, ocr_cache)
+    if IMPROVEMENT:
+        for name, expected in old_evidence.items():
+            checked(sha((combined / name).read_bytes()) == expected, 'Extracted historical evidence differs: ' + name)
+    for name, digest in original_payload.items():
+        checked(sha((ROOT / name).read_bytes()) == digest, 'Stable application source changed: ' + name)
+    for name, body in original_docs.items():
+        checked(strip_current((ROOT / name).read_text(encoding='utf-8-sig')) == body, 'Historical document content changed: ' + name)
+    for item in input_files:
+        checked(sha((combined / item['path']).read_bytes()) == item['sha256'], 'Acceptance evidence was modified: ' + item['path'])
+    final_docs = {name: sha((combined / name).read_bytes()) for name in DOCS}
+    final_chain_path = 'docs/evidence/manual-acceptance/final-chain-verification.json'
+    index_path = RELEASE_REL + '/EVIDENCE_INDEX.json'
+    final_chain_hash = sha((combined / final_chain_path).read_bytes())
+    acceptance = {
+        'schemaVersion': 2, 'releaseId': release_id, 'checkedAt': utc(),
+        'archives': archives, 'archive': SOURCE_NAME, 'archiveSha256': archives['source']['sha256'], 'archiveBytes': archives['source']['bytes'],
+        'evidenceArchive': EVIDENCE_NAME, 'evidenceArchiveSha256': archives['evidence']['sha256'],
+        'archiveRepacked': True, 'technicalAcceptanceComplete': True, 'technicalSummary': record['summary'],
+        'manualHumanSignoff': record['manualHumanSignoff'], 'sourceDocumentationNewerThanArchive': False,
+        'currentDocumentationSha256': final_docs, 'record': record,
+        'evidenceIndex': {'path': index_path, 'sha256': sha((combined / index_path).read_bytes())},
+        'evidenceFiles': input_files, 'finalChainVerification': final_chain_path, 'finalChainVerificationSha256': final_chain_hash,
+        'pathsRelativeTo': 'Extract both source and evidence ZIPs into the same directory. Archive/sidecar basenames refer to delivered files beside each other.',
+        'scope': 'Historical 19 technical checks preserved; current patch validation is recorded separately; no new human signoff claimed' if IMPROVEMENT else 'Existing 19 technical checks, now bundled with the exact evidence; no new human test results claimed',
+        'previousSourceArchiveSha256': previous['archiveSha256'],
+    }
+    verification = {
+        'schemaVersion': 3, 'releaseId': release_id, 'checkedAt': utc(), 'verified': True,
+        'verifiedScope': 'Final source/evidence ZIP CRC, safe paths, extraction, full manifests/hashes, synchronized docs, portable evidence index, original evidence preservation and observed security scan',
+        'archive': SOURCE_NAME, 'sha256': archives['source']['sha256'], 'bytes': archives['source']['bytes'], 'archives': archives,
+        'currentRun': {'command': 'python scripts/finalize-acceptance-package.py', 'startedAt': started, 'endedAt': utc(), 'exitCode': 0, 'buildTestsExecuted': False},
+        'finalVerification': verified, 'security': final_security,
+        'acceptanceReferenceFilesVerified': len(input_files), 'originalAcceptanceEvidenceUnchanged': True,
+        'receiptRevalidation': {'path': RELEASE_REL + '/receipt-revalidation.json', 'sha256': sha((combined / RELEASE_REL / 'receipt-revalidation.json').read_bytes()), 'transactions': receipt_check['storedReceiptCount'], 'mintOwners': receipt_check['mintTransfersOwnerMatched'], 'passed': True},
+        'documentationSha256': final_docs, 'stableApplicationFilesUnchanged': len(original_payload),
+        'humanManualSignoff': record['manualHumanSignoff'],
+        'buildTestVerification': {'rerunThisSession': False, 'appliesToCurrentArchive': False, 'reason': 'Documentation/evidence packaging only; historical build logs are preserved but are not a fresh build/test result for either new ZIP SHA.'},
+        'previousMetadataBackup': str(history),
+    }
+    if IMPROVEMENT:
+        acceptance['technicalSummaryScope'] = 'Historical 19-case acceptance; not re-executed wholesale on this revision'
+        acceptance['technicalAcceptanceCompleteScope'] = 'Current patch required checks all passed; original nineteen observations are retained as historical evidence'
+        acceptance['currentRevisionChecks'] = IMPROVEMENT
+        verification['currentRevisionChecks'] = IMPROVEMENT
+        verification['buildTestVerification'] = {'rerunThisSession': True, 'ranFromExtractedArchive': False, 'sourceBytesMatchedTestedWorkspace': True,
+                                               'commands': IMPROVEMENT['commands'], 'scope': 'Checks executed in workspace on patched source before packaging; extracted files subsequently matched byte-for-byte'}
+    # Publish only after final verification. All previous public artifacts were
+    # copied to a unique history folder before replacing their canonical names.
+    for item in archives.values():
+        os.replace(final / item['file'], PARENT / item['file'])
+        checked(sha((PARENT / item['file']).read_bytes()) == item['sha256'], 'Published ZIP hash changed')
+    save(PARENT / (PREFIX + '.acceptance.json'), acceptance)
+    save(PARENT / (PREFIX + '.verification.json'), verification)
+    for kind, item in archives.items():
+        save(PARENT / item['file'].replace('.zip', '.receipt.json'), {'releaseId': release_id, 'verifiedAt': verification['checkedAt'], **item, 'verified': True, 'kind': kind})
+    save(PARENT / (PREFIX + '.snapshot.json'), {'releaseId': release_id, 'archives': archives, 'documentationSha256': final_docs, 'humanManualSignoff': 'NOT TESTED'})
+    delivery = [PARENT / SOURCE_NAME, PARENT / EVIDENCE_NAME, PARENT / (PREFIX + '.acceptance.json'), PARENT / (PREFIX + '.verification.json')]
+    checked(all(path.is_file() for path in delivery), 'Incomplete public delivery')
+    lines = ['# NFTicket — báo cáo xác minh bộ nộp cuối', '', 'Release: `' + release_id + '`.', '',
+             ('**Đóng gói/xác minh và các kiểm tra bản vá: PASS. 19/19 ca gốc được giữ làm lịch sử trước bản vá. Human signoff hai người độc lập: NOT TESTED.**' if IMPROVEMENT else '**Đóng gói/xác minh: PASS. Nghiệm thu kỹ thuật: 19/19 PASS (14 MetaMask, 5 camera). Human signoff hai người độc lập: NOT TESTED.**'), '',
+             '| Gói | Byte | MiB | File payload | SHA-256 |', '| --- | ---: | ---: | ---: | --- |']
+    for item in archives.values():
+        lines.append(f'| {item["file"]} | {item["bytes"]} | {item["bytes"]/1048576:.3f} | {item["files"]} | `{item["sha256"]}` |')
+    lines += ['', f'Acceptance: `{PREFIX}.acceptance.json`; verification: `{PREFIX}.verification.json`. Cả hai tham chiếu hash thực tế của hai ZIP mới, không nhúng hash của ZIP vào chính ZIP.', '',
+              'Giải nén cả hai ZIP vào cùng thư mục trống. Mỗi ZIP có manifest riêng. Mọi payload file khớp SHA-256/kích thước; không thiếu, thừa, trùng, path traversal hoặc lỗi CRC. Năm tài liệu khớp byte với workspace cuối.', '',
+              f'Đã kiểm tra {len(input_files)} file evidence được acceptance tham chiếu, {verified["links"]["markdownLocalLinksChecked"]} liên kết Markdown và {verified["links"]["indexedEvidenceFilesChecked"]} mục trong chỉ mục evidence. PNG được kiểm tra CRC/giải mã; mọi JSON parse được. {len(previous.get("evidenceFiles", []))} hash evidence đã có trong acceptance trước khớp; toàn bộ payload khớp lại sau giải nén.', '',
+              f'Đối chiếu RPC đọc-only: {receipt_check["storedReceiptCount"]} giao dịch, {receipt_check["mintTransfersOwnerMatched"]} NFT/owner. CAM05 receipt 1/0 cùng block, cùng proof, khác ví và đúng một TicketCheckedIn; final-chain-verification.json giữ nguyên hash. Không tạo giao dịch hoặc mint mới.', '',
+              f'Scan bảo mật sau giải nén: {final_security["textFilesScanned"]} file text; {final_security["pngFilesValidatedAndOCRScanned"]} PNG qua OCR tiếng Anh; không phát hiện mẫu khóa/seed/token/credential theo các quy tắc ghi trong verification JSON. Không lưu text OCR. Không kèm .local, ví, browser profile, MongoDB, .env thật hoặc ảnh chẩn đoán riêng. Giới hạn: OCR/pattern scan không chứng minh toán học rằng không thể có bí mật tùy ý.', '',
+              f'Giữ nguyên {len(original_payload)} file app/packages/package/lock trong giai đoạn đóng gói sau kiểm thử. Các thay đổi bản vá có hash/diff riêng trong IMPROVEMENT_REPORT. Không reset chain, seed/xóa MongoDB hoặc can thiệp Chrome cá nhân.', '',
+              '`node scripts/verify-acceptance-receipts.mjs`: ' + receipt_check['startedAt'] + ' → ' + receipt_check['endedAt'] + ', exit 0.', '',
+              '`python scripts/finalize-acceptance-package.py`: ' + started + ' → ' + verification['currentRun']['endedAt'] + ', exit 0. Chi tiết các vòng ứng viên/cuối và thư mục giải nén độc lập nằm trong verification JSON.', '',
+              ('Bản vá đã chạy typecheck, ESLint, production build, 32 contract, 22 API, 6 frontend, 27 E2E dev + 27 E2E production, 2 preflight unit, demo:check/demo và kiểm tra nhấn QR trên MetaMask thật. Chi tiết lệnh/thời gian/exit/stdout: docs/IMPROVEMENT_REPORT.md và currentRevisionChecks trong JSON. Chạy ở workspace trước đóng gói, không chạy npm ci hoặc chạy lại từ ZIP. 19 ca gốc giữ nguyên như lịch sử, không tuyên bố vừa chạy lại toàn bộ.' if IMPROVEMENT else
+               '**Không chạy npm ci/build/typecheck/unit/contract tests trong lượt này.** Stdout build/test cũ được giữ làm lịch sử, không gán PASS build lại cho SHA mới.'), '',
+              'MM01 dựa trên lời xác nhận người dùng, không có ảnh hoặc timestamp test chính xác. CAM03 mới kiểm tra nhánh thiết bị bận; nhánh không có camera chưa làm. Hai ví CAM05 do Codex điều khiển và một người giữ điện thoại; phiên hai người độc lập vẫn cần nghiệm thu thủ công. Yêu cầu liên kết Chrome/Google đã được người dùng bỏ qua.', '',
+              'Lịch sử artifact trước khi xuất bản được giữ trong `' + str(history) + '`. Không xóa ZIP/dữ liệu cũ để tạo kết quả.', '']
+    report_path = PARENT / 'NFT-Event-Ticketing-FINAL-VERIFICATION-REPORT.md'
+    report_path.write_text('\n'.join(lines), encoding='utf-8')
+    save(work / 'completed.json', {'releaseId': release_id, 'archives': archives, 'acceptance': str(delivery[2]), 'verification': str(delivery[3]), 'report': str(report_path), 'status': 'PASS'})
+    print(json.dumps({'releaseId': release_id, 'passed': True, 'archives': archives, 'technicalCasesPassed': 19, 'humanSignoff': 'NOT TESTED', 'evidenceReferenceFiles': len(input_files), 'localMarkdownLinks': verified['links']['markdownLocalLinksChecked'], 'securityFindings': 0, 'report': str(report_path)}, indent=2), flush=True)
+
+
+if __name__ == '__main__':
+    main()

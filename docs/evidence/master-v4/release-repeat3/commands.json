@@ -1,0 +1,47 @@
+[
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "api",
+    "command": "npm run test -w @nfticket/api",
+    "startedAt": "2026-11-27T19:07:51.060448+00:00",
+    "endedAt": "2026-11-27T19:08:19.888925+00:00",
+    "seconds": 28.828,
+    "cwd": "D:\\NFTicket-V4-20261127\\release",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "api-190751.log",
+    "logSha256": "ad86098f1f02fb23620ad59fa128e973673d0c340eead00be8ddece344d45cd2"
+  },
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "browser-dev",
+    "command": "npm run test:browser",
+    "startedAt": "2026-11-27T19:08:19.889925+00:00",
+    "endedAt": "2026-11-27T19:09:33.647332+00:00",
+    "seconds": 73.766,
+    "cwd": "D:\\NFTicket-V4-20261127\\release",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "browser-dev-190819.log",
+    "logSha256": "e9f7080368f60f934afb03994fb2358e1d91ceb67bd3d331c30ddec61ecb41a0"
+  },
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "aa77c1d72853f84d9fd6593bfdbfc41b2dcb00fa0a05f5aa4b1116c828aa4d3b",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "browser-built",
+    "command": "npm run test:browser:build",
+    "startedAt": "2026-11-27T19:09:33.648864+00:00",
+    "endedAt": "2026-11-27T19:10:48.520933+00:00",
+    "seconds": 74.875,
+    "cwd": "D:\\NFTicket-V4-20261127\\release",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "browser-built-190933.log",
+    "logSha256": "1054525b3e73c83c4f23563631b59d3696623091aaf0e768833c05688c3b5273"
+  }
+]

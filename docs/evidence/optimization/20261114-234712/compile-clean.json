@@ -1,0 +1,14 @@
+{
+  "label": "compile-clean",
+  "command": "npm run compile",
+  "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+  "startedAt": "2026-11-14T17:09:31.544Z",
+  "endedAt": "2026-11-14T17:09:34.550Z",
+  "exitCode": 0,
+  "log": "compile-clean-1794676171543.txt",
+  "environment": {
+    "MONGOMS_SYSTEM_BINARY": "D:\\NFT-Event-Ticketing\\.cache\\mongodb\\mongod-x64-win32-8.0.17.exe",
+    "NFTICKET_EVIDENCE_DIR": "D:\\NFT-Event-Ticketing\\docs\\evidence\\optimization\\20261114-234712",
+    "NPM_CONFIG_CACHE": "D:/NFTicket-Optimization-Checks/npm-cache"
+  }
+}

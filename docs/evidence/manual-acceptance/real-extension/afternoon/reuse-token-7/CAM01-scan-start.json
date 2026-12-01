@@ -1,0 +1,59 @@
+{
+  "observedAt": "2026-11-14T10:14:40.789Z",
+  "rawEmpty": true,
+  "videos": [
+    {
+      "width": 640,
+      "height": 480,
+      "tracks": [
+        {
+          "label": "ACER HD User Facing (04f2:b76f)",
+          "state": "live"
+        }
+      ]
+    }
+  ],
+  "observer": {
+    "startedAt": "2026-11-14T10:14:40.143Z",
+    "rawEmptyAtStart": true,
+    "states": [
+      {
+        "at": "2026-11-14T10:14:40.154Z",
+        "videos": [],
+        "rawNonempty": false
+      },
+      {
+        "at": "2026-11-14T10:14:40.698Z",
+        "videos": [
+          {
+            "width": 0,
+            "height": 0,
+            "tracks": [
+              {
+                "label": "ACER HD User Facing (04f2:b76f)",
+                "state": "live"
+              }
+            ]
+          }
+        ],
+        "rawNonempty": false
+      },
+      {
+        "at": "2026-11-14T10:14:40.786Z",
+        "videos": [
+          {
+            "width": 640,
+            "height": 480,
+            "tracks": [
+              {
+                "label": "ACER HD User Facing (04f2:b76f)",
+                "state": "live"
+              }
+            ]
+          }
+        ],
+        "rawNonempty": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "checkedAt": "2026-11-14T17:43:12.684363+00:00",
+  "passed": true,
+  "baselineEvidenceFilesUnchanged": 284,
+  "archivedOriginalDocumentsAndScripts": 34,
+  "archiveHashesMatched": true,
+  "protectedFilesUnchanged": 68,
+  "acceptanceImageAndReceiptReferences": [
+    {
+      "case": "MM02",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM02-unapproved-site.png",
+      "bytes": 292593,
+      "sha256": "224f4b4ca57672158b69e42b117850a69e2b10f753039f25fc35325daa4fd375"
+    },
+    {
+      "case": "MM03",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM03-native-connect-popup.png",
+      "bytes": 36982,
+      "sha256": "a514eae1cda4ac3d9a8d7df6f26210cb69d81d3c9c892cbed52ae8c66a8f1de5"
+    },
+    {
+      "case": "MM03",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM03-connected-admin.png",
+      "bytes": 288399,
+      "sha256": "013e24822abbbb830d4e17d94ee8752ee945f657846a7a69b54885db607d1c96"
+    },
+    {
+      "case": "MM04",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM04-reject-connect-popup.png",
+      "bytes": 35972,
+      "sha256": "2561459529b901aa4878013cac3d9381f9267c4518238b07dc31bdced5eca59d"
+    },
+    {
+      "case": "MM04",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM04-connect-rejected.png",
+      "bytes": 451409,
+      "sha256": "ee7979839297fa4beba3222b1be082210a6fd941a522d9aa97335e1a60a80704"
+    },
+    {
+      "case": "MM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM05-account-0.png",
+      "bytes": 284982,
+      "sha256": "9a54d87ee0f6c5f1af49557b57a7a18e900aaef61d555b8692789022bb93b611"
+    },
+    {
+      "case": "MM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM05-account-1.png",
+      "bytes": 285410,
+      "sha256": "2cfacce09f3cf84e44fe42f554490116df3c10ad2716380a88969be48a3ce06c"
+    },
+    {
+      "case": "MM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM05-account-2.png",
+      "bytes": 285075,
+      "sha256": "0b7733fe84b8bc63dc2d9e09a4aca8a3b5a46e3e3c7e1b7e5d4a570bc63b7310"
+    },
+    {
+      "case": "MM06",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM06-network-session-cleared.png",
+      "bytes": 66086,
+      "sha256": "55affffacf5040653d462d76e8e55a5df9b715a55bde2dd7ba998a44b5d4b087"
+    },
+    {
+      "case": "MM07",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM07-wrong-network-buy-blocked.png",
+      "bytes": 449573,
+      "sha256": "a869ae84b59dec766cf3f0a065f6b58a0b934fd55b51654f7ba55f9e55323cdd"
+    },
+    {
+      "case": "MM07",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM07-back-to-local.png",
+      "bytes": 445786,
+      "sha256": "6c673a9e8ad512ec123d71db852813a1ceb1ccb0fd195d083931d8d4b909e876"
+    },
+    {
+      "case": "MM08",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM08-connect-zero-wallet.png",
+      "bytes": 36922,
+      "sha256": "14136af38288df641d1f85775c5242c6ec4072c7a2bbb121d0b1ba52348a0ade"
+    },
+    {
+      "case": "MM08",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM08-zero-wallet-auth.png",
+      "bytes": 84433,
+      "sha256": "6d0d0ddd3854f788b6f0b8801f694c0e868a1a52c300b8eae33159467c9221df"
+    },
+    {
+      "case": "MM08",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM08-actual-zero-balance.png",
+      "bytes": 457355,
+      "sha256": "dfb76a59c0e2236b0acb5b2987d40c62c986b2a1b649ede095a0c241736c98d7"
+    },
+    {
+      "case": "MM09",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM09-reject-transaction-popup.png",
+      "bytes": 42669,
+      "sha256": "2cb06a2aff30f26e0d8ab107bb2db40425ac23451863c582979b7adf59c6faf2"
+    },
+    {
+      "case": "MM09",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM09-rejected-purchase.png",
+      "bytes": 454476,
+      "sha256": "0c5a36b4a33d8da7c22b343139b539ec5f1dba8170e032c5b9db56c530dc0236"
+    },
+    {
+      "case": "MM10",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM10-purchase-native-popup.png",
+      "bytes": 42714,
+      "sha256": "64d075b6ddecbfc6bda31c9f8f54d6441e73e885ac78226960a85c9ab5d1990b"
+    },
+    {
+      "case": "MM10",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM10-genuine-pending.png",
+      "bytes": 455202,
+      "sha256": "187d44103d970675d27144dff86c6ea71505188f3d1ef9939c3366d1e3c7724f"
+    },
+    {
+      "case": "MM11",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-create-event-native-popup.png",
+      "bytes": 41040,
+      "sha256": "fe1171ad61338e849fabeb54ef5bade5cc8552964ea661b84a031559054d153b"
+    },
+    {
+      "case": "MM11",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-event-created.png",
+      "bytes": 76902,
+      "sha256": "2471c4a94fc08ed2073ecfa1a2c4dee2d619b6cfb13871c7f0e1924df110c3e1"
+    },
+    {
+      "case": "MM11",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-purchase-confirmed.png",
+      "bytes": 458795,
+      "sha256": "7c03485df01094243a13d96832c585ace08844b5ea3f3254d85ce80bd35c316c"
+    },
+    {
+      "case": "MM11",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-create-event-receipt.json",
+      "bytes": 1455,
+      "sha256": "29d3390254b5a9cc7c3cfbad2b1be09fabf2250fa6939016f358b8da0b43a785"
+    },
+    {
+      "case": "MM11",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM11-purchase-mint-receipt.json",
+      "bytes": 1455,
+      "sha256": "76ae5fb83a9e668b8f2f8a4e46e63e91e50f60e0beff8ea1f5c399e823c91322"
+    },
+    {
+      "case": "MM12",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-retry-buyer-typed-data-popup.png",
+      "bytes": 55079,
+      "sha256": "af5f9865d5b804ab20e2f9b8783c9b7adb06c7483f1b774eeaab380fbdfc3b3d"
+    },
+    {
+      "case": "MM12",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-staff-checkin-native-popup.png",
+      "bytes": 40789,
+      "sha256": "0457a93db0f27b9c647d99066d526aca81c8cf1898b5065dbb46159fa2c2112f"
+    },
+    {
+      "case": "MM12",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-checkin-pending-before-expiry.png",
+      "bytes": 145940,
+      "sha256": "77bb24053531851d965ed9c15a709800b8023e733adefedb98be67f41d93defd"
+    },
+    {
+      "case": "MM12",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-actual-reverted-ui.png",
+      "bytes": 145400,
+      "sha256": "8377f068a46023f49ed7994fefa1366fbd1ad8809a72507b98b69b51107ee720"
+    },
+    {
+      "case": "MM12",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-checkin-reverted-receipt.json",
+      "bytes": 559,
+      "sha256": "d13d153116581d51cccba921be732af6c7a5288ec413dbad6aafb5d9d6ed1897"
+    },
+    {
+      "case": "MM12",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM12-revert-analysis.json",
+      "bytes": 322,
+      "sha256": "d8a69c546efed8915c7fee6d6c88c55acbf633ebc63cb417c4f2d73a32970783"
+    },
+    {
+      "case": "MM13",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM13-buyer-owned-nfts.png",
+      "bytes": 285424,
+      "sha256": "4f04c56cf09ebdda0e107a82ea0b502b2e6e3ff57c518d4b8b01d107e50bff6b"
+    },
+    {
+      "case": "MM13",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM13-admin-dashboard.png",
+      "bytes": 113876,
+      "sha256": "9d7cb025e171595a36e6c2b72020a809d60b1e554cd72961c748f9d1e9258293"
+    },
+    {
+      "case": "MM14",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/MM14-admin-role-cleared.png",
+      "bytes": 58244,
+      "sha256": "10ce2b6625ba3d3790b7f6ffb3d9c1c1c0d0fbf3d89a9e7ded7738c205b762d9"
+    },
+    {
+      "case": "CAM01",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physically-decoded.png",
+      "bytes": 136167,
+      "sha256": "ec099d38cbb29c040b717a0f1437ab6687e02de6c948284558967481bc3cd70c"
+    },
+    {
+      "case": "CAM01",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-valid-physical-preflight.png",
+      "bytes": 127503,
+      "sha256": "089a22f281c7ece3dc2617d9b9279b0810b64a78413fd688bc27f95a591a8697"
+    },
+    {
+      "case": "CAM01",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-checkin-native-popup.png",
+      "bytes": 40704,
+      "sha256": "0a440100785c8ca2ca700d2c73e93f365e33dea91d70d9ef57106bf8aaa8a225"
+    },
+    {
+      "case": "CAM01",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physical-checkin-confirmed.png",
+      "bytes": 158464,
+      "sha256": "761df52d6b1e5aaf54be3db7b2db704fb44689fc4bd388e791671457c3d3bb6f"
+    },
+    {
+      "case": "CAM01",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-scan-start.json",
+      "bytes": 264,
+      "sha256": "8cf5440303011226ce80cae97bc6b399138499dbe025303b75020acea3f5c3c5"
+    },
+    {
+      "case": "CAM01",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physical-decode.json",
+      "bytes": 432,
+      "sha256": "d29b599b0eb2cbf5f5557570fffda59fe155e4a805fba064017e76b40520023f"
+    },
+    {
+      "case": "CAM01",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-physical-checkin-receipt.json",
+      "bytes": 827,
+      "sha256": "737c5313097d987a77eab65b61b6dfb2091970555fdcf26ba05cb9411bff2caa"
+    },
+    {
+      "case": "CAM01",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM01-operator-and-display.json",
+      "bytes": 554,
+      "sha256": "fc4c34784e5f1a2918145d44cc1001ab92e55390849cb214ddea97ec76b6cbdc"
+    },
+    {
+      "case": "CAM02",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM02-native-settings-block.png",
+      "bytes": 122276,
+      "sha256": "b0437941109fa72b5993e2e3a18e4c1d5a7862af6c84afbda3baacf396589d51"
+    },
+    {
+      "case": "CAM02",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM02-native-settings-denied-ui.png",
+      "bytes": 112605,
+      "sha256": "0bd90aa1093d9af54c4e6d842cd85a03c3e0b0a7fb95a87402b4ecc5bb0dcce6"
+    },
+    {
+      "case": "CAM02",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM02-native-permission-ui.json",
+      "bytes": 948,
+      "sha256": "e1e9f4376fa4d0fe1d1650a44618993fc2986a6bda6ada0f9a2e10edde85f828"
+    },
+    {
+      "case": "CAM03",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-actual-device-busy.png",
+      "bytes": 143898,
+      "sha256": "4acdfef31b1dea2964ea43fa6536f2b88268ecd8cbb7e98fb69d0c93d6576075"
+    },
+    {
+      "case": "CAM03",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-device-occupancy.json",
+      "bytes": 697,
+      "sha256": "bf6944b8c3547a3b6244bea12d0d52ba66e6ec74458576c8909527ad27415997"
+    },
+    {
+      "case": "CAM03",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/CAM03-ffmpeg-capture.log",
+      "bytes": 1001,
+      "sha256": "5d82b73e49f286881c11df9da4579c791a22a68524c74deb3c255ce04ad157e1"
+    },
+    {
+      "case": "CAM04",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM04-physical-reuse-rejected.png",
+      "bytes": 165429,
+      "sha256": "76d3fbeb9d9d43d66b1d7fa3019932d2d36999ed29933a4b52217ec2b4b5f556"
+    },
+    {
+      "case": "CAM04",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/afternoon/reuse-token-7/CAM04-physical-rescan.json",
+      "bytes": 525,
+      "sha256": "576ab5f3036cf9b7dbe92a5985e4336621bb9fdac5e735abf87d733b6899ffda"
+    },
+    {
+      "case": "CAM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-valid-before-any-confirm.png",
+      "bytes": 130455,
+      "sha256": "e8377af2b26f318a7a8cdb70546374d506b39be9907e78ffb9721dff693b2d6b"
+    },
+    {
+      "case": "CAM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-valid-before-any-confirm.png",
+      "bytes": 122445,
+      "sha256": "91db5222ef47184f5e1e5c79321dc028e3d6be2159a76e4037f8fabb764da97e"
+    },
+    {
+      "case": "CAM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-native-checkin.png",
+      "bytes": 41247,
+      "sha256": "a27378043718a40fc45210d9e9d0993f082f4cbafdd135a8d2df9abc776e2cee"
+    },
+    {
+      "case": "CAM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-native-checkin.png",
+      "bytes": 40915,
+      "sha256": "3b0363056a93847df958dcf823564013952ccb5c9bff7606d005236b0980171a"
+    },
+    {
+      "case": "CAM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-final.png",
+      "bytes": 148355,
+      "sha256": "b4264bdb2fa00078886fb3eb95e5789870a8bc715ce188e359f607cf0beb2106"
+    },
+    {
+      "case": "CAM05",
+      "field": "screenshots",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-final.png",
+      "bytes": 132720,
+      "sha256": "5a000e17afd56c13248a4425634d84ec13ebb8061851fc522999a6ba74da06b3"
+    },
+    {
+      "case": "CAM05",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-physical-decode.json",
+      "bytes": 1421,
+      "sha256": "f81ecb109378d81c891817f98e7eeeb2f5f69e8ac20018ab455019a550cbd852"
+    },
+    {
+      "case": "CAM05",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-physical-decode.json",
+      "bytes": 2238,
+      "sha256": "039496b38fff94406769b28b69715f367d3e652b4820dbb8b37ded3a1a2e5cc1"
+    },
+    {
+      "case": "CAM05",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/both-preflights-and-pending.json",
+      "bytes": 945,
+      "sha256": "35bc5d8f89f3dcdd6e0ff65feb964aea2f3c2f28facd7539c3e7ed02386dcf3e"
+    },
+    {
+      "case": "CAM05",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/race-result.json",
+      "bytes": 1519,
+      "sha256": "7f0234a55b4a85270eb38e7c837b24632b969f3552cabc9ced9d6898df188baf"
+    },
+    {
+      "case": "CAM05",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/staff-receipt.json",
+      "bytes": 828,
+      "sha256": "104aef9ac88120370d91a914bdefbeab056bc09cd9164567c88a47775d1996d7"
+    },
+    {
+      "case": "CAM05",
+      "field": "receiptFiles",
+      "path": "docs/evidence/manual-acceptance/real-extension/final-race/race/organizer-receipt.json",
+      "bytes": 560,
+      "sha256": "1b769e62c00d6504d3aa41425779f7cdbc9ac54db0dae878b1af4caa522078be"
+    }
+  ],
+  "finalChainVerification": {
+    "path": "docs/evidence/manual-acceptance/final-chain-verification.json",
+    "sha256": "ae242bb3fdb013018984e705bba73b1b154ca989fe59379f8de2cdfe245a1612"
+  },
+  "freshReadOnlyReceiptVerification": {
+    "file": "docs/evidence/optimization/20261114-234712/receipt-revalidation.json",
+    "transactions": 17,
+    "mintOwners": 11,
+    "raceStatuses": [
+      1,
+      0
+    ],
+    "chainWrites": 0
+  },
+  "historicalManualResultsNotRerun": true
+}

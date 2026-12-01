@@ -1,0 +1,39 @@
+@startuml 06-activity-checkin
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+start
+:Staff xác thực ví và chọn sự kiện được phân quyền;
+:Quét camera, chọn ảnh PNG/JPEG/WebP hoặc dán JSON;
+if (JSON / schema / event hợp lệ?) then (không)
+  :Hiển thị lỗi và cho phép thử lại;
+  stop
+endif
+:API kiểm tra domain, hạn, owner, signature, nonce, used, staff;
+if (Preflight hợp lệ?) then (không)
+  :Hiển thị lý do từ chối;
+  stop
+endif
+:Hiển thị Vé hợp lệ, chưa check-in;
+:Staff xác nhận giao dịch qua MetaMask;
+if (Người dùng chấp thuận?) then (không)
+  :Không thay đổi trạng thái vé;
+  stop
+endif
+partition "checkInWithProof trên EVM" {
+  :Kiểm tra lại quyền staff, tồn tại, event, domain, nonce, deadline, used, admission và chữ ký;
+  if (Mọi điều kiện hợp lệ?) then (không)
+    :Revert, vé không đổi trạng thái;
+    stop
+  endif
+  :Đánh dấu used và tăng nonce;
+  :Phát TicketCheckedIn;
+}
+:Chờ receipt đủ confirmations;
+if (Receipt status = 1?) then (có)
+  :Đồng bộ log confirmed;
+  :Hiển thị Check-in thành công;
+else (không)
+  :Hiển thị thất bại / pending, không xác nhận vào cổng;
+endif
+stop
+@enduml

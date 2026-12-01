@@ -1,0 +1,85 @@
+"""Verify the V5 handoff on Windows. Run with python -B after materializing the release documents."""
+from pathlib import Path
+import concurrent.futures,sys,json,zipfile,shutil,os
+H=Path(os.environ.get('NFTICKET_V5_HOME','D:/NFTicket-V5-20261128'))
+W=H/'acceptance';O=Path(os.environ.get('NFTICKET_V4_ROOT','D:/NFT-Event-Ticketing'));stage=H/'clean';dest=H/'handoff';ev=W/'docs/evidence/master-v5'
+sys.path.insert(0,str(O/'scripts'))
+from release import *
+from handoff import select_demo,test_gate
+from handoff_check import check_documents,check_evidence,run_from_archives
+from release_security import scan
+def digest(files):
+ return sha(json.dumps({n:sha(p.read_bytes()) for n,p in files.items()},sort_keys=True,indent=2).encode())
+def main():
+ os.environ['PYTHONUTF8']='1';os.environ['MONGOMS_DISABLE_POSTINSTALL']='1'
+ for key in ['RPC_URL','PROJECT_ROOT','MONGODB_URI','DEPLOYER_PRIVATE_KEY','SEPOLIA_RPC_URL']:os.environ.pop(key,None)
+ s,e=select_files(W);f=read_json(ev/'candidate.json');l=test_gate(s,e)
+ srcmanifest=read_json(ev/'source-manifest.json')
+ assert all(sha(s[n].read_bytes())==v for n,v in srcmanifest.items())
+ assert sha(json.dumps(srcmanifest,sort_keys=True,indent=2).encode())==f['source']
+ baseS,baseE=select_files(H/'backup')
+ assert all(sha(e[k].read_bytes())==sha(p.read_bytes()) for k,p in baseE.items())
+ material={'demo':select_demo(s,H/'stage-demo'),'source':s,'evidence':e,'review':{**s,**e},'defense':{n:p for n,p in s.items() if n.startswith('docs/defense/')}}
+ names={'source':('NFTicket-SUBMISSION-SOURCE-V5.zip','SUBMISSION_MANIFEST.json'),'demo':('NFTicket-DEMO-V5.zip','DEMO_MANIFEST.json'),'evidence':('NFTicket-EVIDENCE-V5.zip','EVIDENCE_MANIFEST.json'),'review':('NFTicket-REVIEW-V5.zip','REVIEW_MANIFEST.json'),'defense':('NFTicket-DEFENSE-V5.zip','DEFENSE_MANIFEST.json')}
+ dest.mkdir(exist_ok=True);stage.mkdir(exist_ok=True)
+ assert not (dest/'RELEASE_FREEZE.json').exists(),'Already frozen'
+ report=dict(startedAt=now(),archives={},commands=[],status='VERIFYING');roots={};unified={};used=set()
+ for key,(name,mf) in names.items():
+  archive=dest/name;root=stage/key;roots[key]=root
+  if not archive.exists():
+   write_zip(material[key],archive,mf)
+  val=extract_verified(archive,root,mf,used if key in ['source','evidence'] else None)
+  m=read_json(root/mf);assert set(material[key])=={x['path'] for x in m}
+  for x in m:
+   n=x['path'];assert x['sha256']==sha(material[key][n].read_bytes())
+   if key in ['source','evidence']:unified[n]=root/n
+  val.update(file=name,bytes=archive.stat().st_size,sha256=sha(archive.read_bytes()),manifest=mf,manifestSha256=sha((root/mf).read_bytes()));report['archives'][key]=val
+ eroot=roots['review']/'docs/evidence/master-v5'
+ report['history']=check_evidence(unified,l);report['documentation']=check_documents(unified)
+ report['demoDocumentation']=check_documents(material['demo'])
+ report['defenseReferenceScope']='Standalone reading texts. Source/evidence hyperlinks resolve in co-extracted REVIEW.'
+ report['reviewUnion']=set(unified)==set(material['review'])
+ assert report['reviewUnion'] and sha((eroot/'source-manifest.json').read_bytes())==f['source']
+ for r in read_json(eroot/'commands.json'):
+  assert r['sourceManifestSha256']==f['source'] and sha((eroot/r['log']).read_bytes())==r['logSha256']
+ report['historicalPayloadIdentical']=len(baseE)
+ os.environ['NODE_OPTIONS']='--unhandled-rejections=strict'
+ # Omit credentials from child service environment; clean independent local verification.
+ scanSet={**unified,**{'DEMO/'+k:roots['demo']/k for k in ['README.md',*['package.json','apps/api/package.json','apps/web/package.json','packages/contracts/package.json']]}}
+ with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+  ocr=pool.submit(scan,scanSet,O,True)
+  try:run_from_archives(roots,dest,report)
+  finally:save(H/'clean-progress.json',report)
+  report['scan']=ocr.result()
+ assert report['scan']['passed'] and report['scan']['englishBIP39ChecksumScanned']
+ for k in ['source','review']:
+  for n,v in srcmanifest.items():assert sha((roots[k]/n).read_bytes())==v,n
+ assert all(sha((dest/a['file']).read_bytes())==a['sha256'] for a in report['archives'].values())
+ for r in report['commands']:assert sha((dest/r['log']).read_bytes())==r['logSha256']
+ assert len(report['commands'])==13
+ gates=dict(A='PASS',B='PASS LOCAL',C='HOLD',D='PASS',E='NOT TESTED',F='PASS')
+ cfg={n:s[n] for n in s if n in srcmanifest and ('config' in Path(n).name or n.endswith('docker-compose.yml'))}
+ comp=read_json(eroot/'compatibility.json')['actual']
+ freeze=dict(project='NFTicket',version='V5',frozenUtc=now(),status='FROZEN',gitCommit=None,source=f['source'],runtime=f['groups']['runtime']['sha256'],dependency=f['groups']['dependency']['sha256'],lock=f['lock'],harness=f['groups']['testHarness']['sha256'],processHarness=f['processHarness'],buildConfig=dict(sha256=digest(cfg),files=sorted(cfg)),documentationScope='Source Markdown files (including README and TASKS), no historical evidence or circular sidecars',documentation=digest({n:p for n,p in s.items() if n.endswith('.md')}),compatibility=comp,eip712='Shared schema and ABI identical',database='Model definition identical',automated=read_json(eroot/'suite-results.json'),process='3/3 official on same frozen source, plus observer',manual='V5 independent signed device records outstanding at cut-off',security='Full 0 critical, 8 high, 3 moderate, 1 low. Production 0. No risk acceptance.',release='Verified from ZIP',archives=report['archives'],gates=gates,decision=dict(local='READY FOR LOCAL DEMO',automatic='PASS LOCAL',academic='CONDITIONALLY READY FOR SUBMISSION; owner decision on full audit and untested scopes required',strict='HOLD',public='NOT TESTED'),limitations=['single-writer','O(N) search','deep reorg rebuild','off-chain metadata','shareable valid QR','no refund','local load evidence only'],index='docs/EVIDENCE_INDEX.md')
+ report.update(status='PASS',finishedAt=freeze['frozenUtc'],gates=gates,source=f['source'],historicalChecks=read_json(eroot/'historical-integrity.json'))
+ acceptance=dict(version='V5',at=freeze['frozenUtc'],source=f['source'],archives={k:{v:a[v] for v in ['file','bytes','sha256']} for k,a in report['archives'].items()},suites=freeze['automated'],process=freeze['process'],gates=gates,manual=read_json(eroot/'manual-cases.json'),humanSignoff='NOT TESTED')
+ save(dest/'NFTicket-verification-V5.json',report);save(dest/'RELEASE_FREEZE.json',freeze);save(dest/'NFTicket-acceptance-V5.json',acceptance)
+ lines=['# NFTicket V5 · Kết quả kiểm chứng bản bàn giao','',f"UTC {freeze['frozenUtc']}. Mã chạy {f['source']}.",'','| Gói | Tệp payload | Byte ZIP | SHA-256 |','|---|---:|---:|---|']
+ for a in report['archives'].values():lines.append(f"| {a['file']} | {a['files']} | {a['bytes']} | {a['sha256']} |")
+ lines+=['','Giải nén độc lập, CRC, đường dẫn, manifest, byte và SHA từng file đạt. REVIEW bằng hợp SOURCE và EVIDENCE. 155/155 lượt ca trên candidate, 3/3 lượt process cùng fingerprint. Bản SOURCE và DEMO giải nén chạy 13 lệnh. Chi tiết từng lệnh, thời lượng, log và SHA ghi trong NFTicket-verification-V5.json. Build của SOURCE bao gồm compile contract.','',f"Quét {report['scan']['textFiles']} tệp text, OCR {report['scan']['pngOCRScanned']} PNG. Scanner không phát hiện mẫu bí mật. Đây là phạm vi công cụ và OCR tiếng Anh.",'','A PASS · B PASS LOCAL · C HOLD · D PASS · E NOT TESTED · F PASS. Sẵn sàng demo local. Điều kiện nộp nghiêm ngặt còn chờ xử lý HIGH hoặc quyết định ngoại lệ từ chủ dự án và bằng chứng thực hiện thủ công. Local fixture không phải human signoff.']
+ (dest/'NFTicket-FINAL-HANDOFF-REPORT-V5.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
+ extras={q.relative_to(dest).as_posix():q for q in dest.rglob('*') if q.is_file() and q.suffix!='.zip' and q.name!='SHA256SUMS-V5.txt' and q.suffix!='.sha256'}
+ sidecheck=scan(extras,O);assert sidecheck['passed'],sidecheck['findings']
+ allitems={**extras,**{v['file']:dest/v['file'] for v in report['archives'].values()}}
+ sums=dest/'SHA256SUMS-V5.txt';sums.write_text(''.join(sha(q.read_bytes())+'  '+n+'\n' for n,q in sorted(allitems.items())),encoding='utf8');allitems[sums.name]=sums
+ wrap=dest/'NFTicket-FINAL-HANDOFF-V5.zip'
+ with zipfile.ZipFile(wrap,'x',compression=zipfile.ZIP_STORED) as z:
+  for n,q in allitems.items():z.write(q,n)
+ with zipfile.ZipFile(wrap) as z:
+  assert z.testzip() is None and set(z.namelist())==set(allitems)
+  for n,q in allitems.items():assert sha(z.read(n))==sha(q.read_bytes())
+ (dest/(wrap.name+'.sha256')).write_text(sha(wrap.read_bytes())+'  '+wrap.name+'\n',encoding='utf8')
+ download=Path.home()/'Downloads'/'NFTicket-REVIEW-V5.zip'
+ if download.parent.exists() and not download.exists():shutil.copyfile(dest/names['review'][0],download)
+ print(json.dumps(dict(status=report['status'],archives={k:v['bytes'] for k,v in report['archives'].items()},freeze=freeze['frozenUtc'])),flush=True)
+if __name__=='__main__':main()

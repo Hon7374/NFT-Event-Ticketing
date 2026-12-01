@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-11-14T10:30:57.729Z",
+  "scope": "Read-only independent RPC verification of actual race transactions; no signing/mining/storage manipulation in this command",
+  "chainId": 31337,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "transactions": [
+    {
+      "role": "staff",
+      "hash": "0x6b97b03009d5e627970c229602ca1d9051c58d45fcf0b70dcfb599a27182fde0",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "receiptStatus": 1,
+      "blockNumber": 27,
+      "function": "checkInWithProof",
+      "tokenId": "8",
+      "eventId": "3",
+      "nonce": "0",
+      "deadline": "1794651625",
+      "signatureKeccak256": "0xb3edd348c214abd37819d5674827345056a52b47d91af4b687d6399f597f2cb8"
+    },
+    {
+      "role": "organizer",
+      "hash": "0xa0b2b80fa6fd195573d0b5027d1c7da9647a992020967f1d249aa761c20c4e7b",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "chainId": 31337,
+      "receiptStatus": 0,
+      "blockNumber": 27,
+      "function": "checkInWithProof",
+      "tokenId": "8",
+      "eventId": "3",
+      "nonce": "0",
+      "deadline": "1794651625",
+      "signatureKeccak256": "0xb3edd348c214abd37819d5674827345056a52b47d91af4b687d6399f597f2cb8"
+    }
+  ],
+  "ticket": {
+    "tokenId": "8",
+    "eventId": "3",
+    "owner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "used": true,
+    "nonce": "1"
+  },
+  "ticketCheckedInLogs": 1,
+  "sameBlock": true,
+  "sameSignedProof": true,
+  "distinctWallets": true,
+  "statuses": [
+    0,
+    1
+  ],
+  "passed": true
+}

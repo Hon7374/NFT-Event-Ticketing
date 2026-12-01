@@ -1,0 +1,6 @@
+{
+  "checkedAt": "2026-11-14T03:59:00.521Z",
+  "previousBlockTimestamp": 1794628608,
+  "synchronizedLocalBlockTimestamp": 1794628740,
+  "method": "evm_setNextBlockTimestamp(host Unix time) then evm_mine; align forward-only local EVM time, no reset/storage/receipt manipulation"
+}

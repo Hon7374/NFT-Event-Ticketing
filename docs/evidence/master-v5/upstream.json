@@ -1,0 +1,86 @@
+[
+    {
+        "id":  "GHSA-mrhx-c7xc-m3w5",
+        "url":  "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+        "title":  "Zod can exhaust memory while validating oversized constrained collections",
+        "severity":  "high",
+        "updated":  "2026-10-23T18:26:52Z",
+        "packages":  [
+                         {
+                             "package":  {
+                                             "ecosystem":  "npm",
+                                             "name":  "zod"
+                                         },
+                             "vulnerable_version_range":  "\u003c 4.6.6",
+                             "first_patched_version":  "4.6.6",
+                             "vulnerable_functions":  [
+
+                                                      ]
+                         }
+                     ],
+        "fetchedUtc":  "2026-11-28T09:02:06.3778310Z"
+    },
+    {
+        "id":  "GHSA-g3hv-75wg-m249",
+        "url":  "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "title":  "minimatch has potential denial of service via globparts amplification",
+        "severity":  "medium",
+        "updated":  "2026-11-04T16:50:04Z",
+        "packages":  [
+                         {
+                             "package":  {
+                                             "ecosystem":  "npm",
+                                             "name":  "minimatch"
+                                         },
+                             "vulnerable_version_range":  "\u003e= 7.0.0, \u003c 11.0.1",
+                             "first_patched_version":  "11.0.1",
+                             "vulnerable_functions":  [
+
+                                                      ]
+                         }
+                     ],
+        "fetchedUtc":  "2026-11-28T09:02:06.8137910Z"
+    },
+    {
+        "id":  "GHSA-3g3m-2fjr-6pw4",
+        "url":  "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+        "title":  "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+        "severity":  "medium",
+        "updated":  "2026-10-30T23:09:15Z",
+        "packages":  [
+                         {
+                             "package":  {
+                                             "ecosystem":  "npm",
+                                             "name":  "glob"
+                                         },
+                             "vulnerable_version_range":  "\u003e= 9.0.0, \u003c= 14.0.1",
+                             "first_patched_version":  "14.0.2",
+                             "vulnerable_functions":  [
+
+                                                      ]
+                         }
+                     ],
+        "fetchedUtc":  "2026-11-28T09:02:07.2568605Z"
+    },
+    {
+        "id":  "GHSA-g7r4-m6w7-qqqr",
+        "url":  "https://github.com/advisories/GHSA-g7r4-m6w7-qqqr",
+        "title":  "esbuild allows arbitrary file read when running the development server on Windows",
+        "severity":  "low",
+        "updated":  "2026-06-12T20:08:54Z",
+        "packages":  [
+                         {
+                             "package":  {
+                                             "ecosystem":  "npm",
+                                             "name":  "esbuild"
+                                         },
+                             "vulnerable_version_range":  "\u003e= 0.27.3, \u003c 0.28.1",
+                             "first_patched_version":  "0.28.1",
+                             "vulnerable_functions":  [
+
+                                                      ]
+                         }
+                     ],
+        "fetchedUtc":  "2026-11-28T09:02:07.7838457Z"
+    }
+]

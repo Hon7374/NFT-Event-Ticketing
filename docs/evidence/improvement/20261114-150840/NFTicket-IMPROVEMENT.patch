@@ -1,0 +1,507 @@
+--- a/apps/api/src/services/events.ts
++++ b/apps/api/src/services/events.ts
+@@ -4,23 +4,27 @@
+ 
+ export class EventService {
+   constructor(readonly chain: ChainService) {}
+-  async view(id: string): Promise<EventView> {
++  async view(id: string, chainTimestamp?: number): Promise<EventView> {
+     const e = await this.chain.event(id);
+     const metadata = await EventModel.findOne({ scope: this.chain.scope, eventId: id, organizer: e.organizer }).lean();
+     return { ...e, metadataId: metadata?.metadataId ?? null, metadataAvailable: Boolean(metadata),
+       name: metadata?.name ?? `Sự kiện #${id} — chưa có metadata`, description: metadata?.description ?? 'Metadata chưa được đồng bộ. Thông tin vé bên dưới được đọc từ Blockchain.',
+-      location: metadata?.location ?? 'Chưa có thông tin địa điểm', image: metadata?.image ?? '/images/tech.svg', category: (metadata?.category ?? 'Cộng đồng') as EventView['category'], status: saleStatus(e, await this.chain.now()) };
++      location: metadata?.location ?? 'Chưa có thông tin địa điểm', image: metadata?.image ?? '/images/tech.svg', category: (metadata?.category ?? 'Cộng đồng') as EventView['category'], status: saleStatus(e, chainTimestamp ?? await this.chain.now()) };
+   }
+   async ticket(id: string): Promise<TicketView> {
+     const ticket = await this.chain.ticket(id);
+     return { ...ticket, event: await this.view(ticket.eventId) };
+   }
+   async all(): Promise<EventView[]> {
+-    const count = Number(await this.chain.contract.getFunction('eventCount')());
++    const [countOnChain, chainTimestamp] = await Promise.all([
++      this.chain.contract.getFunction('eventCount')() as Promise<bigint>,
++      this.chain.now(),
++    ]);
++    const count = Number(countOnChain);
+     const result: EventView[] = [];
+     for (let offset = 0; offset < count; offset += 20) {
+       const ids = Array.from({ length: Math.min(20, count - offset) }, (_, n) => String(count - offset - n));
+-      result.push(...await Promise.all(ids.map(id => this.view(id))));
++      result.push(...await Promise.all(ids.map(id => this.view(id, chainTimestamp))));
+     }
+     return result;
+   }
+--- a/apps/web/src/hooks/useRemote.ts
++++ b/apps/web/src/hooks/useRemote.ts
+@@ -1,4 +1,4 @@
+-import { useCallback, useEffect, useState } from 'react';
++import { useCallback, useEffect, useRef, useState } from 'react';
+ import { api } from '../lib/api';
+ import { humanError } from '../lib/errors';
+ export function useRemote<T>(path: string | null, revision: string | number = 0) {
+@@ -6,9 +6,15 @@
+   const [loading, setLoading] = useState(Boolean(path));
+   const [error, setError] = useState<string | null>(null);
+   const [retry, setRetry] = useState(0);
++  // Only clear previous data on a new resource or wallet/deployment revision.
++  // Periodic refreshes of the same resource retain the last rendered snapshot.
++  const previous = useRef<{ path: string | null; revision: string | number } | null>(null);
+   useEffect(() => {
+     const controller = new AbortController();
+-    setData(null); setError(null); setLoading(Boolean(path));
++    const changedResource = previous.current?.path !== path || previous.current?.revision !== revision;
++    previous.current = { path, revision };
++    if (changedResource) { setData(null); setLoading(Boolean(path)); }
++    setError(null);
+     if (path) void api<T>(path, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) setData(value); }).catch(err => { if (!controller.signal.aborted) setError(humanError(err)); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+     return () => controller.abort();
+   }, [path, revision, retry]);
+--- a/apps/web/src/pages/MyTickets.tsx
++++ b/apps/web/src/pages/MyTickets.tsx
+@@ -1,59 +1,62 @@
+-import { useEffect, useState, useRef } from 'react';
+-import { Link } from 'react-router-dom';
+-import { QRCodeSVG } from 'qrcode.react';
+-import { Copy, X, QrCode, ShieldCheck, RefreshCw, ExternalLink } from 'lucide-react';
+-import { checkinTypes, proofDomain, type CheckinProof, type TicketView } from '@nfticket/shared';
+-import toast from 'react-hot-toast';
+-import { useWallet } from '../context/Wallet';
+-import { api } from '../lib/api';
+-import { humanError } from '../lib/errors';
+-import { useRemote } from '../hooks/useRemote';
+-import { AuthGate, dateTime, Empty, ErrorState, Loading, PageTitle, Pagination, short } from '../components/UI';
+-
+-function QrModal({ ticket, close }: { ticket: TicketView; close: () => void }) {
+-  const wallet = useWallet(); const [proof, setProof] = useState<CheckinProof | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null), [now, setNow] = useState(Date.now());
+-  const alive = useRef(true), dialogRef = useRef<HTMLDialogElement>(null);
+-  useEffect(() => {
+-    alive.current = true;
+-    const dialog = dialogRef.current!;
+-    dialog.setAttribute('closedby', 'any');
+-    // Safari without closedby: a drag beginning inside must not dismiss the QR.
+-    let pressedOutside = false;
+-    const outside = (event: PointerEvent) => {
+-      const r = dialog.getBoundingClientRect();
+-      return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+-    };
+-    const down = (event: PointerEvent) => { pressedOutside = outside(event); };
+-    const up = (event: PointerEvent) => { if (pressedOutside && outside(event)) dialog.close(); };
+-    const needsLightDismiss = !('closedBy' in HTMLDialogElement.prototype);
+-    if (needsLightDismiss) { dialog.addEventListener('pointerdown', down); dialog.addEventListener('pointerup', up); }
+-    dialog.showModal();
+-    const tick = setInterval(() => setNow(Date.now()), 1000);
+-    return () => { alive.current = false; clearInterval(tick); dialog.removeEventListener('pointerdown', down); dialog.removeEventListener('pointerup', up); dialog.close(); };
+-  }, []);
+-  const seconds = proof ? Math.max(0, proof.deadline - Math.floor(now / 1000)) : 0;
+-  async function generate() {
+-    setBusy(true); setError(null); setProof(null);
+-    try {
+-      const s = await wallet.signer();
+-      const current = await api<TicketView>(`/tickets/${ticket.tokenId}`);
+-      if (current.used) throw new Error('Vé đã được sử dụng.');
+-      if (current.owner !== (await s.getAddress()).toLowerCase()) throw new Error('Ví hiện tại không còn sở hữu vé này.');
+-      const deadline = Math.floor(Date.now() / 1000) + (wallet.config?.proofTtl ?? 90);
+-      const message = { tokenId: current.tokenId, eventId: current.eventId, nonce: current.nonce, deadline };
+-      const signature = await s.signTypedData(proofDomain(wallet.config!.deployment.chainId, wallet.config!.deployment.address), checkinTypes, message);
+-      const latest = await api<TicketView>(`/tickets/${ticket.tokenId}`);
+-      if (latest.owner !== current.owner || latest.nonce !== current.nonce || latest.used) throw new Error('Vé đã thay đổi trong lúc ký. Hãy tạo lại QR.');
+-      if (alive.current) { setNow(Date.now()); setProof({ version: 1, chainId: wallet.config!.deployment.chainId, contract: wallet.config!.deployment.address, ...message, signature }); }
+-    } catch (err) { if (alive.current) setError(humanError(err)); } finally { if (alive.current) setBusy(false); }
+-  }
+-  return <dialog ref={dialogRef} className="qr-modal" aria-labelledby="qr-title" onClose={close}><button autoFocus className="modal-close icon-button" onClick={() => dialogRef.current?.close()} aria-label="Đóng QR"><X size={22}/></button><span className="eyebrow">VÉ NFT #{ticket.tokenId}</span><h2 id="qr-title">Sẵn sàng cho khoảnh khắc mới.</h2><p>{ticket.event.name}</p><div className={`qr-area ${seconds === 0 ? 'expired' : ''}`}>{proof && seconds > 0 ? <QRCodeSVG value={JSON.stringify(proof)} size={260} level="M" marginSize={2}/> : <><QrCode size={100} strokeWidth={1}/><span>{proof ? 'QR đã hết hạn' : 'Ký bằng ví để tạo QR check-in'}</span></>}</div>{proof && <div className={`qr-timer ${seconds < 15 ? 'urgent' : ''}`}>{seconds > 0 ? `Mã còn hiệu lực ${seconds} giây` : 'Hãy tạo mã mới trước khi vào cổng'}</div>}{error && <p className="form-error" role="alert">{error}</p>}<button className="btn primary full" disabled={busy} onClick={() => void generate()}><RefreshCw size={17}/>{busy ? 'Chờ ký trong MetaMask…' : proof ? 'Tạo QR mới' : 'Tạo mã QR check-in'}</button>{proof && seconds > 0 && <><button className="btn secondary full" onClick={() => void navigator.clipboard.writeText(JSON.stringify(proof)).then(() => toast.success('Đã sao chép dữ liệu QR.')).catch(() => toast.error('Trình duyệt không cho sao chép. Hãy chọn dữ liệu bên dưới.'))}><Copy size={16}/>Sao chép dữ liệu QR</button><details className="qr-data"><summary>Dữ liệu để nhập thủ công</summary><textarea aria-label="Dữ liệu QR" readOnly value={JSON.stringify(proof)}/></details></>}<small className="qr-warning">Chỉ đưa mã cho nhân viên tại cổng. Người có bản chụp QR trong thời hạn vẫn có thể dùng mã trước bạn.</small></dialog>;
+-}
+-function TicketList() {
+-  const wallet = useWallet(); const [page, setPage] = useState(1), [selected, setSelected] = useState<TicketView | null>(null);
+-  const { data, loading, error, reload } = useRemote<{ items: TicketView[]; total: number }>(wallet.address ? `/tickets/owner/${wallet.address}?page=${page}&limit=12` : null, `${wallet.address}:${wallet.revision}`);
+-  useEffect(() => { setSelected(null); setPage(1); }, [wallet.address, wallet.chainId]);
+-  useEffect(() => { const t = setInterval(reload, 15000); return () => clearInterval(t); }, [reload]);
+-  return <>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <><div className="ticket-grid">{data.items.map(t => <article className="owned-ticket" key={t.tokenId}><img src={t.event.image} alt={t.event.name}/><div className="owned-ticket-body"><div className="ticket-id-row"><span className="eyebrow">NFT #{t.tokenId}</span><span className={`badge ${t.used ? 'closed' : 'open'}`}>{t.used ? 'Đã sử dụng' : 'Chưa sử dụng'}</span></div><h3><Link to={`/events/${t.eventId}`}>{t.event.name}</Link></h3><p>{dateTime(t.event.eventStart)}</p><small>{t.event.location}</small><div className="ticket-divider"/><div className="nft-info"><span>Chủ sở hữu</span><code title={t.owner}>{short(t.owner)}</code></div><button className="btn primary full" disabled={t.used} onClick={() => setSelected(t)}><QrCode size={18}/>{t.used ? 'Vé đã check-in' : 'Tạo mã QR check-in'}</button>{wallet.config?.deployment.explorer && <a className="text-link" href={`${wallet.config.deployment.explorer}/token/${wallet.config.deployment.address}?a=${t.tokenId}`} target="_blank" rel="noreferrer">Xem NFT trên Explorer<ExternalLink size={14}/></a>}</div></article>)}</div><Pagination page={page} total={data.total} limit={12} onChange={setPage}/></> : <Empty title="Tấm vé đầu tiên đang chờ bạn" text="NFT được gửi về ví sau khi giao dịch mua được xác nhận."><Link className="btn primary" to="/events">Khám phá sự kiện</Link></Empty>}{selected && <QrModal ticket={selected} close={() => setSelected(null)}/>}</>;
+-}
+-export function MyTicketsPage() { const { refresh } = useWallet(); return <><PageTitle eyebrow="BỘ SƯU TẬP CỦA BẠN" title="Vé của tôi" text="Những trải nghiệm thuộc về bạn, được xác thực trên Blockchain." action={<button className="btn secondary" onClick={refresh}><RefreshCw size={17}/>Làm mới</button>}/><div className="info-strip"><ShieldCheck size={19}/>Quyền sở hữu và trạng thái sử dụng được đọc trực tiếp từ Smart Contract.</div><AuthGate><TicketList/></AuthGate></>; }
++import { useEffect, useState, useRef } from 'react';
++import { Link } from 'react-router-dom';
++import { QRCodeSVG } from 'qrcode.react';
++import { Copy, X, QrCode, ShieldCheck, RefreshCw, ExternalLink } from 'lucide-react';
++import { checkinTypes, proofDomain, type CheckinProof, type TicketView } from '@nfticket/shared';
++import toast from 'react-hot-toast';
++import { useWallet } from '../context/Wallet';
++import { api } from '../lib/api';
++import { humanError } from '../lib/errors';
++import { useRemote } from '../hooks/useRemote';
++import { AuthGate, dateTime, Empty, ErrorState, Loading, PageTitle, Pagination, short } from '../components/UI';
++
++function QrModal({ ticket, close }: { ticket: TicketView; close: () => void }) {
++  const wallet = useWallet(); const [proof, setProof] = useState<CheckinProof | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null), [now, setNow] = useState(Date.now());
++  const alive = useRef(true), generating = useRef(false), dialogRef = useRef<HTMLDialogElement>(null);
++  useEffect(() => {
++    alive.current = true;
++    const dialog = dialogRef.current!;
++    dialog.setAttribute('closedby', 'any');
++    // Safari without closedby: a drag beginning inside must not dismiss the QR.
++    let pressedOutside = false;
++    const outside = (event: PointerEvent) => {
++      const r = dialog.getBoundingClientRect();
++      return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
++    };
++    const down = (event: PointerEvent) => { pressedOutside = outside(event); };
++    const up = (event: PointerEvent) => { if (pressedOutside && outside(event)) dialog.close(); };
++    const needsLightDismiss = !('closedBy' in HTMLDialogElement.prototype);
++    if (needsLightDismiss) { dialog.addEventListener('pointerdown', down); dialog.addEventListener('pointerup', up); }
++    dialog.showModal();
++    const tick = setInterval(() => setNow(Date.now()), 1000);
++    return () => { alive.current = false; clearInterval(tick); dialog.removeEventListener('pointerdown', down); dialog.removeEventListener('pointerup', up); dialog.close(); };
++  }, []);
++  const seconds = proof ? Math.max(0, proof.deadline - Math.floor(now / 1000)) : 0;
++  async function generate() {
++    // A synchronous guard prevents multiple MetaMask signing prompts on fast double-clicks.
++    if (generating.current) return;
++    generating.current = true;
++    setBusy(true); setError(null); setProof(null);
++    try {
++      const s = await wallet.signer();
++      const current = await api<TicketView>(`/tickets/${ticket.tokenId}`);
++      if (current.used) throw new Error('Vé đã được sử dụng.');
++      if (current.owner !== (await s.getAddress()).toLowerCase()) throw new Error('Ví hiện tại không còn sở hữu vé này.');
++      const deadline = Math.floor(Date.now() / 1000) + (wallet.config?.proofTtl ?? 90);
++      const message = { tokenId: current.tokenId, eventId: current.eventId, nonce: current.nonce, deadline };
++      const signature = await s.signTypedData(proofDomain(wallet.config!.deployment.chainId, wallet.config!.deployment.address), checkinTypes, message);
++      const latest = await api<TicketView>(`/tickets/${ticket.tokenId}`);
++      if (latest.owner !== current.owner || latest.nonce !== current.nonce || latest.used) throw new Error('Vé đã thay đổi trong lúc ký. Hãy tạo lại QR.');
++      if (alive.current) { setNow(Date.now()); setProof({ version: 1, chainId: wallet.config!.deployment.chainId, contract: wallet.config!.deployment.address, ...message, signature }); }
++    } catch (err) { if (alive.current) setError(humanError(err)); } finally { generating.current = false; if (alive.current) setBusy(false); }
++  }
++  return <dialog ref={dialogRef} className="qr-modal" aria-labelledby="qr-title" onClose={close}><button autoFocus className="modal-close icon-button" onClick={() => dialogRef.current?.close()} aria-label="Đóng QR"><X size={22}/></button><span className="eyebrow">VÉ NFT #{ticket.tokenId}</span><h2 id="qr-title">Sẵn sàng cho khoảnh khắc mới.</h2><p>{ticket.event.name}</p><div className={`qr-area ${seconds === 0 ? 'expired' : ''}`}>{proof && seconds > 0 ? <QRCodeSVG value={JSON.stringify(proof)} size={260} level="M" marginSize={2}/> : <><QrCode size={100} strokeWidth={1}/><span>{proof ? 'QR đã hết hạn' : 'Ký bằng ví để tạo QR check-in'}</span></>}</div>{proof && <div className={`qr-timer ${seconds < 15 ? 'urgent' : ''}`}>{seconds > 0 ? `Mã còn hiệu lực ${seconds} giây` : 'Hãy tạo mã mới trước khi vào cổng'}</div>}{error && <p className="form-error" role="alert">{error}</p>}<button className="btn primary full" disabled={busy} onClick={() => void generate()}><RefreshCw size={17}/>{busy ? 'Chờ ký trong MetaMask…' : proof ? 'Tạo QR mới' : 'Tạo mã QR check-in'}</button>{proof && seconds > 0 && <><button className="btn secondary full" onClick={() => void navigator.clipboard.writeText(JSON.stringify(proof)).then(() => toast.success('Đã sao chép dữ liệu QR.')).catch(() => toast.error('Trình duyệt không cho sao chép. Hãy chọn dữ liệu bên dưới.'))}><Copy size={16}/>Sao chép dữ liệu QR</button><details className="qr-data"><summary>Dữ liệu để nhập thủ công</summary><textarea aria-label="Dữ liệu QR" readOnly value={JSON.stringify(proof)}/></details></>}<small className="qr-warning">Chỉ đưa mã cho nhân viên tại cổng. Người có bản chụp QR trong thời hạn vẫn có thể dùng mã trước bạn.</small></dialog>;
++}
++function TicketList() {
++  const wallet = useWallet(); const [page, setPage] = useState(1), [selected, setSelected] = useState<TicketView | null>(null);
++  const { data, loading, error, reload } = useRemote<{ items: TicketView[]; total: number }>(wallet.address ? `/tickets/owner/${wallet.address}?page=${page}&limit=12` : null, `${wallet.address}:${wallet.revision}`);
++  useEffect(() => { setSelected(null); setPage(1); }, [wallet.address, wallet.chainId]);
++  useEffect(() => { const t = setInterval(reload, 15000); return () => clearInterval(t); }, [reload]);
++  return <>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <><div className="ticket-grid">{data.items.map(t => <article className="owned-ticket" key={t.tokenId}><img src={t.event.image} alt={t.event.name}/><div className="owned-ticket-body"><div className="ticket-id-row"><span className="eyebrow">NFT #{t.tokenId}</span><span className={`badge ${t.used ? 'closed' : 'open'}`}>{t.used ? 'Đã sử dụng' : 'Chưa sử dụng'}</span></div><h3><Link to={`/events/${t.eventId}`}>{t.event.name}</Link></h3><p>{dateTime(t.event.eventStart)}</p><small>{t.event.location}</small><div className="ticket-divider"/><div className="nft-info"><span>Chủ sở hữu</span><code title={t.owner}>{short(t.owner)}</code></div><button className="btn primary full" disabled={t.used} onClick={() => setSelected(t)}><QrCode size={18}/>{t.used ? 'Vé đã check-in' : 'Tạo mã QR check-in'}</button>{wallet.config?.deployment.explorer && <a className="text-link" href={`${wallet.config.deployment.explorer}/token/${wallet.config.deployment.address}?a=${t.tokenId}`} target="_blank" rel="noreferrer">Xem NFT trên Explorer<ExternalLink size={14}/></a>}</div></article>)}</div><Pagination page={page} total={data.total} limit={12} onChange={setPage}/></> : <Empty title="Tấm vé đầu tiên đang chờ bạn" text="NFT được gửi về ví sau khi giao dịch mua được xác nhận."><Link className="btn primary" to="/events">Khám phá sự kiện</Link></Empty>}{selected && <QrModal ticket={selected} close={() => setSelected(null)}/>}</>;
++}
++export function MyTicketsPage() { const { refresh } = useWallet(); return <><PageTitle eyebrow="BỘ SƯU TẬP CỦA BẠN" title="Vé của tôi" text="Những trải nghiệm thuộc về bạn, được xác thực trên Blockchain." action={<button className="btn secondary" onClick={refresh}><RefreshCw size={17}/>Làm mới</button>}/><div className="info-strip"><ShieldCheck size={19}/>Quyền sở hữu và trạng thái sử dụng được đọc trực tiếp từ Smart Contract.</div><AuthGate><TicketList/></AuthGate></>; }
+--- /dev/null
++++ b/apps/api/test/event-list-performance.test.ts
+@@ -0,0 +1,30 @@
++import { describe, it } from 'node:test';
++import assert from 'node:assert/strict';
++import { EventService } from '../src/services/events.js';
++import type { ChainService } from '../src/services/chain.js';
++import type { EventView } from '@nfticket/shared';
++
++describe('EventService list uses a consistent block timestamp', () => {
++  it('reads the chain clock only once per listing and shares it across all events', async () => {
++    let clockCalls = 0;
++    const observed: Array<{ id: string; timestamp?: number }> = [];
++    const chain = {
++      contract: { getFunction: (name: string) => {
++        assert.equal(name, 'eventCount');
++        return async () => 41n;
++      } },
++      now: async () => { clockCalls++; return 1_800_000_000; },
++    } as unknown as ChainService;
++    const service = new EventService(chain);
++    // Spy on rendering to isolate this scheduling test from RPC and MongoDB.
++    service.view = async (id, timestamp) => {
++      observed.push({ id, timestamp });
++      return { eventId: id } as EventView;
++    };
++    const items = await service.all();
++    assert.equal(items.length, 41);
++    assert.equal(clockCalls, 1);
++    assert.deepEqual(items.map(item => item.eventId), Array.from({ length: 41 }, (_, i) => String(41 - i)));
++    assert.deepEqual(observed.map(item => item.timestamp), Array(41).fill(1_800_000_000));
++  });
++});
+--- /dev/null
++++ b/scripts/demo-preflight.mjs
+@@ -0,0 +1,74 @@
++/** Read-only startup checks for a LOCAL NFTicket presentation. Never writes to EVM or MongoDB. */
++import { fileURLToPath } from 'node:url';
++import { resolve } from 'node:path';
++
++const DEFAULTS = {
++  apiUrl: 'http://127.0.0.1:4000',
++  webUrl: 'http://127.0.0.1:5173',
++  rpcUrl: 'http://127.0.0.1:8545',
++  expectedChainId: 31337,
++};
++
++export async function runPreflight(options = {}, request = fetch) {
++  const config = { ...DEFAULTS, ...options };
++  const checks = [];
++  let deployment = null;
++  async function get(url, init = {}) {
++    const result = await request(url, { ...init, signal: AbortSignal.timeout(5000) });
++    if (!result.ok) throw new Error(`HTTP ${result.status}`);
++    return result;
++  }
++  async function check(name, fn) {
++    try { const detail = await fn(); checks.push({ name, ok: true, detail }); }
++    catch (err) { checks.push({ name, ok: false, detail: err instanceof Error ? err.message : String(err) }); }
++  }
++
++  await check('Backend + MongoDB + Blockchain ready', async () => {
++    const health = await (await get(`${config.apiUrl}/api/health`)).json();
++    if (health.ready !== true || health.mongo !== true || health.blockchain !== true) throw new Error('API chưa sẵn sàng; kiểm tra MongoDB/Hardhat/deploy.');
++    return 'Health ready';
++  });
++  await check('Cấu hình hợp đồng', async () => {
++    const response = await (await get(`${config.apiUrl}/api/config`)).json();
++    deployment = response.deployment;
++    if (deployment?.chainId !== config.expectedChainId || !/^0x[0-9a-fA-F]{40}$/.test(deployment?.address ?? '')) {
++      throw new Error(`Cấu hình không phải chainId ${config.expectedChainId} / địa chỉ contract hợp lệ.`);
++    }
++    return `Chain ${deployment.chainId}; contract ${deployment.address}`;
++  });
++  await check('Frontend sẵn sàng', async () => {
++    const response = await get(config.webUrl);
++    if (!(response.headers.get('content-type') ?? '').includes('text/html')) throw new Error('Không nhận được HTML từ Web.');
++    return 'Trang Web trả HTML';
++  });
++  await check('Hardhat Local + contract bytecode', async () => {
++    if (!deployment) throw new Error('API config chưa hợp lệ; không thể đối chiếu contract.');
++    async function rpc(method, params = []) {
++      const response = await (await get(config.rpcUrl, {
++        method: 'POST', headers: { 'content-type': 'application/json' },
++        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
++      })).json();
++      if (response.error || typeof response.result !== 'string') throw new Error(response.error?.message ?? `RPC ${method} không có kết quả.`);
++      return response.result;
++    }
++    const chainId = Number(BigInt(await rpc('eth_chainId')));
++    if (chainId !== config.expectedChainId) throw new Error(`RPC ở chain ${chainId}, mong đợi ${config.expectedChainId}.`);
++    const code = await rpc('eth_getCode', [deployment.address, 'latest']);
++    if (code === '0x' || !/^0x[0-9a-fA-F]+$/.test(code)) throw new Error('Không có bytecode Smart Contract tại địa chỉ API công bố.');
++    return `Chain ${chainId}; contract bytecode hiện diện`;
++  });
++  return { ok: checks.every(c => c.ok), checks };
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const result = await runPreflight({
++    apiUrl: process.env.NFTICKET_API_URL ?? DEFAULTS.apiUrl,
++    webUrl: process.env.NFTICKET_WEB_URL ?? DEFAULTS.webUrl,
++    rpcUrl: process.env.NFTICKET_RPC_URL ?? DEFAULTS.rpcUrl,
++  });
++  for (const item of result.checks) console.log(`${item.ok ? 'PASS' : 'FAIL'}  ${item.name}: ${item.detail}`);
++  if (!result.ok) {
++    console.error('Nếu các dịch vụ chưa chạy, hãy khởi động MongoDB, Hardhat, deploy, API rồi Web theo README.');
++    process.exitCode = 1;
++  } else console.log('NFTicket local preflight: READY (read-only).');
++}
+--- /dev/null
++++ b/scripts/demo-preflight.test.mjs
+@@ -0,0 +1,31 @@
++import { describe, it } from 'node:test';
++import assert from 'node:assert/strict';
++import { runPreflight } from './demo-preflight.mjs';
++
++const deployment = { chainId: 31337, address: '0x' + '1'.repeat(40) };
++const mockFetch = (behavior = {}) => async (url, init) => {
++  const uri = String(url);
++  if (uri.endsWith('/api/health')) return Response.json({ ready: true, mongo: true, blockchain: true });
++  if (uri.endsWith('/api/config')) return Response.json({ deployment });
++  if (uri.endsWith('5173')) return new Response('<!doctype html><html></html>', { headers: { 'content-type': 'text/html' } });
++  const data = JSON.parse(init.body);
++  if (data.method === 'eth_chainId') return Response.json({ jsonrpc: '2.0', id: 1, result: behavior.chainId ?? '0x7a69' });
++  if (data.method === 'eth_getCode') return Response.json({ jsonrpc: '2.0', id: 1, result: behavior.noCode ? '0x' : '0x6001600055' });
++  throw new Error('Unexpected request');
++};
++
++describe('demo preflight read-only smoke checks', () => {
++  it('accepts healthy local services with the deployed contract', async () => {
++    const result = await runPreflight({}, mockFetch());
++    assert.equal(result.ok, true);
++    assert.equal(result.checks.length, 4);
++  });
++  it('rejects mismatched chain ID and missing bytecode', async () => {
++    const wrongChain = await runPreflight({}, mockFetch({ chainId: '0x1' }));
++    assert.equal(wrongChain.ok, false);
++    assert.match(wrongChain.checks.at(-1).detail, /chain 1/i);
++    const missingContract = await runPreflight({}, mockFetch({ noCode: true }));
++    assert.equal(missingContract.ok, false);
++    assert.match(missingContract.checks.at(-1).detail, /bytecode/i);
++  });
++});
+--- a/package.json
++++ b/package.json
+@@ -13,6 +13,8 @@
+     "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w @nfticket/api\" \"npm run dev -w @nfticket/web\"",
+     "dev:api": "npm run dev -w @nfticket/api",
+     "dev:web": "npm run dev -w @nfticket/web",
++    "demo:check": "node scripts/demo-preflight.mjs",
++    "demo:check:test": "node --test scripts/demo-preflight.test.mjs",
+     "build": "npm run compile && npm run build -w @nfticket/api && npm run build -w @nfticket/web",
+     "typecheck": "tsc --noEmit -p packages/shared && npm run typecheck -w @nfticket/contracts && npm run typecheck -w @nfticket/api && npm run typecheck -w @nfticket/web && tsc --noEmit -p scripts",
+     "lint": "eslint .",
+--- a/README.md
++++ b/README.md
+@@ -104,6 +104,8 @@
+ npm run lint
+ npm run build
+ npm run verify             # Compile + typecheck + lint + contract/API tests + build
++npm run demo:check         # Kiểm tra đọc-only API/MongoDB/Web/Hardhat/bytecode trước buổi demo
++npm run demo:check:test    # Test độc lập cho logic demo-preflight (không cần chạy dịch vụ)
+ npm run audit:checks       # Ghi stdout, thời gian và exit code thực vào docs/evidence
+ npm run audit:browser      # Dev + production browser tests, chụp ảnh minh chứng thật
+ npm run submission         # ZIP mới: D:\NFT-Event-Ticketing-FINAL-SOURCE.zip
+--- /dev/null
++++ b/docs/IMPROVEMENT_CANDIDATE.md
+@@ -0,0 +1,40 @@
++# NFTicket — Improvement Candidate (14/11/2026)
++
++Bản này được xây dựng từ `NFT-Event-Ticketing-FINAL-SOURCE(2).zip` và **không thay đổi Smart Contract, ABI, cấu trúc MongoDB, giao dịch, seed hoặc dữ liệu vận hành**. Không thay thế chứng cứ nghiệm thu của bản FINAL trước đó.
++
++## Các thay đổi có thể kiểm tra
++
++1. `apps/api/src/services/events.ts`: Khi đọc danh sách sự kiện, dùng một lần `chain.now()` cho cả danh sách (thay vì một lần với từng sự kiện). Điều này giảm số lời gọi RPC lấy thời gian từ N xuống 1 cho N sự kiện, và giữ trạng thái mở/đóng bán nhất quán trong cùng một lần đọc. Truy vấn sự kiện và metadata vẫn thực hiện theo hiện trạng.
++2. `apps/web/src/hooks/useRemote.ts`: Khi làm mới **cùng một tài nguyên** (ví dụ polling vé mỗi 15 giây), giữ dữ liệu đang hiển thị trong lúc yêu cầu mới xử lý để giảm nhấp nháy. Khi đường dẫn tài nguyên hoặc phiên ví/deployment (`revision`) thay đổi, xóa dữ liệu cũ để tránh hiển thị dữ liệu của ví trước.
++3. `apps/web/src/pages/MyTickets.tsx`: Thêm khóa đồng bộ bằng `useRef` vào thao tác tạo QR, tránh khởi chạy nhiều yêu cầu ký MetaMask do nhấn đúp trước lần render `disabled` tiếp theo. Vẫn sử dụng EIP-712 hiện có.
++4. `apps/api/test/event-list-performance.test.ts`: Bài kiểm tra riêng đảm bảo danh sách 41 sự kiện chỉ đọc clock một lần, và truyền timestamp giống nhau tới mỗi lần tạo EventView. Bài này cô lập RPC/DB để kiểm tra hành vi lập lịch, **không** chứng minh hiệu năng production.
++
++5. `scripts/demo-preflight.mjs` và `scripts/demo-preflight.test.mjs`: Lệnh `npm run demo:check` kiểm tra API/health, frontend, chainId và bytecode contract bằng RPC **chỉ đọc**, tránh lên demo khi Hardhat reset mà API vẫn trỏ contract cũ. `npm run demo:check:test` kiểm thử logic preflight bằng phản hồi HTTP/RPC giả lập (không tự nhận là kiểm thử EVM thật).
++6. `package.json`: Thêm hai lệnh demo:check và demo:check:test, không thêm thư viện.
++
++## Trạng thái xác minh
++
++- Đã kiểm tra cú pháp TypeScript của bốn file thay đổi bằng TypeScript compiler parser trong môi trường tạo bản ứng viên.
++- Đã chạy `node --test scripts/demo-preflight.test.mjs` trên môi trường làm bản ứng viên và ghi nhận kết quả ở dưới (chỉ thử logic request/readiness bằng dữ liệu giả lập).
++- Đã kiểm tra toàn vẹn ZIP bằng manifest/SHA-256.
++- **Chưa thực hiện** npm ci/typecheck/lint/unit/integration/browser/MetaMask/camera trên bản sửa này. Không chuyển những kết quả PASS cũ sang mã nguồn mới như thể đã chạy lại.
++
++## Cách tích hợp an toàn trên Windows
++
++**Không** giải nén đè lên toàn bộ `D:\NFT-Event-Ticketing` nếu thư mục chứa `node_modules`, `.local`, `.env` hoặc dữ liệu MongoDB đang dùng. Sao lưu hoặc tạo branch Git trước, sau đó chỉ chép ba file code và một file test ở trên vào vị trí tương ứng, hoặc yêu cầu Codex đọc hai bản và áp dụng đúng bốn thay đổi.
++
++Sau khi tích hợp chạy các lệnh tại thư mục gốc:
++
++```powershell
++npm run typecheck
++npm run lint
++npm run test -w @nfticket/api
++npm run test:unit -w @nfticket/web
++npm run build
++npm run demo:check:test
++npm run demo:check  # Chạy khi MongoDB, Hardhat, API và Web đã mở
++```
++
++Nếu có MongoDB/EVM local, chạy thêm `npm run test:integration` và `npm run test:browser` theo README; thử thủ công màn hình Vé của tôi (polling 15s), tạo QR nhấn liên tiếp và chuyển account MetaMask. Nếu lỗi, hoàn nguyên bốn file theo bản FINAL gốc.
++
++**Phạm vi:** Đây là bản ứng viên cải tiến có chủ đích; không xác nhận bảo mật Mainnet hay thay thế kiểm chứng độc lập.
+--- a/SUBMISSION_MANIFEST.json
++++ b/SUBMISSION_MANIFEST.json
+@@ -1060,6 +1060,16 @@
+     "sha256": "ed20a7cb5bb400b186e234ec0f4ffa0d923ded078447777ff42499cce902afa9"
+   },
+   {
++    "path": ".cache/npm/_logs/2026-11-14T13_49_42_805Z-debug-0.log",
++    "bytes": 900,
++    "sha256": "18c0a6dc796f82bae0f506826c3c85e4f5f9a90fde30e5a6d291a909ae0ddfdb"
++  },
++  {
++    "path": ".cache/npm/_logs/2026-11-14T13_49_43_520Z-debug-0.log",
++    "bytes": 886,
++    "sha256": "b321aa6b3cc47892ada124c6beedb6d8129eac836396c889a9d74a589a6a2a63"
++  },
++  {
+     "path": ".env.example",
+     "bytes": 362,
+     "sha256": "7aac2e015727bb2c3525007141c47d62a59f2e6c82d41e0807a61cfec15132de"
+@@ -1076,8 +1086,8 @@
+   },
+   {
+     "path": "README.md",
+-    "bytes": 10245,
+-    "sha256": "50acb6954ad0cabec681e2c9f3937d8d024e929d19cbec24e645c5e923ee2677"
++    "bytes": 10457,
++    "sha256": "308c173f0fdb56ee2f16715d9451e61c3bb5a779cf7879bd8e0ec99deada82d7"
+   },
+   {
+     "path": "TASKS.md",
+@@ -1151,8 +1161,8 @@
+   },
+   {
+     "path": "apps/api/src/services/events.ts",
+-    "bytes": 1621,
+-    "sha256": "03c023c498c25ba7dede1b6964c0354221de85069bdf1d4c37e2779ff6e27243"
++    "bytes": 1808,
++    "sha256": "61d640e7731994fbb1e734e7ed5bddb4adaf25d273f751bd91831cc249caa159"
+   },
+   {
+     "path": "apps/api/src/services/indexer.ts",
+@@ -1175,6 +1185,11 @@
+     "sha256": "c2e3e2e4885278229ff27568099a5766af7d421acf630ca5f66183f8a70b16d6"
+   },
+   {
++    "path": "apps/api/test/event-list-performance.test.ts",
++    "bytes": 1348,
++    "sha256": "d68d4840b1fda3b589c96344aa9159638218d77a9f5ea24ab81e4f50b510b01e"
++  },
++  {
+     "path": "apps/api/tsconfig.json",
+     "bytes": 130,
+     "sha256": "f6b40efeeff39aae27e4be955038443e14abb2fbf53fcc799aa6f8622cac8f34"
+@@ -1246,8 +1261,8 @@
+   },
+   {
+     "path": "apps/web/src/hooks/useRemote.ts",
+-    "bytes": 992,
+-    "sha256": "57c3b3c8661fbef81f4471c392d8d9d86e8072787e587a41bc4eca1e89ddef53"
++    "bytes": 1427,
++    "sha256": "2f0665a3a34c27f956ce5bf8f1f3fa8d111b085485b232ba4352f9656b4c4725"
+   },
+   {
+     "path": "apps/web/src/hooks/useTransaction.ts",
+@@ -1301,8 +1316,8 @@
+   },
+   {
+     "path": "apps/web/src/pages/MyTickets.tsx",
+-    "bytes": 8126,
+-    "sha256": "a45937713bef0a0e63b3361c3d30c84df311e137bfee5926066fb38a54ee9f53"
++    "bytes": 8283,
++    "sha256": "0720910eec06a7a075e5dbcec53e0a3f9b74484461fec6d08d70b040fc4f887e"
+   },
+   {
+     "path": "apps/web/src/styles.css",
+@@ -1380,6 +1395,11 @@
+     "sha256": "512249d671afbd9862e546e4f5cb594d02e07ac77bd47f243906fcead16080cc"
+   },
+   {
++    "path": "docs/IMPROVEMENT_CANDIDATE.md",
++    "bytes": 4111,
++    "sha256": "622eeddb2e732791dc830fc8bf1be436317e3f12cceb3242b3d73061246f8952"
++  },
++  {
+     "path": "docs/MANUAL_ACCEPTANCE.md",
+     "bytes": 53210,
+     "sha256": "264cd13776b3620319f7b5b62099cae4e908f2c5efe2fc41ba7c54580f8f5997"
+@@ -1591,8 +1611,8 @@
+   },
+   {
+     "path": "package.json",
+-    "bytes": 2207,
+-    "sha256": "1dcbb229f7d11d2e27fea79886963d0d48d972cc63781723108381b0ff541bad"
++    "bytes": 2330,
++    "sha256": "3dcde24afc860f3fc5ac2005357a377ccda25482f1aee9ca705faf4ccc42d4cf"
+   },
+   {
+     "path": "packages/contracts/contracts/EventTicketNFT.sol",
+@@ -1658,6 +1678,16 @@
+     "path": "scripts/check-data-integrity.ps1",
+     "bytes": 2834,
+     "sha256": "05701da7f34245893feffb0b4af81333559a5f248ae10f5da9dcf5b776d09500"
++  },
++  {
++    "path": "scripts/demo-preflight.mjs",
++    "bytes": 3885,
++    "sha256": "4516180b672f4b39b782030b7082f2626d8e896cc98ebd8007b4a66523d6a9bc"
++  },
++  {
++    "path": "scripts/demo-preflight.test.mjs",
++    "bytes": 1677,
++    "sha256": "90841aa94408342ccc90a22abe382814c7483a77ac585134ff431ec511a92906"
+   },
+   {
+     "path": "scripts/finalize-acceptance-package.py",

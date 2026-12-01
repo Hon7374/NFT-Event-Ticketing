@@ -1,0 +1,48 @@
+param([string]$OutputDirectory, [string]$ArchivePath)
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$workspace = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+. (Join-Path $PSScriptRoot 'submission-files.ps1')
+if ($OutputDirectory) {
+  $output = [IO.Path]::GetFullPath((Join-Path $workspace $OutputDirectory))
+  if (-not $output.StartsWith($workspace + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { throw 'Backup output must be inside workspace.' }
+  New-Item -ItemType Directory -Path $output -Force | Out-Null
+  $ArchivePath = Join-Path $output ('NFTicket-source-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6) + '.zip')
+} else {
+  if (-not $ArchivePath) { $ArchivePath = Join-Path (Split-Path $workspace -Parent) 'NFT-Event-Ticketing-FINAL-SOURCE.zip' }
+  $ArchivePath = [IO.Path]::GetFullPath($ArchivePath)
+  if ($ArchivePath.StartsWith($workspace + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { throw 'Final ZIP must be outside original workspace.' }
+}
+$files = @(Get-SubmissionFiles $workspace)
+$scan = Test-SubmissionSecrets $files $workspace
+if (-not $scan.passed) { $scan | ConvertTo-Json -Depth 4; throw 'Source security scan failed; no ZIP published.' }
+$temporary = $ArchivePath + '.pending-' + [guid]::NewGuid().ToString('N')
+$manifest = @()
+$archive = [IO.Compression.ZipFile]::Open($temporary,[IO.Compression.ZipArchiveMode]::Create)
+try {
+  foreach ($file in $files) {
+    $relative = $file.FullName.Substring($workspace.Length+1).Replace('\','/')
+    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$file.FullName,$relative,[IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    $manifest += [pscustomobject]@{path=$relative;bytes=$file.Length;sha256=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
+  }
+  $entry = $archive.CreateEntry('SUBMISSION_MANIFEST.json')
+  $writer = [IO.StreamWriter]::new($entry.Open(),[Text.UTF8Encoding]::new($false))
+  try { $writer.Write(($manifest | ConvertTo-Json -Depth 4)) } finally { $writer.Dispose() }
+} finally { $archive.Dispose() }
+if (Test-Path -LiteralPath $ArchivePath) {
+  [IO.File]::Replace($temporary,$ArchivePath,($ArchivePath + '.previous-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.zip'))
+} else { [IO.File]::Move($temporary,$ArchivePath) }
+$result = [pscustomobject]@{createdAt=(Get-Date).ToUniversalTime().ToString('o');path=$ArchivePath;files=$manifest.Count;sourceBytes=($manifest | Measure-Object bytes -Sum).Sum;bytes=(Get-Item -LiteralPath $ArchivePath).Length;sha256=(Get-FileHash -LiteralPath $ArchivePath -Algorithm SHA256).Hash.ToLowerInvariant();security=$scan}
+if (Test-Path -LiteralPath (Join-Path $workspace 'docs/evidence/size-inventory.json')) {
+  $inventory=Get-Content (Join-Path $workspace 'docs/evidence/size-inventory.json') -Raw | ConvertFrom-Json
+  $result | Add-Member -NotePropertyName originalWorkspaceBytes -NotePropertyValue $inventory.totalBytes
+  $result | Add-Member -NotePropertyName reductionPercent -NotePropertyValue (100*(1-$result.bytes/$inventory.totalBytes))
+}
+$resultJson = $result | ConvertTo-Json -Depth 5
+if ($OutputDirectory) { [IO.File]::WriteAllText((Join-Path $output 'latest.json'),$resultJson,[Text.UTF8Encoding]::new($false)) }
+else {
+  [IO.File]::WriteAllText((Join-Path $workspace '.local/final-source.json'),$resultJson,[Text.UTF8Encoding]::new($false))
+  [IO.File]::WriteAllText(($ArchivePath -replace '\.zip$','.receipt.json'),$resultJson,[Text.UTF8Encoding]::new($false))
+}
+$resultJson

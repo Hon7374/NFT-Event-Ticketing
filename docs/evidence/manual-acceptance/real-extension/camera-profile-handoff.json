@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-11-14T10:15:43.522Z",
+  "method": "Close owned primary dApp render frame and camera diagnostic tabs to release real media handles; preserve both browser profiles, MetaMask, API cookies, EVM and MongoDB. Direct physical-device probe only, no acceptance PASS inferred.",
+  "secondaryPhysicalProbe": {
+    "opened": true,
+    "tracks": [
+      {
+        "label": "ACER HD User Facing (04f2:b76f)",
+        "state": "live"
+      }
+    ]
+  },
+  "primaryDappReopened": true
+}

@@ -1,0 +1,153 @@
+{
+  "startedAt": "2026-11-14T12:07:19.964Z",
+  "finishedAt": "2026-11-14T12:07:20.879Z",
+  "command": "node .local/verify-personal-chrome-environment.mjs",
+  "exitCode": 0,
+  "scope": "Read-only local environment verification; no Chrome profile access, wallet secret access, new transactions, service restart, seed, deploy, database deletion, or app-source edits",
+  "checks": [
+    {
+      "name": "Frontend HTTP",
+      "startedAt": "2026-11-14T12:07:20.332Z",
+      "finishedAt": "2026-11-14T12:07:20.398Z",
+      "status": "PASS",
+      "actual": {
+        "url": "http://localhost:5173/",
+        "status": 200,
+        "rootPresent": true,
+        "scope": "HTTP only, not personal-Chrome rendering"
+      }
+    },
+    {
+      "name": "API health and MongoDB readiness",
+      "startedAt": "2026-11-14T12:07:20.398Z",
+      "finishedAt": "2026-11-14T12:07:20.461Z",
+      "status": "PASS",
+      "actual": {
+        "ready": true,
+        "mongo": true,
+        "blockchain": true,
+        "indexer": "ready"
+      }
+    },
+    {
+      "name": "Current API deployment config",
+      "startedAt": "2026-11-14T12:07:20.461Z",
+      "finishedAt": "2026-11-14T12:07:20.521Z",
+      "status": "PASS",
+      "actual": {
+        "deployment": {
+          "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+          "chainId": 31337,
+          "blockNumber": 1,
+          "blockHash": "0xc132e0659c9d151a9cb7a9a9f8ae62fe4c03274cfea457052886e1e64161b9b2",
+          "transactionHash": "0x3f5d89779fe00d90649adea0134700b86280474b2aaa97afbf9babb3a5f3f56a",
+          "genesisHash": "0x4a53e04d59e8c7d7b771b561756eb26dc65228e472e28a34aef91e98c91ce167",
+          "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "name": "Hardhat Local — nghiệm thu",
+          "explorer": null,
+          "rpcUrl": "http://127.0.0.1:8545"
+        },
+        "proofTtl": 90,
+        "confirmations": 1
+      }
+    },
+    {
+      "name": "Frontend API proxy matches backend deployment",
+      "startedAt": "2026-11-14T12:07:20.521Z",
+      "finishedAt": "2026-11-14T12:07:20.585Z",
+      "status": "PASS",
+      "actual": {
+        "frontendConfigUrl": "http://localhost:5173/api/config",
+        "matches": true,
+        "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "chainId": 31337,
+        "nativeWalletConnection": "NOT TESTED"
+      }
+    },
+    {
+      "name": "Hardhat RPC and deployed contract",
+      "startedAt": "2026-11-14T12:07:20.585Z",
+      "finishedAt": "2026-11-14T12:07:20.683Z",
+      "status": "PASS",
+      "actual": {
+        "chainId": 31337,
+        "rpcUrl": "http://127.0.0.1:8545",
+        "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "bytecodeKeccak256": "0xad778467b8634d2b08004403f1d0edddfd2d5c9bba0de42d2ab0be99dced6e13",
+        "deploymentHash": "0x3f5d89779fe00d90649adea0134700b86280474b2aaa97afbf9babb3a5f3f56a",
+        "deploymentBlockHash": "0xc132e0659c9d151a9cb7a9a9f8ae62fe4c03274cfea457052886e1e64161b9b2",
+        "receiptStatus": 1,
+        "currentBlock": 27
+      }
+    },
+    {
+      "name": "Public local accounts and existing on-chain state",
+      "startedAt": "2026-11-14T12:07:20.683Z",
+      "finishedAt": "2026-11-14T12:07:20.870Z",
+      "status": "PASS",
+      "actual": {
+        "accounts": [
+          {
+            "role": "Admin #0",
+            "address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "balanceETH": "9999.994701065019211771",
+            "hasOrganizerRole": true
+          },
+          {
+            "role": "Buyer #1",
+            "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+            "balanceETH": "9999.986601193505087976",
+            "hasOrganizerRole": false
+          },
+          {
+            "role": "Staff #2",
+            "address": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+            "balanceETH": "9999.998822957689419959",
+            "hasOrganizerRole": false
+          }
+        ],
+        "eventCount": "3",
+        "events": [
+          {
+            "eventId": "3",
+            "name": "NFTicket — Hai phiên check-in độc lập 14/11",
+            "status": "open"
+          },
+          {
+            "eventId": "2",
+            "name": "NFTicket — Camera vật lý buổi chiều 14/11",
+            "status": "closed"
+          },
+          {
+            "eventId": "1",
+            "name": "NFTicket — Nghiệm thu MetaMask thật 14/11",
+            "status": "closed"
+          }
+        ],
+        "writesPerformed": 0,
+        "walletImport": "NOT TESTED"
+      }
+    },
+    {
+      "name": "Final ZIP SHA-256 preserved",
+      "startedAt": "2026-11-14T12:07:20.870Z",
+      "finishedAt": "2026-11-14T12:07:20.879Z",
+      "status": "PASS",
+      "actual": {
+        "path": "D:/NFT-Event-Ticketing-FINAL-SOURCE.zip",
+        "bytes": 4709271,
+        "sha256": "6b4bd78e9fb927980441b8df4c23804f8391526ae5c7170d7f8298b5c0d2d861",
+        "repackaged": false,
+        "manifestRecheckedInThisRun": false
+      }
+    }
+  ],
+  "excluded": [
+    "npm ci",
+    "build",
+    "typecheck",
+    "unit/contract tests",
+    "personal Chrome MetaMask interactions",
+    "physical camera tests"
+  ]
+}

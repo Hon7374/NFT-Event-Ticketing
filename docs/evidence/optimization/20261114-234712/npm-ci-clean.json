@@ -1,0 +1,12 @@
+{
+  "command": "npm ci --no-audit --no-fund",
+  "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+  "startedAt": "2026-11-14T17:03:27.863321+00:00",
+  "endedAt": "2026-11-14T17:04:14.826533+00:00",
+  "exitCode": 0,
+  "environment": {
+    "NPM_CONFIG_CACHE": "D:/NFTicket-Optimization-Checks/npm-cache",
+    "MONGOMS_DISABLE_POSTINSTALL": "1"
+  },
+  "note": "Clean isolated install; running workspace node_modules and MongoDB/blockchain are untouched. MongoDB binary is supplied separately for isolated tests."
+}

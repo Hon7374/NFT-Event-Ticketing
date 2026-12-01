@@ -1,0 +1,157 @@
+{
+  "measuredAt": "2026-11-13T18:08:07.157Z",
+  "label": "after",
+  "browser": "157.0.8103.78",
+  "viewport": "1440x1040",
+  "network": "loopback; no throttling; fresh browser context/cache each sample",
+  "samples": [
+    {
+      "lcp": 320,
+      "cls": 0.05009348290598291,
+      "longTasks": 0,
+      "scriptBytes": 219803,
+      "dataReadyMs": 312.0612999999976,
+      "searchRequests": 1
+    },
+    {
+      "lcp": 328,
+      "cls": 0.05009348290598291,
+      "longTasks": 0,
+      "scriptBytes": 219803,
+      "dataReadyMs": 335.41309999999794,
+      "searchRequests": 1
+    },
+    {
+      "lcp": 304,
+      "cls": 0.05009348290598291,
+      "longTasks": 0,
+      "scriptBytes": 219803,
+      "dataReadyMs": 320.13030000000435,
+      "searchRequests": 1
+    },
+    {
+      "lcp": 296,
+      "cls": 0.05009348290598291,
+      "longTasks": 0,
+      "scriptBytes": 219803,
+      "dataReadyMs": 312.2952000000005,
+      "searchRequests": 1
+    },
+    {
+      "lcp": 340,
+      "cls": 0.05009348290598291,
+      "longTasks": 0,
+      "scriptBytes": 219803,
+      "dataReadyMs": 335.7207000000053,
+      "searchRequests": 1
+    }
+  ],
+  "assets": [
+    {
+      "file": "Admin-DYt5P_dw.js",
+      "bytes": 10641,
+      "gzipBytes": 3875
+    },
+    {
+      "file": "arrow-left-Du2zc8bO.js",
+      "bytes": 154,
+      "gzipBytes": 154
+    },
+    {
+      "file": "Checkin-BL5pQP7u.js",
+      "bytes": 10089,
+      "gzipBytes": 4083
+    },
+    {
+      "file": "clock-3-52FIiiMe.js",
+      "bytes": 158,
+      "gzipBytes": 157
+    },
+    {
+      "file": "CreateEvent-OnBkCmN_.js",
+      "bytes": 5032,
+      "gzipBytes": 2205
+    },
+    {
+      "file": "esm-D50HxYsg.js",
+      "bytes": 368448,
+      "gzipBytes": 107126
+    },
+    {
+      "file": "ethereum-Ca47Fz-D.js",
+      "bytes": 257730,
+      "gzipBytes": 94613
+    },
+    {
+      "file": "EventDetail-sbZye63S.js",
+      "bytes": 5603,
+      "gzipBytes": 2242
+    },
+    {
+      "file": "Events-DbbbKAEO.js",
+      "bytes": 7921,
+      "gzipBytes": 3108
+    },
+    {
+      "file": "index-BBN2HtMZ.css",
+      "bytes": 35700,
+      "gzipBytes": 8821
+    },
+    {
+      "file": "index-D4twNo69.js",
+      "bytes": 53046,
+      "gzipBytes": 15927
+    },
+    {
+      "file": "MetadataForm-DnWt2EII.js",
+      "bytes": 1966,
+      "gzipBytes": 863
+    },
+    {
+      "file": "MyTickets-BQn50Bsi.js",
+      "bytes": 23521,
+      "gzipBytes": 9026
+    },
+    {
+      "file": "plus-DgePdOdh.js",
+      "bytes": 142,
+      "gzipBytes": 141
+    },
+    {
+      "file": "react-CpKrJVcN.js",
+      "bytes": 256416,
+      "gzipBytes": 80457
+    },
+    {
+      "file": "rolldown-runtime-XKyaHtl9.js",
+      "bytes": 726,
+      "gzipBytes": 429
+    },
+    {
+      "file": "scan-line-BrhQeyWz.js",
+      "bytes": 320,
+      "gzipBytes": 211
+    },
+    {
+      "file": "useRemote-Rci7DXQj.js",
+      "bytes": 607,
+      "gzipBytes": 364
+    },
+    {
+      "file": "useTransaction-BV5XW0-W.js",
+      "bytes": 1395,
+      "gzipBytes": 781
+    },
+    {
+      "file": "validation-B1Z5_ZCb.js",
+      "bytes": 84970,
+      "gzipBytes": 24045
+    },
+    {
+      "file": "x-BqcWJnBH.js",
+      "bytes": 143,
+      "gzipBytes": 142
+    }
+  ],
+  "limitation": "Local lab observations, not Lighthouse or field p75 Core Web Vitals. LCP observed after data ready +400ms; CLS is the observed initial-load sum; no field INP claim."
+}

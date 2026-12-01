@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-14T04:01:00.883Z",
+  "transactionHash": "0xaa248eddd520f9d26af71fe11264bb4be0f43fc07382b5d86c67659101c182f4",
+  "receiptStatus": 0,
+  "decodedError": "ProofExpired",
+  "tokenId": "2",
+  "used": false,
+  "nonce": "0",
+  "proofDeadline": 1794628840,
+  "uiNotice": "transaction execution reverted"
+}

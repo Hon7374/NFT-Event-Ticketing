@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-11-14T04:22:22.881Z",
+  "attempt": 3,
+  "status": "NOT TESTED",
+  "reason": "AssertionError [ERR_ASSERTION]: Physical ACER stream must be live",
+  "used": false,
+  "scope": "Real scan attempt; no PASS inferred from timeout/QR expiry"
+}

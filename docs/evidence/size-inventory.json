@@ -1,0 +1,181 @@
+{
+  "measuredAt": "2026-11-13T18:06:17.538Z",
+  "totalBytes": 2647163660,
+  "files": 134271,
+  "categories": {
+    "dependencies": 1682834436,
+    "rootDependencies": 463716348,
+    "build": 8043537,
+    "cache": 709867583,
+    "mongoRuntime": 211490665,
+    "temporaryAuditAndBackups": 1221709196,
+    "images": 3873968,
+    "documents": 3987037,
+    "guidance": 1981989
+  },
+  "top20Directories": [
+    {
+      "path": ".local",
+      "bytes": 1433199861
+    },
+    {
+      "path": ".local/submission-check",
+      "bytes": 1216653933
+    },
+    {
+      "path": ".cache",
+      "bytes": 709867583
+    },
+    {
+      "path": ".cache/npm",
+      "bytes": 614403753
+    },
+    {
+      "path": ".cache/npm/_cacache",
+      "bytes": 597886167
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512",
+      "bytes": 597042827
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2",
+      "bytes": 597042827
+    },
+    {
+      "path": "node_modules",
+      "bytes": 463716348
+    },
+    {
+      "path": ".local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8",
+      "bytes": 405558511
+    },
+    {
+      "path": ".local/submission-check/14b620e8f29245f59b8f966a137d09d3",
+      "bytes": 405553875
+    },
+    {
+      "path": ".local/submission-check/8fde215b87db417399feee50a1635f27",
+      "bytes": 405541547
+    },
+    {
+      "path": ".local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules",
+      "bytes": 396101050
+    },
+    {
+      "path": ".local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules",
+      "bytes": 396101050
+    },
+    {
+      "path": ".local/submission-check/8fde215b87db417399feee50a1635f27/node_modules",
+      "bytes": 396101050
+    },
+    {
+      "path": ".local/mongo",
+      "bytes": 211490665
+    },
+    {
+      "path": ".local/mongo/journal",
+      "bytes": 209715200
+    },
+    {
+      "path": ".cache/mongodb",
+      "bytes": 76595200
+    },
+    {
+      "path": ".local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules/@nomicfoundation",
+      "bytes": 67049834
+    },
+    {
+      "path": ".local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules/@nomicfoundation",
+      "bytes": 67049834
+    },
+    {
+      "path": ".local/submission-check/8fde215b87db417399feee50a1635f27/node_modules/@nomicfoundation",
+      "bytes": 67049834
+    }
+  ],
+  "top20Files": [
+    {
+      "path": ".local/mongo/journal/WiredTigerLog.0000000001",
+      "bytes": 104857600
+    },
+    {
+      "path": ".local/mongo/journal/WiredTigerPreplog.0000000001",
+      "bytes": 104857600
+    },
+    {
+      "path": ".cache/mongodb/mongod-x64-win32-8.0.17.exe",
+      "bytes": 76595200
+    },
+    {
+      "path": "node_modules/.cache/mongodb-memory-server/mongod-x64-win32-7.0.24.exe",
+      "bytes": 64707584
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512/a6/d5/6e989aa815e1bf9b860d446325ffe546e0b7c15aa9fc132f5f0c8ef88b8fbb96e52739321eb4d422c7160c64fcbd2eb7cced4034754afed44d4c79da81db",
+      "bytes": 39037456
+    },
+    {
+      "path": ".local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node",
+      "bytes": 28574720
+    },
+    {
+      "path": ".local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node",
+      "bytes": 28574720
+    },
+    {
+      "path": ".local/submission-check/8fde215b87db417399feee50a1635f27/node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node",
+      "bytes": 28574720
+    },
+    {
+      "path": "node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node",
+      "bytes": 28574720
+    },
+    {
+      "path": ".local/submission-check/14b620e8f29245f59b8f966a137d09d3/node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node",
+      "bytes": 23150080
+    },
+    {
+      "path": ".local/submission-check/59d2b70e3cbd402f9bf8c7bf229ca6a8/node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node",
+      "bytes": 23150080
+    },
+    {
+      "path": ".local/submission-check/8fde215b87db417399feee50a1635f27/node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node",
+      "bytes": 23150080
+    },
+    {
+      "path": "node_modules/@rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node",
+      "bytes": 23150080
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512/20/1e/916ed5039f7eecf1c753cb7c0d4cbb53daf49f0ced0e646df80c516e5b37077937c889fc8e7720867e6529f2bf6ba0e126674c20ea120cb64bb55a19a089",
+      "bytes": 19332757
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512/bc/07/91c223dc8a3fe089c342d53a46025b0afc6d892fe1c3b4e81c825a27e070f03d5b392ace38e652d5ce6f03c60f785d4b4539a676358005f186b988b74339",
+      "bytes": 18688401
+    },
+    {
+      "path": ".cache/audit-tools/plantuml.jar",
+      "bytes": 18292750
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512/0f/7a/2d61c88332515046711234fff71cfbdbfc9c71ecebd38c2745a1397d006bbda517f5d53f3175fdd2ddeab75874ed1128482cb560a631cbb5cccb3f522360",
+      "bytes": 17492449
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512/3c/69/b7e215044fb930c1a7b455ba3754b8ee22a598fb063a4853322c94990e541b05150e8a78b67d3e29369f61f0a83a76672880159f96956cce204eb01f1b17",
+      "bytes": 17025995
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512/b9/03/f3eafb41f79b2597bd6566eae07aafd169b8ae7ecb0105c88ca9c4d4cbb9fe332cd31c4ca9ae4b209e4441c66bc771e22a305029fd03bd3e48a9c906d647",
+      "bytes": 16187358
+    },
+    {
+      "path": ".cache/npm/_cacache/content-v2/sha512/23/77/b37129e07389b56ae2628eaaed24afa5ed5545c5f91e20309c2f6ca78f9d3074079670257c5b3f437aba484ed7c7928232c9edcf05a84e4f1faf5c4e404e",
+      "bytes": 16150931
+    }
+  ],
+  "note": "Logical bytes, not disk allocation. Directory totals are cumulative and overlap; category images includes UML/evidence inside documents. No deletion performed."
+}

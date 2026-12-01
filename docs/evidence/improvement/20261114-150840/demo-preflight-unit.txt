@@ -1,0 +1,16 @@
+
+> nfticket@1.0.0 demo:check:test
+> node --test scripts/demo-preflight.test.mjs
+
+▶ demo preflight read-only smoke checks
+  ✔ accepts healthy local services with the deployed contract (25.9122ms)
+  ✔ rejects mismatched chain ID and missing bytecode (1.9949ms)
+✔ demo preflight read-only smoke checks (29.0115ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.9083

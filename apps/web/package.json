@@ -1,0 +1,6 @@
+{
+  "name": "@nfticket/web", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "tsc --noEmit && vite build", "preview": "vite preview --host 127.0.0.1", "typecheck": "tsc --noEmit", "test:unit": "tsx --test test/*.test.ts" },
+  "dependencies": { "@nfticket/shared": "*", "ethers": "^6.17.0", "html5-qrcode": "^2.3.8", "lucide-react": "^0.577.0", "qrcode.react": "^4.2.0", "react": "^19.2.0", "react-dom": "^19.2.0", "react-hot-toast": "^2.6.0", "react-router-dom": "^7.9.4" },
+  "devDependencies": { "@tailwindcss/vite": "^4.1.16", "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "@vitejs/plugin-react": "^6.0.0", "tailwindcss": "^4.1.16", "vite": "^8.3.8" }
+}

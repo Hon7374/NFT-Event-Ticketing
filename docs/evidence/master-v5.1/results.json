@@ -1,0 +1,202 @@
+{
+  "qrCaseMap": {
+    "01": {
+      "dev": "PASS QR-E2E-01: downloaded PNG to real staff receipt, used, nonce and unique history; same image reimported",
+      "built": "PASS QR-E2E-01: downloaded PNG to real staff receipt, used, nonce and unique history; same image reimported"
+    },
+    "02": {
+      "dev": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover",
+      "built": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover"
+    },
+    "03": {
+      "dev": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover",
+      "built": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover"
+    },
+    "04": {
+      "dev": "PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced",
+      "built": "PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced"
+    },
+    "05": {
+      "dev": "PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced",
+      "built": "PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced"
+    },
+    "06": {
+      "dev": "PASS QR-E2E-06: unmodified image refused at a different actual event",
+      "built": "PASS QR-E2E-06: unmodified image refused at a different actual event"
+    },
+    "07": {
+      "dev": "PASS QR-E2E-07: original owner image rejected after actual NFT transfer",
+      "built": "PASS QR-E2E-07: original owner image rejected after actual NFT transfer"
+    },
+    "08": {
+      "dev": "PASS QR-E2E-08: both independent staff browser contexts verified and submitted the same image",
+      "built": "PASS QR-E2E-08: both independent staff browser contexts verified and submitted the same image"
+    },
+    "09": {
+      "dev": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover",
+      "built": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover"
+    },
+    "10": {
+      "dev": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover",
+      "built": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover"
+    },
+    "11": {
+      "dev": "PASS QR-E2E-11: a late synthetic media permission result releases its track after switching to image",
+      "built": "PASS QR-E2E-11: a late synthetic media permission result releases its track after switching to image"
+    },
+    "12": {
+      "dev": "PASS Late image decode cannot overwrite a newer manual input or restore its verification",
+      "built": "PASS Late image decode cannot overwrite a newer manual input or restore its verification"
+    },
+    "13": {
+      "dev": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover",
+      "built": "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover"
+    }
+  },
+  "source": "1cc18443ece5c5089c8552b11c1a97357f453e7f9b8a0119c0761169aee0e1c8",
+  "baselineSource": "cc8361ae0d4c1935cfddaaee5bfeb045a81eea32f28dcede11b7e1569226e3cb",
+  "baseline": {
+    "contract": 32,
+    "api": 40,
+    "web": 6,
+    "preflight": 2,
+    "release": 7,
+    "browserDev": 35,
+    "browserBuilt": 35
+  },
+  "candidate": {
+    "contract": 32,
+    "api": 40,
+    "web": 6,
+    "preflight": 2,
+    "release": 7,
+    "browserDev": 45,
+    "browserBuilt": 45
+  },
+  "qrAssertions": [
+    "PASS Home loads with honest empty on-chain state",
+    "PASS Wrong network blocks protected workflows and displays switch action",
+    "PASS Organizer creates event through UI and confirms real EventCreated receipt",
+    "PASS Pending purchase disables repeated submissions and has exactly one real transaction",
+    "PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain",
+    "PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll",
+    "PASS Wallet changes clear the prior owner tickets and reload the correct collection",
+    "PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry",
+    "PASS QR modal makes background controls inert even to programmatic focus",
+    "PASS Owner signs EIP712 and receives a QR with countdown",
+    "PASS Canvas export failure is recoverable and the new PNG uses the signed token ID",
+    "PASS Signed QR countdown expires and owner can sign a fresh QR",
+    "PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape",
+    "PASS QR dialog restores invoker focus and supports backdrop dismissal",
+    "PASS Check-in history errors are distinct from empty data and recover with retry",
+    "PASS Downloaded ticket PNG decodes to the signed proof after retrying an invalid image",
+    "PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket",
+    "PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover",
+    "PASS Late image decode cannot overwrite a newer manual input or restore its verification",
+    "PASS QR-E2E-06: unmodified image refused at a different actual event",
+    "PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced",
+    "PASS Camera access failure leaves the manual QR workflow available",
+    "PASS QR-E2E-11: a late synthetic media permission result releases its track after switching to image",
+    "PASS Pending check-in locks event/input and never reports success before a real receipt",
+    "PASS QR-E2E-08: both independent staff browser contexts verified and submitted the same image",
+    "PASS Two pending admissions yield one confirmed UI check-in and one reverted receipt",
+    "PASS Authorized staff verifies QR and commits a real on-chain check-in",
+    "PASS QR-E2E-01: downloaded PNG to real staff receipt, used, nonce and unique history; same image reimported",
+    "PASS UI rejects QR reuse after successful check-in",
+    "PASS Losing UI receives status zero, displays an error, sees one confirmed entry and verifies another ticket without reload",
+    "PASS Revoking staff permission after verification prevents check-in; reauthorization allows a fresh verify",
+    "PASS Explicit wallet rejection keeps the admission unused",
+    "PASS Cancellation replaces pending admission and UI shows failure",
+    "PASS Repriced admission follows replacement receipt and shows one success",
+    "PASS QR-E2E-07: original owner image rejected after actual NFT transfer",
+    "PASS Pending receipt stays on chain without a stale success in new wallet context: chain",
+    "PASS Pending receipt stays on chain without a stale success in new wallet context: disconnect",
+    "PASS Dashboard statistics failures show retry and recover instead of endless loading",
+    "PASS Event management statistics recover from errors without permanent ellipses",
+    "PASS Dashboard displays confirmed data and withdraws real event revenue",
+    "PASS Search batches rapid input into one real API request and preserves category filtering",
+    "PASS Keyboard skip link bypasses repeated navigation and route title identifies the page",
+    "PASS All required routes fit mobile 390px and tablet 768px viewports",
+    "PASS A browser without MetaMask receives an actionable connection error",
+    "PASS No uncaught browser JavaScript errors"
+  ],
+  "process": [
+    {
+      "completed": {
+        "exitCode": 0,
+        "requestStatus": 200,
+        "restartAndDrainMs": 1396,
+        "projectionRecords": 17
+      },
+      "deadline": {
+        "exitCode": 1,
+        "requestStatus": 0,
+        "restartAndDrainMs": 2737,
+        "projectionRecords": 17
+      },
+      "offlineMongoExit": 1,
+      "restored": true,
+      "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+    },
+    {
+      "completed": {
+        "exitCode": 0,
+        "requestStatus": 200,
+        "restartAndDrainMs": 1793,
+        "projectionRecords": 17
+      },
+      "deadline": {
+        "exitCode": 1,
+        "requestStatus": 0,
+        "restartAndDrainMs": 3147,
+        "projectionRecords": 17
+      },
+      "offlineMongoExit": 0,
+      "restored": true,
+      "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+    },
+    {
+      "completed": {
+        "exitCode": 0,
+        "requestStatus": 200,
+        "restartAndDrainMs": 1838,
+        "projectionRecords": 17
+      },
+      "deadline": {
+        "exitCode": 1,
+        "requestStatus": 0,
+        "restartAndDrainMs": 3138,
+        "projectionRecords": 17
+      },
+      "offlineMongoExit": 0,
+      "restored": true,
+      "signalDelivery": "Actual API subprocess; portable IPC fixture dispatches SIGTERM and SIGINT listeners"
+    }
+  ],
+  "compatibility": {
+    "solidity": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+    "sharedAbiSource": "1c98b45c4aa0dd5197ed604605e911cc46ba6ac85827acc7a0e38f5308243217",
+    "databaseModels": "83c85096b9a6361d8cbabb7b4d8c0bcec74a2964cfb0fe720875ae0cfe9aad3c",
+    "typedDataAndSharedSchemas": "9858c29b57387c123318eca481bf79f5cb872f2a3f46732c536d58ef3b80a85a",
+    "bytecodeSHA256": "b7fb95579d92691ec95f6837a3672c4280264681bdaa794c66062d77105fff07",
+    "deployedBytecodeSHA256": "f3efad3d1246f59ae0ba6e45e0d55179a808dacbde6795d02e5a540ce20dbe0c",
+    "abiSHA256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+    "originalDeploymentFileSha256": "40ef1386a486368fcebdc47dfdbbff5cb5da7a56ecf13167fa976c5d43f14cb6"
+  },
+  "fullAudit": {
+    "info": 0,
+    "low": 1,
+    "moderate": 3,
+    "high": 8,
+    "critical": 0,
+    "total": 12
+  },
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "changes": [
+    {
+      "path": "README.md",
+      "change": "modified",
+      "reason": "Reader entry point / current phase status"
+    },
+    {
+      "path": "TASKS.md",
+      "change": "modified",
+      "reason": "Reader entry point / current phase status"
+    },
+    {
+      "path": "docs/EVIDENCE_INDEX.md",
+      "change": "modified",
+      "reason": "Reader entry point / current phase status"
+    },
+    {
+      "path": "docs/MANUAL_V5.md",
+      "change": "created",
+      "reason": "Independent acceptance instructions"
+    },
+    {
+      "path": "docs/MASTER_V5_FINAL_REPORT.md",
+      "change": "created",
+      "reason": "Current release report"
+    },
+    {
+      "path": "docs/defense/DEFENSE_OVERVIEW.md",
+      "change": "created",
+      "reason": "Defense reference"
+    },
+    {
+      "path": "docs/defense/DEMO_SCRIPT.md",
+      "change": "created",
+      "reason": "Defense reference"
+    },
+    {
+      "path": "docs/defense/LIMITATIONS.md",
+      "change": "created",
+      "reason": "Defense reference"
+    },
+    {
+      "path": "docs/defense/QUICK_REFERENCE.md",
+      "change": "created",
+      "reason": "Defense reference"
+    },
+    {
+      "path": "docs/defense/TECHNICAL_QA.md",
+      "change": "created",
+      "reason": "Defense reference"
+    },
+    {
+      "path": "docs/defense/TROUBLESHOOTING.md",
+      "change": "created",
+      "reason": "Defense reference"
+    },
+    {
+      "path": "docs/evidence/master-v5/aggregate-050528.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/audit-050345.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/audit-prod-050411.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/audit-prod.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/audit.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/benchmark-validation.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/browser-built-050837.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/browser-dev-050705.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/build-050224.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/candidate.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/changes.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/commands.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/compatibility.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/compile-050220.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/demo-050649.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/hardhat-050436.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/hardhat-latest-050446.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/historical-integrity.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/install-050109.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/integration-050611.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/lint-050524.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/manual-cases.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/plugin-latest-050505.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/preflight-050645.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/process-observer-090224.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/process-results.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/process1-050233.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/process2-050301.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/process3-050321.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/reconciliation.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/release-050647.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/source-manifest.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/suite-results.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/tools/process-observer.mjs.txt",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/tools/run-candidate.py.txt",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/tools/validate-results.py.txt",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/tools/verify-and-freeze.py.txt",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/tree-050423.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/typecheck-050508.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/upstream.json",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/zod-050441.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    },
+    {
+      "path": "docs/evidence/master-v5/zod3-050507.log",
+      "change": "created",
+      "reason": "V5 command evidence, manifest, review or verification procedure"
+    }
+  ],
+  "deleted": [],
+  "moved": [],
+  "productEdits": 0
+}

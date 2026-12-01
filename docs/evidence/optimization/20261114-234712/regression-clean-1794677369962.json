@@ -1,0 +1,14 @@
+{
+  "label": "regression-clean",
+  "command": "npm run verify:record",
+  "cwd": "D:\\NFTicket-Optimization-Checks\\20261114-234712\\source",
+  "startedAt": "2026-11-14T17:29:29.964Z",
+  "endedAt": "2026-11-14T17:32:03.259Z",
+  "exitCode": 0,
+  "log": "regression-clean-1794677369962.txt",
+  "environment": {
+    "MONGOMS_SYSTEM_BINARY": "D:\\NFT-Event-Ticketing\\.cache\\mongodb\\mongod-x64-win32-8.0.17.exe",
+    "NFTICKET_EVIDENCE_DIR": "D:\\NFT-Event-Ticketing\\docs\\evidence\\optimization\\20261114-234712",
+    "NPM_CONFIG_CACHE": "D:/NFTicket-Optimization-Checks/npm-cache"
+  }
+}

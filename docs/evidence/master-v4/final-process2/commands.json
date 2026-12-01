@@ -1,0 +1,32 @@
+[
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "303100242e95bd74783e50c2c1e833eb9c0d9673fd10240ceb63387befa8fee7",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "build",
+    "command": "npm run build",
+    "startedAt": "2026-11-27T14:57:06.070823+00:00",
+    "endedAt": "2026-11-27T14:57:43.310485+00:00",
+    "seconds": 37.234,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "build-145706.log",
+    "logSha256": "af7ee1d053f505970b4418ba3ccf6a42499f01775c09810763bad77d71d9d28a"
+  },
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "303100242e95bd74783e50c2c1e833eb9c0d9673fd10240ceb63387befa8fee7",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "process",
+    "command": "node --dns-result-order=ipv4first --input-type=module - < process-acceptance.mjs",
+    "startedAt": "2026-11-27T14:57:43.314003+00:00",
+    "endedAt": "2026-11-27T14:58:14.175773+00:00",
+    "seconds": 30.859,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "process-145743.log",
+    "logSha256": "7bf6ceb7c440885835c289ea3a2851bdf380896fd7916662e955d755faa5f326"
+  }
+]

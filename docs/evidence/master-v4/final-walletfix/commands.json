@@ -1,0 +1,47 @@
+[
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "780e4695bf4bd0b3444282e38c063d02640e18a2fcfe4993ac476ef144b7f9e7",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "build",
+    "command": "npm run build",
+    "startedAt": "2026-11-27T15:05:01.995942+00:00",
+    "endedAt": "2026-11-27T15:05:37.354350+00:00",
+    "seconds": 35.359,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "build-150501.log",
+    "logSha256": "931690518331d21b3fe00c51fb339814e903550eeecb7ba591d16f364edfc6e2"
+  },
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "780e4695bf4bd0b3444282e38c063d02640e18a2fcfe4993ac476ef144b7f9e7",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "extended-dev",
+    "command": "npm exec -- tsx .local/extended.ts",
+    "startedAt": "2026-11-27T15:05:37.358760+00:00",
+    "endedAt": "2026-11-27T15:05:42.635635+00:00",
+    "seconds": 5.265,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 1,
+    "status": "FAIL",
+    "log": "extended-dev-150537.log",
+    "logSha256": "9d14a29411849a8cff70c2b0da29171e4656c84fbc9ee6c5329a15ab049d7886"
+  },
+  {
+    "benchmarkConfig": {},
+    "sourceManifestSha256": "780e4695bf4bd0b3444282e38c063d02640e18a2fcfe4993ac476ef144b7f9e7",
+    "environmentScope": "Isolated local Hardhat, mongod and browser",
+    "id": "extended-built",
+    "command": "npm exec -- tsx .local/extended.ts --built",
+    "startedAt": "2026-11-27T15:05:42.651177+00:00",
+    "endedAt": "2026-11-27T15:05:47.752851+00:00",
+    "seconds": 5.109,
+    "cwd": "D:\\NFTicket-V4-20261127\\final",
+    "exitCode": 1,
+    "status": "FAIL",
+    "log": "extended-built-150542.log",
+    "logSha256": "2e61d5fe08f71250a5c7c8ebe779ad29353ba4a1ed941b730cb78d1719f7ef21"
+  }
+]

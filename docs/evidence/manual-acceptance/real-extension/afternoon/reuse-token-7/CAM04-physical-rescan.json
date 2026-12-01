@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-14T10:15:05.123Z",
+  "tokenId": "7",
+  "originalCheckinTx": "0x9803c293e3966a643b00d57c52ca803f0d6e8e005cc9da18ab967e2640998bdd",
+  "proofDeadline": 1794651364,
+  "proofStillValid": true,
+  "decodedProofSha256": "0d12d6b413bdca18a5d5ec0d2ab5b001a820be2e354ad579a53daf00f85b51bd",
+  "httpStatus": 409,
+  "errorCode": "TICKET_USED",
+  "totalTicketCheckedInLogs": 1,
+  "method": "Same physical phone QR scanned again through unmodified ACER getUserMedia/html5-qrcode; no input fill in rescan action."
+}

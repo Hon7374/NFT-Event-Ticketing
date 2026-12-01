@@ -1,0 +1,86 @@
+# Cài đặt và triển khai
+
+Master audit 14/11: `npm run submission` tạo gói mới tại `D:\NFT-Event-Ticketing-FINAL-SOURCE.zip`, ngoài dự án. `npm run submission:verify` giải nén riêng vào `.local/submission-check/<GUID>`, kiểm tra manifest/hash/secret, npm ci offline, build contract/API/web, typecheck, 32 contract và 6 web unit. Receipt và verification JSON nằm cạnh ZIP. Dữ liệu gốc không bị xóa hay seed. Xem [PACKAGING_REPORT](PACKAGING_REPORT.md) cho dung lượng và phạm vi kiểm chứng.
+
+Môi trường đã chạy: Windows, PowerShell, Node 24.12.0, npm 11.12.1, Chrome cài sẵn. Hardhat 3 là ESM, config `plugins: [toolbox]`, network có `type: 'http'` hoặc `'edr-simulated'`; không dùng cách import plugin side effect của Hardhat 2.
+
+## Local
+
+1. `npm ci` từ root; lockfile giữ dependency tương thích.
+2. `Copy-Item .env.example .env`; chỉnh cổng/origin/RPC nếu cần.
+3. `npm run compile` biên dịch Solidity và sinh ABI TypeScript dùng chung. Lần đầu Hardhat cần tải solc.
+4. Chạy MongoDB bằng Docker (`docker compose up -d mongo`) hoặc `npm run mongo`. Cách script chạy mongod thật, tải binary lần đầu, giữ dữ liệu `.local/mongo`.
+5. Mở terminal chạy `npm run chain`, để node sống trong suốt demo.
+6. Terminal khác: `npm run deploy`. Constructor cấp admin/organizer cho deployer. Kết quả ghi `.local/deployment.json` và `packages/shared/src/abi.ts`.
+7. `npm run dev:api`; khi API báo sẵn sàng, `npm run seed` để tạo ba sự kiện thật và cấp staff ví #2.
+8. `npm run dev:web`; mở **http://localhost:5173**. Hoặc `npm run dev` chạy cả API/web sau bước deploy.
+
+Script phát triển không đổi cấu hình hệ thống hoặc cài MongoDB thành Windows service. Dừng bằng Ctrl+C trong terminal sở hữu tiến trình. Docker dùng `docker compose stop mongo` khi muốn dừng mà giữ volume.
+
+## Biến môi trường
+
+| Biến | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| NODE_ENV | development | secure cookie khi production |
+| PORT | 4000 | Cổng API, listen loopback |
+| WEB_ORIGIN | http://localhost:5173 | Origin duy nhất cho web và metadata links |
+| PUBLIC_API_URL | http://localhost:4000 | Prefix metadata URI, phải giữ ổn định sau khi tạo event |
+| MONGODB_URI | mongodb://127.0.0.1:27017/nfticket | MongoDB |
+| RPC_URL | http://127.0.0.1:8545 | RPC backend |
+| CHAIN_ID | 31337 | Phải khớp deployment |
+| CONFIRMATIONS | 1 | 1–64, indexer và UI cùng dùng |
+| INDEXER_INTERVAL_MS | 3000 | Chu kỳ indexer, tối thiểu 1000ms |
+| PROJECT_ROOT | tự tìm root | Hữu ích nếu chạy artifact đã chuyển khỏi repo |
+| VITE_API_URL | rỗng | Frontend; rỗng dùng Vite proxy `/api` |
+
+API đọc `.env` root. Web có `.env.example` riêng cho VITE_API_URL; tuyệt đối không đưa private key/RPC secret vào VITE_*. `apps/api/.env.example` dẫn tới cấu hình root.
+
+Vite proxy trong development trỏ 4000; nếu đổi PORT hãy đổi proxy trong `apps/web/vite.config.ts` hoặc đặt VITE_API_URL public. Khi dùng hostname 127.0.0.1 thay localhost, cập nhật WEB_ORIGIN tương ứng rồi khởi động lại API.
+
+## MetaMask
+
+Thêm Hardhat Local: RPC `http://127.0.0.1:8545`, Chain ID 31337, symbol ETH. Header có nút chuyển/thêm mạng local khi thiếu. Import khóa account #0/#1/#2 từ output **node local đang chạy**. Các tài khoản được Hardhat cấp ETH thử nghiệm. Không lưu khóa trong tệp source. Ngắt kết nối trên web xóa phiên API và trạng thái kết nối trong tab, không xóa tài khoản MetaMask.
+
+`npm run grant -- 0x...` cấp organizer từ unlocked account #0 trên chain loopback 31337; giao diện admin cũng có chức năng này. Admin/organizer ban đầu tự cấp trong constructor nên không có bước bootstrap DB giả quyền.
+
+## Reset, deploy lại và metadata
+
+Node local không persistent. Khi restart node, deploy lại rồi restart API và seed. File deployment chứa địa chỉ, chainId, deploy block/hash và tx hash. API kiểm tra receipt/code và chain; config không khớp thì trả lỗi. API development theo dõi file deployment để restart; khi chạy bản build cần tự restart.
+
+Nếu MetaMask giữ nonce của chain cũ, dùng chức năng xóa dữ liệu hoạt động cho **tài khoản/mạng local** rồi tải lại web. Không xóa tài khoản thật.
+
+Event metadata URI được ghi bất biến trong contract. Chuyển API sang host khác không tự cập nhật URI vé đã phát hành; cần giữ endpoint cũ hoặc triển khai event mới. MVP chưa dùng IPFS. Không xóa volume MongoDB nếu muốn giữ metadata.
+
+## Build
+
+```powershell
+npm run typecheck
+npm run lint
+npm test
+npm run test:browser
+npm run test:browser:build
+npm run build
+npm run start -w @nfticket/api
+```
+
+API artifact `apps/api/dist/server.js`, static SPA `apps/web/dist`. Vite preview hiện chỉ phục vụ static; khi triển khai cần reverse proxy `/api` tới Express hoặc VITE_API_URL được cấu hình lúc build và SPA fallback cho React Router. Dùng HTTPS cho camera trên thiết bị ngoài localhost và cookie production. Bản public chưa được triển khai trong phiên này.
+
+## Sepolia tùy chọn
+
+Đặt `SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `RPC_URL` cùng RPC Sepolia và `CHAIN_ID=11155111` trong root .env rồi `npm run deploy:sepolia`. Không commit .env. Ví deployer cần ETH testnet. Khởi động API/web theo origin và metadata URL thực; Explorer link lấy từ config deployment. `seed`, `grant` CLI và công cụ local từ chối mạng khác 31337.
+
+Chưa gửi giao dịch Sepolia hoặc thử quy trình trên mạng public; đây là đường cấu hình có sẵn, không phải tuyên bố đã deploy thành công.
+
+## Khắc phục sự cố
+
+| Triệu chứng | Xử lý |
+| --- | --- |
+| Docker named pipe không tồn tại | Bật Docker Desktop hoặc dùng npm run mongo |
+| Không tải mongod/solc/dependencies | Kiểm tra Internet/proxy; chạy lại script, không thay DB/chain bằng mock |
+| EADDRINUSE | Dùng dịch vụ đang có ở cổng đó hoặc dừng đúng terminal sở hữu; tránh chạy hai mongod trên 27017 |
+| API thiếu deployment/config mismatch | Khởi động chain, deploy và restart API |
+| Frontend không gọi API | Kiểm tra port 4000, proxy và WEB_ORIGIN; mở hostname localhost |
+| Camera không mở | Cho phép quyền camera, HTTPS/localhost, dùng JSON thủ công nếu không có camera |
+| QR hết hạn/nonce cũ | Chủ hiện tại tạo QR mới; không sửa deadline/nonce của chữ ký cũ |
+| Không thấy metadata sau tx | Chờ indexer hoặc nút đồng bộ metadata; giao dịch chain không bị gửi lại |
+| Sales đã đóng sau buổi trước | Seed --fresh để tạo đợt mới, hoặc tạo event mới bằng admin |

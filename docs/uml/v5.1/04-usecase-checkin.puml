@@ -1,0 +1,37 @@
+@startuml 04-usecase-checkin
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+actor "Chủ NFT hiện tại" as Owner
+actor "Staff / Organizer của sự kiện" as Staff
+rectangle "NFTicket — QR và check-in" {
+  usecase "Xuất trình QR check-in" as Present
+  usecase "Đọc owner và nonce từ chain" as ReadOwner
+  usecase "Ký EIP-712 token/event/nonce/deadline" as Sign
+  usecase "Hiển thị QR, tải PNG và đếm ngược" as Display
+  usecase "Tạo QR mới" as Renew
+  usecase "Check-in vé" as Checkin
+  usecase "Đọc camera, ảnh QR hoặc JSON" as Scan
+  usecase "Preflight quyền, domain, chữ ký và vé" as Verify
+  usecase "Gửi checkInWithProof và đợi receipt" as Commit
+  usecase "Kiểm tra lại và đánh dấu used trên chain" as Chain
+  usecase "Thông báo QR / vé không hợp lệ" as Reject
+}
+Owner -- Present
+Owner -- Renew
+Staff -- Checkin
+Present .> ReadOwner : <<include>>
+Present .> Sign : <<include>>
+Present .> Display : <<include>>
+Renew .> Present : <<extend>> [hết hạn hoặc yêu cầu mới]
+Checkin .> Scan : <<include>>
+Checkin .> Verify : <<include>>
+Checkin .> Commit : <<include>>
+Commit .> Chain : <<include>>
+Reject .> Verify : <<extend>> [proof hoặc quyền không hợp lệ]
+note bottom of Chain
+  Contract tự xác minh toàn bộ điều kiện.
+  Preflight thành công chưa tiêu thụ vé.
+end note
+@enduml

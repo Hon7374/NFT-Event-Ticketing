@@ -1,0 +1,11 @@
+{
+  "unchangedHistoricalEvidence": 760,
+  "originalDeploymentFileSha256": "40ef1386a486368fcebdc47dfdbbff5cb5da7a56ecf13167fa976c5d43f14cb6",
+  "sharedAbiSource": "1c98b45c4aa0dd5197ed604605e911cc46ba6ac85827acc7a0e38f5308243217",
+  "solidity": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+  "databaseModels": "83c85096b9a6361d8cbabb7b4d8c0bcec74a2964cfb0fe720875ae0cfe9aad3c",
+  "typedDataAndSharedSchemas": "9858c29b57387c123318eca481bf79f5cb872f2a3f46732c536d58ef3b80a85a",
+  "bytecodeSHA256": "b7fb95579d92691ec95f6837a3672c4280264681bdaa794c66062d77105fff07",
+  "deployedBytecodeSHA256": "f3efad3d1246f59ae0ba6e45e0d55179a808dacbde6795d02e5a540ce20dbe0c",
+  "abiSHA256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4"
+}
