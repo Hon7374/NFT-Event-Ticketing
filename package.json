@@ -15,6 +15,7 @@
     "compile": "npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts",
     "deploy": "npm run deploy -w @nfticket/contracts",
     "deploy:v2": "npm run deploy:v2 -w @nfticket/contracts",
+    "deploy:v3": "npm run deploy:v3 -w @nfticket/contracts",
     "deploy:sepolia": "npm run deploy:sepolia -w @nfticket/contracts",
     "seed": "tsx scripts/seed.ts",
     "grant": "tsx scripts/grant-organizer.ts",

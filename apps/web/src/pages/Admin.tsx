@@ -23,7 +23,7 @@ function ManageEvent({ initial, close }: { initial: EventView; close: () => void
   const wallet = useWallet(), tx = useTransaction();
   const { data: e, error: eventError, reload } = useRemote<EventView>(`/events/${initial.eventId}`, wallet.revision);
   const { data: stats, error: statsError, loading: statsLoading, reload: reloadStats } = useRemote<EventStats>(`/statistics/events/${initial.eventId}`, wallet.revision);
-  const v2 = wallet.config?.deployment.version === 2;
+  const v2 = (wallet.config?.deployment.version ?? 1) >= 2;
   const { data: financials, error: financialError, reload: reloadFinancials } = useRemote<EventFinancials>(v2 ? `/events/${initial.eventId}/financials` : null, wallet.revision);
   const [confirmCancellation, setConfirmCancellation] = useState(false);
   useEffect(() => {

@@ -9,8 +9,9 @@ import { ticketController } from '../controllers/tickets.js';
 import { checkinController } from '../controllers/checkin.js';
 import { financialController } from '../controllers/financial.js';
 import { requireSession, sessionAddress } from '../middlewares/auth.js';
+import type { uploadController } from '../controllers/uploads.js';
 
-export function apiRouter(chain: ChainService, indexer: Indexer) {
+export function apiRouter(chain: ChainService, indexer: Indexer, uploads: ReturnType<typeof uploadController>) {
   const router = Router();
   const events = new EventService(chain);
   const auth = authController(chain);
@@ -44,6 +45,9 @@ export function apiRouter(chain: ChainService, indexer: Indexer) {
     if (req.query.managed || req.query.staff) session(req, res, next); else next();
   }, event.list);
   router.post('/events', session, event.create);
+  router.post('/uploads', session, async (req, res, next) => {
+    try { await chain.requireOrganizer(sessionAddress(res)); next(); } catch (error) { next(error); }
+  }, uploads.upload);
   router.post('/events/drafts/:metadataId/publish', session, event.publish);
   router.get('/events/:id', event.detail);
   router.get('/events/:id/financials', financial.event);

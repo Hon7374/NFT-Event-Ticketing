@@ -21,9 +21,10 @@ if (process.env.NODE_ENV !== 'production' && process.env.APP_ENV !== 'staging' &
   dotenv.config({ path: resolve(root, '.env'), quiet: true });
 }
 export const env = readEnvironment(process.env);
+export const uploadDirectory = resolve(root, env.UPLOAD_DIR);
 export async function loadDeployment(): Promise<Deployment> {
-  const version = env.CONTRACT_VERSION === '2' ? 2 : 1;
-  const file = env.DEPLOYMENT_FILE ?? (version === 2 ? '.local/deployment-v2.json' : '.local/deployment.json');
+  const version = Number(env.CONTRACT_VERSION) as 1 | 2 | 3;
+  const file = env.DEPLOYMENT_FILE ?? (version === 3 ? '.local/deployment-v3.json' : version === 2 ? '.local/deployment-v2.json' : '.local/deployment.json');
   const d = await readFile(resolve(root, file), 'utf8').then(contents => JSON.parse(contents) as Deployment)
     .catch(() => { throw new Error('Deployment manifest is missing or invalid.'); });
   if (!/^0x[0-9a-fA-F]{40}$/.test(d.address) || !d.blockHash || d.chainId !== env.CHAIN_ID || (d.version ?? 1) !== version) {

@@ -18,7 +18,8 @@ try {
     if (match && !process.argv.includes('--fresh')) { console.log(`Đã có sự kiện #${match.eventId}: ${match.name}`); continue; }
     const draft = await client.request<{ metadataId: string; metadataURI: string }>('/events', 'POST', demo.metadata);
     const now = Math.max((await provider.getBlock('latest'))!.timestamp, Math.floor(Date.now() / 1000));
-    const tx = await c.getFunction('createEvent')(parseEther(demo.price), demo.supply, now - 60, now + demo.delay - 60, now + demo.delay, now + demo.delay + 10800, draft.metadataURI);
+    const args = [parseEther(demo.price), demo.supply, ...(deployment.version === 3 ? [Math.min(4, demo.supply)] : []), now - 60, now + demo.delay - 60, now + demo.delay, now + demo.delay + 10800, draft.metadataURI];
+    const tx = await c.getFunction('createEvent')(...args);
     const receipt = await tx.wait(); if (!receipt || receipt.status !== 1) throw new Error('Event transaction failed');
     const event = await client.request<EventView>(`/events/drafts/${draft.metadataId}/publish`, 'POST', { transactionHash: receipt.hash });
     const staffTx = await c.getFunction('setCheckinStaff')(event.eventId, await staff.getAddress(), true); await staffTx.wait();

@@ -15,7 +15,8 @@ export class ChainService {
     this.contract = new Contract(deployment.address, contractAbi(deployment.version), this.provider);
     this.scope = `${deployment.chainId}:${deployment.address.toLowerCase()}:${deployment.blockHash}`;
   }
-  get isV2() { return this.deployment.version === 2; }
+  get isV2() { return this.deployment.version === 2 || this.deployment.version === 3; }
+  get isV3() { return this.deployment.version === 3; }
   async assertReady() {
     try {
       const network = await this.provider.getNetwork();
@@ -24,7 +25,7 @@ export class ChainService {
           receipt.blockHash !== this.deployment.blockHash || receipt.blockNumber !== this.deployment.blockNumber ||
           receipt.contractAddress?.toLowerCase() !== this.deployment.address.toLowerCase() ||
           await this.provider.getCode(this.deployment.address) === '0x' ||
-          (this.isV2 && await this.contract.getFunction('CONTRACT_VERSION')().catch(() => 0n) !== 2n)) {
+          (this.isV2 && await this.contract.getFunction('CONTRACT_VERSION')().catch(() => 0n) !== BigInt(this.deployment.version ?? 1))) {
         throw new ApiError(503, 'DEPLOYMENT_MISMATCH', 'Blockchain đã reset hoặc cấu hình không khớp. Deploy lại và khởi động lại API.');
       }
       this.ready = true;
@@ -41,10 +42,11 @@ export class ChainService {
   }
   async event(id: string, blockTag?: number): Promise<ChainEvent> {
     const [r, lifecycle] = await Promise.all([
-      this.contract.getFunction('getEventDetails')(id, { blockTag }) as Promise<readonly [bigint, string, bigint, bigint, bigint, bigint, bigint, bigint, bigint, boolean, string, bigint, bigint]>,
+      this.contract.getFunction('getEventDetails')(id, { blockTag }) as Promise<readonly bigint[]>,
       this.isV2 ? this.lifecycle(id, blockTag) : undefined,
     ]);
-    return { eventId: r[0].toString(), organizer: r[1].toLowerCase(), price: r[2].toString(), maxSupply: Number(r[3]), sold: Number(r[4]), saleStart: Number(r[5]), saleEnd: Number(r[6]), eventStart: Number(r[7]), eventEnd: Number(r[8]), active: r[9], metadataURI: r[10], revenue: r[11].toString(), withdrawable: r[12].toString(), ...(lifecycle ? { lifecycle } : {}) };
+    const offset = this.isV3 ? 1 : 0;
+    return { eventId: r[0]!.toString(), organizer: String(r[1]!).toLowerCase(), price: r[2]!.toString(), maxSupply: Number(r[3]!), ...(this.isV3 ? { maxPerWallet: Number(r[4]!) } : {}), sold: Number(r[4 + offset]!), saleStart: Number(r[5 + offset]!), saleEnd: Number(r[6 + offset]!), eventStart: Number(r[7 + offset]!), eventEnd: Number(r[8 + offset]!), active: Boolean(r[9 + offset]!), metadataURI: String(r[10 + offset]!), revenue: r[11 + offset]!.toString(), withdrawable: r[12 + offset]!.toString(), ...(lifecycle ? { lifecycle } : {}) };
   }
   private async lifecycle(id: string, blockTag?: number) {
     const index = Number(await this.contract.getFunction('getEventLifecycle')(id, { blockTag }));
@@ -65,7 +67,7 @@ export class ChainService {
       settlementAvailable: lifecycle === 'COMPLETED' && !finalized, lifecycle };
   }
   requireV2() {
-    if (!this.isV2) throw new ApiError(409, 'CONTRACT_VERSION_UNSUPPORTED', 'Nghiệp vụ này cần deployment NFTicket V2.');
+    if (!this.isV2) throw new ApiError(409, 'CONTRACT_VERSION_UNSUPPORTED', 'Nghiệp vụ này cần deployment NFTicket V2 trở lên.');
   }
   async requireOrganizer(address: string) {
     if (!(await this.roles(address)).organizer) throw new ApiError(403, 'ORGANIZER_REQUIRED', 'Ví chưa được cấp quyền tổ chức.');
@@ -81,8 +83,8 @@ export class ChainService {
   async ticketStatus(tokenId: string) {
     try {
       const r = await this.contract.getFunction('getTicketStatus')(tokenId) as readonly [bigint, string, boolean, bigint, bigint?, boolean?, boolean?];
-      return { tokenId, eventId: r[0].toString(), owner: r[1].toLowerCase(), used: r[2], nonce: r[3].toString(),
-        ...(this.isV2 && r[4] !== undefined ? { refund: { amount: String(r[4]), claimable: r[5] === true, refunded: r[6] === true } } : {}) };
+      return { tokenId, eventId: r[0]!.toString(), owner: r[1].toLowerCase(), used: r[2], nonce: r[3].toString(),
+        ...(this.isV2 && r[4] !== undefined ? { refund: { amount: String(r[4]!), claimable: r[5] === true, refunded: r[6] === true } } : {}) };
     } catch (err) {
       if ((err as { code?: string }).code === 'CALL_EXCEPTION') throw new ApiError(404, 'TICKET_NOT_FOUND', 'Vé không tồn tại trên Blockchain.');
       throw err;

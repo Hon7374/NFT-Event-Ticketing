@@ -6,6 +6,12 @@ Khởi tạo EVM và MongoDB thử nghiệm riêng. Compile rồi chạy `npm ru
 
 V6.1 dùng cùng quy trình với một deployment V2 mới trên EVM cô lập. Đặt `CONTRACT_VERSION=2` trong `.env` và dùng `npm.cmd run deploy:v2` ở Terminal 3. Đường dẫn manifest mặc định là `.local/deployment-v2.json`. [Tình trạng nghiệm thu V6.1](MASTER_V6_1_FINAL_REPORT.md).
 
+## V3 · Giới hạn mua và ảnh bìa tải lên
+
+V3 thêm giới hạn số vé mua theo ví cho từng sự kiện. Organizer chọn số vé tối đa mỗi ví khi tạo sự kiện; hợp đồng kiểm tra giới hạn này cho cả các giao dịch mua sau đó. Đây là giới hạn theo địa chỉ ví, không xác minh danh tính ngoài đời.
+
+Đặt `CONTRACT_VERSION=3`, chạy `npm.cmd run compile` rồi `npm.cmd run deploy:v3` trên Hardhat local. API mặc định đọc `.local/deployment-v3.json`. Ảnh bìa nhận PNG, JPEG hoặc WebP, tối đa 5 MiB; mặc định lưu tại `.local/uploads` và có thể đổi bằng `UPLOAD_DIR`.
+
 ## V5.1 · QR ảnh và camera
 
 Buyer mở Vé của tôi → tạo mã → Tải ảnh QR (PNG). Staff chọn sự kiện → Chọn ảnh QR từ máy → Kiểm tra vé → Xác nhận check-in. Chuẩn bị màn hình Staff trước khi ký vì proof có hạn 90 giây. PNG, JPEG và WebP tĩnh tối đa 10 MiB, 24 triệu pixel, mỗi chiều tối đa 8192. Có thể quét camera hoặc dán JSON. Nếu ảnh hết hạn, ký và tải file mới.

@@ -7,7 +7,8 @@ import rateLimit from 'express-rate-limit';
 import type { ChainService } from './services/chain.js';
 import { Indexer } from './services/indexer.js';
 import { apiRouter } from './routes/index.js';
-import { env } from './config/index.js';
+import { env, uploadDirectory } from './config/index.js';
+import { uploadController } from './controllers/uploads.js';
 import { errorHandler } from './utils/errors.js';
 import { telemetry } from './services/telemetry.js';
 
@@ -16,6 +17,7 @@ export function createApp(chain: ChainService) {
   if (env.TRUST_PROXY_HOPS) app.set('trust proxy', env.TRUST_PROXY_HOPS);
   const indexer = new Indexer(chain);
   const observability = telemetry(chain, indexer);
+  const uploads = uploadController(uploadDirectory);
   let draining = false;
   app.get('/metrics', observability.scrape);
   app.use('/api', observability.record);
@@ -35,6 +37,7 @@ export function createApp(chain: ChainService) {
     }
     next();
   });
+  app.post('/api/uploads', rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false }), express.raw({ type: ['image/png', 'image/jpeg', 'image/webp'], limit: '5mb' }));
   app.use(express.json({ limit: '24kb' }));
   app.use(cookieParser());
   const isCheckin = (req: Request) => req.method === 'POST' && /^\/checkin\/verify\/?$/i.test(req.path);
@@ -60,12 +63,13 @@ export function createApp(chain: ChainService) {
     const { rpcUrl: _rpcUrl, ...deployment } = chain.deployment;
     res.json({ deployment: { ...deployment, ...(deployment.chainId === 31337 ? { rpcUrl: 'http://127.0.0.1:8545' } : {}) }, proofTtl: 90, confirmations: env.CONFIRMATIONS });
   });
+  app.get('/api/uploads/:filename', uploads.get);
   app.use('/api', (_req, res, next) => {
     if (mongoose.connection.readyState !== 1) {
       res.status(503).json({ error: { code: 'DATABASE_UNAVAILABLE', message: 'MongoDB tạm mất kết nối. Dữ liệu được giữ nguyên; hãy thử lại sau khi kết nối phục hồi.' } }); return;
     }
     next();
-  }, apiRouter(chain, indexer));
+  }, apiRouter(chain, indexer, uploads));
   app.use((_req, res) => { res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Không tìm thấy endpoint.' } }); });
   app.use(errorHandler);
   return { app, indexer, beginDrain: () => { draining = true; } };

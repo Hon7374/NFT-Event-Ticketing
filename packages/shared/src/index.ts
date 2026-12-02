@@ -1,9 +1,11 @@
 import { z } from 'zod';
 import { ticketAbi } from './abi.js';
 import { ticketAbiV2 } from './abi-v2.js';
+import { ticketAbiV3 } from './abi-v3.js';
 export { ticketAbi } from './abi.js';
 export { ticketAbiV2 } from './abi-v2.js';
-export const contractAbi = (version?: 1 | 2) => version === 2 ? ticketAbiV2 : ticketAbi;
+export { ticketAbiV3 } from './abi-v3.js';
+export const contractAbi = (version?: 1 | 2 | 3) => version === 3 ? ticketAbiV3 : version === 2 ? ticketAbiV2 : ticketAbi;
 
 export const addressSchema = z.string().regex(/^0x[0-9a-fA-F]{40}$/, 'Địa chỉ ví không hợp lệ');
 export const uintSchema = z.string().regex(/^(0|[1-9][0-9]{0,77})$/, 'Số nguyên không hợp lệ').refine(s => { try { return BigInt(s) <= (1n << 256n) - 1n; } catch { return false; } }, 'Vượt giới hạn uint256');
@@ -26,7 +28,7 @@ export function proofDomain(chainId: number, contract: string) {
 export function proofMessage(proof: Pick<CheckinProof, 'tokenId' | 'eventId' | 'nonce' | 'deadline'>) {
   return { tokenId: proof.tokenId, eventId: proof.eventId, nonce: proof.nonce, deadline: proof.deadline };
 }
-const imageSchema = z.string().max(2048).refine(s => s.startsWith('/images/') || /^https?:\/\//.test(s), 'Ảnh phải là đường dẫn /images/ hoặc URL HTTP(S)');
+const imageSchema = z.string().max(2048).refine(s => s.startsWith('/images/') || /^\/api\/uploads\/[0-9a-f-]{36}\.(png|jpg|webp)$/.test(s) || /^https?:\/\//.test(s), 'Ảnh phải là ảnh mẫu, ảnh tải lên hoặc URL HTTP(S)');
 export const metadataSchema = z.object({
   name: z.string().trim().min(3).max(120), description: z.string().trim().min(10).max(6000),
   location: z.string().trim().min(3).max(240), image: imageSchema,
@@ -34,7 +36,7 @@ export const metadataSchema = z.object({
 }).strict();
 export type EventMetadata = z.infer<typeof metadataSchema>;
 export interface ChainEvent {
-  eventId: string; organizer: string; price: string; maxSupply: number; sold: number;
+  eventId: string; organizer: string; price: string; maxSupply: number; maxPerWallet?: number; sold: number;
   saleStart: number; saleEnd: number; eventStart: number; eventEnd: number; active: boolean;
   metadataURI: string; revenue: string; withdrawable: string;
   lifecycle?: EventLifecycle;
@@ -59,7 +61,7 @@ export interface TicketView { tokenId: string; eventId: string; owner: string; u
 export interface Deployment {
   address: string; chainId: number; blockNumber: number; blockHash: string; transactionHash: string;
   genesisHash: string; admin: string; rpcUrl: string; name: string; explorer: string | null;
-  version?: 1 | 2;
+  version?: 1 | 2 | 3;
 }
 export interface AppConfig { deployment: Omit<Deployment, 'rpcUrl'> & { rpcUrl?: string }; proofTtl: number; confirmations: number; }
 export interface WalletSession { address: string; organizer: boolean; admin: boolean; }
