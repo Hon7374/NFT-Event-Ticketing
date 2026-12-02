@@ -46,6 +46,21 @@ export function inspectHeader(bytes: Uint8Array, mime: string) {
   checkDimensions(width,height);
 }
 
+async function decodeAlignedQr(canvas: HTMLCanvasElement, signal: AbortSignal) {
+  // html5-qrcode bundles these ZXing exports, but its type declarations only cover its own wrapper.
+  const zxing = await import('html5-qrcode/third_party/zxing-js.umd') as unknown as {
+    DecodeHintType: { PURE_BARCODE: number };
+    HTMLCanvasElementLuminanceSource: new (canvas: HTMLCanvasElement) => object;
+    HybridBinarizer: new (source: object) => object;
+    BinaryBitmap: new (binarizer: object) => object;
+    QRCodeReader: new () => { decode(image: object, hints: Map<number, boolean>): { getText(): string } };
+  };
+  signal.throwIfAborted();
+  const source = new zxing.HTMLCanvasElementLuminanceSource(canvas);
+  const bitmap = new zxing.BinaryBitmap(new zxing.HybridBinarizer(source));
+  return new zxing.QRCodeReader().decode(bitmap, new Map([[zxing.DecodeHintType.PURE_BARCODE, true]])).getText();
+}
+
 export async function decodeQrImage(file: File, signal: AbortSignal) {
   if (!file.size) throw new Error('Không đọc được mã QR: tệp rỗng.');
   if (file.size > maxImageBytes) throw new Error('Ảnh quá lớn. Dung lượng tối đa là 10 MiB.');
@@ -71,6 +86,9 @@ export async function decodeQrImage(file: File, signal: AbortSignal) {
     try { return (await decoder.decodeRobustlyAsync(canvas)).text; }
     catch {
       signal.throwIfAborted();
+      // An exported QR is already aligned on a plain background and can be read without locating its corners again.
+      try { return await decodeAlignedQr(canvas, signal); }
+      catch { signal.throwIfAborted(); }
       // A second scale and orientation give the alignment search an independent sample grid.
       const angle = Math.PI / 18;
       const w = canvas.width, h = canvas.height;
