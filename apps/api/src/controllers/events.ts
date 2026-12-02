@@ -30,20 +30,22 @@ export function eventController(chain: ChainService, events: EventService, index
         res.json(await events.page(query.page, query.limit)); return;
       }
       let all = query.search ? await events.search(query.search) : await events.all();
+      let managesEvents = false;
       if (query.managed) all = all.filter(e => e.organizer === sessionAddress(res));
       if (query.staff) {
         const address = sessionAddress(res);
+        managesEvents = all.some(event => event.organizer === address);
         const assigned = [];
         for (let offset = 0; offset < all.length; offset += 20) {
           const batch = all.slice(offset, offset + 20);
-          const allowed = await Promise.all(batch.map(event => chain.contract.getFunction('isCheckinStaff')(event.eventId, address)));
+          const allowed = await Promise.all(batch.map(event => event.organizer === address || chain.contract.getFunction('isCheckinStaff')(event.eventId, address)));
           assigned.push(...batch.filter((_event, i) => allowed[i]));
         }
         all = assigned;
       }
       if (query.status) all = all.filter(e => e.status === query.status);
       if (query.category) all = all.filter(e => e.category === query.category);
-      res.json({ items: all.slice((query.page - 1) * query.limit, query.page * query.limit), total: all.length, page: query.page, limit: query.limit });
+      res.json({ items: all.slice((query.page - 1) * query.limit, query.page * query.limit), total: all.length, page: query.page, limit: query.limit, ...(query.staff ? { managesEvents } : {}) });
     },
     detail: async (req, res) => { res.json(await events.view(parseId(req.params.id))); },
     create: async (req, res) => {

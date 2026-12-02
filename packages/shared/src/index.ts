@@ -51,7 +51,8 @@ export function saleStatus(e: ChainEvent, now = Math.floor(Date.now() / 1000)): 
   if (e.sold >= e.maxSupply) return 'soldout';
   return now < e.saleStart ? 'upcoming' : 'open';
 }
-export interface EventView extends ChainEvent, EventMetadata { metadataId: string | null; status: SaleStatus; metadataAvailable: boolean; }
+export interface EventView extends ChainEvent, EventMetadata { metadataId: string | null; status: SaleStatus; metadataAvailable: boolean; chainTimestamp?: number; }
+export interface CheckinEventsPage { items: EventView[]; total: number; managesEvents: boolean; }
 export interface RefundStatus { amount: string; claimable: boolean; refunded: boolean; }
 export interface EventFinancials {
   gross: string; escrow: string; refundLiability: string; refunded: string; withdrawable: string; withdrawn: string;

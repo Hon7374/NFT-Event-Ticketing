@@ -13,6 +13,8 @@ import { createTestRpc } from '../packages/contracts/test-rpc.js';
 
 const web = 'http://localhost:5186';
 const api = 'http://127.0.0.1:4016';
+const version = process.argv.includes('--v3') ? 3 : 2;
+const contractName = `EventTicketNFTV${version}`;
 process.env.NODE_ENV = 'test';
 process.env.WEB_ORIGIN = web;
 process.env.PUBLIC_API_URL = api;
@@ -31,17 +33,18 @@ try {
   await mongoose.connect(mongo.getUri('nfticket_browser_financial'));
   await initModels();
   const [organizer, buyer] = await Promise.all([provider.getSigner(0), provider.getSigner(1)]);
-  const artifact = JSON.parse(await readFile('packages/contracts/artifacts/contracts/EventTicketNFTV2.sol/EventTicketNFTV2.json', 'utf8'));
+  const artifact = JSON.parse(await readFile(`packages/contracts/artifacts/contracts/${contractName}.sol/${contractName}.json`, 'utf8'));
   const contract = await new ContractFactory(artifact.abi, artifact.bytecode, organizer).deploy(organizer.address);
   const receipt = (await contract.deploymentTransaction()!.wait())!;
-  const deployment: Deployment = { version: 2, address: await contract.getAddress(), chainId: 31337,
+  const deployment: Deployment = { version, address: await contract.getAddress(), chainId: 31337,
     blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, transactionHash: receipt.hash, genesisHash: (await provider.getBlock(0))!.hash!,
     admin: organizer.address, rpcUrl, name: 'Browser Finance Local', explorer: null };
   chain = new ChainService(deployment, rpcUrl);
   const c = new Contract(deployment.address, artifact.abi, organizer);
   const price = parseEther('0.02'), now = await chain.now(), end = now + 7800;
   for (let id = 1; id <= 2; id++) {
-    await (await c.getFunction('createEvent')(price, 5, now - 10, now + 600, now + 7200, end, `https://example.test/event/${id}`)).wait();
+    const walletLimit = version === 3 ? [1] : [];
+    await (await c.getFunction('createEvent')(price, 5, ...walletLimit, now - 10, now + 600, now + 7200, end, `https://example.test/event/${id}`)).wait();
   }
   await (await c.connect(buyer).getFunction('buyTicket')(2, 1, { value: price })).wait();
   const { app } = createApp(chain);
@@ -67,6 +70,12 @@ try {
   await wallet(buyerPage, buyer.address, '/events/1');
   await buyerPage.getByRole('button', { name: 'Mua vé NFT' }).click();
   await buyerPage.locator('.tx-notice.success').waitFor();
+  if (version === 3) {
+    await buyerPage.getByText('Ví này đã mua đủ 1 vé cho sự kiện.').waitFor();
+    assert.equal(await buyerPage.getByRole('button', { name: 'Mua vé NFT', exact: true }).count(), 0);
+    assert.equal(await buyerPage.getByLabel('Số lượng vé').count(), 0);
+    console.log('PASS V3 buy controls hide when this wallet reaches its on-chain purchase limit');
+  }
   const purchaser = await c.getFunction('getEventFinancials')(1);
   assert.equal(purchaser.escrow, price);
   assert.equal(purchaser.withdrawable, 0n);
@@ -87,7 +96,7 @@ try {
   await buyerPage.getByRole('listitem').filter({ hasText: 'Vé NFT #2' }).waitFor();
   assert.equal((await c.getFunction('getRefundStatus')(2)).refunded, true);
   assert.equal((await c.getFunction('getEventFinancials')(1)).refunded, price);
-  console.log('PASS V2 browser purchase, cancellation, owner refund and confirmed history');
+  console.log(`PASS V${version} browser purchase, cancellation, owner refund and confirmed history`);
 
   await provider.send('evm_setNextBlockTimestamp', [end + 1]);
   await provider.send('evm_mine', []);
@@ -99,7 +108,7 @@ try {
   await organizerPage.getByRole('cell', { name: 'Rút doanh thu', exact: true }).first().waitFor();
   assert.equal(await c.getFunction('totalLiability')(), 0n);
   assert.equal(await provider.getBalance(deployment.address), 0n);
-  console.log('PASS V2 browser settlement and withdrawal reconcile aggregate liability');
+  console.log(`PASS V${version} browser settlement and withdrawal reconcile aggregate liability`);
 } finally {
   await browser?.close();
   await vite?.close();

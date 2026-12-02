@@ -1,9 +1,10 @@
 import { Interface } from 'ethers';
-import { ticketAbiV2 } from '@nfticket/shared';
-const errors = new Interface(ticketAbiV2);
+import { ticketAbiV3 } from '@nfticket/shared';
+const errors = new Interface(ticketAbiV3);
 const messages: Record<string, string> = {
   SaleClosed: 'Sự kiện hiện không mở bán.', SoldOut: 'Số vé còn lại không đủ.', IncorrectPayment: 'Số ETH thanh toán không chính xác.',
   InvalidQuantity: 'Mỗi giao dịch được mua từ 1 đến 10 vé.', UnauthorizedStaff: 'Ví không có quyền check-in sự kiện này.',
+  WalletPurchaseLimitExceeded: 'Ví đã vượt giới hạn số vé được mua cho sự kiện.',
   TicketAlreadyUsed: 'Vé đã được sử dụng.', ProofExpired: 'QR đã hết hạn. Hãy tạo mã mới.', InvalidNonce: 'QR đã bị thu hồi hoặc vé đã chuyển chủ.',
   InvalidSignature: 'Chữ ký không hợp lệ.', WrongEvent: 'Vé không thuộc sự kiện này.', OutsideCheckinWindow: 'Chưa đến giờ check-in hoặc sự kiện đã kết thúc.',
   NotEventOrganizer: 'Chỉ người tổ chức sự kiện này được thực hiện.', AccessControlUnauthorizedAccount: 'Ví chưa được cấp quyền thực hiện thao tác này.',

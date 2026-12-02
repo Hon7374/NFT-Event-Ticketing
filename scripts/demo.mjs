@@ -12,5 +12,5 @@ if (!result.ok) {
   process.exitCode = 1;
 } else {
   console.log(`NFTicket demo sẵn sàng: ${options.webUrl ?? 'http://localhost:5173'}`);
-  console.log('Hardhat Local 31337. Dùng ví test Admin, Buyer, Staff; xác nhận giao dịch trong MetaMask.');
+  console.log('Hardhat Local 31337. Sau khi seed, dùng Admin #5, Organizer #3, Staff #2 và Buyer #1 để thử giao diện.');
 }

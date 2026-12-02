@@ -38,17 +38,18 @@ Mở các terminal trong cùng thư mục `NFTicket`. Các cổng mặc định 
 1. **Terminal 1** — chạy `npm.cmd run mongo`. Chờ dòng `MongoDB thật` và giữ terminal mở. Nếu đã có MongoDB local tại cổng 27017, cấu hình `MONGODB_URI` trong `.env` đến một cơ sở dữ liệu riêng cho demo rồi dùng dịch vụ đó.
 2. **Terminal 2** — chạy `npm.cmd run chain` rồi giữ terminal mở. Lệnh này khởi động Hardhat Local với chain ID `31337`. Dùng một phiên Hardhat riêng cho demo này.
 3. **Terminal 3** — khi Hardhat sẵn sàng, chạy `npm.cmd run deploy`. Sau khi thấy `Deployed`, chạy `npm.cmd run dev` và giữ terminal mở để phục vụ API và web.
-4. **Terminal 4** — chạy `npm.cmd run demo:check`. Khi thấy `READY`, chạy `npm.cmd run seed` để tạo ba sự kiện mẫu và cấp quyền check-in cho ví Staff.
+4. **Terminal 4** — chạy `npm.cmd run demo:check`. Khi thấy `READY`, chạy `npm.cmd run seed` để tạo dữ liệu thử theo vai trò. Script tạo ba sự kiện thuộc Organizer #3, phân công Staff #2 cho **EPU Web3 Summit** và mua một vé Summit cho Buyer #1. Chạy lại lệnh để nhận diện các sự kiện và lượt mua đã có. Dùng `npm.cmd run seed -- --fresh` để tạo lượt demo mới khi lịch thử cũ đã hết.
 
 Mở [trang NFTicket](http://localhost:5173). Có thể xem trạng thái dịch vụ ở [API health](http://localhost:4000/api/health).
 
-## Thử mua vé và check-in
+## Thử giao diện theo vai trò
 
-Trong MetaMask dành cho thử nghiệm, thêm mạng Hardhat Local với RPC `http://127.0.0.1:8545`, chain ID `31337` và đơn vị `ETH`. Để dùng đúng tài khoản, nhập các tài khoản local #0, #1, #2 mà Hardhat hiển thị ở terminal 2 vào ví thử nghiệm trên máy. Khóa của những tài khoản Hardhat này là khóa phát triển công khai, chỉ dùng với ETH local.
+Trong MetaMask dành cho thử nghiệm, thêm mạng Hardhat Local với RPC `http://127.0.0.1:8545`, chain ID `31337` và đơn vị `ETH`. Nhập các tài khoản local #1 đến #5 mà Hardhat hiển thị ở terminal 2. Sau khi kết nối, bấm **Xác thực quyền** trên trang Khám phá để menu cập nhật theo ví. Script in địa chỉ đầy đủ của từng ví demo.
 
-1. **Buyer #1** (`0x7099…79C8`) mua một vé **EPU Web3 Summit**, chờ giao dịch được xác nhận, mở **Vé của tôi** và ký tạo QR.
-2. **Staff #2** (`0x3C44…93BC`) mở **Check-in**, xác thực ví và chọn cùng sự kiện. Bấm **Chọn ảnh QR từ máy** để mở PNG Buyer vừa tải. Cũng có thể quét bằng camera hoặc nhập JSON. Mã có hiệu lực khoảng 90 giây.
-3. Bấm **Kiểm tra vé**, sau đó **Xác nhận check-in qua MetaMask**. Chờ giao dịch thành công và xem mã giao dịch trong lịch sử. **Admin #0** (`0xf39F…2266`) quản lý sự kiện ở mục **Tổ chức**.
+1. **Admin #5** mở **Quản trị** và cấp quyền Nhà tổ chức cho ví #4. Sau khi blockchain xác nhận, đối chiếu địa chỉ nhận, quyền đã cấp, ví cấp và mã giao dịch. Chuyển sang ví #4 và xác thực để thấy **Tổ chức** và **Tạo sự kiện**.
+2. **Organizer #3** mở **Tổ chức** để xem ba sự kiện do ví mình tạo. Mở **Quản lý** của Summit để kiểm tra phân công Staff.
+3. **Buyer #1** mở **Vé của tôi** và tạo QR cho vé Summit đã có. Có thể mua thêm vé Summit trong thời gian mở bán. Sự kiện **Learning Lab** hiển thị thời điểm mở bán thay cho nút mua trong giờ đầu của demo.
+4. **Staff #2** mở **Check-in** và chọn Summit. Đọc QR bằng camera, ảnh PNG hoặc JSON của Buyer, bấm **Kiểm tra vé**, rồi **Xác nhận check-in qua MetaMask**. Sau khi giao dịch thành công, giao diện hiển thị mã giao dịch trong lịch sử và vé Buyer chuyển sang **Đã sử dụng**.
 
 Giữ Hardhat chạy suốt phiên thử vì blockchain local lưu trong bộ nhớ. Nếu đã có phiên demo đang sử dụng các cổng trên, hoàn tất phiên đó trước khi khởi động một phiên mới.
 

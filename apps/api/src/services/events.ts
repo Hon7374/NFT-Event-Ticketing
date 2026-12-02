@@ -28,7 +28,7 @@ export class EventService {
   }
   private decorate(e: ChainEvent, row: Metadata | null | undefined, chainTimestamp: number): EventView {
     const metadata = row && row.organizer === e.organizer && row.metadataURI === e.metadataURI ? row : undefined;
-    return { ...e, metadataId: metadata?.metadataId ?? null, metadataAvailable: Boolean(metadata),
+    return { ...e, chainTimestamp, metadataId: metadata?.metadataId ?? null, metadataAvailable: Boolean(metadata),
       name: metadata?.name ?? fallbackName(e.eventId), description: metadata?.description ?? fallbackDescription,
       location: metadata?.location ?? fallbackLocation, image: metadata?.image ?? '/images/tech.svg', category: (metadata?.category ?? 'Cộng đồng') as EventView['category'], status: saleStatus(e, chainTimestamp) };
   }
