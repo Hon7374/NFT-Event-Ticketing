@@ -34,7 +34,8 @@ jobs:
         run: node scripts/v6-evidence.mjs .local/ci-evidence regression
       - name: Strict dependency tree
         if: always()
-        run: npm ls --all
+        # The bundled npm 11.11 reports applied workspace overrides as invalid.
+        run: npm exec --yes --package=npm@11.21.3 -- npm ls --all
 
   containers:
     runs-on: ubuntu-24.04

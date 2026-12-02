@@ -92,5 +92,10 @@ for (const [name, args] of profiles[profile]) {
     exitCode: child.status, signal: child.signal, source, logs });
   writeFileSync(manifest, JSON.stringify({ environment, results }, null, 2) + '\n');
   console.log(`${name}: ${child.status ?? child.error?.code ?? child.signal}`);
+  if (child.status !== 0) {
+    for (const [stream, content] of Object.entries(output)) {
+      if (content.trim()) console.error(`[${name}/${stream}]\n${content.slice(-8_000)}`);
+    }
+  }
 }
 if (results.some(result => result.exitCode !== 0)) process.exitCode = 1;
