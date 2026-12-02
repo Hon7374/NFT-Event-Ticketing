@@ -1,12 +1,12 @@
 import { Contract, parseEther } from 'ethers';
-import { ticketAbi, type EventMetadata, type EventView } from '@nfticket/shared';
+import { contractAbi, type EventMetadata, type EventView } from '@nfticket/shared';
 import { ApiClient, localContext } from './local.js';
 
 const { provider, deployment } = await localContext();
 try {
   const admin = await provider.getSigner(0), staff = await provider.getSigner(2);
   const client = new ApiClient(); await client.login(admin);
-  const c = new Contract(deployment.address, ticketAbi, admin);
+  const c = new Contract(deployment.address, contractAbi(deployment.version), admin);
   const existing = await client.request<{ items: EventView[] }>('/events?managed=true&limit=50');
   const demos: Array<{ metadata: EventMetadata; price: string; supply: number; delay: number }> = [
     { metadata: { name: 'EPU Web3 Summit — Kiến tạo tương lai', description: 'Gặp gỡ cộng đồng công nghệ tại Đại học Điện lực. Tìm hiểu Ethereum, NFT và cách xây dựng ứng dụng phi tập trung. Phần thực hành giúp bạn tự tay ký giao dịch và khám phá quyền sở hữu số. Đây là sự kiện demo trên Blockchain local phục vụ học phần Lập trình Blockchain.', location: 'Hội trường A · Đại học Điện lực, Hà Nội', image: '/images/tech.svg', category: 'Công nghệ' }, price: '0.01', supply: 200, delay: 1800 },

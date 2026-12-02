@@ -22,6 +22,7 @@ sessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 export const SessionModel = mongoose.model('Session', sessionSchema);
 const txSchema = new Schema({ scope: { type: String, required: true }, transactionHash: { type: String, required: true }, logIndex: { type: Number, required: true }, blockNumber: { type: Number, required: true }, blockHash: String, type: { type: String, required: true }, eventId: String, tokenId: String, buyer: String, quantity: Number, totalPaid: String, payload: Schema.Types.Mixed }, { timestamps: true });
 txSchema.index({ scope: 1, transactionHash: 1, logIndex: 1 }, { unique: true });
+txSchema.index({ scope: 1, type: 1, 'payload.owner': 1, blockNumber: -1, logIndex: -1 }, { partialFilterExpression: { type: 'TicketRefunded' } });
 export const TransactionModel = mongoose.model('TransactionLog', txSchema);
 const checkinSchema = new Schema({ scope: { type: String, required: true }, eventId: { type: String, required: true }, tokenId: { type: String, required: true }, staff: { type: String, required: true }, result: { type: String, required: true }, transactionHash: String, logIndex: Number, blockNumber: Number }, { timestamps: true });
 checkinSchema.index({ scope: 1, transactionHash: 1, logIndex: 1 }, { unique: true, partialFilterExpression: { transactionHash: { $type: 'string' } } });

@@ -1,5 +1,9 @@
 # Chạy NFTicket trên máy cá nhân
 
+## Demo V6 local
+
+Khởi tạo EVM và MongoDB thử nghiệm riêng. Compile rồi chạy `npm run deploy:v2`. API chọn `CONTRACT_VERSION=2`. Tạo event có `eventStart` cách hiện tại hơn một giờ, mở bán và mua ticket, rồi hủy trong Organizer. Chuyển sang Buyer để claim đúng giá mua và xem lịch sử. Với event thứ hai, đợi hết `eventEnd` hoặc dùng thời gian EVM trong bài kiểm thử cô lập để demo quyết toán và rút. [Kịch bản và giới hạn](MASTER_V6_FINAL_REPORT.md).
+
 ## V5.1 · QR ảnh và camera
 
 Buyer mở Vé của tôi → tạo mã → Tải ảnh QR (PNG). Staff chọn sự kiện → Chọn ảnh QR từ máy → Kiểm tra vé → Xác nhận check-in. Chuẩn bị màn hình Staff trước khi ký vì proof có hạn 90 giây. PNG, JPEG và WebP tĩnh tối đa 10 MiB, 24 triệu pixel, mỗi chiều tối đa 8192. Có thể quét camera hoặc dán JSON. Nếu ảnh hết hạn, ký và tải file mới.

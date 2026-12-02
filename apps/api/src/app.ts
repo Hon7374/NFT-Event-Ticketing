@@ -9,11 +9,16 @@ import { Indexer } from './services/indexer.js';
 import { apiRouter } from './routes/index.js';
 import { env } from './config/index.js';
 import { errorHandler } from './utils/errors.js';
+import { telemetry } from './services/telemetry.js';
 
 export function createApp(chain: ChainService) {
   const app = express();
+  if (env.TRUST_PROXY_HOPS) app.set('trust proxy', env.TRUST_PROXY_HOPS);
   const indexer = new Indexer(chain);
+  const observability = telemetry(chain, indexer);
   let draining = false;
+  app.get('/metrics', observability.scrape);
+  app.use('/api', observability.record);
   app.get('/api/live', (_req, res) => { res.json({ live: true }); });
   app.use('/api', (_req, res, next) => {
     if (draining) {

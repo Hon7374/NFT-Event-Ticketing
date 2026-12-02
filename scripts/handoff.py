@@ -18,17 +18,18 @@ BUNDLES = {
     "demo": ("NFTicket-DEMO-V4.zip", "DEMO_MANIFEST.json"),
 }
 DEMO_SCRIPTS = {
-    "package.json": "chain compile deploy deploy:sepolia seed grant mongo dev dev:api dev:web demo:check demo build typecheck",
+    "package.json": "chain compile deploy deploy:v2 deploy:sepolia seed grant mongo dev dev:api dev:web demo:check demo build typecheck",
     "apps/api/package.json": "dev start build typecheck",
     "apps/web/package.json": "dev build preview typecheck",
-    "packages/contracts/package.json": "compile node deploy deploy:sepolia typecheck",
+    "packages/contracts/package.json": "compile node deploy deploy:v2 deploy:sepolia typecheck",
 }
 DEMO_FILES = set("""
 .env.example .gitignore .npmrc docker-compose.yml package-lock.json tsconfig.base.json
 apps/api/.env.example apps/api/tsconfig.json apps/api/tsup.config.ts
 apps/web/.env.example apps/web/index.html apps/web/tsconfig.json apps/web/vite.config.ts
-packages/contracts/contracts/EventTicketNFT.sol packages/contracts/hardhat.config.ts
-packages/contracts/scripts/deploy.ts packages/contracts/tsconfig.json packages/shared/package.json packages/shared/tsconfig.json
+packages/contracts/contracts/EventTicketNFT.sol packages/contracts/contracts/EventTicketNFTV2.sol packages/contracts/hardhat.config.cjs
+packages/contracts/scripts/deploy.ts packages/contracts/scripts/deploy-v2.ts packages/contracts/scripts/hardhat-cli.cjs
+packages/contracts/tsconfig.json packages/contracts/test-rpc.ts packages/shared/package.json packages/shared/tsconfig.json
 scripts/demo-preflight.mjs scripts/demo.mjs scripts/grant-organizer.ts scripts/local.ts scripts/mongo.ts
 scripts/seed.ts scripts/sync-abi.ts scripts/tsconfig.json
 """.split())

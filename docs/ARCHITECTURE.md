@@ -1,5 +1,7 @@
 # Kiến trúc NFTicket
 
+V6 chọn ABI theo deployment. Hợp đồng V2 thêm escrow, hủy, hoàn và quyết toán. Indexer chiếu lịch sử theo scope và đọc lại chain sau reorg. Overlay staging có reverse proxy, secret mounts và endpoint giám sát riêng. [Contract V2](architecture/SMART_CONTRACT_V2.md) · [Sao lưu](operations/BACKUP_POLICY.md) · [Giám sát](operations/MONITORING.md).
+
 Hệ thống gồm React SPA, Express API, MongoDB và hợp đồng `EventTicketNFT` trên EVM. Ví người dùng ký mọi giao dịch thay đổi chain; API không giữ private key hoặc gửi giao dịch thay người dùng.
 
 | Thành phần | Trách nhiệm | Nguồn sự thật |

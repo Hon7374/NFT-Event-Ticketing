@@ -1,0 +1,63 @@
+
+> nfticket@1.0.0 build
+> npm run compile && npm run build -w @nfticket/api && npm run build -w @nfticket/web
+
+
+> nfticket@1.0.0 compile
+> npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts
+
+
+> @nfticket/contracts@1.0.0 compile
+> hardhat compile
+
+Nothing to compile
+No need to generate any newer typings.
+ABI synchronized to @nfticket/shared
+
+> @nfticket/api@1.0.0 build
+> tsup
+
+CLI Building entry: src/server.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6\apps\api\tsup.config.ts
+CLI Target: node22
+CLI Cleaning output folder
+ESM Build start
+ESM dist\server.js     116.16 KB
+ESM dist\server.js.map 221.33 KB
+ESM ⚡️ Build success in 122ms
+
+> @nfticket/web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2008 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.94 kB │ gzip:  0.51 kB
+dist/assets/index-BBN2HtMZ.css             35.70 kB │ gzip:  8.88 kB
+dist/assets/plus-vSHRRhyr.js                0.14 kB │ gzip:  0.14 kB
+dist/assets/arrow-left-XOt-HmHZ.js          0.15 kB │ gzip:  0.15 kB
+dist/assets/clock-3-BF0BsOA7.js             0.15 kB │ gzip:  0.15 kB
+dist/assets/scan-line-C0w0Xm3p.js           0.32 kB │ gzip:  0.21 kB
+dist/assets/useRemote-BwxsBrvj.js           0.71 kB │ gzip:  0.41 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js    0.72 kB │ gzip:  0.42 kB
+dist/assets/financial-DyvlVaQS.js           0.95 kB │ gzip:  0.69 kB
+dist/assets/useTransaction-BwdQw0s5.js      1.51 kB │ gzip:  0.83 kB
+dist/assets/MetadataForm-DnWt2EII.js        1.96 kB │ gzip:  0.86 kB
+dist/assets/core-DUhv3mGi.js                2.91 kB │ gzip:  1.21 kB
+dist/assets/CreateEvent-BA80T_yW.js         5.03 kB │ gzip:  2.20 kB
+dist/assets/EventDetail-BP03mUdD.js         5.60 kB │ gzip:  2.23 kB
+dist/assets/Events-Dr_2Awec.js              7.98 kB │ gzip:  3.13 kB
+dist/assets/Admin-TcvRpYN0.js              12.65 kB │ gzip:  4.43 kB
+dist/assets/Checkin-C9OpwYB2.js            14.87 kB │ gzip:  5.98 kB
+dist/assets/MyTickets-DdsVhPLM.js          26.45 kB │ gzip: 10.04 kB
+dist/assets/index-CJx9D-x2.js              73.10 kB │ gzip: 17.00 kB
+dist/assets/validation-B1Z5_ZCb.js         84.97 kB │ gzip: 24.22 kB
+dist/assets/react-CpKrJVcN.js             256.41 kB │ gzip: 81.32 kB
+dist/assets/ethereum-Ca47Fz-D.js          257.73 kB │ gzip: 95.33 kB
+dist/assets/code-decoder-VfqyxpXN.js      295.39 kB │ gzip: 89.31 kB
+
+✓ built in 2.21s

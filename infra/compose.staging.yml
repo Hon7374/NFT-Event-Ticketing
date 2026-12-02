@@ -1,0 +1,112 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: api
+    environment:
+      APP_ENV: staging
+      CONTRACT_VERSION: '2'
+      CHAIN_ID: ${CHAIN_ID:?Configure staging chain ID}
+      WEB_ORIGIN: ${WEB_ORIGIN:?Configure staging HTTPS origin}
+      PUBLIC_API_URL: ${WEB_ORIGIN:?Configure staging HTTPS origin}
+      SESSION_GENERATION: ${SESSION_GENERATION:?Configure per-environment session generation}
+      MONGODB_URI_FILE: /run/secrets/mongodb_uri
+      RPC_URL_FILE: /run/secrets/rpc_url
+      METRICS_TOKEN_FILE: /run/secrets/metrics_token
+      DEPLOYMENT_FILE: /run/config/deployment.json
+      STRUCTURED_LOGGING: '1'
+      TRUST_PROXY_HOPS: '1'
+    secrets: [mongodb_uri, rpc_url, metrics_token]
+    volumes:
+      - ${DEPLOYMENT_MANIFEST:?Provide staging deployment manifest}:/run/config/deployment.json:ro
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    stop_grace_period: 25s
+    mem_limit: 768m
+    cpus: 1.5
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 8s
+      retries: 3
+    networks: [application]
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: web
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ['127.0.0.1:8443:8443']
+    secrets: [tls_certificate, tls_key]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [application]
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    profiles: [monitoring]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    secrets: [metrics_token]
+    networks: [application]
+    restart: unless-stopped
+    mem_limit: 512m
+  alertmanager:
+    image: prom/alertmanager:v0.30.0
+    profiles: [monitoring]
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    networks: [application]
+    restart: unless-stopped
+    mem_limit: 128m
+  grafana:
+    image: grafana/grafana:12.3.0
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+    secrets: [grafana_password]
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboard.json:/var/lib/grafana/dashboards/nfticket.json:ro
+      - grafana_data:/var/lib/grafana
+    ports: ['127.0.0.1:3000:3000']
+    networks: [application]
+    restart: unless-stopped
+    mem_limit: 512m
+  alert-receiver:
+    image: node:24.14.1-bookworm-slim
+    profiles: [monitoring]
+    user: node
+    command: [node, /run/local-alerts.mjs]
+    volumes:
+      - ./monitoring/local-alerts.mjs:/run/local-alerts.mjs:ro
+    read_only: true
+    cap_drop: [ALL]
+    networks: [application]
+    mem_limit: 128m
+networks:
+  application: {}
+volumes:
+  prometheus_data: {}
+  alertmanager_data: {}
+  grafana_data: {}
+secrets:
+  mongodb_uri: {file: '${MONGODB_URI_PATH:?Provide mounted MongoDB URI file}'}
+  rpc_url: {file: '${RPC_URL_PATH:?Provide mounted RPC URL file}'}
+  metrics_token: {file: '${METRICS_TOKEN_PATH:?Provide mounted metrics token file}'}
+  tls_certificate: {file: '${TLS_CERTIFICATE_PATH:?Provide certificate file}'}
+  tls_key: {file: '${TLS_KEY_PATH:?Provide matching TLS key file}'}
+  grafana_password: {file: '${GRAFANA_PASSWORD_PATH:-./secrets/grafana_password}'}

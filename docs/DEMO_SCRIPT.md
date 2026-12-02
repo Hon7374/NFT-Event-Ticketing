@@ -1,5 +1,7 @@
 # Kịch bản demo NFTicket trong 10–15 phút
 
+V6 trình diễn hai event độc lập. Hủy event thứ nhất khi chưa mở check-in, xem QR hết quyền và hoàn đúng giá gốc cho chủ vé. Quyết toán event thứ hai sau khi hết `eventEnd`, rồi rút doanh thu và đối chiếu receipt. Dùng chain 31337 trên môi trường thử nghiệm riêng.
+
 ## V5.1 · QR ảnh và camera
 
 Dành một lượt cho tải PNG và nhập chính file vừa tải; chờ receipt rồi nhập lại để minh họa vé đã dùng. Với camera, ghi riêng thiết bị thật và tình trạng cấp quyền.

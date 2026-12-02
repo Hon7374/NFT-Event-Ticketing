@@ -1,0 +1,28 @@
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Canvas export failure is recoverable and the new PNG uses the signed token ID
+PASS Signed QR countdown expires and owner can sign a fresh QR
+PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape
+PASS QR dialog restores invoker focus and supports backdrop dismissal
+PASS Check-in history errors are distinct from empty data and recover with retry
+PASS Downloaded ticket PNG decodes to the signed proof after retrying an invalid image
+PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket
+PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover
+PASS Late image decode cannot overwrite a newer manual input or restore its verification
+PASS QR-E2E-06: unmodified image refused at a different actual event
+PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced
+PASS Camera access failure leaves the manual QR workflow available
+PASS QR-E2E-11: a late synthetic media permission result releases its track after switching to image
+PASS Pending check-in locks event/input and never reports success before a real receipt

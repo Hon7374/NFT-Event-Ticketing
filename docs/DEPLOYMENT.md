@@ -1,5 +1,9 @@
 # Cài đặt, triển khai và phục hồi
 
+## V6 staging và local
+
+Local dùng `npm run deploy:v2` và cấu hình `CONTRACT_VERSION=2` để chọn manifest riêng. Staging dùng `infra/compose.staging.yml`, một MongoDB replica set và một RPC chain được cấp. Cài secret mounts, manifest, origin và chứng chỉ trước khi chạy `docker compose -f infra/compose.staging.yml config`. Compose và HTTPS cần được nghiệm thu ở môi trường đích. [Secret](security/SECRET_MANAGEMENT.md) · [Rollback](architecture/CONTRACT_MIGRATION.md).
+
 Trong V4, `SHUTDOWN_TIMEOUT_MS` mặc định 15000 (100–120000). SIGINT/SIGTERM dừng timer và ngừng nhận kết nối, chờ HTTP, chờ sync, ngắt MongoDB rồi đóng RPC. Quá hạn, tiến trình ghi tên giai đoạn và thoát mã 1. Supervisor có thể khởi động lại với cùng DB và deployment. Liveness dùng `/api/live`, readiness dùng `/api/health`.
 
 Để chuẩn bị Sepolia, dùng checkout riêng vì deploy ghi `.local/deployment.json` trong checkout. Cấu hình test RPC, `SEPOLIA_RPC_URL`, ví Sepolia riêng, `CHAIN_ID=11155111`, `RPC_URL` cho API, URI MongoDB riêng, `PUBLIC_API_URL` và `WEB_ORIGIN` HTTPS. Biên dịch, triển khai bằng `npm run deploy:sepolia`, so receipt/code và confirmation depth trước khi mở API. Chỉ chạy bước gửi giao dịch khi đã có test ETH và quyền triển khai. V4 kiểm tra local.

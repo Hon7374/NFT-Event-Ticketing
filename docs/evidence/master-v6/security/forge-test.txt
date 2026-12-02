@@ -1,0 +1,46 @@
+﻿Compiling 33 files with Solc 0.8.28
+Solc 0.8.28 finished in 3.28s
+Compiler run successful!
+2026-12-02T04:08:28.301349Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.301480Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.301527Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.301628Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.301692Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.301847Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.301977Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.302057Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.302120Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.302256Z  WARN evm::traces: failed to read cache file path="C:\\Users\\ADMIN\\.foundry\\cache\\signatures" err=Read { source: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }, path: "C:\\Users\\ADMIN\\.foundry\\cache\\signatures" }
+2026-12-02T04:08:28.317940Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318086Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318137Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318250Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318303Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318441Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318525Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318563Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21231)
+2026-12-02T04:08:28.318595Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21231)
+
+Ran 2 tests for tests/security/forge/Escrow.t.sol:EscrowInvariantTest
+[PASS] invariant_aggregateLiabilityMatchesIsolatedEventBalances() (runs: 64, calls: 2560, reverts: 0)
+
+╭-------------+----------+-------+---------+----------╮
+| Contract    | Selector | Calls | Reverts | Discards |
++=====================================================+
+| EscrowActor | advance  | 425   | 0       | 0        |
+|-------------+----------+-------+---------+----------|
+| EscrowActor | cancel   | 426   | 0       | 0        |
+|-------------+----------+-------+---------+----------|
+| EscrowActor | finalize | 441   | 0       | 0        |
+|-------------+----------+-------+---------+----------|
+| EscrowActor | purchase | 394   | 0       | 0        |
+|-------------+----------+-------+---------+----------|
+| EscrowActor | refund   | 424   | 0       | 0        |
+|-------------+----------+-------+---------+----------|
+| EscrowActor | withdraw | 450   | 0       | 0        |
+╰-------------+----------+-------+---------+----------╯
+
+[PASS] testFuzz_ClaimReturnsTheOriginalPrice(uint96,uint8) (runs: 128, μ: 5520678, ~: 5386535)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.09s (1.17s CPU time)
+
+Ran 1 test suite in 1.09s (1.09s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

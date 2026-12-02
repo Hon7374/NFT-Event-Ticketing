@@ -8,11 +8,14 @@ import type { JsonRpcSigner } from 'ethers';
 import { checkinTypes, proofDomain } from '@nfticket/shared';
 import { createApp } from '../apps/api/src/app.js';
 import type { ChainService } from '../apps/api/src/services/chain.js';
+import { setTimeout as delay } from 'node:timers/promises';
 
 export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buyer: JsonRpcSigner, staff: JsonRpcSigner,
   count: number, directory: string, label: string) {
   const levels = (process.env.NFTICKET_BENCH_CONCURRENCY ?? '1,5,10,25,50').split(',').map(Number);
   const minSamples = Number(process.env.NFTICKET_BENCH_SAMPLES ?? 20);
+  const profile = process.env.NFTICKET_BENCH_PROFILE ?? 'load';
+  assert.ok(['load', 'stress', 'spike', 'soak'].includes(profile));
   assert.ok(levels.every(n => Number.isInteger(n) && n >= 1 && n <= 100));
   assert.ok(Number.isInteger(minSamples) && minSamples >= 10 && minSamples <= 200);
   const initial = createApp(chain);
@@ -35,6 +38,7 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
     { name: 'verify', path: '/checkin/verify', cookie: staffCookie },
     { name: 'history', path: '/checkin/history?eventId=1', cookie: staffCookie },
     { name: 'health', path: '/health' },
+    ...(chain.isV2 ? [{ name: 'escrow', path: '/events/1/financials' }] : []),
   ];
   let rpc = 0, queries = 0;
   const onRpc = (event: {action: string; payload?: unknown}) => {
@@ -57,6 +61,23 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
         return call.timeout({ deadline: 30000 });
       }
       await send().expect(200);
+      if (profile === 'soak') {
+        const seconds = Number(process.env.NFTICKET_BENCH_SOAK_SECONDS ?? 1800);
+        assert.ok(Number.isInteger(seconds) && seconds >= 30 && seconds <= 7200);
+        const started = performance.now();
+        const samples = [];
+        const memory = [];
+        while (performance.now() - started < seconds * 1000) {
+          const at = performance.now();
+          try { const result = await send(); samples.push({ ms: performance.now() - at, status: result.status }); }
+          catch { samples.push({ ms: performance.now() - at, status: 0 }); }
+          if (samples.length % 15 === 1) memory.push({ elapsedMs: performance.now() - started, ...process.memoryUsage() });
+          await delay(Math.max(0, 1000 - (performance.now() - at)));
+        }
+        const errors = samples.filter(sample => sample.status !== 200).length;
+        rows.push({ profile, workload: spec.name, concurrency: 1, durationMs: performance.now() - started, seconds, samples, memory, errors });
+        continue;
+      }
       for (let round = 1; round <= 2; round++) {
         const samples: Array<{ ms: number; status: number; timeout: boolean }> = [];
         const total = Math.max(concurrency, minSamples);
@@ -80,12 +101,20 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
           rateLimited: samples.filter(s=>s.status===429).length, timeouts: samples.filter(s=>s.timeout).length,
           rpc, queries, cpuMicros: process.cpuUsage(cpu), rssBytes: process.memoryUsage().rss });
       }
+      if (profile === 'stress' || profile === 'spike') {
+        // Recovery uses the same application and its ordinary limiter window.
+        await delay(61_000);
+        const start = performance.now();
+        const recovered = await send();
+        rows.push({ profile, workload: spec.name, concurrency, recoveryStatus: recovered.status, recoveryProbeMs: performance.now() - start, errors: recovered.status === 200 ? 0 : 1 });
+      }
     }
   } finally {
     mongoose.set('debug', false);
     await chain.provider.off('debug', onRpc);
-    await writeFile(resolve(directory, 'load-'+label+'.json'), JSON.stringify({ count, levels, minSamples, rounds: 2, warmups: 1,
+    await writeFile(resolve(directory, 'load-'+label+'.json'), JSON.stringify({ count, levels, minSamples, profile, rounds: 2, warmups: 1,
       environment: 'Isolated real EVM/Mongo; fresh app limiter per workload and level, production default limit; rates count HTTP requests', rows }));
   }
-  assert.ok(rows.every(r => r.errors === 0), 'Load measurements include unsuccessful responses');
+  assert.ok(rows.every(row => row.errors === ((profile === 'stress' || profile === 'spike') && 'rateLimited' in row ? row.rateLimited : 0)),
+    'Load measurements include unexpected unsuccessful responses');
 }

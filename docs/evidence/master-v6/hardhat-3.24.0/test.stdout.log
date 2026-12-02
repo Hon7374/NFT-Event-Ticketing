@@ -1,0 +1,238 @@
+
+> nfticket@1.0.0 test
+> npm run test -w @nfticket/contracts && npm run test -w @nfticket/api && npm run test:unit -w @nfticket/web
+
+
+> @nfticket/contracts@1.0.0 test
+> hardhat test mocha
+
+No contracts to compile
+
+Running Mocha tests
+
+
+  EventTicketNFT — real EVM admission and payments
+    √ advertises ERC165, ERC721, metadata and enumeration interfaces (357ms)
+    √ rejects NFT transfer and approval by an unapproved third party (72ms)
+    √ keeps revenue isolated between organizers and events (43ms)
+    √ blocks reentrancy from the event organizer while withdrawing revenue (39ms)
+    √ authorized organizer creates an event with validated schedule
+    √ rejects event creation by an unauthorized wallet
+    √ rejects invalid event date ordering and zero supply
+    √ mints the exact quantity to the buyer and exposes ownership/URI
+    √ rejects underpayment and overpayment atomically
+    √ rejects overselling
+    √ rejects zero or unbounded batch quantities
+    √ rejects purchase before sale starts
+    √ rejects purchase after sale ends
+    √ only the corresponding organizer can pause sales or assign staff
+    √ checks in a valid signed proof and increments nonce
+    √ rejects a second check-in with the same ticket
+    √ rejects a forged owner signature
+    √ rejects an expired QR
+    √ rejects proofs with excessive lifetime
+    √ rejects an old nonce after owner invalidates a proof
+    √ rejects unauthorized staff and revoked staff
+    √ rejects old-owner proof after transfer, including transfer back (55ms)
+    √ rejects an old-owner signature using a current nonce
+    √ rejects a proof for the wrong event and a nonexistent token
+    √ binds signatures to chainId and contract address
+    √ rejects check-in outside the admission window
+    √ allows only one of two competing admission transactions
+    √ locks used tickets against transfer
+    √ rejects unauthorized revenue withdrawal
+    √ withdraws once without changing cumulative revenue
+    √ restores revenue balance if the recipient rejects ETH
+    √ blocks reentrancy through the ERC721 receiver callback
+
+
+  32 passing (1s)
+
+
+
+> @nfticket/api@1.0.0 test
+> tsx --test test/*.test.ts
+
+Downloading MongoDB "8.0.17": 0% (0mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0% (0.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0% (0.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0% (0.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (0.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (1.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.1% (1.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.2% (1.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (1.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.3% (2.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (2.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.4% (3.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (3.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (4.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.5% (4.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.6% (4.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.6% (4.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.6% (4.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.6% (4.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.7% (5.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (5.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.8% (6.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.9% (6.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.9% (6.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.9% (6.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.9% (6.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.9% (6.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 0.9% (7.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1% (7.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1% (7.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1% (7.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1% (7.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.1% (8.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.1% (8.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.2% (8.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.2% (9.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.3% (9.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.3% (9.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.4% (10.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.5% (11.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.6% (11.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.6% (12.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.7% (12.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.7% (12.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.7% (13.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.8% (13.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.8% (13.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.8% (13.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.8% (13.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.9% (14.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.9% (14.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 1.9% (14.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2% (15mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2% (15.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2% (15.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.1% (15.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.1% (15.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.1% (16mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.1% (16.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.2% (16.3mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.2% (16.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.2% (16.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.3% (17mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.3% (17.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.3% (17.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.4% (18.5mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.5% (19.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.6% (19.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.6% (19.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.6% (19.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.6% (19.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.6% (19.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.7% (20.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.7% (20.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.7% (20.4mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.7% (20.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.7% (20.6mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.7% (20.7mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (20.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (20.8mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (20.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (20.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (20.9mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21.1mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21.2mb / 755.6mb)[0G
+Downloading MongoDB "8.0.17": 2.8% (21.2mb / 755.6mb)[0G

@@ -1,0 +1,16 @@
+E......
+======================================================================
+ERROR: test_demo_retains_deployable_sources_and_only_resolvable_scripts (release_test.ReleaseSafety.test_demo_retains_deployable_sources_and_only_resolvable_scripts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6\scripts\release_test.py", line 51, in test_demo_retains_deployable_sources_and_only_resolvable_scripts
+    files = select_demo(source, Path(tmp))
+  File "C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6\scripts\handoff.py", line 39, in select_demo
+    files = {name: source[name] for name in DEMO_FILES}
+                   ~~~~~~^^^^^^
+KeyError: 'packages/contracts/hardhat.config.ts'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.479s
+
+FAILED (errors=1)

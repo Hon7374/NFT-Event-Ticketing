@@ -1,0 +1,347 @@
+[
+  {
+    "name": "hardhat",
+    "version": "3.24.0",
+    "location": "node_modules/hardhat",
+    "isWorkspace": false,
+    "dependents": [
+      {
+        "type": "peer",
+        "name": "hardhat",
+        "spec": "^3.18.0",
+        "from": {
+          "name": "@nomicfoundation/hardhat-ethers",
+          "version": "4.2.3",
+          "location": "node_modules/@nomicfoundation/hardhat-ethers",
+          "isWorkspace": false,
+          "dependents": [
+            {
+              "type": "peer",
+              "name": "@nomicfoundation/hardhat-ethers",
+              "spec": "^4.0.7",
+              "from": {
+                "name": "@nomicfoundation/hardhat-ethers-chai-matchers",
+                "version": "3.0.13",
+                "location": "node_modules/@nomicfoundation/hardhat-ethers-chai-matchers",
+                "isWorkspace": false,
+                "dependents": [
+                  {
+                    "type": "dev",
+                    "name": "@nomicfoundation/hardhat-ethers-chai-matchers",
+                    "spec": "3.0.13",
+                    "from": {
+                      "name": "@nfticket/contracts",
+                      "version": "1.0.0",
+                      "location": "packages/contracts",
+                      "isWorkspace": true,
+                      "dependents": [],
+                      "linksIn": [
+                        {
+                          "name": "@nfticket/contracts",
+                          "version": "1.0.0",
+                          "location": "node_modules/@nfticket/contracts",
+                          "isWorkspace": true,
+                          "dependents": [
+                            {
+                              "type": "workspace",
+                              "name": "@nfticket/contracts",
+                              "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                              "from": {
+                                "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "peer",
+              "name": "@nomicfoundation/hardhat-ethers",
+              "spec": "^4.0.0",
+              "from": {
+                "name": "@nomicfoundation/hardhat-typechain",
+                "version": "3.1.3",
+                "location": "node_modules/@nomicfoundation/hardhat-typechain",
+                "isWorkspace": false,
+                "dependents": [
+                  {
+                    "type": "dev",
+                    "name": "@nomicfoundation/hardhat-typechain",
+                    "spec": "3.1.3",
+                    "from": {
+                      "name": "@nfticket/contracts",
+                      "version": "1.0.0",
+                      "location": "packages/contracts",
+                      "isWorkspace": true,
+                      "dependents": [],
+                      "linksIn": [
+                        {
+                          "name": "@nfticket/contracts",
+                          "version": "1.0.0",
+                          "location": "node_modules/@nfticket/contracts",
+                          "isWorkspace": true,
+                          "dependents": [
+                            {
+                              "type": "workspace",
+                              "name": "@nfticket/contracts",
+                              "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                              "from": {
+                                "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "dev",
+              "name": "@nomicfoundation/hardhat-ethers",
+              "spec": "4.2.3",
+              "from": {
+                "name": "@nfticket/contracts",
+                "version": "1.0.0",
+                "location": "packages/contracts",
+                "isWorkspace": true,
+                "dependents": [],
+                "linksIn": [
+                  {
+                    "name": "@nfticket/contracts",
+                    "version": "1.0.0",
+                    "location": "node_modules/@nfticket/contracts",
+                    "isWorkspace": true,
+                    "dependents": [
+                      {
+                        "type": "workspace",
+                        "name": "@nfticket/contracts",
+                        "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                        "from": {
+                          "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "peer",
+        "name": "hardhat",
+        "spec": "^3.8.0",
+        "from": {
+          "name": "@nomicfoundation/hardhat-ethers-chai-matchers",
+          "version": "3.0.13",
+          "location": "node_modules/@nomicfoundation/hardhat-ethers-chai-matchers",
+          "isWorkspace": false,
+          "dependents": [
+            {
+              "type": "dev",
+              "name": "@nomicfoundation/hardhat-ethers-chai-matchers",
+              "spec": "3.0.13",
+              "from": {
+                "name": "@nfticket/contracts",
+                "version": "1.0.0",
+                "location": "packages/contracts",
+                "isWorkspace": true,
+                "dependents": [],
+                "linksIn": [
+                  {
+                    "name": "@nfticket/contracts",
+                    "version": "1.0.0",
+                    "location": "node_modules/@nfticket/contracts",
+                    "isWorkspace": true,
+                    "dependents": [
+                      {
+                        "type": "workspace",
+                        "name": "@nfticket/contracts",
+                        "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                        "from": {
+                          "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "peer",
+        "name": "hardhat",
+        "spec": "^3.12.0",
+        "from": {
+          "name": "@nomicfoundation/hardhat-mocha",
+          "version": "4.0.1",
+          "location": "node_modules/@nomicfoundation/hardhat-mocha",
+          "isWorkspace": false,
+          "dependents": [
+            {
+              "type": "dev",
+              "name": "@nomicfoundation/hardhat-mocha",
+              "spec": "4.0.1",
+              "from": {
+                "name": "@nfticket/contracts",
+                "version": "1.0.0",
+                "location": "packages/contracts",
+                "isWorkspace": true,
+                "dependents": [],
+                "linksIn": [
+                  {
+                    "name": "@nfticket/contracts",
+                    "version": "1.0.0",
+                    "location": "node_modules/@nfticket/contracts",
+                    "isWorkspace": true,
+                    "dependents": [
+                      {
+                        "type": "workspace",
+                        "name": "@nfticket/contracts",
+                        "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                        "from": {
+                          "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "peer",
+        "name": "hardhat",
+        "spec": "^3.8.0",
+        "from": {
+          "name": "@nomicfoundation/hardhat-network-helpers",
+          "version": "3.0.12",
+          "location": "node_modules/@nomicfoundation/hardhat-network-helpers",
+          "isWorkspace": false,
+          "dependents": [
+            {
+              "type": "dev",
+              "name": "@nomicfoundation/hardhat-network-helpers",
+              "spec": "3.0.12",
+              "from": {
+                "name": "@nfticket/contracts",
+                "version": "1.0.0",
+                "location": "packages/contracts",
+                "isWorkspace": true,
+                "dependents": [],
+                "linksIn": [
+                  {
+                    "name": "@nfticket/contracts",
+                    "version": "1.0.0",
+                    "location": "node_modules/@nfticket/contracts",
+                    "isWorkspace": true,
+                    "dependents": [
+                      {
+                        "type": "workspace",
+                        "name": "@nfticket/contracts",
+                        "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                        "from": {
+                          "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "peer",
+        "name": "hardhat",
+        "spec": "^3.8.0",
+        "from": {
+          "name": "@nomicfoundation/hardhat-typechain",
+          "version": "3.1.3",
+          "location": "node_modules/@nomicfoundation/hardhat-typechain",
+          "isWorkspace": false,
+          "dependents": [
+            {
+              "type": "dev",
+              "name": "@nomicfoundation/hardhat-typechain",
+              "spec": "3.1.3",
+              "from": {
+                "name": "@nfticket/contracts",
+                "version": "1.0.0",
+                "location": "packages/contracts",
+                "isWorkspace": true,
+                "dependents": [],
+                "linksIn": [
+                  {
+                    "name": "@nfticket/contracts",
+                    "version": "1.0.0",
+                    "location": "node_modules/@nfticket/contracts",
+                    "isWorkspace": true,
+                    "dependents": [
+                      {
+                        "type": "workspace",
+                        "name": "@nfticket/contracts",
+                        "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                        "from": {
+                          "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dev",
+        "name": "hardhat",
+        "spec": "3.24.0",
+        "from": {
+          "name": "@nfticket/contracts",
+          "version": "1.0.0",
+          "location": "packages/contracts",
+          "isWorkspace": true,
+          "dependents": [],
+          "linksIn": [
+            {
+              "name": "@nfticket/contracts",
+              "version": "1.0.0",
+              "location": "node_modules/@nfticket/contracts",
+              "isWorkspace": true,
+              "dependents": [
+                {
+                  "type": "workspace",
+                  "name": "@nfticket/contracts",
+                  "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324\\packages\\contracts",
+                  "from": {
+                    "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "dev": true,
+    "optional": false,
+    "devOptional": false,
+    "peer": false,
+    "bundled": false,
+    "overridden": false
+  }
+]

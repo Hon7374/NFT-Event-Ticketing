@@ -1,0 +1,32 @@
+11:53:15 AM [vite] (client) [Unhandled rejection] Error: network changed: 31337 => 1  (event="changed", code=NETWORK_ERROR, version=6.17.0)
+ > makeError ../../node_modules/ethers/lib.esm/utils/errors.js:132:20
+ > assert ../../node_modules/ethers/lib.esm/utils/errors.js:151:14
+ > BrowserProvider.getNetwork ../../node_modules/ethers/lib.esm/providers/abstract-provider.js:632:16
+ > resolveProperties ../../node_modules/ethers/lib.esm/utils/properties.js:34:11
+ > BrowserProvider.getTransactionReceipt ../../node_modules/ethers/lib.esm/providers/abstract-provider.js:842:36
+ > PollingTransactionSubscriber._poll ../../node_modules/ethers/lib.esm/providers/subscriber-polling.js:209:19
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'network changed: 31337 => 1  (event="changed", code=NETWORK_ERROR, version=6.17.0)'
++ ]
+- []
+
+    at <anonymous> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-Verification\source\scripts\browser-test.ts:551:10) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'network changed: 31337 => 1  (event="changed", code=NETWORK_ERROR, version=6.17.0)'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.1

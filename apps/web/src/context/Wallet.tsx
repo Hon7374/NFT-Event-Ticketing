@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { BrowserProvider, Contract, getAddress, type Eip1193Provider, type JsonRpcSigner } from 'ethers';
-import { ticketAbi, type AppConfig, type WalletSession } from '@nfticket/shared';
+import { contractAbi, type AppConfig, type WalletSession } from '@nfticket/shared';
 import toast from 'react-hot-toast';
 import { api, post } from '../lib/api';
 import { humanError } from '../lib/errors';
@@ -102,7 +102,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       await updateWallet();
     } catch (err) { toast.error(humanError(err)); }
   }
-  const contract = useCallback(async () => new Contract(config!.deployment.address, ticketAbi, await signer()), [config, signer]);
+  const contract = useCallback(async () => new Contract(config!.deployment.address, contractAbi(config!.deployment.version), await signer()), [config, signer]);
   return <Context.Provider value={{ config, configError, address, chainId, session, busy, revision, connect, disconnect, switchNetwork, ensureSession, signer, contract, refresh, retryConfig: () => setConfigRetry(n => n + 1) }}>{children}</Context.Provider>;
 }
 export function useWallet() { const value = useContext(Context); if (!value) throw new Error('WalletProvider missing'); return value; }

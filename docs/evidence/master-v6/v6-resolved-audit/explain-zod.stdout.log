@@ -1,0 +1,136 @@
+[
+  {
+    "name": "zod",
+    "version": "4.6.7",
+    "location": "node_modules/zod",
+    "isWorkspace": false,
+    "dependents": [
+      {
+        "type": "prod",
+        "name": "zod",
+        "spec": "^4.1.12",
+        "from": {
+          "name": "@nfticket/api",
+          "version": "1.0.0",
+          "location": "apps/api",
+          "isWorkspace": true,
+          "dependents": [],
+          "linksIn": [
+            {
+              "name": "@nfticket/api",
+              "version": "1.0.0",
+              "location": "node_modules/@nfticket/api",
+              "isWorkspace": true,
+              "dependents": [
+                {
+                  "type": "workspace",
+                  "name": "@nfticket/api",
+                  "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\apps\\api",
+                  "from": {
+                    "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "prod",
+        "name": "zod",
+        "spec": "^4.1.12",
+        "from": {
+          "name": "@nfticket/shared",
+          "version": "1.0.0",
+          "location": "packages/shared",
+          "isWorkspace": true,
+          "dependents": [],
+          "linksIn": [
+            {
+              "name": "@nfticket/shared",
+              "version": "1.0.0",
+              "location": "node_modules/@nfticket/shared",
+              "isWorkspace": true,
+              "dependents": [
+                {
+                  "type": "prod",
+                  "name": "@nfticket/shared",
+                  "spec": "*",
+                  "from": {
+                    "name": "@nfticket/api",
+                    "version": "1.0.0",
+                    "location": "apps/api",
+                    "isWorkspace": true,
+                    "dependents": [],
+                    "linksIn": [
+                      {
+                        "name": "@nfticket/api",
+                        "version": "1.0.0",
+                        "location": "node_modules/@nfticket/api",
+                        "isWorkspace": true,
+                        "dependents": [
+                          {
+                            "type": "workspace",
+                            "name": "@nfticket/api",
+                            "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\apps\\api",
+                            "from": {
+                              "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "prod",
+                  "name": "@nfticket/shared",
+                  "spec": "*",
+                  "from": {
+                    "name": "@nfticket/web",
+                    "version": "1.0.0",
+                    "location": "apps/web",
+                    "isWorkspace": true,
+                    "dependents": [],
+                    "linksIn": [
+                      {
+                        "name": "@nfticket/web",
+                        "version": "1.0.0",
+                        "location": "node_modules/@nfticket/web",
+                        "isWorkspace": true,
+                        "dependents": [
+                          {
+                            "type": "workspace",
+                            "name": "@nfticket/web",
+                            "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\apps\\web",
+                            "from": {
+                              "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "workspace",
+                  "name": "@nfticket/shared",
+                  "spec": "file:C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\packages\\shared",
+                  "from": {
+                    "location": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "dev": false,
+    "optional": false,
+    "devOptional": false,
+    "peer": false,
+    "bundled": false,
+    "overridden": false
+  }
+]

@@ -1,0 +1,364 @@
+{
+  "environment": {
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "platform": "win32",
+    "arch": "x64",
+    "hardhat": "2.30.0",
+    "mongoSystemBinarySha256": "a8dd02ace2f649ff6cfd0b3ee3c6081b9e93b57fe5fc1719ba02252bca132111",
+    "usedSystemCertificateStore": true
+  },
+  "results": [
+    {
+      "name": "compile",
+      "command": [
+        "npm",
+        "run",
+        "compile"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:47:02.339Z",
+      "endedAt": "2026-12-02T04:47:20.536Z",
+      "durationMs": 18197,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "compile.stdout.log",
+          "sha256": "cb61732644ec7957460d1b0e70fa28c2fcd9a89642b6637c672ebfd96af7ff0b"
+        },
+        "stderr": {
+          "file": "compile.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:47:20.544Z",
+      "endedAt": "2026-12-02T04:48:06.927Z",
+      "durationMs": 46383,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "typecheck.stdout.log",
+          "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+        },
+        "stderr": {
+          "file": "typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "lint",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:48:06.929Z",
+      "endedAt": "2026-12-02T04:48:25.928Z",
+      "durationMs": 18999,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "lint.stdout.log",
+          "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+        },
+        "stderr": {
+          "file": "lint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "test",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:48:25.931Z",
+      "endedAt": "2026-12-02T04:49:39.991Z",
+      "durationMs": 74060,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "test.stdout.log",
+          "sha256": "e8dc624cfae11c584449f8fedb5d975745b01ad6471577ac885a7439d4b4e8af"
+        },
+        "stderr": {
+          "file": "test.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:49:39.993Z",
+      "endedAt": "2026-12-02T04:50:00.399Z",
+      "durationMs": 20406,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "build.stdout.log",
+          "sha256": "62304fc6c998256bbdd3faa1bb8c5aba237ddcb8a49878df2286d0941d5a4e24"
+        },
+        "stderr": {
+          "file": "build.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "integration",
+      "command": [
+        "npm",
+        "run",
+        "test:integration"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:50:00.401Z",
+      "endedAt": "2026-12-02T04:50:50.596Z",
+      "durationMs": 50195,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "integration.stdout.log",
+          "sha256": "e27090ae8f9b736ef899a05fdebeffe397069d28e16dfb1fbc1cd041022e1dc5"
+        },
+        "stderr": {
+          "file": "integration.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "browser-dev",
+      "command": [
+        "npm",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:50:50.599Z",
+      "endedAt": "2026-12-02T04:53:42.774Z",
+      "durationMs": 172175,
+      "exitCode": 1,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-dev.stdout.log",
+          "sha256": "bd1508f246d635acddaea26cbccea2500fd1c3821908dd894b8207225e013f04"
+        },
+        "stderr": {
+          "file": "browser-dev.stderr.log",
+          "sha256": "3cd091f3ca8029e0de9e37df5fdb840edd0b75b57f19706ba06ac6953cab461b"
+        }
+      }
+    },
+    {
+      "name": "browser-built",
+      "command": [
+        "npm",
+        "run",
+        "test:browser:build"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:53:42.777Z",
+      "endedAt": "2026-12-02T04:55:55.859Z",
+      "durationMs": 133082,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-built.stdout.log",
+          "sha256": "cb249eb8a6c4a42def4086e60a2b72b8aebc119c0702dacc779eb1ef2575dcab"
+        },
+        "stderr": {
+          "file": "browser-built.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "browser-v2",
+      "command": [
+        "npm",
+        "run",
+        "test:browser:v2"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:55:55.862Z",
+      "endedAt": "2026-12-02T04:56:20.415Z",
+      "durationMs": 24553,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-v2.stdout.log",
+          "sha256": "9eb4c326d3b7e8b6227aad8179bb84d21610177cf42e3e47412976779a8e5bfd"
+        },
+        "stderr": {
+          "file": "browser-v2.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "release",
+      "command": [
+        "npm",
+        "run",
+        "test:release"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:56:20.417Z",
+      "endedAt": "2026-12-02T04:56:21.469Z",
+      "durationMs": 1052,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "12a4a6cbefafb8c0e78c89948c23f2c217f2c18c7904dcc75a3c994a69b0f2a7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "fecdddcba7edb1f1cca6f0127b37af2621f4eaf76976230d51a0882a543df4ff"
+      },
+      "logs": {
+        "stdout": {
+          "file": "release.stdout.log",
+          "sha256": "d34b5eb3264ca7a070190534356790929d97bc6ea81fa730507cde12059b9a53"
+        },
+        "stderr": {
+          "file": "release.stderr.log",
+          "sha256": "6540f4765718cf2186d3127bd22a1b01aac36cfe3a6fbb1f1d785fb1e2bd8df4"
+        }
+      }
+    },
+    {
+      "name": "preflight",
+      "command": [
+        "npm",
+        "run",
+        "demo:check:test"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification\\source",
+      "startedAt": "2026-12-02T04:56:21.471Z",
+      "endedAt": "2026-12-02T04:56:22.250Z",
+      "durationMs": 779,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "45638b573fcaf2fa575d9e120047b245718fe70afe0ba7bbce9d120dec1143ec",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "622736ceeb94141d8dd36e590c23313f0a8bf7c2f8000f7226ccc878b5a244f8"
+      },
+      "logs": {
+        "stdout": {
+          "file": "preflight.stdout.log",
+          "sha256": "3e9e71a29acfcb88811415a0a96e3bd78db59db80114696b01149bbf9e6566a2"
+        },
+        "stderr": {
+          "file": "preflight.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ]
+}

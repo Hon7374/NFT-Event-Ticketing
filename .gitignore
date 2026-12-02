@@ -5,6 +5,8 @@ dist/
 .env
 .env.*
 !.env.example
+infra/secrets/
+infra/run-config/
 coverage/
 artifacts/
 cache/

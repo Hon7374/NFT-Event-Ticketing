@@ -1,5 +1,9 @@
 # Chỉ mục minh chứng NFTicket
 
+## V6
+
+[Evidence V6](evidence/master-v6/) có ledger baseline, so sánh artifact, thử nghiệm Hardhat, audit, regression và các phép đo. [Báo cáo candidate](MASTER_V6_FINAL_REPORT.md) ghi trạng thái từng gate. [Mô hình vòng đời](architecture/EVENT_LIFECYCLE.md) liên kết kiểm thử tài chính.
+
 ## V5.1 · QR ảnh và camera
 
 [Baseline](evidence/master-v5.1/baseline/commands.json) · [Candidate](evidence/master-v5.1/candidate/commands.json) · [Manifest mã](evidence/master-v5.1/candidate/source.json) · [Danh sách thay đổi](evidence/master-v5.1/changes.json). Các sidecar ZIP nằm cạnh archive.

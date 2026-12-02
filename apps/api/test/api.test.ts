@@ -6,8 +6,7 @@ import { createServer as httpServer } from 'node:http';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createHardhatRuntimeEnvironment } from 'hardhat/hre';
-import type { JsonRpcServer } from 'hardhat/types/network';
+import { createTestRpc } from '../../../packages/contracts/test-rpc.js';
 import { Contract, ContractFactory, JsonRpcProvider, parseEther, type JsonRpcSigner } from 'ethers';
 import { checkinTypes, proofDomain, type CheckinProof, type Deployment, type EventMetadata, type EventView, type TicketView } from '@nfticket/shared';
 import { createApp } from '../src/app.js';
@@ -18,7 +17,7 @@ import { EventModel, CheckinLogModel, CursorModel, NonceModel, TransactionModel,
 import { Indexer } from '../src/services/indexer.js';
 
 describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, () => {
-  let mongo: MongoMemoryServer, rpc: JsonRpcServer, provider: JsonRpcProvider, chain: ChainService;
+  let mongo: MongoMemoryServer, rpc: Awaited<ReturnType<typeof createTestRpc>>, provider: JsonRpcProvider, chain: ChainService;
   let app: ReturnType<typeof createApp>['app'], indexer: ReturnType<typeof createApp>['indexer'];
   let c: Contract, admin: JsonRpcSigner, buyer: JsonRpcSigner, staff: JsonRpcSigner, stranger: JsonRpcSigner;
   const metadata: EventMetadata = { name: 'Integration — EPU', description: 'Sự kiện được tạo và kiểm thử bằng giao dịch thật trong EVM.', location: 'Hội trường EPU', image: '/images/tech.svg', category: 'Công nghệ' };
@@ -35,8 +34,7 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
   before(async () => {
     mongo = await MongoMemoryServer.create({ binary: { version: '8.0.17', downloadDir: resolve(root, '.cache/mongodb') } });
     await mongoose.connect(mongo.getUri('nfticket_api_test'), { serverSelectionTimeoutMS: 1500, heartbeatFrequencyMS: 500 }); await initModels();
-    const hre = await createHardhatRuntimeEnvironment({ networks: { integration: { type: 'edr-simulated', chainType: 'l1', chainId: 31337, loggingEnabled: false } } }, {}, resolve(root, 'packages/contracts'));
-    rpc = await hre.network.createServer('integration', '127.0.0.1', 0); const address = await rpc.listen();
+    rpc = await createTestRpc(); const address = await rpc.listen();
     const rpcUrl = `http://127.0.0.1:${address.port}`;
     provider = new JsonRpcProvider(rpcUrl, undefined, { cacheTimeout: -1 });
     admin = await provider.getSigner(0); buyer = await provider.getSigner(1); staff = await provider.getSigner(2); stranger = await provider.getSigner(3);

@@ -1,5 +1,24 @@
 # UML NFTicket
 
+V6 bổ sung [state machine](architecture/EVENT_LIFECYCLE.md) và [kế toán escrow](architecture/ESCROW_ACCOUNTING.md). Chuỗi bên dưới áp dụng cho hoàn tiền.
+
+```mermaid
+sequenceDiagram
+    participant Buyer
+    participant Wallet
+    participant V2 as EventTicketNFTV2
+    participant API
+    participant Indexer
+    Buyer->>API: Đọc quyền hoàn theo token
+    API->>V2: getTicketStatus
+    Buyer->>Wallet: Ký claimRefund
+    Wallet->>V2: claimRefund(tokenId, recipient)
+    V2-->>Wallet: Receipt và TicketRefunded
+    Indexer->>V2: Đọc log đã đủ confirmations
+    Indexer-->>API: Projection theo deployment scope
+    API-->>Buyer: Lịch sử refund
+```
+
 Bộ sơ đồ dùng **PlantUML**, không dùng flowchart thay cho UML Use Case. Actor và use case nằm ngoài/trong ranh giới hệ thống đúng vai trò; quan hệ include chỉ dùng cho hành vi cần thiết, extend có điều kiện cụ thể. Mỗi sơ đồ đều đối chiếu với React, REST API và EventTicketNFT hiện tại.
 
 ## Danh mục nguồn và ảnh cho báo cáo Word

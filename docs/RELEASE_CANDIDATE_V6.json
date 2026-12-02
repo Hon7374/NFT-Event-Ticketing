@@ -1,0 +1,62 @@
+{
+  "version": "V6",
+  "state": "CANDIDATE",
+  "freeze": "HOLD",
+  "generatedAt": "2026-12-02T04:13:02.862Z",
+  "branch": "upgrade/nfticket-v6",
+  "baseCommit": "133fbe22e6d4bc66b20deb070159fd6c44cc1112",
+  "candidateCommit": null,
+  "sourceFingerprint": "0c1062a367f5354345feabe8c07ebc0b1506f2abd72163daa0710d8479ab666e",
+  "testHarnessFingerprint": "69952b1dee6bcf5c722c913e78947bbc9054dc34d530adf06beef80bbb4b6dd9",
+  "lockfileSha256": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+  "hardhat": "2.30.0",
+  "artifact": {
+    "checkedAt": "2026-12-02T04:08:44.248Z",
+    "compiler": "0.8.28+commit.7893614a",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "cancun",
+    "sourceSha256": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+    "compilerInputSourceSha256": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+    "creationBytecodeSha256": "488d9ef2d85d02a4c77765c7c414ad2d1c8e97658eb0c2a40b11d7cd68d379d5",
+    "deployedBytecodeSha256": "da568b7a5d84047fe1860d6d72c7b530fb8e5761ccf9a42ac093bb8616d7156e",
+    "abiSha256": "d3ec9cf9a61893a0602a7cd80578da231968f0f0a5aa8726f5748bded59f13a4",
+    "dependencyFingerprint": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b"
+  },
+  "audit": {
+    "full": {
+      "info": 0,
+      "low": 19,
+      "moderate": 3,
+      "high": 0,
+      "critical": 0,
+      "total": 22
+    },
+    "production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "npmLs": "ELSPROBLEMS for patched ws, serialize-javascript and tmp dependency ranges"
+  },
+  "gates": {
+    "A": "HOLD — audit thresholds pass, npm range diagnostics remain",
+    "B": "PASS LOCAL — subject to staging secret provisioning",
+    "C": "PASS LOCAL",
+    "D": "PASS LOCAL",
+    "E": "HOLD — monitoring stack runtime acceptance pending",
+    "F": "FAIL — p95 exceeds SLO; soak sampling gap and HTTP 503",
+    "G": "HOLD — Slither, Forge and abstract model ran; bytecode symbolic review pending",
+    "H": "See exact clean archive regression ledger",
+    "I": "See archive verification sidecar",
+    "J": "NOT TESTED",
+    "K": "EXTERNAL AUDIT PENDING",
+    "L": "BLOCKED"
+  },
+  "evidence": "docs/EVIDENCE_INDEX.md"
+}

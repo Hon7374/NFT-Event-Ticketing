@@ -10,6 +10,7 @@ import { sessionAddress } from '../middlewares/auth.js';
 import { eventQuery, parseId } from '../validators/index.js';
 import { ApiError } from '../utils/errors.js';
 import { env } from '../config/index.js';
+import { financialLogTypes } from './financial.js';
 
 export function eventController(chain: ChainService, events: EventService, indexer: Indexer): Record<'list' | 'detail' | 'create' | 'publish' | 'update' | 'metadata' | 'statistics' | 'overview', RequestHandler> {
   return {
@@ -18,7 +19,7 @@ export function eventController(chain: ChainService, events: EventService, index
       const all = (await events.all()).filter(e => e.organizer === address);
       await indexer.sync();
       const filter = { scope: chain.scope, eventId: { $in: all.map(e => e.eventId) } };
-      const [checkedIn, transactions] = await Promise.all([CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }), TransactionModel.find({ ...filter, type: { $in: ['TicketPurchased', 'RevenueWithdrawn'] } }).sort({ blockNumber: -1, logIndex: -1 }).limit(25).lean()]);
+      const [checkedIn, transactions] = await Promise.all([CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }), TransactionModel.find({ ...filter, type: { $in: financialLogTypes } }).sort({ blockNumber: -1, logIndex: -1 }).limit(25).lean()]);
       res.json({ totalEvents: all.length, sold: all.reduce((n, e) => n + e.sold, 0), revenue: all.reduce((n, e) => n + BigInt(e.revenue), 0n).toString(), withdrawable: all.reduce((n, e) => n + BigInt(e.withdrawable), 0n).toString(), checkedIn, transactions });
     },
     list: async (req, res) => {
@@ -91,7 +92,7 @@ export function eventController(chain: ChainService, events: EventService, index
       await indexer.sync();
       const [checkedIn, transactions] = await Promise.all([
         CheckinLogModel.countDocuments({ scope: chain.scope, eventId: id, result: 'confirmed' }),
-        TransactionModel.find({ scope: chain.scope, eventId: id, type: { $in: ['TicketPurchased', 'RevenueWithdrawn'] } }).sort({ blockNumber: -1, logIndex: -1 }).limit(50).lean(),
+        TransactionModel.find({ scope: chain.scope, eventId: id, type: { $in: financialLogTypes } }).sort({ blockNumber: -1, logIndex: -1 }).limit(50).lean(),
       ]);
       res.json({ eventId: id, sold: e.sold, remaining: e.maxSupply - e.sold, revenue: e.revenue, withdrawable: e.withdrawable, checkedIn, transactions });
     },

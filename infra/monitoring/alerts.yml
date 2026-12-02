@@ -1,0 +1,31 @@
+groups:
+  - name: nfticket
+    rules:
+      - alert: NFTicketAPIDown
+        expr: up{job="nfticket"} == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketMongoUnavailable
+        expr: nfticket_mongo_connected == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketChainUnavailable
+        expr: nfticket_chain_ready == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketIndexerBehind
+        expr: nfticket_indexer_confirmed_head - nfticket_indexer_cursor > 20 or nfticket_indexer_up == 0
+        for: 2m
+        labels: {severity: warning}
+      - alert: NFTicketAPILatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(nfticket_http_request_duration_seconds_bucket[5m]))) > 1
+        for: 5m
+        labels: {severity: warning}
+      - alert: NFTicketAPIErrorRate
+        expr: sum(rate(nfticket_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(nfticket_http_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels: {severity: warning}
+      - alert: NFTicketMemoryPressure
+        expr: nfticket_process_resident_bytes > 650000000
+        for: 5m
+        labels: {severity: warning}

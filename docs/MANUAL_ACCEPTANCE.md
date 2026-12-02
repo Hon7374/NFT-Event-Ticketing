@@ -1,5 +1,7 @@
 # Nghiệm thu MetaMask, camera và người thao tác
 
+V6 **NOT TESTED** cho trình duyệt có MetaMask thật, camera thật, hai thiết bị, mobile, mất mạng và Sepolia. Bổ sung biên bản theo fingerprint deployment V2, tx receipt, giá mua gốc, chủ vé khi hủy và giá trị hoàn. E2E dùng ví thử trên EVM local được ghi riêng.
+
 ## V5.1 · QR ảnh và camera
 
 Xem [checklist thiết bị và PNG của V5.1](MANUAL_V5.md). Chọn file hoặc quét camera là hai ca riêng.

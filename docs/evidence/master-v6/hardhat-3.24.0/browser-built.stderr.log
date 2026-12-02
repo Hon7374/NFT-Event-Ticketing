@@ -1,0 +1,46 @@
+Could NOT download "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip"! read ECONNRESET
+Could NOT download "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip"! Client network socket disconnected before secure TLS connection was established
+Could NOT download "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip"! read ECONNRESET
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ DownloadError: Download failed for url "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip", Details:
+read ECONNRESET
+    at RedirectableRequest.<anonymous> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH324\node_modules\mongodb-memory-server-core\src\util\MongoBinaryDownload.ts:627:16)
+    at RedirectableRequest.emit (node:events:520:35)
+    at eventHandlers.<computed> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH324\node_modules\follow-redirects\index.js:56:24)
+    at ClientRequest.emit (node:events:508:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at TLSSocket.socketErrorListener (node:_http_client:575:5)
+    at TLSSocket.emit (node:events:508:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  url: 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip',
+  msg: 'read ECONNRESET',
+  code: 'ECONNRESET',
+  maxRetries: 3,
+  attempts: 3
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+DownloadError: Download failed for url "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip", Details:
+read ECONNRESET
+    at RedirectableRequest.<anonymous> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH324\node_modules\mongodb-memory-server-core\src\util\MongoBinaryDownload.ts:627:16)
+    at RedirectableRequest.emit (node:events:520:35)
+    at eventHandlers.<computed> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH324\node_modules\follow-redirects\index.js:56:24)
+    at ClientRequest.emit (node:events:508:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at TLSSocket.socketErrorListener (node:_http_client:575:5)
+    at TLSSocket.emit (node:events:508:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  url: 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip',
+  msg: 'read ECONNRESET',
+  code: 'ECONNRESET',
+  maxRetries: 3,
+  attempts: 3
+}
+
+Node.js v24.14.1

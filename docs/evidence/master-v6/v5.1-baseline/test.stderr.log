@@ -1,0 +1,7 @@
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V5.1-Baseline\apps\api
+npm error workspace @nfticket/api@1.0.0
+npm error location C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V5.1-Baseline\apps\api
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c tsx --test test/*.test.ts

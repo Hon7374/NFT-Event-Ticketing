@@ -1,0 +1,234 @@
+
+> nfticket@1.0.0 test:integration
+> tsx scripts/integration.ts
+
+Could NOT download "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip"! read ECONNRESET
+Could NOT download "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip"! read ECONNRESET
+Could NOT download "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip"! read ECONNRESET
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ DownloadError: Download failed for url "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip", Details:
+read ECONNRESET
+    at RedirectableRequest.<anonymous> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V5.1-Baseline\node_modules\mongodb-memory-server-core\src\util\MongoBinaryDownload.ts:627:16)
+    at RedirectableRequest.emit (node:events:520:35)
+    at eventHandlers.<computed> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V5.1-Baseline\node_modules\follow-redirects\index.js:56:24)
+    at ClientRequest.emit (node:events:508:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at TLSSocket.socketErrorListener (node:_http_client:575:5)
+    at TLSSocket.emit (node:events:508:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  url: 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip',
+  msg: 'read ECONNRESET',
+  code: 'ECONNRESET',
+  maxRetries: 3,
+  attempts: 3
+}
+▶ Express + real MongoDB + real Hardhat EVM
+  ✖ checks health/config without exposing private RPC configuration
+  ✖ requires a wallet session for protected data and metadata writes
+  ✖ requires the deployment receipt to identify the configured contract
+  ✖ keeps liveness and DB-only requests available while RPC is offline, then recovers using the same session
+  ✖ returns an empty first page for a new chain and a wallet without NFTs
+  ✖ rejects invalid page and limit on both public list endpoints
+  ✖ rejects a forged auth signature and consumes valid nonces once
+  ✖ atomically rejects parallel reuse of a login nonce
+  ✖ rejects expired login nonces even before Mongo TTL cleanup
+  ✖ rejects login challenges belonging to a different deployment scope
+  ✖ rejects untrusted origins and malformed inputs
+  ✖ uses current on-chain organizer permissions on every protected write
+  ✖ creates metadata, confirms EventCreated, and publishes the real event
+  ✖ does not allow another authenticated wallet to edit event metadata or read revenue
+  ✖ purchases real NFTs and reads ownership and exact revenue from chain
+  ✖ synchronizes chain events idempotently, including concurrent sync calls
+  ✖ validates a signed QR but does not mark a ticket used without a chain transaction
+  ✖ rejects wrong chain, expired proof, forged signature and unauthorized staff
+  ✖ records check-in only after a real confirmed staff transaction and rejects replay
+  ✖ invalidates old proofs after an NFT transfer
+  ✖ updates allowed metadata and revokes sessions on logout
+  ✖ rebuilds confirmed projections after an EVM reorg without duplicating or losing metadata
+  ✖ rejects malformed QR JSON/schema without consuming any ticket
+  ✖ bounds RPC requests when an HTTP endpoint accepts but never responds
+  ✖ paginates the unfiltered chain list without losing fallback metadata or totals
+  ✖ applies metadata and authority filters before slicing a page
+  ✖ returns stable first, middle and last pages in descending on-chain ID order
+  ✖ filters changed chain status and searchable fallback metadata before pagination
+  ✖ groups NFT metadata across events while retaining live ownership, used flags and nonces
+  ✖ returns fast 503 during a real MongoDB outage and recovers without losing records
+  ✖ recovers the authenticated read path and replays events written during a database outage
+  ✖ removes orphaned rows beyond a valid cursor after restart
+  ✖ confirms one admission and one projection for two simultaneous staff transactions
+  ✖ revalidates a verified admission after a staff revocation, transfer, nonce change or deadline
+  ✖ recovers each durable boundary of projection cleanup while preserving drafts and other scopes
+✖ Express + real MongoDB + real Hardhat EVM (81750.1191ms)
+ℹ tests 35
+ℹ suites 1
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 35
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85424.7873
+
+✖ failing tests:
+
+test at apps\api\test\api.test.ts:1:3748
+✖ checks health/config without exposing private RPC configuration
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:4098
+✖ requires a wallet session for protected data and metadata writes
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:4441
+✖ requires the deployment receipt to identify the configured contract
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:5029
+✖ keeps liveness and DB-only requests available while RPC is offline, then recovers using the same session
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:6908
+✖ returns an empty first page for a new chain and a wallet without NFTs
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:7196
+✖ rejects invalid page and limit on both public list endpoints
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:7570
+✖ rejects a forged auth signature and consumes valid nonces once
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:8179
+✖ atomically rejects parallel reuse of a login nonce
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:8666
+✖ rejects expired login nonces even before Mongo TTL cleanup
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:9107
+✖ rejects login challenges belonging to a different deployment scope
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:9557
+✖ rejects untrusted origins and malformed inputs
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:10082
+✖ uses current on-chain organizer permissions on every protected write
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:10661
+✖ creates metadata, confirms EventCreated, and publishes the real event
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:11846
+✖ does not allow another authenticated wallet to edit event metadata or read revenue
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:12296
+✖ purchases real NFTs and reads ownership and exact revenue from chain
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:12953
+✖ synchronizes chain events idempotently, including concurrent sync calls
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:13377
+✖ validates a signed QR but does not mark a ticket used without a chain transaction
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:14071
+✖ rejects wrong chain, expired proof, forged signature and unauthorized staff
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:14712
+✖ records check-in only after a real confirmed staff transaction and rejects replay
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:15671
+✖ invalidates old proofs after an NFT transfer
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:16429
+✖ updates allowed metadata and revokes sessions on logout
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:16938
+✖ rebuilds confirmed projections after an EVM reorg without duplicating or losing metadata
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:17756
+✖ rejects malformed QR JSON/schema without consuming any ticket
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:18147
+✖ bounds RPC requests when an HTTP endpoint accepts but never responds
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:18717
+✖ paginates the unfiltered chain list without losing fallback metadata or totals
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:19402
+✖ applies metadata and authority filters before slicing a page
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:20249
+✖ returns stable first, middle and last pages in descending on-chain ID order
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:21026
+✖ filters changed chain status and searchable fallback metadata before pagination
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:21860
+✖ groups NFT metadata across events while retaining live ownership, used flags and nonces
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:23797
+✖ returns fast 503 during a real MongoDB outage and recovers without losing records
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:25045
+✖ recovers the authenticated read path and replays events written during a database outage
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:26252
+✖ removes orphaned rows beyond a valid cursor after restart
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:27165
+✖ confirms one admission and one projection for two simultaneous staff transactions
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:28817
+✖ revalidates a verified admission after a staff revocation, transfer, nonce change or deadline
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:30814
+✖ recovers each durable boundary of projection cleanup while preserving drafts and other scopes
+  'test did not finish before its parent and was cancelled'
+
+test at apps\api\test\api.test.ts:1:964
+✖ Express + real MongoDB + real Hardhat EVM (81750.1191ms)
+  Error: Download failed for url "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip", Details:
+  read ECONNRESET
+      at RedirectableRequest.<anonymous> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V5.1-Baseline\node_modules\mongodb-memory-server-core\src\util\MongoBinaryDownload.ts:627:16)
+      at RedirectableRequest.emit (node:events:520:35)
+      at eventHandlers.<computed> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V5.1-Baseline\node_modules\follow-redirects\index.js:56:24)
+      at ClientRequest.emit (node:events:508:28)
+      at emitErrorEvent (node:_http_client:108:11)
+      at TLSSocket.socketErrorListener (node:_http_client:575:5)
+      at TLSSocket.emit (node:events:508:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    url: 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.17.zip',
+    msg: 'read ECONNRESET',
+    code: 'ECONNRESET',
+    maxRetries: 3,
+    attempts: 3
+  }

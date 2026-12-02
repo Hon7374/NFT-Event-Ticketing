@@ -5,8 +5,8 @@ import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 import { chromium, type Browser, type Page } from 'playwright';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createHardhatRuntimeEnvironment } from 'hardhat/hre';
-import { Contract, ContractFactory, JsonRpcProvider, type JsonRpcSigner } from 'ethers';
+import { createTestRpc } from '../packages/contracts/test-rpc.js';
+import { Contract, ContractFactory, FetchRequest, JsonRpcProvider, type JsonRpcSigner } from 'ethers';
 import { createServer, preview } from 'vite';
 import mongoose from 'mongoose';
 import type { Server } from 'node:http';
@@ -15,17 +15,22 @@ import type { Deployment, CheckinProof } from '@nfticket/shared';
 
 // Browser transport uses unlocked accounts on an isolated real EVM. No fake receipts,
 // signatures, NFT state or API responses. MetaMask extension itself is a manual check.
-process.env.WEB_ORIGIN = 'http://localhost:5175';
-process.env.PUBLIC_API_URL = 'http://localhost:4005';
+const webPort = Number(process.env.NFTICKET_BROWSER_WEB_PORT ?? 5175);
+const apiPort = Number(process.env.NFTICKET_BROWSER_API_PORT ?? 4005);
+const browserOrigin = `http://localhost:${webPort}`;
+process.env.WEB_ORIGIN = browserOrigin;
+process.env.PUBLIC_API_URL = `http://localhost:${apiPort}`;
 process.env.NODE_ENV = 'test';
 const { createApp } = await import('../apps/api/src/app.js');
 const { ChainService } = await import('../apps/api/src/services/chain.js');
 const { initModels } = await import('../apps/api/src/models/index.js');
 const out = resolve('.local/browser'); await mkdir(out, { recursive: true });
 const mongo = await MongoMemoryServer.create({ binary: { version: '8.0.17', downloadDir: resolve('.cache/mongodb') } });
-const hre = await createHardhatRuntimeEnvironment({ networks: { browser: { type: 'edr-simulated', chainType: 'l1', chainId: 31337, loggingEnabled: false } } }, {}, resolve('packages/contracts'));
-const rpc = await hre.network.createServer('browser', '127.0.0.1', 0); const rpcAddress = await rpc.listen();
-const rpcUrl = `http://127.0.0.1:${rpcAddress.port}`, provider = new JsonRpcProvider(rpcUrl, undefined, { cacheTimeout: -1 });
+const rpc = await createTestRpc(); const rpcAddress = await rpc.listen();
+const rpcUrl = `http://127.0.0.1:${rpcAddress.port}`;
+const rpcRequest = new FetchRequest(rpcUrl);
+rpcRequest.timeout = 15_000;
+const provider = new JsonRpcProvider(rpcRequest, undefined, { cacheTimeout: -1 });
 let browser: Browser | undefined, failurePage: Page | undefined, apiServer: Server | undefined, chain: InstanceType<typeof ChainService> | undefined, vite: { close(): Promise<void> } | undefined;
 const results: string[] = [], consoleErrors: string[] = [];
 function pass(message: string) { results.push(message); console.log(`PASS ${message}`); }
@@ -38,8 +43,8 @@ try {
   const deployment: Deployment = { address: await deployed.getAddress(), chainId: 31337, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, transactionHash: receipt.hash, genesisHash: (await provider.getBlock(0))!.hash!, admin: await signers[0]!.getAddress(), rpcUrl, name: 'Browser Test Hardhat', explorer: null };
   chain = new ChainService(deployment, rpcUrl); const { app } = createApp(chain);
   const c = new Contract(deployment.address, artifact.abi, provider);
-  apiServer = await new Promise<Server>((ok, fail) => { const s = app.listen(4005, '127.0.0.1', () => ok(s)); s.on('error', fail); });
-  const browserServerOptions = { host: '127.0.0.1', port: 5175, strictPort: true, proxy: { '/api': 'http://127.0.0.1:4005' } };
+  apiServer = await new Promise<Server>((ok, fail) => { const s = app.listen(apiPort, '127.0.0.1', () => ok(s)); s.on('error', fail); });
+  const browserServerOptions = { host: '127.0.0.1', port: webPort, strictPort: true, proxy: { '/api': `http://127.0.0.1:${apiPort}` } };
   if (process.argv.includes('--built')) {
     const production = await preview({ root: resolve('apps/web'), configFile: resolve('apps/web/vite.config.ts'), preview: browserServerOptions });
     vite = { close: () => new Promise<void>(ok => production.httpServer.close(() => ok())) };
@@ -59,7 +64,7 @@ try {
     // Allow account/receipt effects to render, then wait for page data, not tx spinners.
     await page.waitForTimeout(150);
     await page.waitForFunction("Array.from(document.querySelectorAll('main .state')).every(e => !e.textContent.includes('Đang tải'))");
-    await page.screenshot({ path: resolve(evidenceDirectory, name + '.png'), fullPage: true, mask: [page.locator('.qr-area'), page.locator('textarea')] });
+    await page.screenshot({ path: resolve(evidenceDirectory, name + '.png'), fullPage: true, animations: 'disabled', timeout: 15000, mask: [page.locator('.qr-area'), page.locator('textarea')] });
   };
   const statsLoaded = async () => { await page.waitForFunction("Array.from(document.querySelectorAll('.stat-card strong,.mini-stats b')).length > 0 && Array.from(document.querySelectorAll('.stat-card strong,.mini-stats b')).every(e => !e.textContent.includes('…') && !e.textContent.includes('Đang tải'))"); };
   page.on('pageerror', err => consoleErrors.push(err.message));
@@ -89,12 +94,12 @@ try {
   })();` });
   const switchAccount = async (index: number) => { await page.evaluate(async n => { await (window as unknown as { testSwitchWallet: (i: number) => Promise<void> }).testSwitchWallet(n); }, index); };
   const authenticate = async () => { const button = page.getByRole('button', { name: 'Xác thực ví', exact: true }); if (await button.isVisible({ timeout: 2000 }).catch(() => false)) await button.click(); };
-  await page.goto('http://localhost:5175/'); await page.getByText('Chưa tìm thấy sự kiện', { exact: true }).waitFor(); pass('Home loads with honest empty on-chain state');
+  await page.goto(browserOrigin + '/'); await page.getByText('Chưa tìm thấy sự kiện', { exact: true }).waitFor(); pass('Home loads with honest empty on-chain state');
   await page.evaluate(async () => { await (window as unknown as { testSwitchChain: (i: number) => Promise<void> }).testSwitchChain(1); });
   await page.locator('.network-warning').waitFor();
-  await page.goto('http://localhost:5175/admin'); await page.getByRole('heading', { name: 'Chuyển sang đúng mạng', exact: true }).waitFor();
+  await page.goto(browserOrigin + '/admin'); await page.getByRole('heading', { name: 'Chuyển sang đúng mạng', exact: true }).waitFor();
   await page.evaluate(async () => { await (window as unknown as { testSwitchChain: (i: number) => Promise<void> }).testSwitchChain(31337); }); pass('Wrong network blocks protected workflows and displays switch action');
-  await page.goto('http://localhost:5175/admin/events/create'); await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
+  await page.goto(browserOrigin + '/admin/events/create'); await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
   await page.getByLabel('Tên sự kiện', { exact: true }).fill('EPU Browser E2E — Vé NFT');
   await page.getByLabel('Địa điểm', { exact: true }).fill('Hội trường Đại học Điện lực');
   await page.getByLabel('Mô tả sự kiện', { exact: true }).fill('Sự kiện kiểm thử tự động bằng trình duyệt, với giao dịch Ethereum và MongoDB thực tế.');
@@ -138,7 +143,7 @@ try {
   assert.equal(await ownedCard.locator('.eyebrow').innerText(), cardToken);
   assert.equal(await page.getByText('Đang tải dữ liệu…', { exact: true }).count(), 0);
   assert.equal(await ownedCard.getByRole('button').evaluate(element => element === document.activeElement), true);
-  await page.screenshot({ path: resolve(out, 'tickets-polling-retains-content.png'), fullPage: true });
+  await page.screenshot({ path: resolve(out, 'tickets-polling-retains-content.png'), fullPage: true, animations: 'disabled', timeout: 15000 });
   const pollFinished = page.waitForResponse(response => response.url().includes('/api/tickets/owner/') && response.ok());
   releasePoll?.(); await pollFinished;
   await page.unroute('**/api/tickets/owner/**');
@@ -158,7 +163,7 @@ try {
   for (let i = 0; i < 100 && typedSigningRequests === beforeSigning; i++) await new Promise(done => setTimeout(done, 50));
   assert.equal(typedSigningRequests - beforeSigning, 1);
   assert.equal(await page.getByRole('dialog').getByRole('button', { name: 'Chờ ký trong MetaMask…', exact: true }).isDisabled(), true);
-  await page.screenshot({ path: resolve(out, 'qr-single-signing-request.png'), fullPage: true, mask: [page.locator('.qr-area'), page.locator('textarea')] });
+  await page.screenshot({ path: resolve(out, 'qr-single-signing-request.png'), fullPage: true, animations: 'disabled', timeout: 15000, mask: [page.locator('.qr-area'), page.locator('textarea')] });
   releaseTypedSignature?.();
   await page.getByRole('dialog').getByRole('alert').waitFor();
   holdTypedSignature = false; rejectTypedSignature = false;
@@ -182,7 +187,7 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Đóng QR');
   await page.getByText('Dữ liệu để nhập thủ công', { exact: true }).click();
   let raw = await page.getByLabel('Dữ liệu QR', { exact: true }).inputValue(); const proof = JSON.parse(raw) as CheckinProof;
-  assert.equal(proof.tokenId, '1'); assert.ok(proof.signature.startsWith('0x')); await page.screenshot({ path: resolve(out, 'qr.png'), fullPage: true }); pass('Owner signs EIP712 and receives a QR with countdown');
+  assert.equal(proof.tokenId, '1'); assert.ok(proof.signature.startsWith('0x')); await page.screenshot({ path: resolve(out, 'qr.png'), fullPage: true, animations: 'disabled', timeout: 15000 }); pass('Owner signs EIP712 and receives a QR with countdown');
   await capture('10-valid-signed-qr');
   await page.clock.fastForward(92000); await page.getByText('QR đã hết hạn', { exact: true }).waitFor();
   await page.clock.setSystemTime(Date.now());
@@ -219,7 +224,7 @@ try {
   const schedule=await c.getFunction('getEventDetails')(1);
   await (await c.connect(signers[0]!).getFunction('createEvent')(schedule.price,10,schedule.saleStart,schedule.saleEnd,schedule.eventStart,schedule.eventEnd,'https://example.invalid/qr-fixture')).wait();
   await (await c.connect(signers[0]!).getFunction('setCheckinStaff')(2,await signers[2]!.getAddress(),true)).wait();
-  await switchAccount(2); await page.goto('http://localhost:5175/checkin');
+  await switchAccount(2); await page.goto(browserOrigin + '/checkin');
   await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
   await page.route('**/api/checkin/history?*', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'TEST_OUTAGE', message: 'Lịch sử tạm mất kết nối (kiểm thử lỗi 503).' } }) }));
   await page.getByLabel('Sự kiện check-in').selectOption('1');
@@ -325,7 +330,7 @@ try {
     return provider.send(method,params);
   });
   await peer.addInitScript({content:"window.ethereum={request:p=>window.walletRpc(p),on(){},removeListener(){}};"});
-  await peer.goto('http://localhost:5175/checkin');
+  await peer.goto(browserOrigin + '/checkin');
   await peer.getByRole('button',{name:'Xác thực ví',exact:true}).click();
   await peer.getByLabel('Sự kiện check-in').selectOption('1');
   await peer.getByLabel('Chọn ảnh QR từ máy').setInputFiles(originalFile);
@@ -371,7 +376,7 @@ try {
   pass('QR-E2E-01: downloaded PNG to real staff receipt, used, nonce and unique history; same image reimported');
 
   await page.getByRole('button', { name: 'Kiểm tra vé', exact: true }).click(); await page.getByText('Vé đã được sử dụng.', { exact: true }).waitFor(); pass('UI rejects QR reuse after successful check-in');
-  await page.screenshot({ path: resolve(out, 'checkin.png'), fullPage: true }); await capture('13-duplicate-checkin-rejected');
+  await page.screenshot({ path: resolve(out, 'checkin.png'), fullPage: true, animations: 'disabled', timeout: 15000 }); await capture('13-duplicate-checkin-rejected');
   // Exercise the opposite mining order on a fresh ticket and keep the same scanner open.
   const eventPrice = (await c.getFunction('getEventDetails')(1)).price;
   await (await c.connect(signers[1]!).getFunction('buyTicket')(1, 2, { value: eventPrice * 2n })).wait();
@@ -490,7 +495,7 @@ try {
       await page.getByLabel('Sự kiện check-in').selectOption('1');
     }
   }
-  await switchAccount(0); await page.goto('http://localhost:5175/admin'); await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
+  await switchAccount(0); await page.goto(browserOrigin + '/admin'); await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
   await page.locator('article').filter({hasText:'EPU Browser E2E'}).getByRole('button', { name: 'Quản lý', exact: true }).waitFor();
   await statsLoaded(); await capture('06-admin-dashboard-loaded'); await capture('14-transaction-history'); await capture('15-revenue-statistics');
   await page.route('**/api/statistics/overview', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'TEST_OUTAGE', message: 'Thống kê tạm mất kết nối (kiểm thử lỗi 503).' } }) }));
@@ -508,9 +513,9 @@ try {
   await statsLoaded();
   await page.getByRole('button', { name: 'Rút doanh thu về ví', exact: true }).click(); await page.getByText('Blockchain đã xác nhận giao dịch thành công.', { exact: true }).waitFor({ timeout: 30000 });
   assert.equal((await c.getFunction('getEventDetails')(1)).withdrawable, 0n); pass('Dashboard displays confirmed data and withdraws real event revenue');
-  await statsLoaded(); await page.screenshot({ path: resolve(out, 'admin.png'), fullPage: true });
-  await page.goto('http://localhost:5175/'); await page.locator('.event-card').first().waitFor(); await page.screenshot({ path: resolve(out, 'home-desktop.png'), fullPage: true });
-  await capture('01-home'); await page.goto('http://localhost:5175/events'); await page.locator('.event-card').first().waitFor(); await capture('02-event-list');
+  await statsLoaded(); await page.screenshot({ path: resolve(out, 'admin.png'), fullPage: true, animations: 'disabled', timeout: 15000 });
+  await page.goto(browserOrigin + '/'); await page.locator('.event-card').first().waitFor(); await page.screenshot({ path: resolve(out, 'home-desktop.png'), fullPage: true, animations: 'disabled', timeout: 15000 });
+  await capture('01-home'); await page.goto(browserOrigin + '/events'); await page.locator('.event-card').first().waitFor(); await capture('02-event-list');
   const searchRequests: string[] = [];
   const countSearch = (request: import('playwright').Request) => { if (new URL(request.url()).pathname === '/api/events') searchRequests.push(request.url()); };
   page.on('request', countSearch);
@@ -523,14 +528,14 @@ try {
   assert.equal(await page.getByRole('button', { name: 'Công nghệ', exact: true }).getAttribute('aria-pressed'), 'true');
   await page.locator('.event-card').first().waitFor();
   pass('Search batches rapid input into one real API request and preserves category filtering');
-  await page.goto('http://localhost:5175/events');
+  await page.goto(browserOrigin + '/events');
   await page.keyboard.press('Tab');
   await page.getByRole('link', { name: 'Đến nội dung chính' }).press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content');
   assert.match(await page.title(), /Khám phá sự kiện/);
   pass('Keyboard skip link bypasses repeated navigation and route title identifies the page');
   for (const width of [390, 768]) for (const path of ['/', '/events', '/events/1', '/my-tickets', '/admin', '/admin/events/create', '/checkin']) {
-    await page.setViewportSize({ width, height: 900 }); await page.goto(`http://localhost:5175${path}`);
+    await page.setViewportSize({ width, height: 900 }); await page.goto(browserOrigin + path);
     if (path === '/' || path === '/events') await page.locator('.event-card').first().waitFor();
     else if (path === '/events/1') await page.getByRole('button', { name: 'Mua vé NFT', exact: true }).waitFor();
     else if (path === '/my-tickets') await page.getByText('Tấm vé đầu tiên đang chờ bạn', { exact: true }).waitFor();
@@ -539,9 +544,9 @@ try {
     else await page.getByLabel('Sự kiện check-in').waitFor();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert.equal(overflow, false, `Horizontal overflow at ${path}`);
   }
-  await page.goto('http://localhost:5175/'); await page.locator('.event-card').first().waitFor(); await page.screenshot({ path: resolve(out, 'home-mobile.png'), fullPage: true }); pass('All required routes fit mobile 390px and tablet 768px viewports');
+  await page.goto(browserOrigin + '/'); await page.locator('.event-card').first().waitFor(); await page.screenshot({ path: resolve(out, 'home-mobile.png'), fullPage: true, animations: 'disabled', timeout: 15000 }); pass('All required routes fit mobile 390px and tablet 768px viewports');
   const missingWalletPage = await browser.newPage(); missingWalletPage.on('pageerror', err => consoleErrors.push(err.message));
-  await missingWalletPage.goto('http://localhost:5175/'); await missingWalletPage.getByRole('button', { name: 'Kết nối ví', exact: true }).click();
+  await missingWalletPage.goto(browserOrigin + '/'); await missingWalletPage.getByRole('button', { name: 'Kết nối ví', exact: true }).click();
   await missingWalletPage.getByText('Chưa cài MetaMask. Truy cập metamask.io để cài ví.', { exact: true }).waitFor(); await missingWalletPage.close(); pass('A browser without MetaMask receives an actionable connection error');
   assert.deepEqual(consoleErrors, []); pass('No uncaught browser JavaScript errors');
   const performanceLabel = process.argv.find(arg => arg.startsWith('--performance='))?.split('=')[1];
@@ -552,7 +557,7 @@ try {
   }
   await writeFile(resolve(out, process.argv.includes('--built') ? 'results-build.json' : 'results.json'), JSON.stringify({ checkedAt: new Date().toISOString(), engine: 'Chromium', mode: process.argv.includes('--built') ? 'production-build' : 'development', results, consoleErrors, limitation: 'Injected EIP1193 bridge signs and sends real local transactions; MetaMask extension dialogs and physical camera remain manual checks.' }, null, 2));
 } catch (err) {
-  if (failurePage) { await failurePage.screenshot({ path: resolve(out, 'failure.png'), fullPage: true }).catch(() => undefined); await writeFile(resolve(out, 'failure.txt'), `${String(err)}\n${consoleErrors.join('\n')}\n${await failurePage.locator('body').innerText()}`).catch(() => undefined); }
+  if (failurePage) { await failurePage.screenshot({ path: resolve(out, 'failure.png'), fullPage: true, animations: 'disabled', timeout: 15000 }).catch(() => undefined); await writeFile(resolve(out, 'failure.txt'), `${String(err)}\n${consoleErrors.join('\n')}\n${await failurePage.locator('body').innerText({ timeout: 5000 }).catch(() => '')}`).catch(() => undefined); }
   throw err;
 } finally {
   await browser?.close(); await vite?.close();

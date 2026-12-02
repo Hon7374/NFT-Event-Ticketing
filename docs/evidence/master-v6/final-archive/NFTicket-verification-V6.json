@@ -1,0 +1,160 @@
+{
+  "timestampUtc": "2026-12-02T05:08:52.468236+00:00",
+  "state": "CANDIDATE",
+  "archiveVerification": {
+    "DEMO": {
+      "file": "NFTicket-DEMO-V6.zip",
+      "bytes": 205426,
+      "sha256": "95ce06fab3bcf882d78d7ce1a9b582d5e88ad79efa4b98ae375d25d81e06cadb",
+      "files": 83,
+      "entries": 84,
+      "manifest": "DEMO_MANIFEST_V6.json",
+      "manifestSha256": "a16b8161fb5cb0e5a0c8a6439edd31280f1078499c275df144a3a4da658e0eb5",
+      "crcAndManifest": "PASS",
+      "extraction": "PASS"
+    },
+    "SUBMISSION-SOURCE": {
+      "file": "NFTicket-SUBMISSION-SOURCE-V6.zip",
+      "bytes": 1004056,
+      "sha256": "18c7554511f259d0ee3363d5a54c7b7721beb13200be2ddf53dd56c265b890cf",
+      "files": 244,
+      "entries": 245,
+      "manifest": "SUBMISSION-SOURCE_MANIFEST_V6.json",
+      "manifestSha256": "c2c8b28d7b7167b60803ce8352f1c72a6e4a7a0a58f9bbdfc8c2f0ca257d8cf1",
+      "crcAndManifest": "PASS",
+      "extraction": "PASS"
+    },
+    "EVIDENCE": {
+      "file": "NFTicket-EVIDENCE-V6.zip",
+      "bytes": 423042,
+      "sha256": "a77ed69266b656deff0c6737bbdc06dae20def067ea96de773d236089b0c636c",
+      "files": 300,
+      "entries": 301,
+      "manifest": "EVIDENCE_MANIFEST_V6.json",
+      "manifestSha256": "81f26254734c86a9704f2d02c3641302221955eb2702280258cecf334039ea68",
+      "crcAndManifest": "PASS",
+      "extraction": "PASS"
+    },
+    "REVIEW": {
+      "file": "NFTicket-REVIEW-V6.zip",
+      "bytes": 1427095,
+      "sha256": "e1d2fb6a7803ff986ba306d261a6fa92caceec526847263978cbe8b615af5f4c",
+      "files": 544,
+      "entries": 545,
+      "manifest": "REVIEW_MANIFEST_V6.json",
+      "manifestSha256": "73000c8c04f60436f2b2ef238bf7a2a1b6ca377f9aa892046fae7bb06e47c1a9",
+      "crcAndManifest": "PASS",
+      "extraction": "PASS"
+    },
+    "INFRASTRUCTURE": {
+      "file": "NFTicket-INFRASTRUCTURE-V6.zip",
+      "bytes": 20561,
+      "sha256": "87d9546fd3136eb0a3f3cef1aef4cc1296156e00eb04b2d2611c91a2de24da54",
+      "files": 26,
+      "entries": 27,
+      "manifest": "INFRASTRUCTURE_MANIFEST_V6.json",
+      "manifestSha256": "14cef2439370bc1dcf0ad59e132a5ed53955d80c04db471f090d1c6b7cd7263d",
+      "crcAndManifest": "PASS",
+      "extraction": "PASS"
+    },
+    "SMART-CONTRACT-AUDIT": {
+      "file": "NFTicket-SMART-CONTRACT-AUDIT-V6.zip",
+      "bytes": 179717,
+      "sha256": "c36e312a49cd5f7b92571f9fad523b33e0059a675191f34bc8e04113ec03cad2",
+      "files": 67,
+      "entries": 68,
+      "manifest": "SMART-CONTRACT-AUDIT_MANIFEST_V6.json",
+      "manifestSha256": "4438eb6aec7b26e12d3d4244c6d3cf18203db4865f9e94b8e89e45f8deccfa73",
+      "crcAndManifest": "PASS",
+      "extraction": "PASS"
+    },
+    "DEFENSE": {
+      "file": "NFTicket-DEFENSE-V6.zip",
+      "bytes": 22392,
+      "sha256": "4b66b1bc4e5e0b03fd57444ef5f4cc3bcc1dd6335462483c2ae8c03ebbf2226f",
+      "files": 10,
+      "entries": 11,
+      "manifest": "DEFENSE_MANIFEST_V6.json",
+      "manifestSha256": "90a45082e2f0ae1cb1b0ad00376f4119e5299877f420c26785313b7086db5ccc",
+      "crcAndManifest": "PASS",
+      "extraction": "PASS"
+    }
+  },
+  "sourceAndEvidenceSecretScan": {
+    "passed": true,
+    "textFiles": 525,
+    "pngValidated": 13,
+    "pngOCRScanned": 0,
+    "englishBIP39ChecksumScanned": true,
+    "findings": [],
+    "rawOCRSaved": false,
+    "rules": [
+      "private-key-block",
+      "private-key-assignment",
+      "credential-assignment",
+      "provider-token",
+      "npm-auth",
+      "mongodb-password",
+      "session-or-bearer"
+    ],
+    "limitation": "Contextual patterns, English BIP39 checksum and optional English OCR; no finding is not a mathematical guarantee for arbitrary/obscured secrets."
+  },
+  "cleanSourceArchiveChecks": {
+    "source-install": {
+      "startedAt": "2026-12-02T04:57:54.600093+00:00",
+      "endedAt": "2026-12-02T04:58:58.643936+00:00",
+      "exitCode": 0,
+      "ledger": "archive-verification/source/install/install-commands.json"
+    },
+    "source-regression": {
+      "startedAt": "2026-12-02T04:58:58.644112+00:00",
+      "endedAt": "2026-12-02T05:06:43.277220+00:00",
+      "exitCode": 0,
+      "ledger": "archive-verification/source/regression/regression-commands.json"
+    },
+    "demo-install": {
+      "startedAt": "2026-12-02T05:06:43.277538+00:00",
+      "endedAt": "2026-12-02T05:07:35.642410+00:00",
+      "exitCode": 0,
+      "ledger": "archive-verification/demo/install/install-commands.json"
+    },
+    "demo-build": {
+      "startedAt": "2026-12-02T05:07:35.642670+00:00",
+      "endedAt": "2026-12-02T05:08:09.508314+00:00",
+      "exitCode": 0,
+      "ledger": "archive-verification/demo/build/build-commands.json"
+    },
+    "demo-live": {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--dns-result-order=ipv4first",
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-Verification-Final\\source\\scripts\\verify-demo.mjs",
+        "--v2"
+      ],
+      "startedAt": "2026-12-02T05:08:09.508504+00:00",
+      "endedAt": "2026-12-02T05:08:51.322402+00:00",
+      "exitCode": 0,
+      "sha256": "755f62d5801a46e0fb92dd67d4bcaca058fc31270bdbc317ca90cd74da7e93c2",
+      "log": "archive-verification/demo/live-demo.log"
+    }
+  },
+  "verificationLogScan": {
+    "passed": true,
+    "textFiles": 34,
+    "pngValidated": 0,
+    "pngOCRScanned": 0,
+    "englishBIP39ChecksumScanned": true,
+    "findings": [],
+    "rawOCRSaved": false,
+    "rules": [
+      "private-key-block",
+      "private-key-assignment",
+      "credential-assignment",
+      "provider-token",
+      "npm-auth",
+      "mongodb-password",
+      "session-or-bearer"
+    ],
+    "limitation": "Contextual patterns, English BIP39 checksum and optional English OCR; no finding is not a mathematical guarantee for arbitrary/obscured secrets."
+  }
+}

@@ -1,5 +1,9 @@
 import { z } from 'zod';
+import { ticketAbi } from './abi.js';
+import { ticketAbiV2 } from './abi-v2.js';
 export { ticketAbi } from './abi.js';
+export { ticketAbiV2 } from './abi-v2.js';
+export const contractAbi = (version?: 1 | 2) => version === 2 ? ticketAbiV2 : ticketAbi;
 
 export const addressSchema = z.string().regex(/^0x[0-9a-fA-F]{40}$/, 'Địa chỉ ví không hợp lệ');
 export const uintSchema = z.string().regex(/^(0|[1-9][0-9]{0,77})$/, 'Số nguyên không hợp lệ').refine(s => { try { return BigInt(s) <= (1n << 256n) - 1n; } catch { return false; } }, 'Vượt giới hạn uint256');
@@ -33,22 +37,32 @@ export interface ChainEvent {
   eventId: string; organizer: string; price: string; maxSupply: number; sold: number;
   saleStart: number; saleEnd: number; eventStart: number; eventEnd: number; active: boolean;
   metadataURI: string; revenue: string; withdrawable: string;
+  lifecycle?: EventLifecycle;
 }
-export type SaleStatus = 'open' | 'upcoming' | 'closed' | 'paused' | 'soldout';
+export const lifecycles = ['UPCOMING', 'SALE_OPEN', 'SALE_CLOSED', 'SOLD_OUT', 'ONGOING', 'COMPLETED', 'CANCELLED'] as const;
+export type EventLifecycle = typeof lifecycles[number];
+export type SaleStatus = 'open' | 'upcoming' | 'closed' | 'paused' | 'soldout' | 'cancelled';
 export function saleStatus(e: ChainEvent, now = Math.floor(Date.now() / 1000)): SaleStatus {
+  if (e.lifecycle === 'CANCELLED') return 'cancelled';
   if (!e.active) return 'paused';
   if (now >= e.saleEnd) return 'closed';
   if (e.sold >= e.maxSupply) return 'soldout';
   return now < e.saleStart ? 'upcoming' : 'open';
 }
 export interface EventView extends ChainEvent, EventMetadata { metadataId: string | null; status: SaleStatus; metadataAvailable: boolean; }
-export interface TicketView { tokenId: string; eventId: string; owner: string; used: boolean; nonce: string; tokenURI: string; event: EventView; }
+export interface RefundStatus { amount: string; claimable: boolean; refunded: boolean; }
+export interface EventFinancials {
+  gross: string; escrow: string; refundLiability: string; refunded: string; withdrawable: string; withdrawn: string;
+  finalized: boolean; cancellationAvailable: boolean; settlementAvailable: boolean; lifecycle: EventLifecycle;
+}
+export interface TicketView { tokenId: string; eventId: string; owner: string; used: boolean; nonce: string; tokenURI: string; event: EventView; refund?: RefundStatus; }
 export interface Deployment {
   address: string; chainId: number; blockNumber: number; blockHash: string; transactionHash: string;
   genesisHash: string; admin: string; rpcUrl: string; name: string; explorer: string | null;
+  version?: 1 | 2;
 }
 export interface AppConfig { deployment: Omit<Deployment, 'rpcUrl'> & { rpcUrl?: string }; proofTtl: number; confirmations: number; }
 export interface WalletSession { address: string; organizer: boolean; admin: boolean; }
 export interface TransactionView { transactionHash: string; blockNumber: number; type: string; eventId?: string; tokenId?: string; buyer?: string; quantity?: number; totalPaid?: string; payload?: Record<string, string>; }
 export interface CheckinLogView { transactionHash?: string; tokenId: string; eventId: string; staff: string; result: string; createdAt: string; }
-export const statusLabels: Record<SaleStatus, string> = { open: 'Đang mở bán', upcoming: 'Sắp mở bán', closed: 'Đã đóng bán', paused: 'Tạm dừng bán', soldout: 'Hết vé' };
+export const statusLabels: Record<SaleStatus, string> = { open: 'Đang mở bán', upcoming: 'Sắp mở bán', closed: 'Đã đóng bán', paused: 'Tạm dừng bán', soldout: 'Hết vé', cancelled: 'Đã hủy' };

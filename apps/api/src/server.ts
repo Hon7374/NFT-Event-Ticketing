@@ -6,12 +6,18 @@ import { ChainService } from './services/chain.js';
 import { initModels } from './models/index.js';
 
 const chain = new ChainService(await loadDeployment());
-await chain.assertReady();
-await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 5000, socketTimeoutMS: 5000, heartbeatFrequencyMS: 1000 });
-await initModels();
+try {
+  await chain.assertReady();
+  await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 5000, socketTimeoutMS: 5000, heartbeatFrequencyMS: 1000 });
+  await initModels();
+} catch {
+  chain.provider.destroy();
+  await mongoose.disconnect().catch(() => undefined);
+  throw new Error('API dependencies are unavailable or the deployment configuration is invalid.');
+}
 const { app, indexer, beginDrain } = createApp(chain);
 await indexer.sync();
-const server = app.listen(env.PORT, '127.0.0.1', () => { console.log(`NFTicket API http://localhost:${env.PORT}`); });
+const server = app.listen(env.PORT, env.API_BIND_HOST, () => { console.log(`NFTicket API listening on port ${env.PORT}`); });
 const timer = setInterval(() => { void indexer.sync().catch(() => console.error('Indexer sync failed')); }, env.INDEXER_INTERVAL_MS);
 const shutdown = createShutdown(server, {
   begin: () => { beginDrain(); clearInterval(timer); },

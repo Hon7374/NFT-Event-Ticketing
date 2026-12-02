@@ -1,0 +1,34 @@
+import mongoose from 'mongoose';
+import { env, loadDeployment } from '../apps/api/src/config/index.js';
+import { EventModel } from '../apps/api/src/models/index.js';
+import { ChainService } from '../apps/api/src/services/chain.js';
+import { saveBackup } from './backup-store.js';
+
+const file = process.argv[2];
+if (!file) throw Error('Usage: npm run backup -- <new-encrypted-backup-file>');
+const started = performance.now();
+const chain = new ChainService(await loadDeployment());
+try {
+  await chain.assertReady();
+  await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+  const session = await mongoose.startSession();
+  try {
+    const snapshot = await session.withTransaction(async () => {
+      const createdAt = new Date().toISOString();
+      const rows = await EventModel.find({ scope: chain.scope }).select('-eventId -createdTx').limit(10001).session(session).lean();
+      if (rows.length > 10000) throw Error('Snapshot supports at most 10,000 metadata records.');
+      return { rows, createdAt };
+    }, { readConcern: { level: 'snapshot' }, readPreference: 'primary' });
+    const { rpcUrl: _privateRpc, ...deployment } = chain.deployment;
+    const manifest = await saveBackup(file, { version: 1, createdAt: snapshot.createdAt, scope: chain.scope, records: snapshot.rows.length },
+      mongoose.mongo.BSON.EJSON.stringify({ deployment, metadata: snapshot.rows }));
+    console.log(JSON.stringify({ ...manifest, durationMs: Math.ceil(performance.now() - started) }));
+  } finally {
+    await session.endSession();
+  }
+} catch {
+  throw Error('Backup failed. Check snapshot support, deployment, mounted key and output path.');
+} finally {
+  chain.provider.destroy();
+  await mongoose.disconnect().catch(() => undefined);
+}

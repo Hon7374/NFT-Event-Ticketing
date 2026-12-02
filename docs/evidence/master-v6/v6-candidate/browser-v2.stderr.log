@@ -1,0 +1,11 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 25000ms exceeded.
+    at <anonymous> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6\scripts\browser-financial.ts:99:23) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.14.1

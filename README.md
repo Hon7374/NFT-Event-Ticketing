@@ -1,8 +1,14 @@
 # NFTicket — vé sự kiện ERC-721
 
+## V6 · Candidate
+
+V6 bổ sung hủy sự kiện, hoàn tiền cho chủ NFT và escrow chờ quyết toán trên một deployment riêng. V5.1 vẫn có tài liệu và nhánh bảo toàn độc lập. [Báo cáo và trạng thái nghiệm thu V6](docs/MASTER_V6_FINAL_REPORT.md).
+
+Với môi trường thử cô lập, chạy `npm ci`, `npm run compile`, `npm run chain` và `npm run deploy:v2`. Chọn `CONTRACT_VERSION=2` cho API rồi khởi động MongoDB và `npm run dev`. Trên Windows PowerShell có thể dùng `npm.cmd` cho các lệnh trực tiếp. CLI V2 yêu cầu chain localhost 31337 và ghi `.local/deployment-v2.json`.
+
 ## V5.1 · QR ảnh và camera
 
-Bản hiện hành: [nghiệm thu V5.1](docs/MASTER_V5_1_FINAL_REPORT.md). Bắt đầu bằng [hướng dẫn demo](docs/DEMO_README.md). Các báo cáo V5 và V5-QR ghi lại lần phát hành trước.
+Bản bảo toàn V5.1 có [báo cáo nghiệm thu riêng](docs/MASTER_V5_1_FINAL_REPORT.md). Xem [hướng dẫn demo](docs/DEMO_README.md). Các báo cáo V5 và V5-QR ghi lại lần phát hành trước.
 
 
 **Lịch sử V5-QR.** [Phạm vi và kết quả ở thời điểm đó](docs/REVIEW_V5_QR.md). Các mục V5 bên dưới thuộc lần đóng băng trước.

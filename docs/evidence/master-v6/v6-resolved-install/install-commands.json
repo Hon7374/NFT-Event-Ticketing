@@ -1,0 +1,46 @@
+{
+  "environment": {
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "platform": "win32",
+    "arch": "x64",
+    "hardhat": "2.30.0",
+    "mongoSystemBinarySha256": null,
+    "usedSystemCertificateStore": true
+  },
+  "results": [
+    {
+      "name": "npm-ci",
+      "command": [
+        "npm",
+        "ci",
+        "--fetch-retries=1",
+        "--fetch-timeout=30000"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6",
+      "startedAt": "2026-12-02T03:05:16.688Z",
+      "endedAt": "2026-12-02T03:08:53.431Z",
+      "durationMs": 216743,
+      "exitCode": 4294963219,
+      "signal": null,
+      "source": {
+        "runtimeSource": "bc00114b5fdb97d3714be558c49c1f1e693c22ebf59a44e4ce05bacd6c30c571",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+        "compilerConfiguration": "751ccc78c65e112e512f12a709ae7c971d11713882c5e772402ce2f16dfd3bb2",
+        "testHarness": "a04b00c239ded38889dbf7b50a25cb69e02e23958d0e7943834d4bc9d200926f"
+      },
+      "logs": {
+        "stdout": {
+          "file": "npm-ci.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "file": "npm-ci.stderr.log",
+          "sha256": "625f1163b8c066a3d01ff799840ccc1e1eb2327e46b4fcbc4e1e3aa7dd93c3c8"
+        }
+      }
+    }
+  ]
+}

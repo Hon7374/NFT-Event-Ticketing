@@ -1,0 +1,50 @@
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Canvas export failure is recoverable and the new PNG uses the signed token ID
+PASS Signed QR countdown expires and owner can sign a fresh QR
+PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape
+PASS QR dialog restores invoker focus and supports backdrop dismissal
+PASS Check-in history errors are distinct from empty data and recover with retry
+PASS Downloaded ticket PNG decodes to the signed proof after retrying an invalid image
+PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket
+PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover
+PASS Late image decode cannot overwrite a newer manual input or restore its verification
+PASS QR-E2E-06: unmodified image refused at a different actual event
+PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced
+PASS Camera access failure leaves the manual QR workflow available
+PASS QR-E2E-11: a late synthetic media permission result releases its track after switching to image
+PASS Pending check-in locks event/input and never reports success before a real receipt
+PASS QR-E2E-08: both independent staff browser contexts verified and submitted the same image
+PASS Two pending admissions yield one confirmed UI check-in and one reverted receipt
+PASS Authorized staff verifies QR and commits a real on-chain check-in
+PASS QR-E2E-01: downloaded PNG to real staff receipt, used, nonce and unique history; same image reimported
+PASS UI rejects QR reuse after successful check-in
+PASS Losing UI receives status zero, displays an error, sees one confirmed entry and verifies another ticket without reload
+{"loserHash":"0x59f2063374260e8c2b8503cf932ef73de5aef50bf3df7e10da36570ec845d3de","winnerHash":"0x8bb82e6b0380c0ff05388292816bd93eec5c8702743317f04e0331c338ffa8b4","tokenId":"2","receiptStatuses":[0,1]}
+PASS Revoking staff permission after verification prevents check-in; reauthorization allows a fresh verify
+PASS Explicit wallet rejection keeps the admission unused
+PASS Cancellation replaces pending admission and UI shows failure
+PASS Repriced admission follows replacement receipt and shows one success
+PASS QR-E2E-07: original owner image rejected after actual NFT transfer
+PASS Pending receipt stays on chain without a stale success in new wallet context: chain
+PASS Pending receipt stays on chain without a stale success in new wallet context: disconnect
+PASS Dashboard statistics failures show retry and recover instead of endless loading
+PASS Event management statistics recover from errors without permanent ellipses
+PASS Dashboard displays confirmed data and withdraws real event revenue
+PASS Search batches rapid input into one real API request and preserves category filtering
+PASS Keyboard skip link bypasses repeated navigation and route title identifies the page
+PASS All required routes fit mobile 390px and tablet 768px viewports
+PASS A browser without MetaMask receives an actionable connection error
+PASS No uncaught browser JavaScript errors

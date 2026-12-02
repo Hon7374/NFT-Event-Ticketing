@@ -1,0 +1,14 @@
+{
+  "uid": "nfticket-v6",
+  "title": "NFTicket V6 Operations",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    {"id": 1, "title": "HTTP requests by status", "type": "timeseries", "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}, "targets": [{"refId": "A", "expr": "sum by (status) (rate(nfticket_http_requests_total[5m]))"}]},
+    {"id": 2, "title": "Request latency p50 / p95 / p99 (seconds)", "type": "timeseries", "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}, "targets": [{"refId": "A", "expr": "histogram_quantile(0.5, sum by (le) (rate(nfticket_http_request_duration_seconds_bucket[5m])))"}, {"refId": "B", "expr": "histogram_quantile(0.95, sum by (le) (rate(nfticket_http_request_duration_seconds_bucket[5m])))"}, {"refId": "C", "expr": "histogram_quantile(0.99, sum by (le) (rate(nfticket_http_request_duration_seconds_bucket[5m])))"}]},
+    {"id": 3, "title": "MongoDB connection and chain identity", "type": "timeseries", "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}, "targets": [{"refId": "A", "expr": "nfticket_mongo_connected"}, {"refId": "B", "expr": "nfticket_chain_ready"}]},
+    {"id": 4, "title": "Indexer confirmation backlog", "type": "timeseries", "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8}, "targets": [{"refId": "A", "expr": "nfticket_indexer_confirmed_head - nfticket_indexer_cursor"}, {"refId": "B", "expr": "nfticket_indexer_rebuilds_total"}]},
+    {"id": 5, "title": "Process memory (bytes)", "type": "timeseries", "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8}, "targets": [{"refId": "A", "expr": "nfticket_process_resident_bytes"}, {"refId": "B", "expr": "nfticket_process_heap_bytes"}]},
+    {"id": 6, "title": "CPU and event loop utilization", "type": "timeseries", "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8}, "targets": [{"refId": "A", "expr": "rate(nfticket_process_cpu_seconds_total[5m])"}, {"refId": "B", "expr": "nfticket_event_loop_utilization"}]}
+  ]
+}
