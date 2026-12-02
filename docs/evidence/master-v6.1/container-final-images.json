@@ -1,0 +1,52 @@
+﻿[
+    {
+        "name":  "api",
+        "image":  "nfticket-v61-final:api",
+        "imageId":  "sha256:a1bf51122d1e036deff8b4e051bfc46b1f3877eef56c13d655d9c20a6deea121",
+        "digests":  [
+                        "nfticket-v61-final@sha256:a1bf51122d1e036deff8b4e051bfc46b1f3877eef56c13d655d9c20a6deea121"
+                    ],
+        "result":  2,
+        "tarSha256":  "849D5D0306D7AD93825F880D8B0B8D8AD5D09CFDD303A8BB46115419CBDF64E4"
+    },
+    {
+        "name":  "web",
+        "image":  "nfticket-v61-final:web",
+        "imageId":  "sha256:aa1ca760b2331dab5cb62033bec059bfd4b9e85687c6f6badc8fca04a4c6aa06",
+        "digests":  [
+                        "nfticket-v61-final@sha256:aa1ca760b2331dab5cb62033bec059bfd4b9e85687c6f6badc8fca04a4c6aa06"
+                    ],
+        "result":  0,
+        "tarSha256":  "FCF490762577EFCDBE12415E75869F99E7E122B4BE73088F9516FF62C70F7DEB"
+    },
+    {
+        "name":  "prometheus",
+        "image":  "prom/prometheus:v3.16.0",
+        "imageId":  "sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
+        "digests":  [
+                        "prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
+                    ],
+        "result":  2,
+        "tarSha256":  "518848EAB64B103B150524EB8FAC54D8130EB04238167D5FA85DA9A4C20DC71D"
+    },
+    {
+        "name":  "alertmanager",
+        "image":  "prom/alertmanager:v0.35.1",
+        "imageId":  "sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36",
+        "digests":  [
+                        "prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36"
+                    ],
+        "result":  2,
+        "tarSha256":  "980C08490B4609E6428537971270ED3432C28E5663DFD040D6AA56652F26D636"
+    },
+    {
+        "name":  "grafana",
+        "image":  "grafana/grafana:13.3.2",
+        "imageId":  "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
+        "digests":  [
+                        "grafana/grafana@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"
+                    ],
+        "result":  2,
+        "tarSha256":  "01078A0D8F9D6EC42D6F4EDD4AD707650C833985DED146853899E0610EB89622"
+    }
+]

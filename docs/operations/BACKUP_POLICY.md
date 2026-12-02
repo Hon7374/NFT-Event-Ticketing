@@ -1,6 +1,6 @@
 # Chính sách sao lưu
 
-Drill local V6.1 chạy bằng `NFTICKET_RECOVERY_RECORDS=1000 npm run test:recovery` trong thư mục đầu ra mới. Đối chiếu toàn bộ metadata, replay giao dịch hoàn tiền và kiểm từ chối khóa sai. [Kết quả 1.000 bản ghi](../evidence/master-v6.1/recovery-1000.json)
+Drill local V6.1 nhận `NFTICKET_RECOVERY_RECORDS` từ 1 đến 10.000 và thư mục đầu ra mới qua `npm run test:recovery -- <thu-muc-moi>`. Drill đối chiếu toàn bộ metadata, replay giao dịch hoàn tiền và kiểm từ chối khóa sai. [Kết quả 10.000 bản ghi](../evidence/master-v6.1/recovery-10000.json)
 
 Sao lưu metadata đúng scope bằng snapshot transaction MongoDB trên replica set. Tệp hiện giữ tối đa 10.000 bản ghi và 64 MiB sau mã hóa. Manifest deployment chỉ chứa các trường công khai. AES-256-GCM xác thực payload và header. Kiểm SHA-256 từ sidecar trước khi giải mã. Chỉ sao lưu vào thư mục riêng với quyền của operator. Lưu khóa trong kho bí mật riêng và giữ phiên bản khóa đủ lâu để mở các backup còn hạn.
 

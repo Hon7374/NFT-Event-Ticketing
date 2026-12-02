@@ -1,0 +1,9 @@
+{
+    "profile":  "page",
+    "seconds":  1800,
+    "datasetEvents":  100,
+    "sourceCommit":  "2b63d4a61b1fa0673b329c95f1f0e4e763eaf2cc",
+    "workers":  1,
+    "command":  "npm run benchmark -- --v2 --label=soak-v61-exact",
+    "startedAt":  "2026-12-02T08:43:37.7237927Z"
+}

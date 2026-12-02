@@ -1,0 +1,143 @@
+
+> nfticket@1.0.0 test
+> npm run test -w @nfticket/contracts && npm run test -w @nfticket/api && npm run test:unit -w @nfticket/web
+
+
+> @nfticket/contracts@1.0.0 test
+> node --import tsx scripts/hardhat-cli.cjs test test/EventTicketNFT.ts test/EventTicketNFTV2.ts
+
+
+
+  EventTicketNFT — real EVM admission and payments
+    √ advertises ERC165, ERC721, metadata and enumeration interfaces (707ms)
+    √ rejects NFT transfer and approval by an unapproved third party
+    √ keeps revenue isolated between organizers and events
+    √ blocks reentrancy from the event organizer while withdrawing revenue
+    √ authorized organizer creates an event with validated schedule
+    √ rejects event creation by an unauthorized wallet
+    √ rejects invalid event date ordering and zero supply
+    √ mints the exact quantity to the buyer and exposes ownership/URI
+    √ rejects underpayment and overpayment atomically
+    √ rejects overselling
+    √ rejects zero or unbounded batch quantities
+    √ rejects purchase before sale starts
+    √ rejects purchase after sale ends
+    √ only the corresponding organizer can pause sales or assign staff
+    √ checks in a valid signed proof and increments nonce
+    √ rejects a second check-in with the same ticket
+    √ rejects a forged owner signature
+    √ rejects an expired QR
+    √ rejects proofs with excessive lifetime
+    √ rejects an old nonce after owner invalidates a proof
+    √ rejects unauthorized staff and revoked staff
+    √ rejects old-owner proof after transfer, including transfer back
+    √ rejects an old-owner signature using a current nonce
+    √ rejects a proof for the wrong event and a nonexistent token
+    √ binds signatures to chainId and contract address
+    √ rejects check-in outside the admission window
+    √ allows only one of two competing admission transactions
+    √ locks used tickets against transfer
+    √ rejects unauthorized revenue withdrawal
+    √ withdraws once without changing cumulative revenue
+    √ restores revenue balance if the recipient rejects ETH
+    √ blocks reentrancy through the ERC721 receiver callback
+
+  EventTicketNFTV2 escrow, cancellation and settlement
+    √ exposes complete ownership and escrow to each receiver callback for every batch size (135ms)
+    √ rolls back all mints and accounting when a later callback rejects the ticket
+    √ distinguishes sales pause, sold out, admission and settlement boundaries
+    √ locks cancelled sales, transfer, admission and organizer withdrawals
+    √ refunds the current owner at the original price once and records the retained NFT
+    √ keeps failed payouts claimable and treats a zero-price ticket as zero liability
+    √ isolates cancellations, refunds and withdrawals and excludes unsolicited ETH (77ms)
+    √ reconciles every event and aggregate ETH after seeded purchase, cancellation and payout sequences (1301ms)
+
+
+  40 passing (3s)
+
+
+> @nfticket/api@1.0.0 test
+> tsx --test test/*.test.ts
+
+▶ Express + real MongoDB + real Hardhat EVM
+  ✔ checks health/config without exposing private RPC configuration (129.1159ms)
+  ✔ requires a wallet session for protected data and metadata writes (29.3218ms)
+  ✔ requires the deployment receipt to identify the configured contract (138.8155ms)
+API dependency or internal operation failed
+API dependency or internal operation failed
+  ✔ keeps liveness and DB-only requests available while RPC is offline, then recovers using the same session (578.3124ms)
+  ✔ returns an empty first page for a new chain and a wallet without NFTs (122.3204ms)
+  ✔ rejects invalid page and limit on both public list endpoints (73.5142ms)
+  ✔ rejects a forged auth signature and consumes valid nonces once (123.8211ms)
+  ✔ atomically rejects parallel reuse of a login nonce (86.7724ms)
+  ✔ rejects expired login nonces even before Mongo TTL cleanup (37.7438ms)
+  ✔ rejects login challenges belonging to a different deployment scope (45.6763ms)
+  ✔ rejects untrusted origins and malformed inputs (72.2771ms)
+  ✔ uses current on-chain organizer permissions on every protected write (403.3027ms)
+  ✔ creates metadata, confirms EventCreated, and publishes the real event (662.1049ms)
+  ✔ does not allow another authenticated wallet to edit event metadata or read revenue (173.5796ms)
+  ✔ purchases real NFTs and reads ownership and exact revenue from chain (379.864ms)
+  ✔ synchronizes chain events idempotently, including concurrent sync calls (167.6309ms)
+  ✔ validates a signed QR but does not mark a ticket used without a chain transaction (355.5732ms)
+  ✔ rejects wrong chain, expired proof, forged signature and unauthorized staff (310.7364ms)
+  ✔ records check-in only after a real confirmed staff transaction and rejects replay (796.1187ms)
+  ✔ invalidates old proofs after an NFT transfer (324.5838ms)
+  ✔ updates allowed metadata and revokes sessions on logout (213.4461ms)
+  ✔ rebuilds confirmed projections after an EVM reorg without duplicating or losing metadata (622.2725ms)
+  ✔ rejects malformed QR JSON/schema without consuming any ticket (44.7143ms)
+JsonRpcProvider failed to detect network and cannot start up; retry in 1s (perhaps the URL is wrong or the node is not started)
+  ✔ bounds RPC requests when an HTTP endpoint accepts but never responds (5014.8853ms)
+  ✔ paginates the unfiltered chain list without losing fallback metadata or totals (518.7529ms)
+  ✔ applies metadata and authority filters before slicing a page (142.0676ms)
+  ✔ returns stable first, middle and last pages in descending on-chain ID order (443.8573ms)
+  ✔ filters changed chain status and searchable fallback metadata before pagination (285.5931ms)
+  ✔ groups NFT metadata across events while retaining live ownership, used flags and nonces (1038.7238ms)
+  ✔ returns fast 503 during a real MongoDB outage and recovers without losing records (1704.5265ms)
+  ✔ recovers the authenticated read path and replays events written during a database outage (4072.1457ms)
+  ✔ removes orphaned rows beyond a valid cursor after restart (740.8451ms)
+  ✔ confirms one admission and one projection for two simultaneous staff transactions (638.8482ms)
+  ✔ revalidates a verified admission after a staff revocation, transfer, nonce change or deadline (2030.8048ms)
+  ✔ recovers each durable boundary of projection cleanup while preserving drafts and other scopes (1342.9204ms)
+✔ Express + real MongoDB + real Hardhat EVM (27121.3799ms)
+✔ validates deployment environment and rejects local defaults for production (5.0768ms)
+✔ loads rotated file-mounted credentials and rejects double configuration without disclosing values (41.0135ms)
+✔ session rotation changes the stored lookup key with deterministic scope separation (0.4075ms)
+▶ EventService list uses a consistent block timestamp
+  ✔ reads the chain clock only once per listing and shares it across all events (1.8219ms)
+  ✔ reads only the requested ID range and returns an empty page beyond the end (0.4209ms)
+  ✔ shares event views within an owner response without caching ownership across requests (0.4046ms)
+✔ EventService list uses a consistent block timestamp (3.6495ms)
+✔ V2 exposes canonical financial receipts and rebuilds refund history after reorg (5474.8861ms)
+Shutdown started
+Shutdown completed cleanly
+Shutdown started
+✔ drains admitted HTTP work and the active sync before disconnecting even after a repeated signal (166.1951ms)
+Shutdown deadline exceeded during indexer
+Shutdown completed with errors
+✔ reports a deadline for stalled work and still cleans up after dependency errors (120.9171ms)
+ℹ tests 44
+ℹ suites 2
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29039.7849
+
+> @nfticket/web@1.0.0 test:unit
+> tsx --test test/*.test.ts
+
+✔ camera permission denial explains how to recover (0.7094ms)
+✔ missing camera is distinguished from denied permissions (0.203ms)
+✔ busy camera retains manual JSON fallback (0.1803ms)
+✔ unknown camera error always explains the manual fallback (0.1211ms)
+✔ metadata validation errors are not mislabeled as QR errors (2.5043ms)
+✔ proof schema failures retain the actionable QR explanation (1.3754ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 597.3006

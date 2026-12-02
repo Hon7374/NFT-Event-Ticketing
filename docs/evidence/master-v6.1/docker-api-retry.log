@@ -1,0 +1,176 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.37kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.14.1-bookworm-slim
+#2 DONE 1.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 202B done
+#3 DONE 0.0s
+
+#4 [build  1/13] FROM docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c
+#4 resolve docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c 0.0s done
+#4 DONE 0.0s
+
+#5 [build  2/13] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 1.21MB 0.1s done
+#6 DONE 0.1s
+
+#7 [build  3/13] COPY package.json package-lock.json .npmrc ./
+#7 DONE 0.0s
+
+#8 [build  4/13] COPY apps/api/package.json apps/api/package.json
+#8 DONE 0.0s
+
+#9 [build  5/13] COPY apps/web/package.json apps/web/package.json
+#9 DONE 0.0s
+
+#10 [build  6/13] COPY packages/contracts/package.json packages/contracts/package.json
+#10 DONE 0.0s
+
+#11 [build  7/13] COPY packages/shared/package.json packages/shared/package.json
+#11 DONE 0.0s
+
+#12 [build  8/13] RUN npm ci
+#12 6.538 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+#12 7.104 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#12 12.88 npm warn deprecated glob@7.1.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#12 13.67 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#12 14.27 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#12 19.20 
+#12 19.20 added 694 packages in 19s
+#12 19.20 npm notice
+#12 19.20 npm notice New minor version of npm available! 11.11.0 -> 11.21.3
+#12 19.20 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+#12 19.20 npm notice To update run: npm install -g npm@11.21.3
+#12 19.20 npm notice
+#12 DONE 19.8s
+
+#13 [build  9/13] COPY tsconfig.base.json .
+#13 DONE 0.2s
+
+#14 [build 10/13] COPY apps apps
+#14 DONE 0.1s
+
+#15 [build 11/13] COPY packages packages
+#15 DONE 0.0s
+
+#16 [build 12/13] COPY scripts scripts
+#16 DONE 0.0s
+
+#17 [build 13/13] RUN npm run build
+#17 0.289 
+#17 0.289 > nfticket@1.0.0 build
+#17 0.289 > npm run compile && npm run build -w @nfticket/api && npm run build -w @nfticket/web
+#17 0.289 
+#17 0.377 
+#17 0.377 > nfticket@1.0.0 compile
+#17 0.377 > npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts
+#17 0.377 
+#17 0.528 
+#17 0.528 > @nfticket/contracts@1.0.0 compile
+#17 0.528 > hardhat compile
+#17 0.528 
+#17 0.877 Downloading compiler 0.8.28
+#17 5.890 Generating typings for: 37 artifacts in dir: types for target: ethers-v6
+#17 7.815 Successfully generated 94 typings!
+#17 7.819 Compiled 33 Solidity files successfully (evm target: cancun).
+#17 8.210 ABI synchronized to @nfticket/shared
+#17 8.551 
+#17 8.551 > @nfticket/api@1.0.0 build
+#17 8.551 > tsup
+#17 8.551 
+#17 9.158 CLI Building entry: src/server.ts
+#17 9.159 CLI Using tsconfig: tsconfig.json
+#17 9.159 CLI tsup v8.5.1
+#17 9.159 CLI Using tsup config: /app/apps/api/tsup.config.ts
+#17 9.165 CLI Target: node22
+#17 9.169 CLI Cleaning output folder
+#17 9.174 ESM Build start
+#17 9.259 ESM dist/server.js     122.33 KB
+#17 9.259 ESM dist/server.js.map 232.68 KB
+#17 9.259 ESM ⚡️ Build success in 85ms
+#17 9.483 
+#17 9.483 > @nfticket/web@1.0.0 build
+#17 9.483 > tsc --noEmit && vite build
+#17 9.483 
+#17 13.73 vite v8.4.0 building client environment for production...
+#17 13.74 transforming...
+#17 14.05 ✓ 2008 modules transformed.
+#17 14.17 rendering chunks...
+#17 14.24 computing gzip size...
+#17 14.24 dist/index.html                             0.94 kB │ gzip:  0.51 kB
+#17 14.24 dist/assets/index-CR6aHu9s.css             35.72 kB │ gzip:  8.89 kB
+#17 14.24 dist/assets/plus-C8O8pjYf.js                0.14 kB │ gzip:  0.14 kB
+#17 14.24 dist/assets/arrow-left-DcYtfvVW.js          0.15 kB │ gzip:  0.15 kB
+#17 14.24 dist/assets/clock-3-Cvt3cJqL.js             0.15 kB │ gzip:  0.16 kB
+#17 14.24 dist/assets/scan-line-67WQHVFR.js           0.32 kB │ gzip:  0.21 kB
+#17 14.24 dist/assets/useRemote-BBwQ-B7l.js           0.71 kB │ gzip:  0.41 kB
+#17 14.24 dist/assets/rolldown-runtime-BLXQ4ufn.js    0.77 kB │ gzip:  0.44 kB
+#17 14.24 dist/assets/financial-BH5hF7kV.js           0.95 kB │ gzip:  0.69 kB
+#17 14.24 dist/assets/MetadataForm-k7T7tFAt.js        1.96 kB │ gzip:  0.86 kB
+#17 14.24 dist/assets/useTransaction-BGX49S2u.js      2.38 kB │ gzip:  1.14 kB
+#17 14.24 dist/assets/core-DGw0d0dl.js                2.91 kB │ gzip:  1.21 kB
+#17 14.24 dist/assets/CreateEvent-Bx2hubeW.js         5.03 kB │ gzip:  2.20 kB
+#17 14.24 dist/assets/EventDetail-C1n2WzGq.js         5.60 kB │ gzip:  2.24 kB
+#17 14.24 dist/assets/Events-zKz9XTRG.js              7.98 kB │ gzip:  3.13 kB
+#17 14.24 dist/assets/Admin-CMz-226J.js              12.65 kB │ gzip:  4.43 kB
+#17 14.24 dist/assets/Checkin-BBh1BIv2.js            14.87 kB │ gzip:  5.98 kB
+#17 14.24 dist/assets/MyTickets-BEm3KbpL.js          26.45 kB │ gzip: 10.04 kB
+#17 14.24 dist/assets/index-BX9wHy_A.js              73.20 kB │ gzip: 17.00 kB
+#17 14.24 dist/assets/validation-CdQAD83J.js         84.95 kB │ gzip: 24.19 kB
+#17 14.24 dist/assets/react-Dl3QtPGo.js             256.32 kB │ gzip: 81.38 kB
+#17 14.24 dist/assets/ethereum-DnkJKp-V.js          257.73 kB │ gzip: 95.04 kB
+#17 14.24 dist/assets/code-decoder-DuQGACGK.js      295.36 kB │ gzip: 89.29 kB
+#17 14.24 
+#17 14.24 ✓ built in 515ms
+#17 DONE 14.3s
+
+#18 [api 3/9] COPY --from=build /app/package.json /app/package-lock.json ./
+#18 DONE 0.0s
+
+#19 [api 4/9] COPY --from=build /app/apps/api/package.json apps/api/package.json
+#19 DONE 0.0s
+
+#20 [api 5/9] COPY --from=build /app/apps/web/package.json apps/web/package.json
+#20 DONE 0.0s
+
+#21 [api 6/9] COPY --from=build /app/packages/contracts/package.json packages/contracts/package.json
+#21 DONE 0.0s
+
+#22 [api 7/9] COPY --from=build /app/packages/shared/package.json packages/shared/package.json
+#22 DONE 0.0s
+
+#23 [api 8/9] RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+#23 4.777 
+#23 4.777 added 121 packages in 5s
+#23 4.779 npm notice
+#23 4.779 npm notice New minor version of npm available! 11.11.0 -> 11.21.3
+#23 4.779 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+#23 4.779 npm notice To update run: npm install -g npm@11.21.3
+#23 4.779 npm notice
+#23 4.872 npm warn using --force Recommended protections disabled.
+#23 DONE 5.1s
+
+#24 [api 9/9] COPY --from=build /app/apps/api/dist apps/api/dist
+#24 DONE 0.0s
+
+#25 exporting to image
+#25 exporting layers
+#25 exporting layers 2.1s done
+#25 exporting manifest sha256:db58421f337270cd949b9fbec602f3b9f705f82882b6cc18fb5a5fad6b26ea7a done
+#25 exporting config sha256:37c5ca5d9fa007476c81f9a6b7e4bbaa2b660c9cc60e951ab4135e0f53190b14 done
+#25 exporting attestation manifest sha256:e9df73bd3e5c62795f13e18b0330a54750ae81d460434590c522b85ee810537b done
+#25 exporting manifest list sha256:07531cfaf15a46fec6168d5fb7b1f7a734d79a2c49f601de29517415fab5af1e done
+#25 naming to docker.io/library/nfticket-v61-candidate:api done
+#25 unpacking to docker.io/library/nfticket-v61-candidate:api
+#25 unpacking to docker.io/library/nfticket-v61-candidate:api 2.5s done
+#25 DONE 4.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/xyu0dro5j8igj71sxztld794i

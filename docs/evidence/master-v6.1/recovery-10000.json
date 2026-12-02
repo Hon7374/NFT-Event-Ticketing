@@ -1,0 +1,128 @@
+{
+  "restore": {
+    "version": 1,
+    "createdAt": "2026-12-02T09:02:14.835Z",
+    "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x729ea8474d901b6bdc027e9fa6ee9dcc33192650a185a3ea56f68fa828750067",
+    "records": 10000,
+    "restored": 10000,
+    "linked": 1,
+    "cursor": 5,
+    "transactions": 10,
+    "rtoMs": 1858,
+    "recoveryPointAgeMs": 5547
+  },
+  "metadataRecords": 10000,
+  "metadataWrittenAfterSnapshot": 1,
+  "confirmedRefundsRestored": 1,
+  "status": "PASS LOCAL",
+  "steps": [
+    {
+      "script": "backup",
+      "args": [
+        "D:\\NFTicket-v6-preservation-4ab1d2f\\recovery-10000\\snapshot.enc"
+      ],
+      "startedAt": "2026-12-02T09:02:13.713Z",
+      "endedAt": "2026-12-02T09:02:15.101Z",
+      "durationMs": 1388.3163000000004,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T09:02:14.835Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x729ea8474d901b6bdc027e9fa6ee9dcc33192650a185a3ea56f68fa828750067",
+        "records": 10000,
+        "sha256": "04c76021c4c5e9c365852564600bbeb8a716d1507375978ef730d7ed98b51031",
+        "durationMs": 359
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v6-preservation-4ab1d2f\\recovery-10000\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x729ea8474d901b6bdc027e9fa6ee9dcc33192650a185a3ea56f68fa828750067"
+      ],
+      "startedAt": "2026-12-02T09:02:15.101Z",
+      "endedAt": "2026-12-02T09:02:15.549Z",
+      "durationMs": 447.46470000000045,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T09:02:14.835Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x729ea8474d901b6bdc027e9fa6ee9dcc33192650a185a3ea56f68fa828750067",
+        "records": 10000,
+        "sha256": "04c76021c4c5e9c365852564600bbeb8a716d1507375978ef730d7ed98b51031",
+        "authenticated": true
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v6-preservation-4ab1d2f\\recovery-10000\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x729ea8474d901b6bdc027e9fa6ee9dcc33192650a185a3ea56f68fa828750067-other"
+      ],
+      "startedAt": "2026-12-02T09:02:15.549Z",
+      "endedAt": "2026-12-02T09:02:15.849Z",
+      "durationMs": 300.21710000000076,
+      "exitCode": 1,
+      "stderr": "D:\\NFT-Event-Ticketing\\scripts\\backup-store.ts:44\r\n  if (requiredScope && header.scope !== requiredScope) throw Error('Backup deployment scope mismatch.');\r\n                                                             ^\r\n\r\nError: Backup deployment scope mismatch.\r\n    at openBackup (D:\\NFT-Event-Ticketing\\scripts\\backup-store.ts:44:62)\r\n    at async <anonymous> (D:\\NFT-Event-Ticketing\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v6-preservation-4ab1d2f\\recovery-10000\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x729ea8474d901b6bdc027e9fa6ee9dcc33192650a185a3ea56f68fa828750067"
+      ],
+      "startedAt": "2026-12-02T09:02:15.849Z",
+      "endedAt": "2026-12-02T09:02:16.168Z",
+      "durationMs": 318.46600000000035,
+      "exitCode": 1,
+      "stderr": "node:internal/crypto/cipher:170\r\n  const ret = this[kHandle].final();\r\n                            ^\r\n\r\nError: Unsupported state or unable to authenticate data\r\n    at Decipheriv.final (node:internal/crypto/cipher:170:29)\r\n    at openBackup (D:\\NFT-Event-Ticketing\\scripts\\backup-store.ts:48:97)\r\n    at async <anonymous> (D:\\NFT-Event-Ticketing\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "restore",
+      "args": [
+        "D:\\NFTicket-v6-preservation-4ab1d2f\\recovery-10000\\corrupt.enc",
+        "nfticket_restore_corrupt"
+      ],
+      "startedAt": "2026-12-02T09:02:16.187Z",
+      "endedAt": "2026-12-02T09:02:17.406Z",
+      "durationMs": 1218.5884999999998,
+      "exitCode": 1,
+      "stderr": "D:\\NFT-Event-Ticketing\\scripts\\backup-store.ts:40\r\n  if (!/^[a-f0-9]{64}$/.test(expected) || !timingSafeEqual(sha(raw), Buffer.from(expected, 'hex'))) throw Error('Backup checksum mismatch.');\r\n                                                                                                          ^\r\n\r\nError: Backup checksum mismatch.\r\n    at openBackup (D:\\NFT-Event-Ticketing\\scripts\\backup-store.ts:40:107)\r\n    at async <anonymous> (D:\\NFT-Event-Ticketing\\scripts\\restore.ts:18:33)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "restore",
+      "args": [
+        "D:\\NFTicket-v6-preservation-4ab1d2f\\recovery-10000\\snapshot.enc",
+        "nfticket_restore_drill"
+      ],
+      "startedAt": "2026-12-02T09:02:17.422Z",
+      "endedAt": "2026-12-02T09:02:20.442Z",
+      "durationMs": 3019.429400000001,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T09:02:14.835Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x729ea8474d901b6bdc027e9fa6ee9dcc33192650a185a3ea56f68fa828750067",
+        "records": 10000,
+        "restored": 10000,
+        "linked": 1,
+        "cursor": 5,
+        "transactions": 10,
+        "rtoMs": 1858,
+        "recoveryPointAgeMs": 5547
+      }
+    },
+    {
+      "script": "restore",
+      "args": [
+        "D:\\NFTicket-v6-preservation-4ab1d2f\\recovery-10000\\snapshot.enc",
+        "nfticket_restore_drill"
+      ],
+      "startedAt": "2026-12-02T09:02:20.442Z",
+      "endedAt": "2026-12-02T09:02:22.144Z",
+      "durationMs": 1702.7384999999995,
+      "exitCode": 1,
+      "stderr": "D:\\NFT-Event-Ticketing\\scripts\\restore.ts:25\r\n  if ((await mongoose.connection.db!.listCollections().toArray()).length) throw Error('Restore requires an empty target database.');\r\n                                                                                ^\r\n\r\nError: Restore requires an empty target database.\r\n    at <anonymous> (D:\\NFT-Event-Ticketing\\scripts\\restore.ts:25:81)\r\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\r\n\r\nNode.js v24.12.0\r\n"
+    }
+  ]
+}

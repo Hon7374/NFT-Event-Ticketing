@@ -1,0 +1,9 @@
+'hardhat' is not recognized as an internal or external command,
+operable program or batch file.
+npm error Lifecycle script `compile` failed with error:
+npm error code 1
+npm error path D:\NFTicket-v6-preservation-4ab1d2f\worktree\packages\contracts
+npm error workspace @nfticket/contracts@1.0.0
+npm error location D:\NFTicket-v6-preservation-4ab1d2f\worktree\packages\contracts
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c hardhat compile

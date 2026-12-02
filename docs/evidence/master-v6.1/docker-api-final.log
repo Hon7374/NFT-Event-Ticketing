@@ -1,0 +1,105 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.02kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c
+#2 DONE 0.0s
+
+#3 [internal] load metadata for gcr.io/distroless/nodejs24-debian13:nonroot@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 202B done
+#4 DONE 0.0s
+
+#5 [api 1/5] FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7
+#5 resolve gcr.io/distroless/nodejs24-debian13:nonroot@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7 0.0s done
+#5 DONE 0.0s
+
+#6 [build  1/13] FROM docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c
+#6 resolve docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 107.62kB 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime-dependencies 7/8] COPY --from=build /app/packages/shared/package.json packages/shared/package.json
+#8 CACHED
+
+#9 [build  5/13] COPY apps/web/package.json apps/web/package.json
+#9 CACHED
+
+#10 [api 4/5] COPY --from=runtime-dependencies /app/node_modules node_modules
+#10 CACHED
+
+#11 [api 2/5] WORKDIR /app
+#11 CACHED
+
+#12 [build 13/13] RUN npm run build
+#12 CACHED
+
+#13 [build 12/13] COPY scripts scripts
+#13 CACHED
+
+#14 [build  8/13] RUN npm ci
+#14 CACHED
+
+#15 [runtime-dependencies 5/8] COPY --from=build /app/apps/web/package.json apps/web/package.json
+#15 CACHED
+
+#16 [build 11/13] COPY packages packages
+#16 CACHED
+
+#17 [build  9/13] COPY tsconfig.base.json .
+#17 CACHED
+
+#18 [build  4/13] COPY apps/api/package.json apps/api/package.json
+#18 CACHED
+
+#19 [runtime-dependencies 3/8] COPY --from=build /app/package.json /app/package-lock.json ./
+#19 CACHED
+
+#20 [build  2/13] WORKDIR /app
+#20 CACHED
+
+#21 [build 10/13] COPY apps apps
+#21 CACHED
+
+#22 [runtime-dependencies 4/8] COPY --from=build /app/apps/api/package.json apps/api/package.json
+#22 CACHED
+
+#23 [api 3/5] COPY --from=runtime-dependencies /app/package.json ./
+#23 CACHED
+
+#24 [build  6/13] COPY packages/contracts/package.json packages/contracts/package.json
+#24 CACHED
+
+#25 [runtime-dependencies 8/8] RUN npm ci --omit=dev --no-audit --no-fund
+#25 CACHED
+
+#26 [build  3/13] COPY package.json package-lock.json .npmrc ./
+#26 CACHED
+
+#27 [runtime-dependencies 6/8] COPY --from=build /app/packages/contracts/package.json packages/contracts/package.json
+#27 CACHED
+
+#28 [build  7/13] COPY packages/shared/package.json packages/shared/package.json
+#28 CACHED
+
+#29 [api 5/5] COPY --from=build /app/apps/api/dist apps/api/dist
+#29 CACHED
+
+#30 exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:3599f4351776f9949690420548296bce327314b890d2b85afb8aeae4e32b7f32 done
+#30 exporting config sha256:c28055ff5046daee9da54a9c11a773405b8bf9b84ba33a60c8d43e596cbcf1ef done
+#30 exporting attestation manifest sha256:491dec9e1fb58f488cb48d7dd006c88c42cb5a56589b1654040607c7918ec77b done
+#30 exporting manifest list sha256:a1bf51122d1e036deff8b4e051bfc46b1f3877eef56c13d655d9c20a6deea121 done
+#30 naming to docker.io/library/nfticket-v61-final:api done
+#30 unpacking to docker.io/library/nfticket-v61-final:api 0.0s done
+#30 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/svf2fffv54fsu71p1bnxtcdlu

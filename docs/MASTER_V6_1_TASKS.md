@@ -8,25 +8,25 @@ Nhánh `upgrade/nfticket-v6.1` bắt đầu từ V6 `4ab1d2f50877fd1f60f3f383c1c
 | 1 · Dependency | FAIL | Hardhat 2.30.0. Cả hai audit đạt 0 Critical/High. Ba override vẫn nằm ngoài range upstream. [Audit](evidence/master-v6.1/candidate-audit/audit-commands.json) |
 | 2 · Callback ERC-721 | PASS LOCAL | Mint và ghi mapping cả lô trước callback. Kiểm tra từng cỡ lô và rollback khi callback giữa lô từ chối. [Slither V2](evidence/master-v6.1/slither-v2.json) |
 | 3 · Fuzz, invariant | PASS LOCAL | Foundry profile audit với ba ví mua và sổ đối chiếu độc lập. Handler bao phủ mua, hủy, hoàn, chuyển vé, quyết toán và rút. [Foundry](evidence/master-v6.1/foundry-standard.log) |
-| 4 · Symbolic | IN PROGRESS | Z3 kiểm mô hình số nguyên. Có kịch bản Halmos kiểm bytecode với giá và số vé symbolic. Phạm vi symbolic toàn bộ lifecycle còn mở. [Z3](evidence/master-v6.1/z3-model.json) |
+| 4 · Symbolic | PASS LOCAL | Hai bài Halmos qua trên EVM bytecode. Z3 kiểm năm chuyển đổi mô hình số nguyên. Phạm vi toàn bộ lifecycle và callback còn mở. [Halmos](evidence/master-v6.1/halmos-final.json) · [Z3](evidence/master-v6.1/z3-model.json) |
 | 5 · Financial governance | BLOCKED | Chủ dự án cần duyệt chính sách sự kiện không diễn ra và tranh chấp. [Đánh giá chính sách](architecture/EVENT_FAILURE_POLICY_V6_1.md) |
-| 6 · Discovery và indexer | IN PROGRESS | Gom truy vấn metadata và dùng chung lượt đọc on-chain đồng thời tại cùng block. Projection tìm kiếm theo index, freshness và indexer mở rộng còn mở. |
-| 7 · Rate limit | TODO | Cần ngân sách theo lớp endpoint, phiên staff và chính sách cho nhiều instance. |
-| 8 · Capacity | IN PROGRESS | Đo tải/page/search, stress, spike, cùng fixture tài chính. Theo dõi soak liên tục và ngưỡng SLO từ kết quả thô. |
-| 9 · Monitoring | BLOCKED | Đã thêm CPU alert. Cần chạy Grafana, xác minh alert delivery/resolved và bổ sung nguồn metrics backup, escrow, refund. |
-| 10 · Containers | BLOCKED | Compose config hợp lệ. Docker Desktop báo hết ổ C: khi khởi động engine. Cần image build, runtime và container scan. |
-| 11 · Backup & DR | PASS LOCAL | Snapshot mã hóa 1.000 metadata, phục hồi đủ nội dung, replay hoàn tiền. Sai scope, sai khóa, file hỏng và target đã dùng đều bị từ chối. Lịch, retention và rotation trên staging còn mở. [Drill](evidence/master-v6.1/recovery-1000.json) |
-| 12 · Secrets | IN PROGRESS | Unit regression cấu hình và rotation phiên ở local. Secret store, rotation trên staging và scan final archive còn cần nghiệm thu. |
+| 6 · Discovery và indexer | IN PROGRESS | Gom metadata theo ID, xác minh ứng viên tìm kiếm ở cùng block và chia sẻ RPC đồng thời. SLO local đạt với dataset 1.000 event ở profile đã đo. Projection substring có index và mở rộng indexer còn mở. |
+| 7 · Rate limit | PASS LOCAL | Hạn mức IP cho public và auth. Check-in kết hợp hạn mức mạng với hạn mức ví sau auth. Bài test hai cookie cùng ví và hai ví trên cùng mạng đạt. Store nhiều instance còn mở. |
+| 8 · Capacity | PASS LOCAL | Load/benchmark 100 và 1.000 event, stress, spike, cùng fixture tài chính. Soak 30 phút cho đường page và lượt smoke trên mã sau tối ưu search. |
+| 9 · Monitoring | IN PROGRESS | CPU alert, Grafana local và webhook APIDown firing/resolved có evidence. Metrics backup, escrow, refund và kênh nhận alert thật còn mở. |
+| 10 · Containers | IN PROGRESS | Build, config, runtime TLS, health, quyền nonroot và persistence local được kiểm. Phân tích Trivy và CVE chưa xử lý nằm trong báo cáo. |
+| 11 · Backup & DR | PASS LOCAL | Snapshot mã hóa 10.000 metadata, phục hồi đủ nội dung và replay hoàn tiền. Sai scope, sai khóa, file hỏng và target đã dùng bị từ chối. Lịch, retention và rotation trên staging còn mở. [Drill](evidence/master-v6.1/recovery-10000.json) |
+| 12 · Secrets | PASS LOCAL | Kiểm cấu hình, session rotation, secret mount và rotation metrics token. Secret store và rotation trên staging cần nghiệm thu. |
 | 13 · CI | NOT TESTED | Workflow đã cấu hình với action pin theo commit, audit, regression, dependency tree và container build. Cần kết quả GitHub Actions trên nhánh ứng viên. |
-| 14 · Regression | IN PROGRESS | Compile, contract/API/frontend unit, integration và E2E được chạy với ledger theo từng lượt. |
+| 14 · Regression | PASS LOCAL | 194 lượt kiểm thử chính và 35 lượt integration. Ledger từng lượt ghi cả lỗi và lần chạy lại. |
 | 15 · Manual, Sepolia, HTTPS | NOT TESTED | Cần người vận hành, hai thiết bị, camera, ví thật, endpoint public HTTPS và Sepolia test ETH. |
 | 16 · Independent audit | BLOCKED | EXTERNAL AUDIT PENDING. Cần báo cáo của bên thứ ba cho fingerprint cuối. |
-| 17 · Evidence | IN PROGRESS | Ledger giữ cả các lượt lỗi và mã thoát. Khớp log với fingerprint và manifest phát hành. |
-| 18 · Docs và UML | IN PROGRESS | Báo cáo, backlog, chính sách và hướng dẫn demo V6.1. UML chi tiết của snapshot còn mở. |
-| 19 · Gói phát hành | IN PROGRESS | Packager V6.1 có nhóm ZIP và kiểm tra trước đóng gói. |
-| 20 · Xác minh archive | IN PROGRESS | Dùng thư mục trích xuất trống. Cài sạch, build, regression và demo từ archive. |
-| 21 · Báo cáo | IN PROGRESS | [MASTER_V6_1_FINAL_REPORT.md](MASTER_V6_1_FINAL_REPORT.md) |
+| 17 · Evidence | PASS LOCAL | Ledger theo phiên, manifest SHA-256 và fingerprint. Phạm vi benchmark, source và container version được đối chiếu theo mục nghiệm thu. |
+| 18 · Docs và UML | PASS | Báo cáo, backlog, chính sách, hướng dẫn demo và UML của snapshot tìm kiếm V6.1. |
+| 19 · Gói phát hành | PASS LOCAL | Đã dựng thử đủ bảy ZIP, SHA256SUMS, sidecar và gói tổng. Gói cuối dùng source commit trong freeze. |
+| 20 · Xác minh archive | PASS LOCAL | Lượt dựng thử cài sạch, rebuild, regression, deploy smoke và demo từ ZIP đều đạt. Sidecar của gói cuối ghi kết quả xác minh trên đúng archive bàn giao. |
+| 21 · Báo cáo | PASS | [MASTER_V6_1_FINAL_REPORT.md](MASTER_V6_1_FINAL_REPORT.md) |
 | 22 · Gates A–N | HOLD | Trạng thái từng gate trong báo cáo và freeze. |
-| 23 · Freeze | HOLD | Có thể lưu fingerprint checkpoint cho audit. Production cần hoàn tất các gate bắt buộc. |
+| 23 · Freeze | HOLD | Đã lập fingerprint ứng viên kiểm toán. Production giữ HOLD theo các gate trong [freeze](../RELEASE_FREEZE_V6_1.json). |
 
 Rollback ứng dụng dùng nhánh `upgrade/nfticket-v6`, manifest deployment V6 đã lưu và backup đúng scope. V5.1 tại `133fbe2` là baseline ổn định riêng. Mỗi bản triển khai contract cần địa chỉ và manifest riêng.

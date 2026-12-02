@@ -1,0 +1,27 @@
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Canvas export failure is recoverable and the new PNG uses the signed token ID
+PASS Signed QR countdown expires and owner can sign a fresh QR
+PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape
+PASS QR dialog restores invoker focus and supports backdrop dismissal
+PASS Check-in history errors are distinct from empty data and recover with retry
+PASS Downloaded ticket PNG decodes to the signed proof after retrying an invalid image
+PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket
+3:23:02 PM [vite] (client) hmr update /src/context/Wallet.tsx, /src/components/UI.tsx, /src/pages/Events.tsx, /src/pages/Admin.tsx, /src/pages/EventDetail.tsx, /src/pages/MyTickets.tsx, /src/pages/Checkin.tsx, /src/pages/CreateEvent.tsx
+3:23:02 PM [vite] (client) hmr update /src/context/Wallet.tsx, /src/components/UI.tsx, /src/pages/Events.tsx, /src/pages/Admin.tsx, /src/pages/EventDetail.tsx, /src/pages/MyTickets.tsx, /src/pages/Checkin.tsx, /src/pages/CreateEvent.tsx
+3:23:02 PM [vite] (client) hmr invalidate /src/context/Wallet.tsx Could not Fast Refresh ("useWallet" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+3:23:02 PM [vite] (client) hmr update /src/App.tsx, /src/components/UI.tsx, /src/components/Layout.tsx, /src/pages/Events.tsx, /src/pages/Admin.tsx, /src/pages/CreateEvent.tsx, /src/pages/EventDetail.tsx, /src/pages/MyTickets.tsx, /src/pages/Checkin.tsx
+3:23:02 PM [vite] (client) hmr invalidate /src/components/UI.tsx Could not Fast Refresh ("dateTime" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+3:23:02 PM [vite] (client) hmr update /src/App.tsx, /src/components/Layout.tsx, /src/pages/Events.tsx, /src/pages/Admin.tsx, /src/pages/CreateEvent.tsx, /src/pages/EventDetail.tsx, /src/pages/MyTickets.tsx, /src/pages/Checkin.tsx

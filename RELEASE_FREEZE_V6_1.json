@@ -1,0 +1,165 @@
+{
+  "releaseVersion": "6.1",
+  "freezeTimestampUtc": "2026-12-02T09:15:02.943987+00:00",
+  "gitCommit": "e7d28a0a290342bff99f4ef3ff87b7c1020e343c",
+  "baselineGitCommit": "4ab1d2f50877fd1f60f3f383c1c6b87a208d5d55",
+  "runtimeFingerprint": "d599602b7eda943f44a44fb53d4595960fe5cde5b34e64feea6c857b24e53890",
+  "dependencyFingerprint": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+  "contractV1": {
+    "sourceSha256": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+    "normalizedSourceSha256": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+    "abiSha256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+    "creationExecutableSha256": "f83a365ff53c1ee53f1cb408a190a65f4ebb668e3ce34c5df0a13d472a212094",
+    "runtimeExecutableSha256": "5ea3a4afe709a52651b0eeaa2e6012efeb59cd14f75f0e48640160c3aac0d0c4",
+    "creationBytecodeSha256": "ca984dc1199a7e07153a05cc0597d3543086114e2db06b34a5f4f42cb09c9231",
+    "runtimeBytecodeSha256": "bfd67ed5292d3dea5de1aee71b347d7da76b745da73cf0a5149cb9c0bb527eb9",
+    "solcVersion": "0.8.28+commit.7893614a",
+    "evmVersion": "cancun",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    }
+  },
+  "contractV2": {
+    "sourceSha256": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+    "normalizedSourceSha256": "874a1c7387e3dce5fe1543ade20aab2974e08abcb597a01c20626b29fc772e17",
+    "abiSha256": "d3ec9cf9a61893a0602a7cd80578da231968f0f0a5aa8726f5748bded59f13a4",
+    "creationExecutableSha256": "e5190863e54757ff3e519402133936638620475178e481ce37de0ddb4505b35b",
+    "runtimeExecutableSha256": "bed4397c14cf1678b24ba7e6a3ed6a0f231837ca42e54f9b35777d8cfe16da54",
+    "creationBytecodeSha256": "516ce098a1ccd4f749e9d9e7103c61bbbe8de96b27a5f8ff153b58748d3ddb4a",
+    "runtimeBytecodeSha256": "db04fc34ea4e12ea80d1ccb6a6b9156c152c3e76feb537516a87bbdb2585871d",
+    "solcVersion": "0.8.28+commit.7893614a",
+    "evmVersion": "cancun",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    }
+  },
+  "compilerSettings": {
+    "enabled": true,
+    "runs": 200,
+    "evmVersion": "cancun",
+    "solidity": "0.8.28"
+  },
+  "hardhat": "2.30.0",
+  "testHarnessFingerprint": "c86fa89d1cb5cfaed9720bf9acc6cb57619fdbd35e90c7053882c5115f1dd963",
+  "databaseSchemaSha256": "5bb1e3adfafdb28ea3541d8868c51cc3a307d3d50239a0a9305088d52f755682",
+  "deploymentScope": "Isolated Hardhat 31337 and temporary MongoDB. V1 and V2 local verification deployments only.",
+  "security": {
+    "auditFull": {
+      "low": 19,
+      "moderate": 3,
+      "high": 0,
+      "critical": 0
+    },
+    "auditProduction": 0,
+    "npmLsExitCode": 1,
+    "slitherV2": {
+      "low": 8,
+      "informational": 2,
+      "medium": 0,
+      "high": 0
+    }
+  },
+  "fuzz": {
+    "runs": 10000,
+    "log": "foundry-standard.log"
+  },
+  "invariants": {
+    "sequences": 1000,
+    "depth": 100,
+    "handlerCalls": 100000,
+    "log": "foundry-standard.log"
+  },
+  "symbolic": {
+    "z3AbstractTransitions": 5,
+    "halmosChecks": 2,
+    "halmosPaths": 104,
+    "counterexamples": 0,
+    "scope": "see Halmos harness and raw solver artifacts"
+  },
+  "capacity": {
+    "loadProfile": "100 events, 1/5/10/25 workers. 1000 events, 1/5 workers for page and search.",
+    "load": "load-load-v61-selective.json",
+    "load1000": "load-load-1000-v61-selective.json",
+    "stress": "load-stress-v61-exact.json",
+    "spike": "load-spike-v61-exact.json",
+    "soak30Minutes": "load-soak-v61-exact.json",
+    "soak30MinuteSourceCommit": "2b63d4a61b1fa0673b329c95f1f0e4e763eaf2cc",
+    "soakFinalPageSmoke": "load-soak-v61-release-smoke.json"
+  },
+  "monitoring": {
+    "originalNativeDrill": "monitoring-drill.json",
+    "finalComposeDrill": "container-final-drill.json",
+    "stageStatus": "NOT_TESTED"
+  },
+  "backup": {
+    "report": "recovery-10000.json",
+    "records": 10000,
+    "rtoMs": 1858,
+    "snapshotAgeMs": 5547,
+    "scope": "local"
+  },
+  "containers": {
+    "composeConfig": "PASS",
+    "imageBuild": "PASS_LOCAL",
+    "runtime": "PASS_LOCAL",
+    "ci": "NOT_TESTED_REMOTE",
+    "imageScan": {
+      "api": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "report": "trivy-api-final.json"
+      },
+      "web": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "report": "trivy-web-final.json"
+      },
+      "prometheus": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "report": "trivy-prometheus-final.json"
+      },
+      "alertmanager": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "report": "trivy-alertmanager-final.json"
+      },
+      "grafana": {
+        "CRITICAL": 0,
+        "HIGH": 23,
+        "report": "trivy-grafana-final.json"
+      }
+    }
+  },
+  "acceptanceGates": {
+    "A": "FAIL_DEPENDENCY_TREE",
+    "B": "PASS_LOCAL",
+    "C": "PASS_LOCAL",
+    "D": "PASS_LOCAL",
+    "E": "PARTIAL_LOCAL",
+    "F": "PARTIAL_LOCAL",
+    "G": "PARTIAL_LOCAL",
+    "H": "PASS_LOCAL",
+    "I": "CHECK_ARCHIVE_SIDECAR",
+    "J": "NOT_TESTED",
+    "K": "EXTERNAL_AUDIT_PENDING",
+    "L": "BLOCKED_STAGING",
+    "M": "FINANCIAL_POLICY_DECISION_REQUIRED",
+    "N": "HOLD_IMAGE_HIGH_NOT_TESTED_REMOTE_CI"
+  },
+  "residualRisks": [
+    "three dependency range overrides",
+    "linear metadata scan and fallback discovery for some search patterns",
+    "limiter state per replica",
+    "pending event failure policy",
+    "High findings in runtime images",
+    "stage credentials, backups and notifications unverified",
+    "manual acceptance and independent audit pending"
+  ],
+  "evidenceIndex": "docs/evidence/master-v6.1/evidence-manifest.json",
+  "evidenceIndexSha256": "aa895888dabeb98cd5d569e5bba1de89807035de0f3449613ad378ef2c0e06ed",
+  "candidateState": "AUDIT_CANDIDATE",
+  "finalDecision": "PRODUCTION_HOLD"
+}

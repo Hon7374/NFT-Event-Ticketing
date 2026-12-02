@@ -1,0 +1,77 @@
+{
+  "environment": {
+    "node": "v24.12.0",
+    "npm": "11.6.2",
+    "platform": "win32",
+    "arch": "x64",
+    "hardhat": "2.30.0",
+    "mongoSystemBinarySha256": "a8dd02ace2f649ff6cfd0b3ee3c6081b9e93b57fe5fc1719ba02252bca132111",
+    "usedSystemCertificateStore": false
+  },
+  "results": [
+    {
+      "name": "browser-dev",
+      "command": [
+        "npm",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:39:16.473Z",
+      "endedAt": "2026-12-02T08:40:32.536Z",
+      "durationMs": 76063,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "3c068df885aef1ea66fd5c339ccbf6de7720c11830ff0bec457e6fc1d1363eac",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "967c3faf617304c9f95d1b2b3afb87d74e16c47d0b2f3b0e6c195b8f9f8feb28"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-dev.stdout.log",
+          "sha256": "1ad0b2930ba40a97519d98a06bf24dd1e94b7e9602f17896db23bca5bbae0ce2"
+        },
+        "stderr": {
+          "file": "browser-dev.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "browser-built",
+      "command": [
+        "npm",
+        "run",
+        "test:browser:build"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:40:32.546Z",
+      "endedAt": "2026-12-02T08:41:50.098Z",
+      "durationMs": 77552,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "28cc0aab45b069743dfbe79bc671775d27b327af76d31c30e3ab6c5317034ada",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "967c3faf617304c9f95d1b2b3afb87d74e16c47d0b2f3b0e6c195b8f9f8feb28"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-built.stdout.log",
+          "sha256": "0444e2b0e4415539f936f559535c2b275e04e841ea176100095b3c0690c39a28"
+        },
+        "stderr": {
+          "file": "browser-built.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ]
+}

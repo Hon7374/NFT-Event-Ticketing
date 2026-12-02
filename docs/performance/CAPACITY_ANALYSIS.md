@@ -8,6 +8,6 @@ Concurrency của harness là số request worker trên một máy loopback. K�
 
 ## Phạm vi ứng viên V6.1
 
-Danh sách phân trang gom metadata theo ID. Yêu cầu lọc đồng thời ở cùng block chia sẻ kết quả RPC on-chain đang chạy, với block tag cố định và kiểm lại block hash. Metadata được đọc riêng cho mỗi yêu cầu. Tìm kiếm một lượt vẫn duyệt số sự kiện tuyến tính. RPC tại từng trang và truy vấn MongoDB được đo riêng trong [benchmark](../evidence/master-v6.1/api-candidate.json).
+Danh sách phân trang gom metadata theo ID. Yêu cầu lọc đồng thời ở cùng block chia sẻ lượt đọc RPC đang chạy, với block tag cố định và bước kiểm lại block hash. Metadata được đọc riêng cho mỗi yêu cầu. Khi từ khóa có thể khớp metadata fallback, API đọc theo luồng tìm kiếm đầy đủ. Với từ khóa khác, API lọc metadata liên kết theo scope trước, rồi đối chiếu event ID, organizer, URI và trạng thái on-chain của ứng viên. Chi phí duyệt metadata scope vẫn tăng theo số bản ghi. [RPC trang danh sách](../evidence/master-v6.1/api-candidate.json) · [Benchmark tìm kiếm 1.000 event](../evidence/master-v6.1/load-load-1000-v61-selective.json)
 
 Public API giữ ngân sách 300 yêu cầu/phút theo địa chỉ IP và xác thực giữ 40 yêu cầu/10 phút. `POST /api/checkin/verify` dùng 600 yêu cầu/phút theo mạng và 60 yêu cầu/phút theo ví sau khi xác minh phiên. IPv6 dùng quy tắc subnet mặc định của limiter. Proxy chỉ được bật hop tin cậy theo cấu hình staging, nơi API nằm sau reverse proxy. Các bộ đếm nằm trong process, nên nhiều replica cần store chia sẻ và kiểm thử lưu lượng NAT trước khi nghiệm thu.

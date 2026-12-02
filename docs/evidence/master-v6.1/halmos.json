@@ -1,0 +1,24 @@
+{
+    "exitcode": 0,
+    "test_results": {
+        "tests/security/forge/EscrowSymbolic.t.sol:EscrowSymbolicTest": [
+            {
+                "name": "check_refundPreservesOtherEventEscrow(uint96,uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    103,
+                    20,
+                    0
+                ],
+                "time": [
+                    15.006295600003796,
+                    15.006017100007739,
+                    0.00026790000265464187
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

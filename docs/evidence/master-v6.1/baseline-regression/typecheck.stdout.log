@@ -1,0 +1,4 @@
+
+> nfticket@1.0.0 typecheck
+> tsc --noEmit -p packages/shared && npm run typecheck -w @nfticket/contracts && npm run typecheck -w @nfticket/api && npm run typecheck -w @nfticket/web && tsc --noEmit -p scripts
+

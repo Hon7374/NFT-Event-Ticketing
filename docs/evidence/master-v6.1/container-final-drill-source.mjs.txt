@@ -1,0 +1,161 @@
+﻿import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { promisify } from 'node:util';
+import { execFile, spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { readFile, writeFile } from 'node:fs/promises';
+import { get } from 'node:https';
+import { createServer } from 'node:net';
+import { resolve } from 'node:path';
+import { setTimeout as pause } from 'node:timers/promises';
+import { ContractFactory, JsonRpcProvider } from 'ethers';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import mongoose from 'mongoose';
+import { createTestRpc } from '../packages/contracts/test-rpc.js';
+
+const dir = 'D:/NFTicket-v6-preservation-4ab1d2f/container-drill';
+const exec = promisify(execFile);
+const options = ['compose', '-p', 'nfticket-v61-final-fixture', '-f', 'infra/compose.staging.yml', '--profile', 'monitoring', '-f', resolve(dir, 'local.yml')];
+let env, mongo, provider, rpc;
+const docker = (...args) => exec('docker.exe', args, { windowsHide: true, env, timeout: 300_000 });
+const compose = (...args) => docker(...options, ...args);
+const report = { startedAt: new Date().toISOString(), scope: 'Linux containers, loopback HTTPS, isolated local EVM and MongoDB, development override' };
+const store = (name, data) => writeFile(resolve(dir, name), data);
+try {
+  const reserve = createServer().listen(0, '127.0.0.1');
+  await once(reserve, 'listening');
+  const tlsPort = reserve.address().port;
+  await new Promise(done => reserve.close(done));
+  const grafanaReserve = createServer().listen(0, '127.0.0.1');
+  await once(grafanaReserve, 'listening');
+  const grafanaPort = grafanaReserve.address().port;
+  await new Promise(done => grafanaReserve.close(done));
+  const grafanaPassword = randomBytes(32).toString('hex');
+  await store('grafana_password', grafanaPassword);
+  mongo = await MongoMemoryServer.create({ binary: { version: '8.0.17' } });
+  const uri = mongo.getUri('nfticket_container_test');
+  await mongoose.connect(uri);
+  rpc = await createTestRpc();
+  const { port } = await rpc.listen();
+  provider = new JsonRpcProvider('http://127.0.0.1:' + port);
+  const admin = await provider.getSigner();
+  const artifact = JSON.parse(await readFile('packages/contracts/artifacts/contracts/EventTicketNFTV2.sol/EventTicketNFTV2.json', 'utf8'));
+  const contract = await new ContractFactory(artifact.abi, artifact.bytecode, admin).deploy(admin.address);
+  const receipt = await contract.deploymentTransaction().wait();
+  const address = await contract.getAddress();
+  const t = (await provider.getBlock('latest')).timestamp;
+  const metadataURI = 'https://example.test/container-fixture';
+  await (await contract.createEvent(0, 10, t - 1, t + 600, t + 7200, t + 9000, metadataURI)).wait();
+  const scope = '31337:' + address.toLowerCase() + ':' + receipt.blockHash;
+  await mongoose.connection.db.collection('events').insertOne({ scope, metadataURI, organizer: admin.address.toLowerCase(),
+    name: 'Container drill fixture', metadataId: 'container-fixture', description: 'Test', location: 'Local', category: 'Công nghệ', image: '/images/tech.svg' });
+  const oldToken = randomBytes(32).toString('hex');
+  await Promise.all([
+    store('deployment.json', JSON.stringify({ version: 2, chainId: 31337, address, transactionHash: receipt.hash,
+      blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, genesisHash: (await provider.getBlock(0)).hash,
+      admin: admin.address, name: 'Isolated EVM', explorer: null })),
+    store('mongodb_uri', uri.replace('127.0.0.1', 'host.docker.internal')),
+    store('rpc_url', 'http://host.docker.internal:' + port), store('metrics_token', oldToken),
+    store('local.yml', 'services:\n  api:\n    image: nfticket-v61-final:api\n    environment:\n      NODE_ENV: development\n      APP_ENV: development\n  web:\n    image: nfticket-v61-final:web\n    ports: !override\n      - "127.0.0.1:' + tlsPort + ':8443"\n  grafana:\n    ports: !override\n      - "127.0.0.1:' + grafanaPort + ':3000"\n'),
+  ]);
+  const path = name => resolve(dir, name);
+  env = { ...process.env, CHAIN_ID: '31337', WEB_ORIGIN: 'https://127.0.0.1:' + tlsPort, SESSION_GENERATION: 'container-local',
+    DEPLOYMENT_MANIFEST: path('deployment.json'), MONGODB_URI_PATH: path('mongodb_uri'), RPC_URL_PATH: path('rpc_url'),
+    METRICS_TOKEN_PATH: path('metrics_token'), TLS_CERTIFICATE_PATH: path('tls_certificate'), TLS_KEY_PATH: path('tls_key'), GRAFANA_PASSWORD_PATH: path('grafana_password') };
+  await compose('up', '--detach', '--no-build', '--pull', 'missing', 'web', 'prometheus', 'alertmanager', 'grafana', 'alert-receiver');
+  const ca = await readFile(path('tls_certificate'));
+  const fetch = url => new Promise((done, fail) => {
+    const req = get({ hostname: '127.0.0.1', port: tlsPort, path: url, ca, timeout: 3000 }, async res => {
+      const chunks = [];
+      for await (const chunk of res) chunks.push(chunk);
+      done({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString() });
+    });
+    req.on('timeout', () => req.destroy(new Error('Request timed out')));
+    req.on('error', fail);
+  });
+  async function ready() {
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const result = await fetch('/api/health').catch(() => undefined);
+      if (result?.status === 200 && JSON.parse(result.body).ready === true) return JSON.parse(result.body);
+      await pause(1000);
+    }
+    throw Error('API readiness failed');
+  }
+  report.health = await ready();
+  assert.equal((await fetch('/api/live')).status, 200);
+  const web = await fetch('/');
+  assert.equal(web.status, 200);
+  assert.match(web.headers['strict-transport-security'], /max-age=31536000/);
+  assert.equal((await fetch('/metrics')).status, 404);
+  const names = async () => JSON.parse((await fetch('/api/events')).body).items.map(item => item.name);
+  assert.deepEqual(await names(), ['Container drill fixture']);
+  const metrics = "const fs=require('node:fs');const url='http://127.0.0.1:4000/metrics';Promise.all([fetch(url),fetch(url,{headers:{authorization:'Bearer '+fs.readFileSync('/run/secrets/metrics_token','utf8')}})]).then(async ([a,b])=>{if(a.status!==401||b.status!==200||!(await b.text()).includes('nfticket_chain_ready 1'))process.exit(1)}).catch(()=>process.exit(1))";
+  await compose('exec', '-T', 'api', '/nodejs/bin/node', '-e', metrics);
+  await store('metrics_token', randomBytes(32).toString('hex'));
+  await compose('restart', 'api');
+  await ready();
+  await compose('exec', '-T', 'api', '/nodejs/bin/node', '-e', metrics);
+  const obsolete = "fetch('http://127.0.0.1:4000/metrics',{headers:{authorization:'Bearer '+require('node:fs').readFileSync(0,'utf8')}}).then(r=>process.exitCode=r.status===401?0:1).catch(()=>process.exitCode=1)";
+  const subprocess = spawn('docker.exe', [...options, 'exec', '-T', 'api', '/nodejs/bin/node', '-e', obsolete], { windowsHide: true, env, stdio: ['pipe', 'ignore', 'ignore'] });
+  subprocess.stdin.end(oldToken);
+  assert.equal((await once(subprocess, 'exit'))[0], 0);
+  assert.deepEqual(await names(), ['Container drill fixture']);
+  const gBase = 'http://127.0.0.1:' + grafanaPort;
+  const headers = { authorization: 'Basic ' + Buffer.from('admin:' + grafanaPassword).toString('base64') };
+  async function queryGrafana() {
+    for (let attempt = 0; attempt < 40; attempt++) {
+      try {
+        const dashboard = await globalThis.fetch(gBase + '/api/dashboards/uid/nfticket-v6', { headers });
+        const metric = await globalThis.fetch(gBase + '/api/datasources/proxy/uid/nfticket-prometheus/api/v1/query?query=nfticket_chain_ready', { headers });
+        if (dashboard.ok && metric.ok) {
+          const dash = (await dashboard.json()).dashboard;
+          const series = (await metric.json()).data.result;
+          if (series.some(row => row.value[1] === '1')) return { panels: dash.panels.length, uid: dash.uid, value: 1 };
+        }
+      } catch {}
+      await pause(2000);
+    }
+    throw Error('Grafana dashboard or Prometheus datasource query timed out');
+  }
+  report.grafana = await queryGrafana();
+  const ids = (await compose('ps', '-q')).stdout.trim().split(/\r?\n/);
+  assert.equal(ids.length, 6);
+  report.containerSecurity = (await docker('inspect', ...ids, '--format', '{{json .Config.User}} {{.HostConfig.ReadonlyRootfs}} {{json .HostConfig.CapDrop}} {{json .HostConfig.SecurityOpt}} {{.Image}}')).stdout.trim().split(/\r?\n/);
+  async function alert(status) {
+    for (let attempt = 0; attempt < 150; attempt++) {
+      const output = await compose('logs', '--no-log-prefix', 'alert-receiver').catch(() => ({ stdout: '' }));
+      const lines = output.stdout.split('\n');
+      for (const line of lines) {
+        try {
+          const event = JSON.parse(line);
+          if (event.name === 'NFTicketAPIDown' && event.status === status) return event;
+        } catch {}
+      }
+      await pause(3000);
+    }
+    throw Error('Receiver did not report ' + status);
+  }
+  await compose('stop', 'api');
+  const firing = await alert('firing');
+  await compose('start', 'api');
+  await ready();
+  const resolved = await alert('resolved');
+  report.alert = { firing, resolved };
+  report.status = 'PASS LOCAL';
+  report.tls = 'verified, HTTPS liveness and readiness 200, public metrics 404';
+  report.rotation = 'old token 401 and current token 200 after API restart';
+  report.persistence = 'metadata survives API restart';
+} catch (error) {
+  report.status = 'FAIL'; report.error = error.stderr?.slice(-2500) || error.message;
+  if (env) report.containerLogs = (await compose('logs', '--tail=25').catch(() => ({}))).stdout?.slice(-3400);
+  process.exitCode = 1;
+} finally {
+  if (env) await compose('down').catch(() => {});
+  provider?.destroy(); await mongoose.disconnect(); await rpc?.close(); await mongo?.stop();
+  report.endedAt = new Date().toISOString();
+  await writeFile('docs/evidence/master-v6.1/container-final-drill.json', JSON.stringify(report, null, 2) + '\n');
+  console.log(JSON.stringify(report));
+}
+
+
+

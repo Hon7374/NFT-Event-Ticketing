@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-02T09:02:32.511Z",
+  "scope": "Linux containers, loopback HTTPS, isolated local EVM and MongoDB, development override",
+  "health": {
+    "ready": true,
+    "mongo": true,
+    "blockchain": true,
+    "indexer": "ready"
+  },
+  "grafana": {
+    "panels": 6,
+    "uid": "nfticket-v6",
+    "value": 1
+  },
+  "containerSecurity": [
+    "\"65532\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7",
+    "\"nobody\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:abb750ac7b63116761c16dd481ae92496fbe04721686c0920f0fa4d0728cd4a6",
+    "\"65532\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:34217ef0993366da63308330090765debe448011174402cb880adf5c0a25c4bb",
+    "\"472\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8",
+    "\"nobody\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:d936808bdea528155c0154a922cd42fd75716b8bb7ba302641350f9f3eaeba09",
+    "\"101\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:a8a631595c6e953710ff65606c3eb2b26eee8fc30785832b8f847d05c346cc90"
+  ],
+  "status": "PASS LOCAL",
+  "tls": "verified, HTTPS liveness and readiness 200, public metrics 404",
+  "rotation": "old token 401 and current token 200 after API restart",
+  "persistence": "metadata survives API restart",
+  "endedAt": "2026-12-02T09:02:58.412Z"
+}

@@ -1,0 +1,5 @@
+npm error code ELSPROBLEMS
+npm error invalid: ws@8.23.0 D:\NFT-Event-Ticketing\node_modules\ws
+npm error invalid: serialize-javascript@7.1.4 D:\NFT-Event-Ticketing\node_modules\serialize-javascript
+npm error invalid: tmp@0.2.7 D:\NFT-Event-Ticketing\node_modules\tmp
+npm error A complete log of this run can be found in: D:\NFT-Event-Ticketing\.cache\npm\_logs\2026-12-02T08_25_03_656Z-debug-0.log

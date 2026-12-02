@@ -1,0 +1,59 @@
+[
+  {
+    "name": "serialize-javascript",
+    "version": "7.1.4",
+    "location": "node_modules/serialize-javascript",
+    "isWorkspace": false,
+    "dependents": [
+      {
+        "type": "prod",
+        "name": "serialize-javascript",
+        "spec": "^7.1.1",
+        "from": {
+          "name": "mocha",
+          "version": "12.0.3",
+          "location": "node_modules/mocha",
+          "isWorkspace": false,
+          "dependents": [
+            {
+              "type": "dev",
+              "name": "mocha",
+              "spec": "^12.0.0",
+              "from": {
+                "name": "@nfticket/contracts",
+                "version": "1.0.0",
+                "location": "packages/contracts",
+                "isWorkspace": true,
+                "dependents": [],
+                "linksIn": [
+                  {
+                    "name": "@nfticket/contracts",
+                    "version": "1.0.0",
+                    "location": "node_modules/@nfticket/contracts",
+                    "isWorkspace": true,
+                    "dependents": [
+                      {
+                        "type": "workspace",
+                        "name": "@nfticket/contracts",
+                        "spec": "file:D:\\NFT-Event-Ticketing\\packages\\contracts",
+                        "from": {
+                          "location": "D:\\NFT-Event-Ticketing"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dev": true,
+    "optional": false,
+    "devOptional": true,
+    "peer": false,
+    "bundled": false,
+    "overridden": false
+  }
+]

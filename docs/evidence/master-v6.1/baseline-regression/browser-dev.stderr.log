@@ -1,0 +1,61 @@
+3:23:02 PM [vite] (client) [Unhandled error] Error: WalletProvider missing
+ > useWallet src/context/Wallet.tsx:108:83
+    106 |    return <Context.Provider value={{ config, configError, address, chainId, session, busy, revision, connect, disconne...
+    107 |  }
+    108 |  ...et() { const value = useContext(Context); if (!value) throw new Error('WalletProvider missing'); return value; }
+        |                                                                 ^
+    109 |  
+ > Layout src/components/Layout.tsx:7:17
+ > Object.react_stack_bottom_frame ../../node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks ../../node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent ../../node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+ > runWithFiberInDEV ../../node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > performUnitOfWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:19176:21
+ > workLoopSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:19004:40
+ > renderRootSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:18985:10
+
+3:23:02 PM [vite] (client) [console.warn] An error occurred in the <Layout> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+3:23:02 PM [vite] (client) [Unhandled error] Error: WalletProvider missing
+ > useWallet src/context/Wallet.tsx:108:83
+    106 |    return <Context.Provider value={{ config, configError, address, chainId, session, busy, revision, connect, disconne...
+    107 |  }
+    108 |  ...et() { const value = useContext(Context); if (!value) throw new Error('WalletProvider missing'); return value; }
+        |                                                                 ^
+    109 |  
+ > Layout src/components/Layout.tsx:7:17
+ > Object.react_stack_bottom_frame ../../node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks ../../node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent ../../node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+ > runWithFiberInDEV ../../node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > performUnitOfWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:19176:21
+ > workLoopSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:19004:40
+ > renderRootSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:18985:10
+
+3:23:02 PM [vite] (client) [console.warn] An error occurred in the <Layout> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Xác nhận check-in qua MetaMask', exact: true }) to be visible
+
+    at formats (D:\NFTicket-v6-preservation-4ab1d2f\worktree\scripts\qr-browser.ts:42:39)
+    at async <anonymous> (D:\NFTicket-v6-preservation-4ab1d2f\worktree\scripts\browser-test.ts:253:3) {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Xác nhận check-in qua MetaMask', exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.12.0
