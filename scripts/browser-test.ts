@@ -32,7 +32,7 @@ const rpcRequest = new FetchRequest(rpcUrl);
 rpcRequest.timeout = 15_000;
 const provider = new JsonRpcProvider(rpcRequest, undefined, { cacheTimeout: -1 });
 let browser: Browser | undefined, failurePage: Page | undefined, apiServer: Server | undefined, chain: InstanceType<typeof ChainService> | undefined, vite: { close(): Promise<void> } | undefined;
-const results: string[] = [], consoleErrors: string[] = [];
+const results: string[] = [], consoleErrors: string[] = [], apiErrors: string[] = [];
 function pass(message: string) { results.push(message); console.log(`PASS ${message}`); }
 try {
   await mongoose.connect(mongo.getUri('nfticket_browser_test')); await initModels();
@@ -41,9 +41,13 @@ try {
   const deployed = await new ContractFactory(artifact.abi, artifact.bytecode, signers[0]).deploy(await signers[0]!.getAddress()); await deployed.waitForDeployment();
   const receipt = (await deployed.deploymentTransaction()!.wait())!;
   const deployment: Deployment = { address: await deployed.getAddress(), chainId: 31337, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, transactionHash: receipt.hash, genesisHash: (await provider.getBlock(0))!.hash!, admin: await signers[0]!.getAddress(), rpcUrl, name: 'Browser Test Hardhat', explorer: null };
-  chain = new ChainService(deployment, rpcUrl); const { app } = createApp(chain);
+  chain = new ChainService(deployment, rpcUrl);
   const c = new Contract(deployment.address, artifact.abi, provider);
-  apiServer = await new Promise<Server>((ok, fail) => { const s = app.listen(apiPort, '127.0.0.1', () => ok(s)); s.on('error', fail); });
+  const startApi = () => new Promise<Server>((ok, fail) => {
+    const server = createApp(chain!).app.listen(apiPort, '127.0.0.1', () => ok(server));
+    server.once('error', fail);
+  });
+  apiServer = await startApi();
   const browserServerOptions = { host: '127.0.0.1', port: webPort, strictPort: true, proxy: { '/api': `http://127.0.0.1:${apiPort}` } };
   if (process.argv.includes('--built')) {
     const production = await preview({ root: resolve('apps/web'), configFile: resolve('apps/web/vite.config.ts'), preview: browserServerOptions });
@@ -68,6 +72,12 @@ try {
   };
   const statsLoaded = async () => { await page.waitForFunction("Array.from(document.querySelectorAll('.stat-card strong,.mini-stats b')).length > 0 && Array.from(document.querySelectorAll('.stat-card strong,.mini-stats b')).every(e => !e.textContent.includes('…') && !e.textContent.includes('Đang tải'))"); };
   page.on('pageerror', err => consoleErrors.push(err.message));
+  page.on('response', response => {
+    const url = new URL(response.url());
+    if (url.origin !== browserOrigin || !url.pathname.startsWith('/api/') || response.status() < 400) return;
+    apiErrors.push(`${response.status()} ${response.request().method()} ${url.pathname}`);
+    if (apiErrors.length > 10) apiErrors.shift();
+  });
   let rejectTx = false;
   let selected = 0, reportedChainId = 31337, typedSigningRequests = 0;
   let holdTypedSignature = false, rejectTypedSignature = false, releaseTypedSignature: (() => void) | undefined;
@@ -604,6 +614,12 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content');
   assert.match(await page.title(), /Khám phá sự kiện/);
   pass('Keyboard skip link bypasses repeated navigation and route title identifies the page');
+  const precedingQuota = await page.request.get(browserOrigin + '/api/config');
+  assert.ok(precedingQuota.ok() || precedingQuota.status() === 429, `API availability before viewport checks: HTTP ${precedingQuota.status()}`);
+  console.log(`Viewport checks start after HTTP ${precedingQuota.status()} with rate limit ${precedingQuota.headers().ratelimit ?? 'unavailable'}.`);
+  // Give the viewport checks their own request budget while retaining the wallet session and chain fixtures.
+  await new Promise<void>((ok, fail) => apiServer!.close(error => error ? fail(error) : ok()));
+  apiServer = await startApi();
   for (const width of [390, 768]) for (const path of ['/', '/events', '/events/1', '/my-tickets', '/admin', '/admin/events/create', '/checkin']) {
     await page.setViewportSize({ width, height: 900 }); await page.goto(browserOrigin + path);
     if (path === '/' || path === '/events') await page.locator('.event-card').first().waitFor();
@@ -627,7 +643,13 @@ try {
   }
   await writeFile(resolve(out, process.argv.includes('--built') ? 'results-build.json' : 'results.json'), JSON.stringify({ checkedAt: new Date().toISOString(), engine: 'Chromium', mode: process.argv.includes('--built') ? 'production-build' : 'development', results, consoleErrors, limitation: 'Injected EIP1193 bridge signs and sends real local transactions; MetaMask extension dialogs and physical camera remain manual checks.' }, null, 2));
 } catch (err) {
-  if (failurePage) { await failurePage.screenshot({ path: resolve(out, 'failure.png'), fullPage: true, animations: 'disabled', timeout: 15000 }).catch(() => undefined); await writeFile(resolve(out, 'failure.txt'), `${String(err)}\n${consoleErrors.join('\n')}\n${await failurePage.locator('body').innerText({ timeout: 5000 }).catch(() => '')}`).catch(() => undefined); }
+  if (failurePage) {
+    const state = await failurePage.locator('main').innerText({ timeout: 3000 }).catch(() => '');
+    const failure = `${String(err)}\n${consoleErrors.join('\n')}\n${state}`;
+    if (process.env.CI) console.error(`Page ${failurePage.url()}\nRecent API errors:\n${apiErrors.join('\n')}\nPage content:\n${state.slice(0, 2000)}`);
+    await failurePage.screenshot({ path: resolve(out, 'failure.png'), fullPage: true, animations: 'disabled', timeout: 15000 }).catch(() => undefined);
+    await writeFile(resolve(out, 'failure.txt'), failure).catch(() => undefined);
+  }
   throw err;
 } finally {
   await browser?.close(); await vite?.close();
