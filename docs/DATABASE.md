@@ -1,5 +1,7 @@
 # MongoDB và nguồn dữ liệu
 
+V6.1 gom truy vấn metadata trang danh sách bằng các ID đã chọn; chỉ mục `{scope, eventId}` hiện hữu phục vụ lượt đọc. Snapshot RPC dùng chung trong thời gian đọc, còn metadata được tải theo từng yêu cầu. MongoDB schema và quy tắc scope giữ nguyên. [Kết quả benchmark](evidence/master-v6.1/api-candidate.json)
+
 V6 lưu refund trong `transactionlogs` theo `(scope, transactionHash, logIndex)`. Partial index theo scope, type, owner và block phục vụ truy vấn lịch sử hoàn. Số tiền và quyền hoàn do hợp đồng quyết định. [Phục hồi MongoDB](operations/RESTORE_RUNBOOK.md).
 
 V3 kiểm tra log đã ghi vượt quá cursor khi indexer khởi động hoặc thử lại sau lỗi. Nếu phát hiện ghi dở, indexer vô hiệu hóa cursor trước, bỏ liên kết event của projection, giữ nội dung draft và dựng lại từ block triển khai. Mất RPC hoặc Mongo giữa hai lần kiểm tra readiness vẫn có thể gây lỗi ở request kế tiếp.

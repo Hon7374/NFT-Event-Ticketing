@@ -13,6 +13,7 @@ cache/
 typechain-types/
 packages/contracts/types/
 *.log
+!docs/evidence/master-v6.1/**/*.log
 test-results/
 dist-submission/
 

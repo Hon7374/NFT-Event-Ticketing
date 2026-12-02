@@ -1,5 +1,7 @@
 # Cài đặt, triển khai và phục hồi
 
+V6.1 cần deployment V2 mới khi thử bytecode mint đã cập nhật. Giữ manifest cũ để rollback theo scope. Dùng `docker compose --env-file infra/staging.env.example -f infra/compose.staging.yml --profile monitoring config --quiet` để kiểm cấu hình mẫu, sau đó nghiệm thu riêng với secret mounts và deployment manifest của staging. [Gates triển khai](MASTER_V6_1_FINAL_REPORT.md)
+
 ## V6 staging và local
 
 Local dùng `npm run deploy:v2` và cấu hình `CONTRACT_VERSION=2` để chọn manifest riêng. Staging dùng `infra/compose.staging.yml`, một MongoDB replica set và một RPC chain được cấp. Cài secret mounts, manifest, origin và chứng chỉ trước khi chạy `docker compose -f infra/compose.staging.yml config`. Compose và HTTPS cần được nghiệm thu ở môi trường đích. [Secret](security/SECRET_MANAGEMENT.md) · [Rollback](architecture/CONTRACT_MIGRATION.md).

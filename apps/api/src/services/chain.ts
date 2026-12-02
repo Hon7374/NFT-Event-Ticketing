@@ -39,10 +39,10 @@ export class ChainService {
     const [organizer, admin] = await Promise.all([this.contract.getFunction('hasRole')(role, address), this.contract.getFunction('hasRole')(ZeroHash, address)]);
     return { address, organizer: Boolean(organizer), admin: Boolean(admin) };
   }
-  async event(id: string): Promise<ChainEvent> {
+  async event(id: string, blockTag?: number): Promise<ChainEvent> {
     const [r, lifecycle] = await Promise.all([
-      this.contract.getFunction('getEventDetails')(id) as Promise<readonly [bigint, string, bigint, bigint, bigint, bigint, bigint, bigint, bigint, boolean, string, bigint, bigint]>,
-      this.isV2 ? this.lifecycle(id) : undefined,
+      this.contract.getFunction('getEventDetails')(id, { blockTag }) as Promise<readonly [bigint, string, bigint, bigint, bigint, bigint, bigint, bigint, bigint, boolean, string, bigint, bigint]>,
+      this.isV2 ? this.lifecycle(id, blockTag) : undefined,
     ]);
     return { eventId: r[0].toString(), organizer: r[1].toLowerCase(), price: r[2].toString(), maxSupply: Number(r[3]), sold: Number(r[4]), saleStart: Number(r[5]), saleEnd: Number(r[6]), eventStart: Number(r[7]), eventEnd: Number(r[8]), active: r[9], metadataURI: r[10], revenue: r[11].toString(), withdrawable: r[12].toString(), ...(lifecycle ? { lifecycle } : {}) };
   }

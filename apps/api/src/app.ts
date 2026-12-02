@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { type Request } from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -37,7 +37,12 @@ export function createApp(chain: ChainService) {
   });
   app.use(express.json({ limit: '24kb' }));
   app.use(cookieParser());
-  app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu. Thử lại sau.' } } }));
+  const isCheckin = (req: Request) => req.method === 'POST' && /^\/checkin\/verify\/?$/i.test(req.path);
+  const addressLimit = { windowMs: 60_000, standardHeaders: 'draft-8' as const, legacyHeaders: false,
+    message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu. Thử lại sau.' } } };
+  app.use('/api', rateLimit({ ...addressLimit, limit: 300, skip: isCheckin }));
+  // Bound unauthenticated check-in traffic while allowing multiple staff wallets on an event network.
+  app.use('/api', rateLimit({ ...addressLimit, identifier: 'checkin-network', limit: 600, skip: req => !isCheckin(req) }));
   app.get('/api/health', async (_req, res) => {
     const db = mongoose.connection.db;
     const mongoReady = mongoose.connection.readyState === 1 && db &&

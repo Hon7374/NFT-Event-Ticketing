@@ -3,6 +3,7 @@ pragma solidity ^0.8.28;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {ERC721Enumerable} from "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol";
+import {ERC721Utils} from "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol";
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
@@ -212,7 +213,11 @@ contract EventTicketNFTV2 is ERC721Enumerable, AccessControl, EIP712, Reentrancy
         for (uint256 i; i < quantity; ++i) {
             uint256 tokenId = first + i;
             _ticketEvents[tokenId] = eventId;
-            _safeMint(msg.sender, tokenId);
+            _mint(msg.sender, tokenId);
+        }
+        // Receiver callbacks run after ownership and accounting for the whole batch are visible.
+        for (uint256 i; i < quantity; ++i) {
+            ERC721Utils.checkOnERC721Received(msg.sender, address(0), msg.sender, first + i, "");
         }
         emit TicketPurchased(eventId, msg.sender, first, quantity, msg.value);
     }

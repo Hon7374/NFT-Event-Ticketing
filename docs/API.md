@@ -1,5 +1,7 @@
 # REST API
 
+V6.1 trả HTTP 429 cho `POST /api/checkin/verify` khi vượt 600 yêu cầu/phút từ một mạng hoặc 60 yêu cầu/phút từ một ví đã xác thực. Hai phiên của cùng một ví dùng chung ngân sách. Quyền Staff và tính hợp lệ của QR vẫn được xác minh trên chain. [Giới hạn theo endpoint](performance/CAPACITY_ANALYSIS.md)
+
 ## Tài chính V2
 
 `GET /api/events/:id/financials` trả lifecycle, gross, escrow, refundLiability, refunded, withdrawable, withdrawn và điều kiện quyết toán/hủy. Các giá trị ETH ở dạng chuỗi wei. `GET /api/tickets/:tokenId/refund` yêu cầu session và trả quyền claim theo chủ NFT trên chain. `GET /api/tickets/refunds/history` phân trang refund đã xác nhận theo scope và ví trong session.

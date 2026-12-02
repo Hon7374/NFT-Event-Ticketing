@@ -1,5 +1,7 @@
 # Nghiệm thu MetaMask, camera và người thao tác
 
+V6.1 cần biên bản mới gắn fingerprint của ứng viên cho MetaMask thật, camera vật lý, hai người, hai thiết bị, mobile, gián đoạn mạng, Sepolia và HTTPS. Các kết quả ghi ở những mục lịch sử bên dưới thuộc phiên bản tương ứng. [Gate J](MASTER_V6_1_FINAL_REPORT.md)
+
 V6 **NOT TESTED** cho trình duyệt có MetaMask thật, camera thật, hai thiết bị, mobile, mất mạng và Sepolia. Bổ sung biên bản theo fingerprint deployment V2, tx receipt, giá mua gốc, chủ vé khi hủy và giá trị hoàn. E2E dùng ví thử trên EVM local được ghi riêng.
 
 ## V5.1 · QR ảnh và camera

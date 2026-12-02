@@ -1,0 +1,47 @@
+name: Verify candidate
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'upgrade/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MONGOMS_DISABLE_POSTINSTALL: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.14.1'
+      - name: Clean install
+        run: npm ci
+      - name: Check high and critical dependencies
+        run: |
+          npm audit --audit-level=high
+          npm audit --omit=dev --audit-level=high
+      - name: Install Chromium
+        run: npm exec -- playwright install --with-deps chromium
+      - name: System regression
+        run: node scripts/v6-evidence.mjs .local/ci-evidence regression
+      - name: Strict dependency tree
+        if: always()
+        run: npm ls --all
+
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: docker build -f infra/Dockerfile --target api -t nfticket-ci:api .
+      - run: docker build -f infra/Dockerfile --target web -t nfticket-ci:web .

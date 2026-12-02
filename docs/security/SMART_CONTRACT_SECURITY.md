@@ -1,5 +1,13 @@
 # Rà soát hợp đồng V2
 
+## Bản sửa V6.1
+
+`buyTicket` chốt doanh thu, nghĩa vụ escrow, dải token ID và quyền sở hữu cả lô trước khi gọi receiver. Mỗi callback giữ thứ tự token ID và tham số ERC-721. Nếu receiver từ chối bất kỳ vé nào, EVM hoàn tác cả lô, tài sản nhận và số thứ tự vé. Receiver có thể quan sát các vé phía sau từ callback đầu tiên, và quyền chuyển/approve theo ERC-721 vẫn áp dụng. Các thao tác mua, hoàn, hủy, quyết toán, rút và check-in cùng dùng khóa reentrancy. Tạo event, quản lý role và invalidate proof giữ quy tắc quyền riêng.
+
+Kiểm lại với `npm run compile`, `npm run test -w @nfticket/contracts` và `FOUNDRY_PROFILE=audit forge test -vv`. Từ workspace contracts, Slither 0.11.6 có thể đọc Hardhat build-info bằng `slither . --compile-force-framework hardhat --hardhat-ignore-compile --filter-paths "node_modules|contracts/test|contracts/EventTicketNFT.sol"`. Hai kịch bản EVM dùng `halmos --contract EscrowSymbolicTest --function check_ --forge-build-out .cache/forge/out --loop 12`. Kịch bản Halmos giới hạn miền giá, lịch event, lượng vé và chuỗi gọi được mô hình hóa.
+
+Handoff kiểm toán gồm source V1/V2, contract artifact fingerprint, command ledger, Slither, Foundry, Halmos và mô hình Z3. Reviewer cần đối chiếu việc receiver thấy cả lô, khả năng transfer/approve qua callback, kiểm tra payout theo quyền và chính sách nghiệp vụ về sự kiện không diễn ra. [Báo cáo V6.1](../MASTER_V6_1_FINAL_REPORT.md)
+
 Tài sản gồm ETH ký quỹ, quyền nhận hoàn, vé và nonce. Ví người tổ chức, ví người mua và ví kiểm vé là các chủ thể riêng. RPC, payload chữ ký và ERC-721 receiver nằm ở ngoài ranh giới tin cậy. API và indexer đọc chain. Hợp đồng vẫn kiểm điều kiện khi transaction được thực thi.
 
 | Rủi ro | Kiểm soát hiện có | Kiểm tra local |

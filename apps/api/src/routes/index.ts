@@ -8,7 +8,7 @@ import { eventController } from '../controllers/events.js';
 import { ticketController } from '../controllers/tickets.js';
 import { checkinController } from '../controllers/checkin.js';
 import { financialController } from '../controllers/financial.js';
-import { requireSession } from '../middlewares/auth.js';
+import { requireSession, sessionAddress } from '../middlewares/auth.js';
 
 export function apiRouter(chain: ChainService, indexer: Indexer) {
   const router = Router();
@@ -20,6 +20,9 @@ export function apiRouter(chain: ChainService, indexer: Indexer) {
   const financial = financialController(chain, indexer);
   const session = requireSession(chain);
   const authLimit = rateLimit({ windowMs: 10 * 60_000, limit: 40, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu xác thực. Hãy thử lại sau.' } } });
+  const checkinWalletLimit = rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: 'draft-8', legacyHeaders: false,
+    identifier: 'checkin-wallet', keyGenerator: (_req, res) => sessionAddress(res).toLowerCase(),
+    message: { error: { code: 'RATE_LIMIT', message: 'Ví đã gửi quá nhiều yêu cầu kiểm vé. Hãy thử lại sau.' } } });
   // Only shared deployment readiness is cached. Each request checks its own session and roles.
   let deploymentReadyUntil = 0;
   let probe: Promise<void> | undefined;
@@ -50,7 +53,7 @@ export function apiRouter(chain: ChainService, indexer: Indexer) {
   router.get('/tickets/refunds/history', session, financial.history);
   router.get('/tickets/:tokenId/refund', session, financial.refund);
   router.get('/tickets/:tokenId', tickets.detail);
-  router.post('/checkin/verify', session, checkin.verify);
+  router.post('/checkin/verify', session, checkinWalletLimit, checkin.verify);
   router.get('/checkin/history', session, checkin.history);
   router.get('/statistics/events/:id', session, event.statistics);
   router.get('/statistics/overview', session, event.overview);

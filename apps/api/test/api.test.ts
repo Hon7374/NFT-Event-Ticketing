@@ -61,6 +61,16 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
     await request(app).get('/api/checkin/history?eventId=1').expect(401);
     await request(app).get('/api/statistics/events/1').expect(401);
   });
+  it('isolates check-in quotas per authenticated wallet on the same network', async () => {
+    const checkinApp = createApp(chain).app;
+    const secondStaffCookie = (await login(staff)).cookie;
+    const verify = (cookie: string) => request(checkinApp).post('/api/checkin/verify').set('Cookie', cookie).send({});
+    await verify('').expect(401);
+    for (let attempt = 0; attempt < 60; attempt++) await verify(staffCookie).expect(400);
+    await verify(secondStaffCookie).expect(429);
+    await verify(adminCookie).expect(400);
+    await request(checkinApp).get('/api/health').expect(200);
+  });
   it('requires the deployment receipt to identify the configured contract', async () => {
     const artifact = JSON.parse(await readFile(resolve(root, 'packages/contracts/artifacts/contracts/EventTicketNFT.sol/EventTicketNFT.json'), 'utf8'));
     const other = await new ContractFactory(artifact.abi, artifact.bytecode, admin).deploy(await admin.getAddress());

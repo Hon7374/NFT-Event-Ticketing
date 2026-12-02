@@ -53,7 +53,7 @@ try {
     await development.listen(); vite = development;
   }
   const executable = process.env.CHROME_PATH ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => existsSync(p));
-  browser = await chromium.launch({ ...(executable ? { executablePath: executable } : {}), headless: true });
+  browser = await chromium.launch({ ...(executable ? { executablePath: executable } : {}), headless: true, downloadsPath: resolve(out, 'downloads') });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1040 } }); failurePage = page;
   page.setDefaultTimeout(20000);
   const evidence = process.argv.includes('--evidence');

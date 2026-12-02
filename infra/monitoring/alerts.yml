@@ -29,3 +29,8 @@ groups:
         expr: nfticket_process_resident_bytes > 650000000
         for: 5m
         labels: {severity: warning}
+      - alert: NFTicketApiCpuSustained
+        expr: rate(nfticket_process_cpu_seconds_total[5m]) > 1.2
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "API is using over 1.2 CPU cores against its staging quota of 1.5 cores"}

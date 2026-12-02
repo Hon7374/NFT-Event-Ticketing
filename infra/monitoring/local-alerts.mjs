@@ -18,4 +18,4 @@ createServer(async (request, response) => {
     }
     response.writeHead(204).end();
   } catch { response.writeHead(400).end(); }
-}).listen(8080, '0.0.0.0');
+}).listen(Number(process.env.NFTICKET_ALERT_PORT ?? 8080), process.env.NFTICKET_ALERT_BIND_HOST ?? '0.0.0.0');

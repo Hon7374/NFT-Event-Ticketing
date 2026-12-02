@@ -1,5 +1,7 @@
 # NFTicket — hồ sơ khôi phục và bàn giao
 
+Tiến độ theo từng phase và các điều kiện nghiệm thu đang mở nằm trong [bảng V6.1](docs/MASTER_V6_1_TASKS.md).
+
 ## Tiến độ V6
 
 - V6.0 · Git bundle, ZIP và SHA-256 V5.1, baseline từ archive, thử Hardhat 3.24.0 và 2.30.0. [So sánh](docs/security/HARDHAT_MIGRATION.md).

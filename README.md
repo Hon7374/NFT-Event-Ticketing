@@ -1,5 +1,9 @@
 # NFTicket — vé sự kiện ERC-721
 
+## V6.1 · Ứng viên kiểm toán
+
+V6.1 cập nhật thứ tự mint theo lô, chia sẻ lượt đọc dữ liệu sự kiện ở cùng block và thêm giới hạn check-in theo ví đã xác thực. Hồ sơ ghi phạm vi thực nghiệm và các điều kiện production còn mở. [Báo cáo V6.1](docs/MASTER_V6_1_FINAL_REPORT.md) · [Theo dõi nghiệm thu](docs/MASTER_V6_1_TASKS.md) · [Demo local](docs/DEMO_README.md)
+
 ## V6 · Candidate
 
 V6 bổ sung hủy sự kiện, hoàn tiền cho chủ NFT và escrow chờ quyết toán trên một deployment riêng. V5.1 vẫn có tài liệu và nhánh bảo toàn độc lập. [Báo cáo và trạng thái nghiệm thu V6](docs/MASTER_V6_FINAL_REPORT.md).

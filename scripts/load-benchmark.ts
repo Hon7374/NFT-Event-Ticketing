@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { performance } from 'node:perf_hooks';
+import { monitorEventLoopDelay, performance } from 'node:perf_hooks';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import request from 'supertest';
@@ -64,19 +64,41 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
       if (profile === 'soak') {
         const seconds = Number(process.env.NFTICKET_BENCH_SOAK_SECONDS ?? 1800);
         assert.ok(Number.isInteger(seconds) && seconds >= 30 && seconds <= 7200);
+        const startedAt = new Date().toISOString();
         const started = performance.now();
-        const samples = [];
+        const cpu = process.cpuUsage();
+        const lag = monitorEventLoopDelay({ resolution: 20 });
+        const samples: Array<{ timestamp: string; elapsedMs: number; ms: number; status: number }> = [];
         const memory = [];
-        while (performance.now() - started < seconds * 1000) {
-          const at = performance.now();
-          try { const result = await send(); samples.push({ ms: performance.now() - at, status: result.status }); }
-          catch { samples.push({ ms: performance.now() - at, status: 0 }); }
-          if (samples.length % 15 === 1) memory.push({ elapsedMs: performance.now() - started, ...process.memoryUsage() });
-          await delay(Math.max(0, 1000 - (performance.now() - at)));
+        lag.enable();
+        try {
+          while (performance.now() - started < seconds * 1000) {
+            const at = performance.now(), timestamp = new Date().toISOString();
+            const status = await send().then(result => result.status, () => 0);
+            samples.push({ timestamp, elapsedMs: at - started, ms: performance.now() - at, status });
+            if (samples.length % 15 === 1) memory.push({ elapsedMs: performance.now() - started, ...process.memoryUsage(), cpuMicros: process.cpuUsage(cpu) });
+            await delay(Math.max(0, 1000 - (performance.now() - at)));
+          }
+        } finally {
+          lag.disable();
         }
         const errors = samples.filter(sample => sample.status !== 200).length;
-        rows.push({ profile, workload: spec.name, concurrency: 1, durationMs: performance.now() - started, seconds, samples, memory, errors });
+        const intervals = samples.slice(1).map((sample, index) => sample.elapsedMs - samples[index]!.elapsedMs);
+        const durations = samples.map(sample => sample.ms).sort((a, b) => a - b);
+        rows.push({ profile, workload: spec.name, concurrency: 1, startedAt, endedAt: new Date().toISOString(),
+          durationMs: performance.now() - started, activeLoadMs: samples.at(-1)!.elapsedMs + samples.at(-1)!.ms,
+          maxRequestIntervalMs: Math.max(0, ...intervals), p95: durations[Math.ceil(durations.length * 0.95) - 1],
+          eventLoopLagP95Ms: lag.percentile(95) / 1e6, seconds, samples, memory, errors });
         continue;
+      }
+      if (profile === 'spike') {
+        let elapsedMs = 0;
+        for (let request = 0; request < 5; request++) {
+          const start = performance.now();
+          await send().expect(200);
+          elapsedMs += performance.now() - start;
+        }
+        rows.push({ profile, workload: spec.name, phase: 'baseline', concurrency: 1, averageMs: elapsedMs / 5, errors: 0 });
       }
       for (let round = 1; round <= 2; round++) {
         const samples: Array<{ ms: number; status: number; timeout: boolean }> = [];
@@ -94,8 +116,10 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
         await Promise.all(Array.from({length: concurrency}, worker));
         const elapsed = performance.now() - start;
         const sorted = samples.map(s => s.ms).sort((a,b) => a-b);
+        const admitted = samples.filter(s => s.status !== 429).map(s => s.ms).sort((a, b) => a - b);
         const percentile = (p: number) => sorted[Math.ceil(total*p)-1];
         rows.push({ workload: spec.name, round, concurrency, samples, p50: percentile(.50), p95: percentile(.95),
+          admittedP95: admitted[Math.ceil(admitted.length * 0.95) - 1] ?? null,
           p99: samples.length >= 100 ? percentile(.99) : null, averageMs: sorted.reduce((a,b) => a+b,0)/total,
           requestsPerSecond: total*1000/elapsed, errors: samples.filter(s => s.status!==200).length,
           rateLimited: samples.filter(s=>s.status===429).length, timeouts: samples.filter(s=>s.timeout).length,

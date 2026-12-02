@@ -1,5 +1,7 @@
 # Sự cố staging
 
+Với cảnh báo CPU V6.1, đối chiếu số request đang xử lý, p95, lỗi RPC và thời điểm bắt đầu tải. Khi listing nhận `CHAIN_CHANGED`, thử lại sau khi head ổn định rồi đối chiếu cursor của indexer. [Capacity](../performance/CAPACITY_ANALYSIS.md)
+
 1. Kiểm `/api/live` rồi `/api/health` và log theo request ID.
 2. Xem MongoDB connectivity, chain readiness và khoảng cách giữa head và cursor. So deployment receipt với manifest và chain ID.
 3. Khi dữ liệu MongoDB khả dụng, chạy một lần đồng bộ và kiểm cursor. Khi dữ liệu mất, chạy diễn tập restore vào môi trường cô lập.

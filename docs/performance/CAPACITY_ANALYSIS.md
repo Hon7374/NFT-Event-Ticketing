@@ -5,3 +5,9 @@ Các workload chỉ chạy với EVM và MongoDB local tách biệt. Mục tiêu
 `npm run benchmark -- --v2 --label=...` tạo event, mua, check-in, hủy, hoàn, quyết toán và rút trên chain thử. `NFTICKET_BENCH_EVENTS` điều khiển kích thước. `NFTICKET_BENCH_LOAD=1` bật tải HTTP với `NFTICKET_BENCH_PROFILE=load|stress|spike|soak`. `NFTICKET_BENCH_WORKLOADS` chọn workload, `NFTICKET_BENCH_CONCURRENCY` và `NFTICKET_BENCH_SAMPLES` đặt mức. Limiter của API vẫn hoạt động. File `api-*` ghi gas và thời gian transaction, `load-*` ghi mẫu HTTP.
 
 Concurrency của harness là số request worker trên một máy loopback. Kết quả chịu ảnh hưởng clock EVM, nơi đặt MongoDB và RPC, health probe và limiter. Giữ nguyên các tham số khi so sánh giữa các phiên bản.
+
+## Phạm vi ứng viên V6.1
+
+Danh sách phân trang gom metadata theo ID. Yêu cầu lọc đồng thời ở cùng block chia sẻ kết quả RPC on-chain đang chạy, với block tag cố định và kiểm lại block hash. Metadata được đọc riêng cho mỗi yêu cầu. Tìm kiếm một lượt vẫn duyệt số sự kiện tuyến tính. RPC tại từng trang và truy vấn MongoDB được đo riêng trong [benchmark](../evidence/master-v6.1/api-candidate.json).
+
+Public API giữ ngân sách 300 yêu cầu/phút theo địa chỉ IP và xác thực giữ 40 yêu cầu/10 phút. `POST /api/checkin/verify` dùng 600 yêu cầu/phút theo mạng và 60 yêu cầu/phút theo ví sau khi xác minh phiên. IPv6 dùng quy tắc subnet mặc định của limiter. Proxy chỉ được bật hop tin cậy theo cấu hình staging, nơi API nằm sau reverse proxy. Các bộ đếm nằm trong process, nên nhiều replica cần store chia sẻ và kiểm thử lưu lượng NAT trước khi nghiệm thu.

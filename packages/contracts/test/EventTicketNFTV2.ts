@@ -26,6 +26,40 @@ async function events() {
 }
 
 describe('EventTicketNFTV2 escrow, cancellation and settlement', () => {
+  it('exposes complete ownership and escrow to each receiver callback for every batch size', async () => {
+    for (let quantity = 1; quantity <= 10; quantity++) {
+      const { ticket, saleStart, price, buy } = await loadFixture(events);
+      const receiver = await ethers.deployContract('BatchReceiver', [await ticket.getAddress()]);
+      await time.increaseTo(saleStart);
+      await buy(2);
+      await receiver.purchase(1, 2, quantity, 0, { value: price * BigInt(quantity) });
+      expect(await receiver.callbacks()).eq(quantity);
+      expect(await ticket.totalLiability()).eq(price * BigInt(quantity + 2));
+    }
+  });
+
+  it('rolls back all mints and accounting when a later callback rejects the ticket', async () => {
+    const { ticket, saleStart, price, buy, buyer } = await loadFixture(events);
+    const address = await ticket.getAddress();
+    const receiver = await ethers.deployContract('BatchReceiver', [address]);
+    const receiverAddress = await receiver.getAddress();
+    await time.increaseTo(saleStart);
+    await buy(2);
+    await expect(receiver.purchase(1, 2, 3, 3, { value: price * 3n }))
+      .revertedWithCustomError(ticket, 'ERC721InvalidReceiver').withArgs(receiverAddress);
+    expect(await receiver.callbacks()).eq(0);
+    expect(await ticket.balanceOf(receiverAddress)).eq(0);
+    expect(await ticket.totalSupply()).eq(1);
+    expect((await ticket.getEventDetails(1)).sold).eq(0);
+    expect((await ticket.getEventFinancials(1)).gross).eq(0);
+    expect((await ticket.getEventFinancials(2)).escrow).eq(price * 2n);
+    expect(await ticket.totalLiability()).eq(price * 2n);
+    expect(await ethers.provider.getBalance(address)).eq(price * 2n);
+    await buy();
+    expect(await ticket.ownerOf(2)).eq(buyer.address);
+    expect(await ticket.getTicketEvent(2)).eq(1);
+  });
+
   it('distinguishes sales pause, sold out, admission and settlement boundaries', async () => {
     const { ticket, saleStart, saleEnd, eventStart, eventEnd, buy } = await loadFixture(events);
     expect(await ticket.getEventLifecycle(1)).eq(0);

@@ -17,3 +17,12 @@ seed = "0x20261202"
 runs = 64
 depth = 40
 fail_on_revert = true
+
+[profile.audit.fuzz]
+runs = 10000
+seed = "0x20261202"
+
+[profile.audit.invariant]
+runs = 1000
+depth = 100
+fail_on_revert = true

@@ -1,5 +1,7 @@
 # Kịch bản demo NFTicket trong 10–15 phút
 
+Trong demo V6.1, chuẩn bị sale window cho hai event. Hủy event thứ nhất trước lúc mở check-in, hoàn tiền cho Buyer, rồi kiểm tổng escrow. Dùng event thứ hai để thử quyết toán sau `eventEnd` và rút đúng doanh thu. [Môi trường demo cô lập](DEMO_README.md)
+
 V6 trình diễn hai event độc lập. Hủy event thứ nhất khi chưa mở check-in, xem QR hết quyền và hoàn đúng giá gốc cho chủ vé. Quyết toán event thứ hai sau khi hết `eventEnd`, rồi rút doanh thu và đối chiếu receipt. Dùng chain 31337 trên môi trường thử nghiệm riêng.
 
 ## V5.1 · QR ảnh và camera

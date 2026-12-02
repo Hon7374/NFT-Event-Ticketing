@@ -20,7 +20,7 @@ def files_under(directory, prefix):
             and (not prefix or path.suffix.lower() in {'.json', '.txt', '.log', '.md', '.png', '.csv'})}
 
 
-def package(target, verification):
+def package(target, verification, version='V6'):
     require(not target.exists() and not verification.exists(), 'Choose fresh output and verification directories')
     target.mkdir(parents=True)
     verification.mkdir(parents=True)
@@ -29,21 +29,34 @@ def package(target, verification):
     source.update(files_under(ROOT / 'tests', False))
     source['.dockerignore'] = ROOT / '.dockerignore'
     source['foundry.toml'] = ROOT / 'foundry.toml'
-    evidence = files_under(ROOT / 'docs/evidence/master-v6', True)
+    report_name = 'MASTER_V6_FINAL_REPORT.md'
+    evidence_directory = 'master-v6'
+    if version == 'V6.1':
+        report_name = 'MASTER_V6_1_FINAL_REPORT.md'
+        evidence_directory = 'master-v6.1'
+        source.update(files_under(ROOT / '.github', False))
+        for name in ['.gitattributes', 'RELEASE_FREEZE_V6_1.json']:
+            source[name] = ROOT / name
+    evidence_prefix = f'docs/evidence/{evidence_directory}'
+    evidence = files_under(ROOT / evidence_prefix, True)
     defense = {key: value for key, value in source.items() if key.startswith('docs/defense/') or key in {
-        'docs/DEMO_README.md', 'docs/DEMO_SCRIPT.md', 'docs/MASTER_V6_FINAL_REPORT.md'}}
+        'docs/DEMO_README.md', 'docs/DEMO_SCRIPT.md', f'docs/{report_name}'}}
     contracts = {key: value for key, value in source.items() if key.startswith((
         'packages/contracts/', 'packages/shared/', 'docs/architecture/', 'docs/security/', 'tests/security/')) or key in {
         'package.json', 'package-lock.json', '.npmrc', 'tsconfig.base.json', 'scripts/sync-abi.ts',
         'apps/api/package.json', 'apps/web/package.json', 'foundry.toml'}}
-    contracts.update({key: value for key, value in evidence.items() if key.startswith('docs/evidence/master-v6/security/')
-                      or 'compiled-artifacts' in key or 'contract.' in key or 'audit-' in key})
+    contracts.update({key: value for key, value in evidence.items() if key.startswith(f'{evidence_prefix}/security/')
+                      or any(part in key for part in ('compiled-artifacts', 'contract.', 'audit-', '/slither', '/foundry', '/z3-'))})
     infrastructure = {key: value for key, value in source.items() if key.startswith(('infra/', 'docs/operations/')) or key in {
         '.dockerignore', 'docker-compose.yml', '.env.example', 'scripts/backup.ts', 'scripts/backup-store.ts',
         'scripts/restore.ts', 'scripts/verify-backup.ts', 'scripts/v6-recovery-drill.ts'}}
     with tempfile.TemporaryDirectory(prefix='nfticket-v6-demo-') as temporary:
+        demo = select_demo(source, Path(temporary))
+        if version == 'V6.1':
+            for name in [report_name, 'MASTER_V6_FINAL_REPORT.md', 'MASTER_V6_1_TASKS.md']:
+                demo[name] = source[f'docs/{name}']
         groups = {
-            'DEMO': select_demo(source, Path(temporary)),
+            'DEMO': demo,
             'SUBMISSION-SOURCE': source,
             'EVIDENCE': evidence,
             'REVIEW': {**source, **evidence},
@@ -55,23 +68,24 @@ def package(target, verification):
         require(scans['passed'], 'Secret scan flagged files: ' + json.dumps(scans['findings'], ensure_ascii=False))
         results = {}
         for group, files in groups.items():
-            manifest = f'{group}_MANIFEST_V6.json'
-            archive = target / f'NFTicket-{group}-V6.zip'
+            manifest = f'{group}_MANIFEST_{version}.json'
+            archive = target / f'NFTicket-{group}-{version}.zip'
             summary = write_zip(files, archive, manifest)
             destinations = {'SUBMISSION-SOURCE': verification / 'source', 'DEMO': verification / 'demo'}
             destination = destinations.get(group, Path(temporary) / group)
             extract_verified(archive, destination, manifest)
             require(sha(archive.read_bytes()) == summary['sha256'], 'Archive changed during verification')
             results[group] = {**summary, 'crcAndManifest': 'PASS', 'extraction': 'PASS'}
-    report = target / 'NFTicket-FINAL-HANDOFF-REPORT-V6.md'
-    shutil.copyfile(ROOT / 'docs/MASTER_V6_FINAL_REPORT.md', report)
-    sidecar = target / 'NFTicket-verification-V6.json'
+    report = target / f'NFTicket-FINAL-HANDOFF-REPORT-{version}.md'
+    shutil.copyfile(ROOT / f'docs/{report_name}', report)
+    sidecar = target / f'NFTicket-verification-{version}.json'
     verify_runs = {}
     node = shutil.which('node')
     require(node is not None, 'Node is required for clean archive verification')
     logs = target / 'archive-verification'
     runner = verification / 'source/scripts/v6-evidence.mjs'
-    for workspace, profiles in [('source', ('install', 'regression')), ('demo', ('install', 'build'))]:
+    source_profiles = ('install', 'regression', 'deployment') if version == 'V6.1' else ('install', 'regression')
+    for workspace, profiles in [('source', source_profiles), ('demo', ('install', 'build'))]:
         for profile in profiles:
             run_dir = logs / workspace / profile
             start = now()
@@ -93,24 +107,26 @@ def package(target, verification):
     verify_evidence = {file.relative_to(target).as_posix(): file for file in logs.rglob('*') if file.is_file()}
     verify_scan = scan(verify_evidence, verification / 'source')
     require(verify_scan['passed'], 'Archive verification log secret scan flagged files')
-    save(sidecar, {'timestampUtc': now(), 'state': 'CANDIDATE', 'archiveVerification': results,
+    complete = len(verify_runs) == len(source_profiles) + 3 and all(run['exitCode'] == 0 for run in verify_runs.values())
+    save(sidecar, {'timestampUtc': now(), 'state': 'CANDIDATE', 'cleanArchiveVerification': 'PASS' if complete else 'FAIL',
+                   'archiveVerification': results,
                    'sourceAndEvidenceSecretScan': scans, 'cleanSourceArchiveChecks': verify_runs,
                    'verificationLogScan': verify_scan})
     deliverables = {path.name: path for path in target.iterdir() if path.is_file()}
     deliverables.update(verify_evidence)
-    sums = target / 'SHA256SUMS-V6.txt'
+    sums = target / f'SHA256SUMS-{version}.txt'
     sums.write_text(''.join(f'{sha(path.read_bytes())}  {name}\n' for name, path in sorted(deliverables.items())), encoding='ascii')
     deliverables[sums.name] = sums
-    final = target / 'NFTicket-FINAL-HANDOFF-V6.zip'
-    result = write_zip(deliverables, final, 'HANDOFF_MANIFEST_V6.json')
+    final = target / f'NFTicket-FINAL-HANDOFF-{version}.zip'
+    result = write_zip(deliverables, final, f'HANDOFF_MANIFEST_{version}.json')
     # The aggregate contains nested ZIP files, so verify their bytes against the manifest directly.
     with zipfile.ZipFile(final) as archive:
         require(archive.testzip() is None, 'Aggregate CRC failed')
         require(set(archive.namelist()) == {*deliverables, result['manifest']}, 'Aggregate entries differ')
         require(all(sha(archive.read(name)) == sha(path.read_bytes()) for name, path in deliverables.items()), 'Aggregate checksum failed')
-    (target / 'NFTicket-FINAL-HANDOFF-V6.zip.sha256').write_text(f"{result['sha256']}  {final.name}\n", encoding='ascii')
+    (target / f'{final.name}.sha256').write_text(f"{result['sha256']}  {final.name}\n", encoding='ascii')
     print(json.dumps({'archive': result, 'verificationWorkspace': str(verification), 'state': 'CANDIDATE'}))
-    if len(verify_runs) != 5 or any(result['exitCode'] != 0 for result in verify_runs.values()):
+    if not complete:
         sys.exit(1)
 
 
@@ -118,5 +134,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('target', type=Path)
     parser.add_argument('verification', type=Path)
+    parser.add_argument('--version', choices=['V6', 'V6.1'], default='V6')
     options = parser.parse_args()
-    package(options.target.resolve(), options.verification.resolve())
+    package(options.target.resolve(), options.verification.resolve(), options.version)

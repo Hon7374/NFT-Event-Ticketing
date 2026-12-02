@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join, relative, resolve } from 'node:path';
 
 const [directory, profile = 'regression'] = process.argv.slice(2);
-if (!directory) throw new Error('Usage: node scripts/v6-evidence.mjs <evidence-directory> [install|regression|toolchain|browser|build|audit]');
+if (!directory) throw new Error('Usage: node scripts/v6-evidence.mjs <evidence-directory> [install|regression|toolchain|browser|build|audit|deployment]');
 const evidence = resolve(directory);
 mkdirSync(evidence, { recursive: true });
 const manifest = join(evidence, `${profile}-commands.json`);
@@ -19,7 +19,8 @@ const npmPrefix = npmProgram === process.execPath ? [npm] : [];
 const env = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
 const sha = data => createHash('sha256').update(data).digest('hex');
 const fileHash = file => existsSync(file) ? sha(readFileSync(file)) : null;
-const exclude = new Set(['docs', 'node_modules', '.git', '.cache', '.local', 'dist', 'artifacts', 'cache', 'types', 'coverage']);
+const exclude = new Set(['docs', 'node_modules', '.git', '.cache', '.local', '.agents', 'dist-submission', 'dist', 'artifacts', 'cache', 'types', 'coverage', '__pycache__',
+  'RELEASE_FREEZE_V6_1.json', 'SUBMISSION-SOURCE_MANIFEST_V6.1.json', 'DEMO_MANIFEST_V6.1.json']);
 
 function sources(path) {
   return readdirSync(path, { withFileTypes: true }).flatMap(entry => {
@@ -32,7 +33,7 @@ function sources(path) {
 
 function fingerprints() {
   const files = Object.fromEntries(sources(cwd).sort().map(path => [relative(cwd, path).replaceAll('\\', '/'), fileHash(path)]));
-  const testHarness = Object.fromEntries(Object.entries(files).filter(([name]) => /(?:\btest\/|\btest[.-]|^scripts\/)/.test(name)));
+  const testHarness = Object.fromEntries(Object.entries(files).filter(([name]) => /(?:\btest\/|\btest[.-]|^(?:scripts|tests)\/|^foundry\.toml$)/.test(name)));
   return {
     runtimeSource: sha(JSON.stringify(files)),
     dependencies: files['package-lock.json'],
@@ -47,10 +48,12 @@ const audits = [
   ['audit-full', ['audit', '--json']], ['audit-production', ['audit', '--omit=dev', '--json']],
   ['dependency-tree', ['ls', '--all', '--json']], ['explain-hardhat', ['explain', 'hardhat', '--json']],
   ['explain-zod', ['explain', 'zod', '--json']],
+  ...['ws', 'serialize-javascript', 'tmp'].map(name => [`explain-${name}`, ['explain', name, '--json']]),
 ];
 const profiles = {
   install: [['npm-ci', ['ci', '--fetch-retries=2', '--fetch-timeout=90000', '--maxsockets=4']]],
   build: [['build', ['run', 'build']]],
+  deployment: [['deploy-smoke', ['exec', '--', 'tsx', 'scripts/v6-deploy-smoke.ts']]],
   audit: audits,
   toolchain: [
     ['compile', ['run', 'compile']], ['contract', ['run', 'test', '-w', '@nfticket/contracts']],
