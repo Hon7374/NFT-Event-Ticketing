@@ -29,7 +29,7 @@ export function eventController(chain: ChainService, events: EventService, index
       if (!query.managed && !query.staff && !query.search && !query.status && !query.category) {
         res.json(await events.page(query.page, query.limit)); return;
       }
-      let all = await events.all();
+      let all = query.search ? await events.search(query.search) : await events.all();
       if (query.managed) all = all.filter(e => e.organizer === sessionAddress(res));
       if (query.staff) {
         const address = sessionAddress(res);
@@ -41,7 +41,6 @@ export function eventController(chain: ChainService, events: EventService, index
         }
         all = assigned;
       }
-      if (query.search) all = all.filter(e => `${e.name} ${e.description} ${e.location}`.toLocaleLowerCase('vi').includes(query.search!.toLocaleLowerCase('vi')));
       if (query.status) all = all.filter(e => e.status === query.status);
       if (query.category) all = all.filter(e => e.category === query.category);
       res.json({ items: all.slice((query.page - 1) * query.limit, query.page * query.limit), total: all.length, page: query.page, limit: query.limit });

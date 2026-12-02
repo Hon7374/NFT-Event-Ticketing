@@ -6,8 +6,15 @@ import { ApiError } from '../utils/errors.js';
 type Metadata = Pick<EventView, 'name' | 'description' | 'location' | 'image'> & {
   metadataId: string; metadataURI: string; organizer: string; category: string;
 };
+function fallbackName(id: string) { return `Sự kiện #${id} — chưa có metadata`; }
+const fallbackDescription = 'Metadata chưa được đồng bộ. Thông tin vé bên dưới được đọc từ Blockchain.';
+const fallbackLocation = 'Chưa có thông tin địa điểm';
+function matches(event: Pick<EventView, 'name' | 'description' | 'location'>, term: string) {
+  return `${event.name} ${event.description} ${event.location}`.toLocaleLowerCase('vi').includes(term);
+}
 export class EventService {
-  private listing?: { blockHash: string; rows: Promise<ChainEvent[]> };
+  private listing?: { key: string; rows: Promise<ChainEvent[]> };
+  private searchListing?: EventService['listing'];
 
   constructor(readonly chain: ChainService) {}
   async metadataBatch(ids: string[]) {
@@ -22,8 +29,8 @@ export class EventService {
   private decorate(e: ChainEvent, row: Metadata | null | undefined, chainTimestamp: number): EventView {
     const metadata = row && row.organizer === e.organizer && row.metadataURI === e.metadataURI ? row : undefined;
     return { ...e, metadataId: metadata?.metadataId ?? null, metadataAvailable: Boolean(metadata),
-      name: metadata?.name ?? `Sự kiện #${e.eventId} — chưa có metadata`, description: metadata?.description ?? 'Metadata chưa được đồng bộ. Thông tin vé bên dưới được đọc từ Blockchain.',
-      location: metadata?.location ?? 'Chưa có thông tin địa điểm', image: metadata?.image ?? '/images/tech.svg', category: (metadata?.category ?? 'Cộng đồng') as EventView['category'], status: saleStatus(e, chainTimestamp) };
+      name: metadata?.name ?? fallbackName(e.eventId), description: metadata?.description ?? fallbackDescription,
+      location: metadata?.location ?? fallbackLocation, image: metadata?.image ?? '/images/tech.svg', category: (metadata?.category ?? 'Cộng đồng') as EventView['category'], status: saleStatus(e, chainTimestamp) };
   }
   async ticket(id: string): Promise<TicketView> {
     const ticket = await this.chain.ticket(id);
@@ -55,14 +62,7 @@ export class EventService {
   async all(): Promise<EventView[]> {
     const head = await this.chain.provider.getBlock('latest');
     if (!head?.hash) throw new ApiError(503, 'CHAIN_UNAVAILABLE', 'Không đọc được block mới nhất.');
-    let listing = this.listing;
-    if (listing?.blockHash !== head.hash) {
-      const current = { blockHash: head.hash, rows: this.readAllAt(head.number, head.hash) };
-      this.listing = listing = current;
-      const clear = () => { if (this.listing === current) this.listing = undefined; };
-      void current.rows.then(clear, clear);
-    }
-    const rows = await listing.rows;
+    const rows = await this.snapshot(head.number, head.hash);
     const result: EventView[] = [];
     // Read metadata independently of the shared RPC work so edits are visible on the next request.
     for (let offset = 0; offset < rows.length; offset += 100) {
@@ -73,12 +73,49 @@ export class EventService {
     return result;
   }
 
-  private async readAllAt(blockTag: number, blockHash: string): Promise<ChainEvent[]> {
-    const count = Number(await this.chain.contract.getFunction('eventCount')({ blockTag }));
+  async search(search: string): Promise<EventView[]> {
+    const term = search.toLocaleLowerCase('vi');
+    const head = await this.chain.provider.getBlock('latest');
+    if (!head?.hash) throw new ApiError(503, 'CHAIN_UNAVAILABLE', 'Không đọc được block mới nhất.');
+    const count = Number(await this.chain.contract.getFunction('eventCount')({ blockTag: head.number }));
+    for (let id = 1; id <= count; id++) {
+      const fallback = { name: fallbackName(String(id)), description: fallbackDescription, location: fallbackLocation };
+      if (matches(fallback, term)) return (await this.all()).filter(event => matches(event, term));
+    }
+    // When fallback text cannot match, only linked metadata can produce search results.
+    // Chain reads below still verify ID range, organizer, URI and lifecycle at the same block.
+    const records = await EventModel.find({ scope: this.chain.scope, eventId: { $type: 'string' } }).lean();
+    const rows = records.flatMap(row => {
+      const id = Number(row.eventId);
+      return Number.isSafeInteger(id) && id > 0 && id <= count && String(id) === row.eventId &&
+        matches({ name: row.name ?? fallbackName(String(id)), description: row.description ?? fallbackDescription, location: row.location ?? fallbackLocation }, term)
+        ? [{ id, row }] : [];
+    }).sort((a, b) => b.id - a.id);
+    const events = await this.snapshot(head.number, head.hash, rows.map(({ id }) => String(id)));
+    return events.map((event, index) => this.decorate(event, rows[index]!.row, head.timestamp)).filter(event => matches(event, term));
+  }
+
+  private snapshot(blockTag: number, blockHash: string, ids?: string[]) {
+    const slot = ids ? 'searchListing' : 'listing';
+    const key = ids ? `${blockHash}:${ids.join(',')}` : blockHash;
+    const pending = this[slot];
+    if (pending?.key === key) return pending.rows;
+    const current = { key, rows: this.readAt(blockTag, blockHash, ids) };
+    this[slot] = current;
+    const clear = () => { if (this[slot] === current) this[slot] = undefined; };
+    void current.rows.then(clear, clear);
+    return current.rows;
+  }
+
+  private async readAt(blockTag: number, blockHash: string, selectedIds?: string[]): Promise<ChainEvent[]> {
+    let ids = selectedIds;
+    if (!ids) {
+      const count = Number(await this.chain.contract.getFunction('eventCount')({ blockTag }));
+      ids = Array.from({ length: count }, (_, index) => String(count - index));
+    }
     const result: ChainEvent[] = [];
-    for (let offset = 0; offset < count; offset += 20) {
-      const ids = Array.from({ length: Math.min(20, count - offset) }, (_, n) => String(count - offset - n));
-      result.push(...await Promise.all(ids.map(id => this.chain.event(id, blockTag))));
+    for (let offset = 0; offset < ids.length; offset += 20) {
+      result.push(...await Promise.all(ids.slice(offset, offset + 20).map(id => this.chain.event(id, blockTag))));
     }
     if ((await this.chain.provider.getBlock(blockTag))?.hash !== blockHash) {
       throw new ApiError(503, 'CHAIN_CHANGED', 'Blockchain vừa thay đổi. Hãy thử lại.');

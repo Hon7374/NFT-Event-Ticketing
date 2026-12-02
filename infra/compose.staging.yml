@@ -28,7 +28,7 @@ services:
     mem_limit: 768m
     cpus: 1.5
     healthcheck:
-      test: [CMD, node, -e, "fetch('http://127.0.0.1:4000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      test: [CMD, /nodejs/bin/node, -e, "fetch('http://127.0.0.1:4000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 8s
       retries: 3
@@ -58,6 +58,10 @@ services:
       - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus_data:/prometheus
     secrets: [metrics_token]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
     networks: [application]
     restart: unless-stopped
     mem_limit: 512m
@@ -67,6 +71,10 @@ services:
     volumes:
       - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
       - alertmanager_data:/alertmanager
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
     networks: [application]
     restart: unless-stopped
     mem_limit: 128m
@@ -82,18 +90,22 @@ services:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboard.json:/var/lib/grafana/dashboards/nfticket.json:ro
       - grafana_data:/var/lib/grafana
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
     ports: ['127.0.0.1:3000:3000']
     networks: [application]
     restart: unless-stopped
     mem_limit: 512m
   alert-receiver:
-    image: node:24.14.1-bookworm-slim
+    image: gcr.io/distroless/nodejs24-debian13:nonroot@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7
     profiles: [monitoring]
-    user: node
-    command: [node, /run/local-alerts.mjs]
+    command: [/run/local-alerts.mjs]
     volumes:
       - ./monitoring/local-alerts.mjs:/run/local-alerts.mjs:ro
     read_only: true
+    security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     networks: [application]
     mem_limit: 128m

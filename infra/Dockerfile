@@ -1,4 +1,4 @@
-FROM node:24.14.1-bookworm-slim AS build
+FROM node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c AS build
 WORKDIR /app
 ENV MONGOMS_DISABLE_POSTINSTALL=1
 COPY package.json package-lock.json .npmrc ./
@@ -13,21 +13,28 @@ COPY packages packages
 COPY scripts scripts
 RUN npm run build
 
-FROM node:24.14.1-bookworm-slim AS api
+FROM node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c AS runtime-dependencies
 WORKDIR /app
 COPY --from=build /app/package.json /app/package-lock.json ./
 COPY --from=build /app/apps/api/package.json apps/api/package.json
 COPY --from=build /app/apps/web/package.json apps/web/package.json
 COPY --from=build /app/packages/contracts/package.json packages/contracts/package.json
 COPY --from=build /app/packages/shared/package.json packages/shared/package.json
-RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+RUN npm ci --omit=dev --no-audit --no-fund
+
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7 AS api
+WORKDIR /app
+COPY --from=runtime-dependencies /app/package.json ./
+COPY --from=runtime-dependencies /app/node_modules node_modules
 COPY --from=build /app/apps/api/dist apps/api/dist
 ENV NODE_ENV=production API_BIND_HOST=0.0.0.0
-USER node
 EXPOSE 4000
-CMD ["node", "apps/api/dist/server.js"]
+CMD ["apps/api/dist/server.js"]
 
-FROM nginxinc/nginx-unprivileged:1.28-alpine AS web
+FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS web
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 COPY infra/nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8443

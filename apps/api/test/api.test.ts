@@ -323,6 +323,22 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
     assert.equal(empty.body.total, 0);
     assert.deepEqual(empty.body.items, []);
   });
+  it('accepts search candidates only when their metadata owner and URI match the chain', async () => {
+    const filter = { scope: chain.scope, eventId };
+    const original = await EventModel.findOne(filter).orFail().lean();
+    try {
+      await EventModel.updateOne(filter, { $set: { name: 'Vé Thử Nghiệm' } });
+      const query = encodeURIComponent('VÉ THỬ NGHIỆM');
+      const search = () => request(app).get(`/api/events?search=${query}&limit=2`).expect(200);
+      assert.deepEqual((await search()).body.items.map((row: EventView) => row.eventId), [eventId]);
+      await EventModel.updateOne(filter, { $set: { metadataURI: 'https://example.test/stale' } });
+      assert.equal((await search()).body.total, 0);
+      await EventModel.updateOne(filter, { $set: { metadataURI: original.metadataURI, organizer: stranger.address.toLowerCase() } });
+      assert.equal((await search()).body.total, 0);
+    } finally {
+      await EventModel.updateOne(filter, { $set: { name: original.name, metadataURI: original.metadataURI, organizer: original.organizer } });
+    }
+  });
   it('groups NFT metadata across events while retaining live ownership, used flags and nonces', async () => {
     const now = await chain.now();
     await (await c.getFunction('createEvent')(price, 5, now - 1, now + 600, now + 900, now + 3600, 'unpublished-owner-fixture')).wait();
