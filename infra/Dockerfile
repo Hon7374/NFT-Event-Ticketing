@@ -33,7 +33,9 @@ CMD ["apps/api/dist/server.js"]
 
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS web
 USER root
-RUN apk upgrade --no-cache
+RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
+    && apk add --no-cache 'nginx>=1.30.7' \
+    && apk upgrade --no-cache
 USER 101
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 COPY infra/nginx.conf /etc/nginx/conf.d/default.conf
