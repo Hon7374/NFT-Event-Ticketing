@@ -1,0 +1,9 @@
+# V6.2 reader, worker and shared limiter
+
+Default mode is `INDEXER_MODE=embedded` with the in-process limiter. For the isolated multi-process topology, set the same deployment, MongoDB, session generation and `RATE_LIMIT_STORE=mongo` for every process. Start exactly one `INDEXER_MODE=worker` and wait for its health endpoint before starting multiple `INDEXER_MODE=reader` instances. Worker serves monitoring and health only. Reader requires Mongo rate limits and waits for a canonical cursor in projection-dependent operations.
+
+The topology uses an operational singleton for chain projections. Never run an embedded API and a worker against the same chain scope. Set replica count to one for the worker and shut it down before starting a replacement. No lease or fencing permits concurrent workers. Treat a deployment that cannot enforce this restriction as blocked.
+
+Mongo-backed request limits use atomic updates and the Mongo server clock. Buckets are separated by deployment and route class. Upload, auth, general requests and verified wallets use the existing limits across replicas. Expired windows reset on request even when TTL cleanup is pending. A store timeout or disconnect fails closed with HTTP 503, and liveness/health stay independently available. Verified wallet buckets use the wallet from the shared session. Set proxy hop trust only for the known ingress topology.
+
+The test command `node --import tsx scripts/v62-replica-drill.ts <fresh-evidence-dir>` starts two reader processes and one worker over isolated Hardhat and MongoDB. It verifies shared authentication limits, session use and revocation, nonce reuse, reader cursor safety and writer restart. Chain reorgs under multiple readers, actual ingress, writer access separation and financial projection consistency under concurrent writes require separate staging acceptance.

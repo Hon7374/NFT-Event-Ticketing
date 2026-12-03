@@ -16,7 +16,8 @@ const { createApp } = await import('../apps/api/src/app.js');
 const { ChainService } = await import('../apps/api/src/services/chain.js');
 const { EventModel, initModels } = await import('../apps/api/src/models/index.js');
 const label = process.argv.find(argument => argument.startsWith('--label='))?.slice(8) ?? 'sample';
-const v2 = process.argv.includes('--v2');
+const version = process.argv.includes('--v3') ? 3 : process.argv.includes('--v2') ? 2 : 1;
+const escrow = version >= 2;
 const eventCount = Number(process.env.NFTICKET_BENCH_EVENTS ?? 41);
 assert.ok(Number.isInteger(eventCount) && eventCount >= 1 && eventCount <= 1000);
 if (!/^[a-z0-9-]+$/i.test(label)) throw Error('Invalid benchmark label');
@@ -32,17 +33,19 @@ let chain: InstanceType<typeof ChainService> | undefined;
 try {
   await mongoose.connect(mongo.getUri('nfticket_benchmark')); await initModels();
   const admin = await provider.getSigner(0), buyer = await provider.getSigner(1), staff = await provider.getSigner(2);
-  const contractName = v2 ? 'EventTicketNFTV2' : 'EventTicketNFT';
+  const contractName = version === 3 ? 'EventTicketNFTV3' : version === 2 ? 'EventTicketNFTV2' : 'EventTicketNFT';
   const artifact = JSON.parse(await readFile(`packages/contracts/artifacts/contracts/${contractName}.sol/${contractName}.json`, 'utf8')) as { abi: ConstructorParameters<typeof ContractFactory>[0]; bytecode: string };
   const deployed = await new ContractFactory(artifact.abi, artifact.bytecode, admin).deploy(await admin.getAddress());
   await deployed.waitForDeployment(); const deployReceipt = (await deployed.deploymentTransaction()!.wait())!;
-  const deployment: Deployment = { ...(v2 ? { version: 2 as const } : {}), address: await deployed.getAddress(), chainId: 31337, blockNumber: deployReceipt.blockNumber,
+  const deployment: Deployment = { version, address: await deployed.getAddress(), chainId: 31337, blockNumber: deployReceipt.blockNumber,
     blockHash: deployReceipt.blockHash, transactionHash: deployReceipt.hash, genesisHash: (await provider.getBlock(0))!.hash!, admin: await admin.getAddress(), rpcUrl, name: 'Isolated benchmark', explorer: null };
   const contract = new Contract(deployment.address, artifact.abi, admin), now = (await provider.getBlock('latest'))!.timestamp;
   let createGas = 0n, createHashValue = '';
   for (let index = 1; index <= eventCount; index++) {
     const metadataURI = `https://example.test/benchmark/${index}`;
-    const receipt = (await (await contract.getFunction('createEvent')(10n ** 15n, 50, now - 60, now + 1800, now + (v2 && index === 2 ? 7200 : 2100), now + 10000, metadataURI)).wait())!;
+    const config = [10n ** 15n, 50, ...(version === 3 ? [20] : []), now - 60, now + 1800,
+      now + (escrow && index === 2 ? 7200 : 2100), now + 10000, metadataURI];
+    const receipt = (await (await contract.getFunction('createEvent')(...config)).wait())!;
     if (index === 1) { createGas = receipt.gasUsed; createHashValue = receipt.hash; }
     await EventModel.create({ scope: `31337:${deployment.address.toLowerCase()}:${deployment.blockHash}`, eventId: String(index), metadataId: `benchmark-${index}`, metadataURI,
       organizer: deployment.admin.toLowerCase(), name: `EPU benchmark ${index}`, description: 'Isolated measured fixture', location: 'EPU lab', category: 'Công nghệ', image: '/images/tech.svg' });
@@ -95,7 +98,7 @@ try {
   await indexer.sync();
   const indexedAt = performance.now();
   let refundGas: string | undefined;
-  if (v2 && eventCount > 1) {
+  if (escrow && eventCount > 1) {
     await (await contract.connect(buyer).getFunction('buyTicket')(2, 1, { value: 10n ** 15n })).wait();
     await (await contract.getFunction('cancelEvent')(2)).wait();
     const refund = (await (await contract.connect(buyer).getFunction('claimRefund')(14, buyer.address)).wait())!;
@@ -106,21 +109,22 @@ try {
     const { measureLoad } = await import('./load-benchmark.js');
     await measureLoad(chain, admin, buyer, staff, eventCount, output, label);
   }
-  if (v2) {
+  if (escrow) {
     await provider.send('evm_setNextBlockTimestamp', [now + 10001]);
     await provider.send('evm_mine', []);
     await (await contract.getFunction('finalizeEvent')(1)).wait();
   }
   const withdraw = (await (await contract.getFunction('withdrawEventRevenue')(1, deployment.admin)).wait())!;
-  if (v2) {
+  if (escrow) {
     assert.equal(await contract.getFunction('totalLiability')(), 0n);
     assert.equal(await provider.getBalance(deployment.address), 0n);
   }
-  const result = { label, startedAt, endedAt: new Date().toISOString(), command: `${process.env.npm_lifecycle_event === 'benchmark' ? 'npm run benchmark --' : 'node --import tsx scripts/benchmark.ts'} --label=${label}`,
+  const versionArg = version === 1 ? '' : ` --v${version}`;
+  const result = { label, startedAt, endedAt: new Date().toISOString(), command: `${process.env.npm_lifecycle_event === 'benchmark' ? 'npm run benchmark --' : 'node --import tsx scripts/benchmark.ts'}${versionArg} --label=${label}`,
     environment: { node: process.version, platform: process.platform, cpu: cpus()[0]?.model, logicalCPUs: cpus().length, ramBytes: totalmem(), network: 'Loopback RPC and real MongoDB; no throttling', fixtures: `${eventCount} real on-chain events, 12 owned NFTs for measured queries`, warmupsPerWorkload: 2, measuredRunsPerWorkload: 10 },
     checkinTimingMs: { submit: acceptedAt-submittedAt, waitForReceipt: confirmedAt-acceptedAt, syncIncludingBacklog: indexedAt-confirmedAt },
     results, gas: { scope: 'Actual gasUsed from isolated EVM receipts, not mainnet cost or gas optimization claim', createEvent: { gasUsed: String(createGas), hash: createHashValue }, buyAndMintOne: { gasUsed: String(purchase.gasUsed), hash: purchase.hash }, checkin: { gasUsed: String(checkin.gasUsed), hash: checkin.hash }, withdraw: { gasUsed: String(withdraw.gasUsed), hash: withdraw.hash } },
-    contractVersion: v2 ? 2 : 1, refundGas, originalMongoAndBlockchainUntouched: true, passed: true };
+    contractVersion: version, refundGas, originalMongoAndBlockchainUntouched: true, passed: true };
   await writeFile(resolve(output, `api-${label}.json`), JSON.stringify(result, null, 2));
   console.log(JSON.stringify({ label, results: results.map(item => ({ workload: item.workload, p50Ms: item.p50Ms, rpcRequests: item.samples[0]?.rpcRequests, mongoQueries: item.samples[0]?.mongoQueries, responseFingerprint: item.responseFingerprint })), passed: true }));
 } finally {

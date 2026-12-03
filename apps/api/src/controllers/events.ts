@@ -11,6 +11,7 @@ import { eventQuery, parseId } from '../validators/index.js';
 import { ApiError } from '../utils/errors.js';
 import { env } from '../config/index.js';
 import { financialLogTypes } from './financial.js';
+import { eventSearchFields } from '../services/event-search-index.js';
 
 export function eventController(chain: ChainService, events: EventService, indexer: Indexer): Record<'list' | 'detail' | 'create' | 'publish' | 'update' | 'metadata' | 'statistics' | 'overview', RequestHandler> {
   return {
@@ -70,14 +71,19 @@ export function eventController(chain: ChainService, events: EventService, index
       const id = String(created.args.eventId);
       await chain.requireOwner(id, address);
       await indexer.sync();
-      await EventModel.updateOne({ _id: draft._id }, { $set: { eventId: id, createdTx: transactionHash } });
+      if (indexer.reader) {
+        const published = await EventModel.exists({ _id: draft._id, scope: chain.scope, eventId: id, createdTx: transactionHash });
+        if (!published) throw new ApiError(503, 'INDEXER_NOT_READY', 'Sự kiện đang chờ tiến trình đồng bộ.');
+      } else {
+        await EventModel.updateOne({ _id: draft._id }, { $set: { eventId: id, createdTx: transactionHash } });
+      }
       res.json(await events.view(id));
     },
     update: async (req, res) => {
       const id = parseId(req.params.id);
       await chain.requireOwner(id, sessionAddress(res));
       const metadata = metadataSchema.parse(req.body);
-      const updated = await EventModel.findOneAndUpdate({ scope: chain.scope, eventId: id }, { $set: metadata });
+      const updated = await EventModel.findOneAndUpdate({ scope: chain.scope, eventId: id }, { $set: { ...metadata, ...eventSearchFields(metadata) } });
       if (!updated) throw new ApiError(404, 'METADATA_NOT_FOUND', 'Metadata không tồn tại trên máy chủ này.');
       res.json(await events.view(id));
     },

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { type Store } from 'express-rate-limit';
 import type { ChainService } from '../services/chain.js';
 import { EventService } from '../services/events.js';
 import type { Indexer } from '../services/indexer.js';
@@ -11,7 +11,8 @@ import { financialController } from '../controllers/financial.js';
 import { requireSession, sessionAddress } from '../middlewares/auth.js';
 import type { uploadController } from '../controllers/uploads.js';
 
-export function apiRouter(chain: ChainService, indexer: Indexer, uploads: ReturnType<typeof uploadController>) {
+export function apiRouter(chain: ChainService, indexer: Indexer, uploads: ReturnType<typeof uploadController>,
+  store: (bucket: string) => Store | undefined = () => undefined) {
   const router = Router();
   const events = new EventService(chain);
   const auth = authController(chain);
@@ -20,8 +21,8 @@ export function apiRouter(chain: ChainService, indexer: Indexer, uploads: Return
   const checkin = checkinController(chain, events, indexer);
   const financial = financialController(chain, indexer);
   const session = requireSession(chain);
-  const authLimit = rateLimit({ windowMs: 10 * 60_000, limit: 40, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu xác thực. Hãy thử lại sau.' } } });
-  const checkinWalletLimit = rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: 'draft-8', legacyHeaders: false,
+  const authLimit = rateLimit({ store: store('auth'), windowMs: 10 * 60_000, limit: 40, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu xác thực. Hãy thử lại sau.' } } });
+  const checkinWalletLimit = rateLimit({ store: store('checkin-wallet'), windowMs: 60_000, limit: 60, standardHeaders: 'draft-8', legacyHeaders: false,
     identifier: 'checkin-wallet', keyGenerator: (_req, res) => sessionAddress(res).toLowerCase(),
     message: { error: { code: 'RATE_LIMIT', message: 'Ví đã gửi quá nhiều yêu cầu kiểm vé. Hãy thử lại sau.' } } });
   // Only shared deployment readiness is cached. Each request checks its own session and roles.

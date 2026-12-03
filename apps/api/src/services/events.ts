@@ -2,6 +2,8 @@ import { saleStatus, type ChainEvent, type EventView, type TicketView } from '@n
 import { EventModel } from '../models/index.js';
 import type { ChainService } from './chain.js';
 import { ApiError } from '../utils/errors.js';
+import { env } from '../config/index.js';
+import { candidateGrams, eventSearchIndexName, eventSearchIndexVersion, searchText } from './event-search-index.js';
 
 type Metadata = Pick<EventView, 'name' | 'description' | 'location' | 'image'> & {
   metadataId: string; metadataURI: string; organizer: string; category: string;
@@ -10,13 +12,13 @@ function fallbackName(id: string) { return `Sự kiện #${id} — chưa có met
 const fallbackDescription = 'Metadata chưa được đồng bộ. Thông tin vé bên dưới được đọc từ Blockchain.';
 const fallbackLocation = 'Chưa có thông tin địa điểm';
 function matches(event: Pick<EventView, 'name' | 'description' | 'location'>, term: string) {
-  return `${event.name} ${event.description} ${event.location}`.toLocaleLowerCase('vi').includes(term);
+  return searchText(event).includes(term);
 }
 export class EventService {
   private listing?: { key: string; rows: Promise<ChainEvent[]> };
   private searchListing?: EventService['listing'];
 
-  constructor(readonly chain: ChainService) {}
+  constructor(readonly chain: ChainService, readonly indexedSearch = env.SEARCH_INDEX_ENABLED) {}
   async metadataBatch(ids: string[]) {
     const rows = await EventModel.find({ scope: this.chain.scope, eventId: { $in: ids } }).lean();
     return new Map(rows.map(row => [row.eventId, row]));
@@ -84,7 +86,9 @@ export class EventService {
     }
     // When fallback text cannot match, only linked metadata can produce search results.
     // Chain reads below still verify ID range, organizer, URI and lifecycle at the same block.
-    const records = await EventModel.find({ scope: this.chain.scope, eventId: { $type: 'string' } }).lean();
+    const linked = { scope: this.chain.scope, eventId: { $type: 'string' as const } };
+    const grams = this.indexedSearch ? candidateGrams(term) : [];
+    const records = grams.length ? await this.indexedMetadata(linked, grams) : await EventModel.find(linked).lean();
     const rows = records.flatMap(row => {
       const id = Number(row.eventId);
       return Number.isSafeInteger(id) && id > 0 && id <= count && String(id) === row.eventId &&
@@ -93,6 +97,15 @@ export class EventService {
     }).sort((a, b) => b.id - a.id);
     const events = await this.snapshot(head.number, head.hash, rows.map(({ id }) => String(id)));
     return events.map((event, index) => this.decorate(event, rows[index]!.row, head.timestamp)).filter(event => matches(event, term));
+  }
+
+  private async indexedMetadata(linked: { scope: string; eventId: { $type: 'string' } }, grams: string[]) {
+    // Backfill only promotes legacy rows. Reading legacy first keeps candidates visible
+    // during promotion. Prefer the newer row if it appears in both queries.
+    const legacy = await EventModel.find({ ...linked, searchIndexVersion: { $ne: eventSearchIndexVersion } }).hint(eventSearchIndexName).lean();
+    const indexed = await EventModel.find({ ...linked, searchIndexVersion: eventSearchIndexVersion,
+      searchGrams: { $all: grams } }).hint(eventSearchIndexName).lean();
+    return [...new Map([...legacy, ...indexed].map(row => [row.eventId, row])).values()];
   }
 
   private snapshot(blockTag: number, blockHash: string, ids?: string[]) {

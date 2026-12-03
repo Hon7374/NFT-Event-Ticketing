@@ -2,6 +2,7 @@ import { CheckinLogModel, CursorModel, EventModel, TransactionModel } from '../m
 import type { ChainService } from './chain.js';
 import { ApiError } from '../utils/errors.js';
 import { env } from '../config/index.js';
+import { setTimeout as delay } from 'node:timers/promises';
 
 export class Indexer {
   private pending: Promise<void> | null = null;
@@ -11,7 +12,7 @@ export class Indexer {
   confirmedHead = 0;
   cursorHeight = 0;
   rebuilds = 0;
-  constructor(readonly chain: ChainService) {}
+  constructor(readonly chain: ChainService, readonly reader = false) {}
   private stopped = false;
   get syncing() { return this.pending !== null; }
   async stop() {
@@ -21,9 +22,27 @@ export class Indexer {
   sync() {
     if (this.stopped) return Promise.reject(new ApiError(503, 'SERVICE_DRAINING', 'API đang dừng.'));
     if (this.pending) return this.pending;
-    this.pending = this.run().then(() => { this.lastError = null; this.lastSuccessAt = Date.now(); }).catch((err: unknown) => { this.checkUncommitted = true; this.lastError = 'INDEXER_SYNC_FAILED'; throw err; }).finally(() => { this.pending = null; });
+    this.pending = (this.reader ? this.waitForWriter() : this.run())
+      .then(() => { this.lastError = null; this.lastSuccessAt = Date.now(); })
+      .catch((err: unknown) => { this.checkUncommitted = true; this.lastError = 'INDEXER_SYNC_FAILED'; throw err; })
+      .finally(() => { this.pending = null; });
     return this.pending;
   }
+  private async waitForWriter() {
+    await this.chain.assertReady();
+    const target = await this.chain.provider.getBlockNumber() - env.CONFIRMATIONS + 1;
+    this.confirmedHead = target;
+    if (target < this.chain.deployment.blockNumber) return;
+    const deadline = Date.now() + 4500;
+    do {
+      const cursor = await CursorModel.findOne({ scope: this.chain.scope }).lean();
+      this.cursorHeight = cursor?.blockNumber ?? 0;
+      if (cursor && cursor.blockNumber >= target && (await this.chain.provider.getBlock(cursor.blockNumber))?.hash === cursor.blockHash) return;
+      await delay(150);
+    } while (!this.stopped && Date.now() < deadline);
+    throw new ApiError(503, 'INDEXER_NOT_READY', 'Dữ liệu tổng hợp đang chờ tiến trình đồng bộ.');
+  }
+
   private async run() {
     await this.chain.assertReady();
     const scope = this.chain.scope;

@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { once } from 'node:events';
+import { createInterface } from 'node:readline';
 import { ContractFactory, JsonRpcProvider, parseEther } from 'ethers';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { createTestRpc } from '../packages/contracts/test-rpc.js';
 import mongoose from 'mongoose';
+import { selectRetainedBackups } from './backup-retention.js';
 
 const run = promisify(execFile);
 const destination = resolve(process.argv[2] ?? '.local/recovery-drill');
@@ -70,6 +73,67 @@ try {
   await execute('verify-backup', [file, scope]);
   await assert.rejects(execute('verify-backup', [file, `${scope}-other`]));
   await assert.rejects(execute('verify-backup', [file, scope], { NFTICKET_BACKUP_KEY: randomBytes(32).toString('hex') }));
+  if (process.env.NFTICKET_RECOVERY_BACKUP_JOB === '1') {
+    const spool = resolve(destination, 'scheduled-spool');
+    const keyA = resolve(destination, 'key-fixture-a'), keyB = resolve(destination, 'key-fixture-b');
+    await Promise.all([keyA, keyB].map(path => writeFile(path, randomBytes(32).toString('hex'), { mode: 0o600, flag: 'wx' })));
+    const overrides = (keyPath: string, keyId: string) => ({ NFTICKET_BACKUP_KEY: undefined, NFTICKET_BACKUP_KEY_FILE: keyPath, NFTICKET_BACKUP_KEY_ID: keyId });
+    const first = await execute('backup-job', [spool, scope], overrides(keyA, 'fixture-a'));
+    assert.equal(first.status, 'verified');
+    const second = await execute('backup-job', [spool, scope], overrides(keyB, 'fixture-b'));
+    assert.equal(second.status, 'verified');
+    const ids = (await readdir(spool)).filter(entry => /^[a-f0-9-]{36}$/.test(entry));
+    assert.equal(ids.length, 2);
+    for (const id of ids) {
+      const directory = resolve(spool, id);
+      const { keyId } = JSON.parse(await readFile(resolve(directory, 'verified.json'), 'utf8')) as { keyId: string };
+      assert.ok(keyId === 'fixture-a' || keyId === 'fixture-b');
+      const encrypted = resolve(directory, 'snapshot.enc');
+      const [oldKey, wrongKey] = keyId === 'fixture-a' ? [keyA, keyB] : [keyB, keyA];
+      await execute('verify-backup', [encrypted, scope], overrides(oldKey, keyId));
+      await assert.rejects(execute('verify-backup', [encrypted, scope], overrides(wrongKey, keyId)));
+    }
+    await writeFile(resolve(spool, '.backup.lock'), 'fixture overlap', { flag: 'wx', mode: 0o600 });
+    const overlap = await execute('backup-job', [spool, scope], overrides(keyB, 'fixture-b'));
+    assert.equal(overlap.status, 'skipped-lock');
+    const policy = selectRetainedBackups([
+      { id: 'latest', createdAt: '2026-12-02T12:00:00.000Z', keyId: 'b' },
+      { id: 'daily', createdAt: '2026-12-01T12:00:00.000Z', keyId: 'b' },
+      { id: 'redundant', createdAt: '2026-12-01T01:00:00.000Z', keyId: 'a' },
+      { id: 'weekly', createdAt: '2026-11-23T12:00:00.000Z', keyId: 'a' },
+      { id: 'monthly', createdAt: '2026-10-12T12:00:00.000Z', keyId: 'a' },
+      { id: 'expired', createdAt: '2026-09-30T12:00:00.000Z', keyId: 'a' },
+    ], new Date('2026-12-02T20:00:00.000Z'));
+    assert.deepEqual(policy.kept.map(row => row.id), ['latest', 'daily', 'weekly', 'monthly']);
+    assert.deepEqual(policy.expired.map(row => row.id), ['redundant', 'expired']);
+    const periodic = spawn(process.execPath, ['--import', 'tsx', 'scripts/backup-job.ts', resolve(destination, 'periodic-spool'), scope, '60'],
+      { env: { ...env, ...overrides(keyB, 'fixture-b') }, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+    const stopped = once(periodic, 'close');
+    const lines = createInterface({ input: periodic.stdout });
+    const ticks: string[] = [];
+    try {
+      await new Promise<void>((complete, fail) => {
+        const timer = setTimeout(() => fail(new Error('Did not receive two verified periodic backups')), 100_000);
+        lines.on('line', message => {
+          const event = JSON.parse(message) as { status: string; timestamp: string };
+          if (event.status !== 'verified') return;
+          ticks.push(event.timestamp);
+          if (ticks.length === 2) { clearTimeout(timer); complete(); }
+        });
+        void stopped.then(() => { clearTimeout(timer); fail(new Error('Periodic backup exited early')); }, error => {
+          clearTimeout(timer);
+          fail(error);
+        });
+      });
+      assert.ok(Date.parse(ticks[1]!) - Date.parse(ticks[0]!) >= 59_000);
+    } finally {
+      lines.close();
+      periodic.kill();
+      await stopped;
+    }
+    results.backupJob = { verifiedSnapshots: ids.length, rotatedKey: true, previousKeyStillVerifies: true, overlapSkipped: true,
+      retentionPlanPassed: true, periodicTicks: ticks };
+  }
   const bad = resolve(destination, 'corrupt.enc');
   await writeFile(bad, Buffer.concat([await readFile(file), Buffer.from('x')]), { flag: 'wx' });
   await writeFile(`${bad}.sha256`, await readFile(`${file}.sha256`), { flag: 'wx' });

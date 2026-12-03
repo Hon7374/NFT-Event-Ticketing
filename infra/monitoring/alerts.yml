@@ -34,3 +34,11 @@ groups:
         for: 10m
         labels: {severity: warning}
         annotations: {summary: "API is using over 1.2 CPU cores against its staging quota of 1.5 cores"}
+      - alert: NFTicketEscrowReconciliationMismatch
+        expr: nfticket_escrow_reconciliation_mismatch == 1
+        for: 2m
+        labels: {severity: critical}
+      - alert: NFTicketEscrowReconciliationUnavailable
+        expr: nfticket_escrow_reconciliation_available == 0
+        for: 3m
+        labels: {severity: warning}

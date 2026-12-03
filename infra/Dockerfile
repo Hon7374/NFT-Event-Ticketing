@@ -6,7 +6,7 @@ COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
 COPY packages/contracts/package.json packages/contracts/package.json
 COPY packages/shared/package.json packages/shared/package.json
-RUN npm ci
+RUN --mount=type=cache,target=/app/.cache/npm npm ci --fetch-retries=3 --fetch-timeout=90000 --maxsockets=4 --prefer-offline
 COPY tsconfig.base.json .
 COPY apps apps
 COPY packages packages
@@ -20,7 +20,7 @@ COPY --from=build /app/apps/api/package.json apps/api/package.json
 COPY --from=build /app/apps/web/package.json apps/web/package.json
 COPY --from=build /app/packages/contracts/package.json packages/contracts/package.json
 COPY --from=build /app/packages/shared/package.json packages/shared/package.json
-RUN npm ci --omit=dev --no-audit --no-fund
+RUN --mount=type=cache,target=/app/.cache/npm npm ci --cache=/app/.cache/npm --omit=dev --no-audit --no-fund --fetch-retries=3 --fetch-timeout=90000 --maxsockets=4 --prefer-offline
 
 FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7 AS api
 WORKDIR /app

@@ -8,7 +8,7 @@ import { env } from '../config/index.js';
 
 const limits = [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10];
 
-export function telemetry(chain: ChainService, indexer: Indexer) {
+export function telemetry(chain: ChainService, indexer: Indexer, extraMetrics = () => [] as string[]) {
   const series = new Map<number, number>();
   const buckets = limits.map(() => 0);
   const started = performance.eventLoopUtilization();
@@ -60,6 +60,7 @@ export function telemetry(chain: ChainService, indexer: Indexer) {
       `nfticket_indexer_rebuilds_total ${indexer.rebuilds}`,
       `nfticket_indexer_latest_success_unixtime ${indexer.lastSuccessAt / 1000}`,
       `nfticket_chain_ready ${chain.ready ? 1 : 0}`,
+      ...extraMetrics(),
     ];
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'text/plain; version=0.0.4; charset=utf-8');

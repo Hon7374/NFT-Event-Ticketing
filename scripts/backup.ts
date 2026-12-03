@@ -9,6 +9,8 @@ if (!file) throw Error('Usage: npm run backup -- <new-encrypted-backup-file>');
 const started = performance.now();
 const chain = new ChainService(await loadDeployment());
 try {
+  const expectedScope = process.env.NFTICKET_BACKUP_EXPECTED_SCOPE;
+  if (expectedScope && expectedScope !== chain.scope) throw new Error('Backup deployment scope mismatch.');
   await chain.assertReady();
   await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
   const session = await mongoose.startSession();

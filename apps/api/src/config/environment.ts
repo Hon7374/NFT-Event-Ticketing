@@ -19,6 +19,10 @@ const schema = z.object({
   CONFIRMATIONS: z.coerce.number().int().min(1).max(64).default(1),
   SHUTDOWN_TIMEOUT_MS: z.coerce.number().int().min(100).max(120000).default(15000),
   INDEXER_INTERVAL_MS: z.coerce.number().int().min(1000).default(3000),
+  SEARCH_INDEX_ENABLED: z.enum(['0', '1']).default('0').transform(value => value === '1'),
+  RATE_LIMIT_STORE: z.enum(['memory', 'mongo']).default('memory'),
+  INDEXER_MODE: z.enum(['embedded', 'reader', 'worker']).default('embedded'),
+  ESCROW_RECONCILE_ENABLED: z.enum(['0', '1']).default('0').transform(value => value === '1'),
   SESSION_GENERATION: z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/).optional(),
   METRICS_TOKEN: z.string().regex(/^[A-Za-z0-9._~-]{32,256}$/).optional(),
   STRUCTURED_LOGGING: z.enum(['0', '1']).default('0').transform(value => value === '1'),
@@ -53,6 +57,9 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
   const parsed = schema.safeParse({ ...input, MONGODB_URI: mongo, RPC_URL: rpc, METRICS_TOKEN: secret(input, 'METRICS_TOKEN') });
   if (!parsed.success) throw settingsError(parsed.error.issues.map(issue => String(issue.path[0])));
   const config = parsed.data;
+  if (config.INDEXER_MODE === 'reader' && config.RATE_LIMIT_STORE !== 'mongo') {
+    throw settingsError(['RATE_LIMIT_STORE']);
+  }
   const appEnv = config.APP_ENV ?? config.NODE_ENV;
   const protectedEnvironment = appEnv === 'staging' || appEnv === 'production';
   if (protectedEnvironment !== (config.NODE_ENV === 'production') || (!protectedEnvironment && appEnv !== config.NODE_ENV)) {

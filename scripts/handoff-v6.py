@@ -20,7 +20,8 @@ def files_under(directory, prefix):
             and (not prefix or path.suffix.lower() in {'.json', '.txt', '.log', '.md', '.png', '.csv'})}
 
 
-def package(target, verification, version='V6'):
+def package(target, verification, version='V6', final_v62=False):
+    require(not final_v62 or version == 'V6.2', 'Final V6.2 requires --version V6.2')
     require(not target.exists() and not verification.exists(), 'Choose fresh output and verification directories')
     target.mkdir(parents=True)
     verification.mkdir(parents=True)
@@ -31,14 +32,19 @@ def package(target, verification, version='V6'):
     source['foundry.toml'] = ROOT / 'foundry.toml'
     report_name = 'MASTER_V6_FINAL_REPORT.md'
     evidence_directory = 'master-v6'
-    if version == 'V6.1':
-        report_name = 'MASTER_V6_1_FINAL_REPORT.md'
-        evidence_directory = 'master-v6.1'
+    if version in {'V6.1', 'V6.2'}:
+        report_name = 'MASTER_V6_1_FINAL_REPORT.md' if version == 'V6.1' else 'MASTER_V6_2_CHECKPOINT.md'
+        evidence_directory = 'master-v6.1' if version == 'V6.1' else 'master-v6.2'
         source.update(files_under(ROOT / '.github', False))
         for name in ['.gitattributes', 'RELEASE_FREEZE_V6_1.json']:
             source[name] = ROOT / name
+    if final_v62:
+        report_name = 'MASTER_V6_2_FINAL_REPORT.md'
+        source['RELEASE_FREEZE_V6_2.json'] = ROOT / 'RELEASE_FREEZE_V6_2.json'
     evidence_prefix = f'docs/evidence/{evidence_directory}'
     evidence = files_under(ROOT / evidence_prefix, True)
+    if final_v62:
+        evidence.update(files_under(ROOT / 'docs/evidence/master-v6.2-final', True))
     defense = {key: value for key, value in source.items() if key.startswith('docs/defense/') or key in {
         'docs/DEMO_README.md', 'docs/DEMO_SCRIPT.md', f'docs/{report_name}'}}
     contracts = {key: value for key, value in source.items() if key.startswith((
@@ -49,7 +55,8 @@ def package(target, verification, version='V6'):
                       or any(part in key for part in ('compiled-artifacts', 'contract.', 'audit-', '/slither', '/foundry', '/z3-'))})
     infrastructure = {key: value for key, value in source.items() if key.startswith(('infra/', 'docs/operations/')) or key in {
         '.dockerignore', 'docker-compose.yml', '.env.example', 'scripts/backup.ts', 'scripts/backup-store.ts',
-        'scripts/restore.ts', 'scripts/verify-backup.ts', 'scripts/v6-recovery-drill.ts'}}
+        'scripts/restore.ts', 'scripts/verify-backup.ts', 'scripts/v6-recovery-drill.ts', 'scripts/backup-job.ts',
+        'scripts/backup-lock.ts', 'scripts/backup-retention.ts', 'scripts/v62-scan-images.mjs', 'scripts/v62-replica-drill.ts'}}
     with tempfile.TemporaryDirectory(prefix='nfticket-v6-demo-') as temporary:
         demo = select_demo(source, Path(temporary))
         if version == 'V6.1':
@@ -76,7 +83,10 @@ def package(target, verification, version='V6'):
             extract_verified(archive, destination, manifest)
             require(sha(archive.read_bytes()) == summary['sha256'], 'Archive changed during verification')
             results[group] = {**summary, 'crcAndManifest': 'PASS', 'extraction': 'PASS'}
-    report = target / f'NFTicket-FINAL-HANDOFF-REPORT-{version}.md'
+    checkpoint = version == 'V6.2' and not final_v62
+    state = 'REMEDIATION_CANDIDATE' if version == 'V6.2' else 'CANDIDATE'
+    report_kind = 'CHECKPOINT' if checkpoint else 'FINAL-HANDOFF'
+    report = target / f'NFTicket-{report_kind}-REPORT-{version}.md'
     shutil.copyfile(ROOT / f'docs/{report_name}', report)
     sidecar = target / f'NFTicket-verification-{version}.json'
     verify_runs = {}
@@ -84,7 +94,7 @@ def package(target, verification, version='V6'):
     require(node is not None, 'Node is required for clean archive verification')
     logs = target / 'archive-verification'
     runner = verification / 'source/scripts/v6-evidence.mjs'
-    source_profiles = ('install', 'regression', 'deployment') if version == 'V6.1' else ('install', 'regression')
+    source_profiles = ('install', 'regression', 'deployment') if version in {'V6.1', 'V6.2'} else ('install', 'regression')
     for workspace, profiles in [('source', source_profiles), ('demo', ('install', 'build'))]:
         for profile in profiles:
             run_dir = logs / workspace / profile
@@ -96,7 +106,8 @@ def package(target, verification, version='V6'):
             if profile == 'install' and result.returncode != 0:
                 break
     if verify_runs.get('demo-build', {}).get('exitCode') == 0:
-        command = [node, '--dns-result-order=ipv4first', str(verification / 'source/scripts/verify-demo.mjs'), '--v2']
+        demo_version = '--v3' if final_v62 else '--v2'
+        command = [node, '--dns-result-order=ipv4first', str(verification / 'source/scripts/verify-demo.mjs'), demo_version]
         log = logs / 'demo' / 'live-demo.log'
         start = now()
         with log.open('wb') as stream:
@@ -108,7 +119,20 @@ def package(target, verification, version='V6'):
     verify_scan = scan(verify_evidence, verification / 'source')
     require(verify_scan['passed'], 'Archive verification log secret scan flagged files')
     complete = len(verify_runs) == len(source_profiles) + 3 and all(run['exitCode'] == 0 for run in verify_runs.values())
-    save(sidecar, {'timestampUtc': now(), 'state': 'CANDIDATE', 'cleanArchiveVerification': 'PASS' if complete else 'FAIL',
+    for run in verify_runs.values():
+        for key in ('ledger', 'log'):
+            if key in run:
+                require(run[key] in verify_evidence, 'Missing archive verification record: ' + run[key])
+        if 'ledger' in run:
+            raw = json.loads(verify_evidence[run['ledger']].read_text(encoding='utf-8'))
+            for row in raw['results']:
+                for log in row['logs'].values():
+                    referenced = (Path(run['ledger']).parent / log['file']).as_posix()
+                    require(referenced in verify_evidence and sha(verify_evidence[referenced].read_bytes()) == log['sha256'],
+                            'Missing or changed archive verification log: ' + referenced)
+    save(sidecar, {'timestampUtc': now(), 'state': state,
+                   **({'releaseDecision': 'PRODUCTION_HOLD', 'authorizesProduction': False} if final_v62 else {}),
+                   'cleanArchiveVerification': 'PASS' if complete else 'FAIL',
                    'archiveVerification': results,
                    'sourceAndEvidenceSecretScan': scans, 'cleanSourceArchiveChecks': verify_runs,
                    'verificationLogScan': verify_scan})
@@ -117,7 +141,7 @@ def package(target, verification, version='V6'):
     sums = target / f'SHA256SUMS-{version}.txt'
     sums.write_text(''.join(f'{sha(path.read_bytes())}  {name}\n' for name, path in sorted(deliverables.items())), encoding='ascii')
     deliverables[sums.name] = sums
-    final = target / f'NFTicket-FINAL-HANDOFF-{version}.zip'
+    final = target / f'NFTicket-{report_kind}-{version}.zip'
     result = write_zip(deliverables, final, f'HANDOFF_MANIFEST_{version}.json')
     # The aggregate contains nested ZIP files, so verify their bytes against the manifest directly.
     with zipfile.ZipFile(final) as archive:
@@ -125,7 +149,7 @@ def package(target, verification, version='V6'):
         require(set(archive.namelist()) == {*deliverables, result['manifest']}, 'Aggregate entries differ')
         require(all(sha(archive.read(name)) == sha(path.read_bytes()) for name, path in deliverables.items()), 'Aggregate checksum failed')
     (target / f'{final.name}.sha256').write_text(f"{result['sha256']}  {final.name}\n", encoding='ascii')
-    print(json.dumps({'archive': result, 'verificationWorkspace': str(verification), 'state': 'CANDIDATE'}))
+    print(json.dumps({'archive': result, 'verificationWorkspace': str(verification), 'state': state}))
     if not complete:
         sys.exit(1)
 
@@ -134,6 +158,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('target', type=Path)
     parser.add_argument('verification', type=Path)
-    parser.add_argument('--version', choices=['V6', 'V6.1'], default='V6')
+    parser.add_argument('--version', choices=['V6', 'V6.1', 'V6.2'], default='V6')
+    parser.add_argument('--final-v62', action='store_true')
     options = parser.parse_args()
-    package(options.target.resolve(), options.verification.resolve(), options.version)
+    package(options.target.resolve(), options.verification.resolve(), options.version, options.final_v62)

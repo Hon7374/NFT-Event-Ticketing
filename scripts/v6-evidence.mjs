@@ -39,6 +39,9 @@ function fingerprints() {
     dependencies: files['package-lock.json'],
     contract: files['packages/contracts/contracts/EventTicketNFT.sol'],
     contractV2: files['packages/contracts/contracts/EventTicketNFTV2.sol'] ?? null,
+    contractV3: files['packages/contracts/contracts/EventTicketNFTV3.sol'] ?? null,
+    disputePrototype: files['packages/contracts/contracts/prototype/EventTicketDisputePrototype.sol'] ?? null,
+    databaseSchema: files['apps/api/src/models/index.ts'] ?? null,
     compilerConfiguration: files['packages/contracts/hardhat.config.ts'] ?? files['packages/contracts/hardhat.config.cjs'],
     testHarness: sha(JSON.stringify(testHarness)),
   };

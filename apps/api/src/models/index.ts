@@ -1,4 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
+import { eventSearchFields, eventSearchIndexName } from '../services/event-search-index.js';
+import { rateLimitCollection } from '../services/mongo-rate-limit.js';
 // Fail requests promptly during an outage; the MongoDB driver still reconnects.
 mongoose.set('bufferCommands', false);
 mongoose.set('autoCreate', false);
@@ -10,8 +12,16 @@ const eventSchema = new Schema({
   metadataURI: { type: String, required: true }, name: { type: String, required: true },
   description: { type: String, required: true }, location: { type: String, required: true }, image: { type: String, required: true },
   category: { type: String, required: true }, createdTx: String,
+  searchIndexVersion: { type: Number, select: false }, searchGrams: { type: [String], default: undefined, select: false },
 }, { timestamps: true });
 eventSchema.index({ scope: 1, eventId: 1 }, { unique: true, partialFilterExpression: { eventId: { $type: 'string' } } });
+eventSchema.index({ scope: 1, searchIndexVersion: 1, searchGrams: 1 }, { name: eventSearchIndexName,
+  partialFilterExpression: { eventId: { $type: 'string' } } });
+eventSchema.pre('validate', function () {
+  if (!this.isNew && !['name', 'description', 'location'].some(field => this.isModified(field))) return;
+  if ([this.name, this.description, this.location].some(field => typeof field !== 'string')) return;
+  this.set(eventSearchFields(this));
+});
 export const EventModel = mongoose.model('Event', eventSchema);
 export const UserModel = mongoose.model('User', new Schema({ address: { type: String, required: true, unique: true }, lastLogin: Date }, { timestamps: true }));
 const nonceSchema = new Schema({ nonce: { type: String, required: true, unique: true }, address: { type: String, required: true }, scope: { type: String, required: true }, message: { type: String, required: true }, expiresAt: { type: Date, required: true } });
@@ -34,4 +44,5 @@ export async function initModels() {
     await m.createCollection();
     await m.createIndexes();
   }));
+  await mongoose.connection.db!.collection(rateLimitCollection).createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 }
