@@ -106,4 +106,57 @@ describe('EventTicketNFTV3 wallet limits and escrow', () => {
     expect(await ticket.totalLiability()).eq(0);
     expect(await ethers.provider.getBalance(await ticket.getAddress())).eq(0);
   });
+
+  it('reconciles V3 escrow after 96 seeded purchase attempts, refunds and settlements', async () => {
+    const { ticket, buyer, other, organizer, saleStart, saleEnd, eventStart, eventEnd } = await loadFixture(fixture);
+    const count = 8;
+    for (let id = 3; id <= count; id++) {
+      await ticket.createEvent(price, 5, 3, saleStart, saleEnd, eventStart, eventEnd, `fixture:seed-${id}`);
+    }
+    const actors = [buyer, other, organizer] as const;
+    const orders = Array.from({ length: count }, () => ({ sold: 0, bought: [0, 0, 0], tokens: [] as { id: number; actor: number }[] }));
+    let seed = 0x62a01n, liability = 0n, token = 1;
+    function draw(mod: number) {
+      seed = (1664525n * seed + 1013904223n) & 0xffffffffn;
+      return Number((seed >> 8n) % BigInt(mod));
+    }
+    for (let i = 0; i < 96; i++) {
+      const id = draw(count) + 1, actor = draw(3), quantity = draw(3) + 1;
+      const row = orders[id - 1]!, who = actors[actor]!;
+      const purchased = row.bought[actor]!;
+      const tx = ticket.connect(who).buyTicket(id, quantity, { value: price * BigInt(quantity) });
+      if (purchased + quantity > 3) await expect(tx).revertedWithCustomError(ticket, 'WalletPurchaseLimitExceeded');
+      else if (row.sold + quantity > 5) await expect(tx).revertedWithCustomError(ticket, 'SoldOut');
+      else {
+        await tx;
+        row.bought[actor] = purchased + quantity;
+        row.sold += quantity;
+        liability += price * BigInt(quantity);
+        for (let n = 0; n < quantity; n++) row.tokens.push({ id: token++, actor });
+      }
+      expect(await ticket.purchasedBy(id, who.address)).eq(row.bought[actor]!);
+      expect((await ticket.getEventDetails(id)).sold).eq(row.sold);
+      expect(await ticket.totalLiability()).eq(liability);
+    }
+    for (let id = 1; id <= count; id += 2) {
+      await ticket.cancelEvent(id);
+      for (const item of orders[id - 1]!.tokens) {
+        const who = actors[item.actor]!;
+        expect(await ticket.ownerOf(item.id)).eq(who.address);
+        await ticket.connect(who).claimRefund(item.id, who.address);
+        liability -= price;
+        expect(await ticket.totalLiability()).eq(liability);
+      }
+    }
+    await time.increaseTo(eventEnd + 1);
+    for (let id = 2; id <= count; id += 2) {
+      await ticket.finalizeEvent(id);
+      const proceeds = BigInt(orders[id - 1]!.sold) * price;
+      if (proceeds > 0n) await ticket.withdrawEventRevenue(id, organizer.address);
+      liability -= proceeds;
+      expect(await ticket.totalLiability()).eq(liability);
+    }
+    expect(liability).eq(0);
+    expect(await ethers.provider.getBalance(await ticket.getAddress())).eq(0);
+  });
 });

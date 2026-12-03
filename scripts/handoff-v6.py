@@ -57,6 +57,10 @@ def package(target, verification, version='V6', final_v62=False):
         '.dockerignore', 'docker-compose.yml', '.env.example', 'scripts/backup.ts', 'scripts/backup-store.ts',
         'scripts/restore.ts', 'scripts/verify-backup.ts', 'scripts/v6-recovery-drill.ts', 'scripts/backup-job.ts',
         'scripts/backup-lock.ts', 'scripts/backup-retention.ts', 'scripts/v62-scan-images.mjs', 'scripts/v62-replica-drill.ts'}}
+    if final_v62:
+        infrastructure.update({key: value for key, value in source.items() if key.startswith(('apps/', 'packages/', 'scripts/'))
+                               or key in {'package.json', 'package-lock.json', 'tsconfig.base.json', '.npmrc', 'RELEASE_FREEZE_V6_2.json'}})
+        contracts['RELEASE_FREEZE_V6_2.json'] = source['RELEASE_FREEZE_V6_2.json']
     with tempfile.TemporaryDirectory(prefix='nfticket-v6-demo-') as temporary:
         demo = select_demo(source, Path(temporary))
         if version == 'V6.1':
@@ -71,6 +75,12 @@ def package(target, verification, version='V6', final_v62=False):
             'SMART-CONTRACT-AUDIT': contracts,
             'DEFENSE': defense,
         }
+        if final_v62:
+            groups['FINANCIAL-GOVERNANCE-PROTOTYPE'] = {
+                key: value for key, value in contracts.items()
+                if key.startswith(('packages/', 'docs/architecture/')) or key in {
+                    'package.json', 'package-lock.json', '.npmrc', 'tsconfig.base.json',
+                    'apps/api/package.json', 'apps/web/package.json'}}
         scans = scan({**source, **evidence}, ROOT)
         require(scans['passed'], 'Secret scan flagged files: ' + json.dumps(scans['findings'], ensure_ascii=False))
         results = {}
@@ -79,6 +89,8 @@ def package(target, verification, version='V6', final_v62=False):
             archive = target / f'NFTicket-{group}-{version}.zip'
             summary = write_zip(files, archive, manifest)
             destinations = {'SUBMISSION-SOURCE': verification / 'source', 'DEMO': verification / 'demo'}
+            if final_v62:
+                destinations['INFRASTRUCTURE'] = verification / 'infrastructure'
             destination = destinations.get(group, Path(temporary) / group)
             extract_verified(archive, destination, manifest)
             require(sha(archive.read_bytes()) == summary['sha256'], 'Archive changed during verification')
@@ -115,6 +127,24 @@ def package(target, verification, version='V6', final_v62=False):
                                     check=False, timeout=600)
         verify_runs['demo-live'] = {'command': command, 'startedAt': start, 'endedAt': now(), 'exitCode': result.returncode,
                                     'sha256': sha(log.read_bytes()), 'log': log.relative_to(target).as_posix()}
+    infrastructure_checks = {}
+    if final_v62:
+        work = verification / 'infrastructure'
+        for component in ('api', 'web'):
+            command = ['docker', 'build', '--platform', 'linux/amd64', '-f', 'infra/Dockerfile', '--target', component,
+                       '--tag', f'nfticket-v62-extracted:{component}', '.']
+            log = logs / 'infrastructure' / f'{component}-build.log'
+            log.parent.mkdir(parents=True, exist_ok=True)
+            start = now()
+            with log.open('wb') as stream:
+                try:
+                    code = subprocess.run(command, cwd=work, stdout=stream, stderr=subprocess.STDOUT, check=False, timeout=900).returncode
+                except (OSError, subprocess.TimeoutExpired) as error:
+                    stream.write((str(error) + '\n').encode())
+                    code = None
+            infrastructure_checks[component] = {'command': command, 'cwd': str(work), 'startedAt': start,
+                                                'endedAt': now(), 'exitCode': code,
+                                                'sha256': sha(log.read_bytes()), 'log': log.relative_to(target).as_posix()}
     verify_evidence = {file.relative_to(target).as_posix(): file for file in logs.rglob('*') if file.is_file()}
     verify_scan = scan(verify_evidence, verification / 'source')
     require(verify_scan['passed'], 'Archive verification log secret scan flagged files')
@@ -133,6 +163,7 @@ def package(target, verification, version='V6', final_v62=False):
     save(sidecar, {'timestampUtc': now(), 'state': state,
                    **({'releaseDecision': 'PRODUCTION_HOLD', 'authorizesProduction': False} if final_v62 else {}),
                    'cleanArchiveVerification': 'PASS' if complete else 'FAIL',
+                   **({'infrastructureRebuild': infrastructure_checks} if final_v62 else {}),
                    'archiveVerification': results,
                    'sourceAndEvidenceSecretScan': scans, 'cleanSourceArchiveChecks': verify_runs,
                    'verificationLogScan': verify_scan})
@@ -150,7 +181,7 @@ def package(target, verification, version='V6', final_v62=False):
         require(all(sha(archive.read(name)) == sha(path.read_bytes()) for name, path in deliverables.items()), 'Aggregate checksum failed')
     (target / f'{final.name}.sha256').write_text(f"{result['sha256']}  {final.name}\n", encoding='ascii')
     print(json.dumps({'archive': result, 'verificationWorkspace': str(verification), 'state': state}))
-    if not complete:
+    if not complete or any(run['exitCode'] != 0 for run in infrastructure_checks.values()):
         sys.exit(1)
 
 
