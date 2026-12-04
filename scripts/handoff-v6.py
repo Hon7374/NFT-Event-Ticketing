@@ -22,7 +22,8 @@ def files_under(directory, prefix):
 
 def package(target, verification, version='V6', final_v62=False):
     require(not final_v62 or version == 'V6.2', 'Final V6.2 requires --version V6.2')
-    v63 = version == 'V6.3'
+    v631 = version == 'V6.3.1'
+    v63 = version in {'V6.3', 'V6.3.1'}
     require(not target.exists() and not verification.exists(), 'Choose fresh output and verification directories')
     target.mkdir(parents=True)
     verification.mkdir(parents=True)
@@ -33,7 +34,7 @@ def package(target, verification, version='V6', final_v62=False):
     source['foundry.toml'] = ROOT / 'foundry.toml'
     report_name = 'MASTER_V6_FINAL_REPORT.md'
     evidence_directory = 'master-v6'
-    if version in {'V6.1', 'V6.2', 'V6.3'}:
+    if final_v62 or v63 or version in {'V6.1', 'V6.2'}:
         report_name = 'MASTER_V6_1_FINAL_REPORT.md' if version == 'V6.1' else 'MASTER_V6_2_CHECKPOINT.md'
         evidence_directory = 'master-v6.1' if version == 'V6.1' else 'master-v6.2'
         source.update(files_under(ROOT / '.github', False))
@@ -43,9 +44,10 @@ def package(target, verification, version='V6', final_v62=False):
         report_name = 'MASTER_V6_2_FINAL_REPORT.md'
         source['RELEASE_FREEZE_V6_2.json'] = ROOT / 'RELEASE_FREEZE_V6_2.json'
     if v63:
-        report_name = 'MASTER_V6_3_FINAL_REPORT.md'
-        evidence_directory = 'master-v6.3'
-        source['RELEASE_FREEZE_V6_3.json'] = ROOT / 'RELEASE_FREEZE_V6_3.json'
+        report_name = 'MASTER_V6_3_1_FINAL_REPORT.md' if v631 else 'MASTER_V6_3_FINAL_REPORT.md'
+        evidence_directory = 'master-v6.3.1' if v631 else 'master-v6.3'
+        freeze_name = 'RELEASE_FREEZE_V6_3_1.json' if v631 else 'RELEASE_FREEZE_V6_3.json'
+        source[freeze_name] = ROOT / freeze_name
     evidence_prefix = f'docs/evidence/{evidence_directory}'
     evidence = files_under(ROOT / evidence_prefix, True)
     if final_v62:
@@ -63,10 +65,11 @@ def package(target, verification, version='V6', final_v62=False):
         'scripts/restore.ts', 'scripts/verify-backup.ts', 'scripts/v6-recovery-drill.ts', 'scripts/backup-job.ts',
         'scripts/backup-lock.ts', 'scripts/backup-retention.ts', 'scripts/v62-scan-images.mjs', 'scripts/v62-replica-drill.ts'}}
     if final_v62 or v63:
+        if final_v62:
+            freeze_name = 'RELEASE_FREEZE_V6_2.json'
         infrastructure.update({key: value for key, value in source.items() if key.startswith(('apps/', 'packages/', 'scripts/'))
                                or key in {'package.json', 'package-lock.json', 'tsconfig.base.json', '.npmrc',
-                                          'RELEASE_FREEZE_V6_3.json' if v63 else 'RELEASE_FREEZE_V6_2.json'}})
-        freeze_name = 'RELEASE_FREEZE_V6_3.json' if v63 else 'RELEASE_FREEZE_V6_2.json'
+                                          freeze_name}})
         contracts[freeze_name] = source[freeze_name]
     with tempfile.TemporaryDirectory(prefix='nfticket-v6-demo-') as temporary:
         demo = select_demo(source, Path(temporary))
@@ -115,7 +118,7 @@ def package(target, verification, version='V6', final_v62=False):
     require(node is not None, 'Node is required for clean archive verification')
     logs = target / 'archive-verification'
     runner = verification / 'source/scripts/v6-evidence.mjs'
-    source_profiles = ('install', 'regression', 'deployment') if version in {'V6.1', 'V6.2', 'V6.3'} else ('install', 'regression')
+    source_profiles = ('install', 'regression', 'deployment') if v63 or version in {'V6.1', 'V6.2'} else ('install', 'regression')
     for workspace, profiles in [('source', source_profiles), ('demo', ('install', 'build'))]:
         for profile in profiles:
             run_dir = logs / workspace / profile
@@ -199,7 +202,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('target', type=Path)
     parser.add_argument('verification', type=Path)
-    parser.add_argument('--version', choices=['V6', 'V6.1', 'V6.2', 'V6.3'], default='V6')
+    parser.add_argument('--version', choices=['V6', 'V6.1', 'V6.2', 'V6.3', 'V6.3.1'], default='V6')
     parser.add_argument('--final-v62', action='store_true')
     options = parser.parse_args()
     package(options.target.resolve(), options.verification.resolve(), options.version, options.final_v62)

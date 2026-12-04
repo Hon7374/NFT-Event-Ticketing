@@ -6,6 +6,8 @@ ETH và NFT trong demo là tài sản giả lập. Dùng một profile MetaMask 
 
 Từ thư mục vừa giải nén sang ổ D, chạy `npm ci` và `npm run compile`. Dùng MongoDB local với một database riêng. Các lệnh PowerShell dưới đây đặt cấu hình cho từng cửa sổ terminal chạy demo.
 
+Với V6.3.1, dùng `npm run start:local` để kiểm tra hoặc khởi động demo. Chỉ dùng `npm run start:local -- --seed` khi tạo sandbox mới. Nếu chain hiện tại và manifest khác nhau, giữ lại cả hai để đối chiếu trước khi chọn workspace mới.
+
 ```powershell
 $env:CONTRACT_VERSION = '4'
 $env:RPC_URL = 'http://127.0.0.1:8545'

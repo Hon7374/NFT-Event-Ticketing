@@ -22,7 +22,7 @@ export function apiRouter(chain: ChainService, indexer: Indexer, uploads: Return
   const tickets = ticketController(chain, events);
   const checkin = checkinController(chain, events, indexer);
   const financial = financialController(chain, indexer);
-  const governance = governanceController(chain);
+  const governance = governanceController(chain, indexer);
   const session = requireSession(chain);
   const authLimit = rateLimit({ store: store('auth'), windowMs: 10 * 60_000, limit: 40, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu xác thực. Hãy thử lại sau.' } } });
   const checkinWalletLimit = rateLimit({ store: store('checkin-wallet'), windowMs: 60_000, limit: 60, standardHeaders: 'draft-8', legacyHeaders: false,
@@ -57,6 +57,7 @@ export function apiRouter(chain: ChainService, indexer: Indexer, uploads: Return
   router.get('/events/:id/financials', financial.event);
   router.get('/events/:id/governance', async (req, res) => { res.json(await chain.governance(parseId(req.params.id))); });
   router.get('/events/:id/governance/court', session, governance.courtAccess);
+  router.get('/events/:id/governance/history', session, governance.history);
   router.post('/events/:id/governance/evidence/:tokenId', session, governance.saveEvidence);
   router.get('/events/:id/governance/evidence/:tokenId', session, governance.readEvidence);
   router.put('/events/:id', session, event.update);

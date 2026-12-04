@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
 import { z } from 'zod';
+import { isIsolatedRpcUrl } from '@nfticket/shared';
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
@@ -13,7 +14,7 @@ const schema = z.object({
   MONGODB_URI: z.string().max(4096).regex(/^mongodb(?:\+srv)?:\/\/[^\s]+$/).default('mongodb://127.0.0.1:27017/nfticket'),
   RPC_URL: z.url().max(4096).default('http://127.0.0.1:8545'),
   CHAIN_ID: z.coerce.number().int().positive().default(31337),
-  CONTRACT_VERSION: z.enum(['1', '2', '3', '4']).default('1'),
+  CONTRACT_VERSION: z.enum(['1', '2', '3', '4']).default('4'),
   UPLOAD_DIR: z.string().min(1).default('.local/uploads'),
   DEPLOYMENT_FILE: z.string().min(1).optional(),
   CONFIRMATIONS: z.coerce.number().int().min(1).max(64).default(1),
@@ -65,15 +66,18 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
   if (protectedEnvironment !== (config.NODE_ENV === 'production') || (!protectedEnvironment && appEnv !== config.NODE_ENV)) {
     throw settingsError(['NODE_ENV', 'APP_ENV']);
   }
-  const rpcProtocol = new URL(config.RPC_URL).protocol;
-  if (rpcProtocol !== 'http:' && rpcProtocol !== 'https:') throw settingsError(['RPC_URL']);
+  if (config.CHAIN_ID !== 31337 || !isIsolatedRpcUrl(config.RPC_URL)) {
+    throw settingsError([
+      ...(config.CHAIN_ID === 31337 ? [] : ['CHAIN_ID']),
+      ...(isIsolatedRpcUrl(config.RPC_URL) ? [] : ['RPC_URL']),
+    ]);
+  }
   if (protectedEnvironment) {
     const invalid = [
       ...(mongo && /^mongodb(?:\+srv)?:\/\/[^:/@\s]+:[^/@\s]+@[^/]+\/[^?\s/]+/.test(mongo) ? [] : ['MONGODB_URI']),
-      ...(rpc && rpcProtocol === 'https:' ? [] : ['RPC_URL']),
       ...(isHttpsOrigin(config.WEB_ORIGIN) ? [] : ['WEB_ORIGIN']),
       ...(isHttpsOrigin(config.PUBLIC_API_URL) ? [] : ['PUBLIC_API_URL']),
-      ...(input.CHAIN_ID && config.CHAIN_ID !== 31337 ? [] : ['CHAIN_ID']),
+      ...(config.CONTRACT_VERSION === '4' ? [] : ['CONTRACT_VERSION']),
       ...(config.SESSION_GENERATION ? [] : ['SESSION_GENERATION']),
     ];
     if (invalid.length) throw settingsError(invalid);

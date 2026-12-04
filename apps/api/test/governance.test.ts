@@ -83,11 +83,19 @@ after(async () => {
 
 it('rejects non-loopback endpoints and mismatched Hardhat instance without transmitting any transaction', async () => {
   assert.throws(() => new ChainService(deployment, 'https://example.invalid'), /loopback/);
-  const wrong = new ChainService({ ...deployment, instanceId: id('wrong instance') }, deployment.rpcUrl);
-  try {
-    await assert.rejects(wrong.assertReady(), /Hardhat Local/);
-    assert.equal(wrong.ready, false);
-  } finally { wrong.provider.destroy(); }
+  for (const chainId of [1, 56, 137, 11155111]) {
+    assert.throws(() => new ChainService({ ...deployment, chainId }, deployment.rpcUrl), /loopback/);
+  }
+  for (const changed of [
+    { instanceId: id('wrong instance') }, { genesisHash: id('wrong genesis') }, { runtimeCodeHash: id('wrong bytecode') },
+    { court: outsider.address }, { address: outsider.address },
+  ]) {
+    const wrong = new ChainService({ ...deployment, ...changed }, deployment.rpcUrl);
+    try {
+      await assert.rejects(wrong.assertReady(), { code: 'DEPLOYMENT_MISMATCH' });
+      assert.equal(wrong.ready, false);
+    } finally { wrong.provider.destroy(); }
+  }
 });
 
 it('uses private committed evidence, Safe hash approvals, finalized projections, and partial refunds', async () => {
@@ -138,6 +146,11 @@ it('uses private committed evidence, Safe hash approvals, finalized projections,
   const rows = await TransactionModel.find({ scope: chain.scope, type: { $in: ['DisputeFiled', 'DecisionRecorded', 'TicketRefunded'] } }).lean();
   assert.deepEqual(rows.map(row => row.type).sort(), ['DecisionRecorded', 'DisputeFiled', 'TicketRefunded']);
   assert.equal(rows.some(row => JSON.stringify(row).includes(description)), false);
+  await request(app).get('/api/events/1/governance/history').set('Cookie', outsiderCookie).expect(403);
+  const history = await request(app).get('/api/events/1/governance/history?limit=2').set('Cookie', courtCookie).expect(200);
+  assert.equal(history.body.total, 3);
+  assert.equal(history.body.items.length, 2);
+  assert.equal(JSON.stringify(history.body).includes(description), false);
 });
 
 it('restores V4 private evidence from an encrypted snapshot and reconstructs financial logs', async () => {

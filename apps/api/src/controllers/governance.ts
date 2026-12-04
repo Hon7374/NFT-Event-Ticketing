@@ -2,11 +2,12 @@ import { randomBytes } from 'node:crypto';
 import { AbiCoder, Contract, keccak256, ZeroHash } from 'ethers';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
-import { DisputeEvidenceModel } from '../models/index.js';
+import { DisputeEvidenceModel, TransactionModel } from '../models/index.js';
 import { sessionAddress } from '../middlewares/auth.js';
 import type { ChainService } from '../services/chain.js';
+import type { Indexer } from '../services/indexer.js';
 import { ApiError } from '../utils/errors.js';
-import { parseId } from '../validators/index.js';
+import { pageSchema, parseId } from '../validators/index.js';
 import { identifyImage } from './uploads.js';
 
 const input = z.strictObject({ description: z.string().trim().min(10).max(4000),
@@ -21,7 +22,7 @@ export function evidenceCommitment(salt: string, description: string, attachment
     [salt, description, attachmentType, Buffer.from(attachmentBase64, 'base64')]));
 }
 
-export function governanceController(chain: ChainService) {
+export function governanceController(chain: ChainService, indexer: Indexer) {
   const saveEvidence: RequestHandler = async (req, res) => {
     const eventId = parseId(req.params.id), tokenId = parseId(req.params.tokenId);
     const owner = sessionAddress(res);
@@ -75,5 +76,22 @@ export function governanceController(chain: ChainService) {
     const court = new Contract(status.court, ['function isOwner(address) view returns (bool)'], chain.provider);
     res.set('Cache-Control', 'no-store').json({ isOwner: Boolean(await court.getFunction('isOwner')(sessionAddress(res))) });
   };
-  return { saveEvidence, readEvidence, courtAccess };
+  const history: RequestHandler = async (req, res) => {
+    const eventId = parseId(req.params.id);
+    const status = await chain.governance(eventId);
+    const court = new Contract(status.court, ['function isOwner(address) view returns (bool)'], chain.provider);
+    if (!await court.getFunction('isOwner')(sessionAddress(res))) {
+      throw new ApiError(403, 'GOVERNANCE_COURT_REQUIRED', 'Chỉ trọng tài hiện tại được xem danh sách hồ sơ phân xử.');
+    }
+    const { page, limit } = pageSchema.parse(req.query);
+    await indexer.sync();
+    const filter = { scope: chain.scope, eventId, type: { $in: ['DisputeFiled', 'DisputeResolved', 'DecisionRecorded'] } };
+    const [items, total] = await Promise.all([
+      TransactionModel.find(filter).select('type tokenId blockNumber transactionHash logIndex')
+        .sort({ blockNumber: -1, logIndex: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+      TransactionModel.countDocuments(filter),
+    ]);
+    res.set('Cache-Control', 'no-store').json({ items, total, page, limit });
+  };
+  return { saveEvidence, readEvidence, courtAccess, history };
 }

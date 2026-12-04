@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { BrowserProvider, Contract, getAddress, keccak256, type Eip1193Provider, type JsonRpcSigner } from 'ethers';
-import { contractAbi, type AppConfig, type CheckinEventsPage, type WalletSession } from '@nfticket/shared';
+import { contractAbi, isIsolatedRpcUrl, type AppConfig, type CheckinEventsPage, type WalletSession } from '@nfticket/shared';
 import toast from 'react-hot-toast';
 import { api, HttpError, post } from '../lib/api';
 import { humanError } from '../lib/errors';
@@ -67,21 +67,25 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const signer = useCallback(async () => {
     if (!window.ethereum) throw new Error('Chưa cài MetaMask. Cài tiện ích tại metamask.io rồi tải lại trang.');
     if (!config) throw new Error('Chưa tải được cấu hình Blockchain từ API.');
+    if (config.deployment.chainId !== 31337 || !config.deployment.rpcUrl || !isIsolatedRpcUrl(config.deployment.rpcUrl)) {
+      throw new Error('Chỉ hỗ trợ cấu hình NFTicket trên Hardhat Local.');
+    }
     const provider = new BrowserProvider(window.ethereum);
     if (Number((await provider.getNetwork()).chainId) !== config.deployment.chainId) throw new Error(`Hãy chuyển ví sang ${config.deployment.name}.`);
     const deployment = config.deployment;
-    if (deployment.version === 4) {
+    {
       const [genesis, receipt, code] = await Promise.all([
         provider.getBlock(0), provider.getTransactionReceipt(deployment.transactionHash), provider.getCode(deployment.address),
       ]);
       if (deployment.chainId !== 31337 || !genesis?.hash || genesis.hash !== deployment.genesisHash ||
           receipt?.status !== 1 || receipt.blockHash !== deployment.blockHash ||
           receipt.contractAddress?.toLowerCase() !== deployment.address.toLowerCase() ||
-          code === '0x' || keccak256(code) !== deployment.runtimeCodeHash) {
-        throw new Error('Ví chưa kết nối đúng deployment NFTicket V4 trên Hardhat Local.');
+          code === '0x' || (deployment.version === 4 && keccak256(code) !== deployment.runtimeCodeHash)) {
+        throw new Error('Ví chưa kết nối đúng deployment NFTicket trên Hardhat Local.');
       }
     }
     const current = await provider.getSigner();
+    if (Number(await provider.send('eth_chainId', [])) !== 31337) throw new Error('Ví vừa đổi mạng. Hãy chuyển về Hardhat Local.');
     if (!accountRef.current || (await current.getAddress()).toLowerCase() !== accountRef.current.toLowerCase()) throw new Error('Tài khoản ví đã thay đổi. Hãy kết nối lại.');
     return current;
   }, [config]);
@@ -143,6 +147,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   async function switchNetwork() {
     if (!window.ethereum || !config) return;
     try {
+      if (config.deployment.chainId !== 31337 || !config.deployment.rpcUrl || !isIsolatedRpcUrl(config.deployment.rpcUrl)) {
+        throw new Error('Chỉ hỗ trợ chuyển sang Hardhat Local.');
+      }
       try { await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: `0x${config.deployment.chainId.toString(16)}` }] }); }
       catch (err) {
         if ((err as { code?: number }).code === 4902 && config.deployment.rpcUrl) {

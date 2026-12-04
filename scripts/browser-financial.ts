@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Server } from 'node:http';
 import { Contract, ContractFactory, JsonRpcProvider, id as hashText, keccak256, parseEther } from 'ethers';
@@ -87,14 +87,37 @@ try {
   assert.equal(purchaser.withdrawable, 0n);
 
   if (version === 4) {
+    const screenshots = process.env.NFTICKET_V4_SCREENSHOTS;
+    async function capture(page: Page, name: string) {
+      if (!screenshots) return;
+      await mkdir(screenshots, { recursive: true });
+      await page.screenshot({ path: resolve(screenshots, name + '.png'), animations: 'disabled', fullPage: true });
+    }
     const advance = async (timestamp: number) => {
       await provider.send('evm_setNextBlockTimestamp', [timestamp]);
       await provider.send('evm_mine', []);
     };
-    await buyerPage.getByText(/ETH GIẢ LẬP/).waitFor();
+    await buyerPage.getByText('ETH giả lập / vé', { exact: true }).waitFor();
+    assert.equal(await buyerPage.locator('.network-warning').count(), 0, 'The booking page must not have an always-on warning banner');
     await advance(end);
     await buyerPage.goto(web + '/my-tickets');
     const authenticate = (page: Page) => page.getByRole('button', { name: /^Xác thực (ví|quyền)$/ }).first().click();
+    const adminPage = await browser.newPage();
+    await wallet(adminPage, organizer.address, '/admin');
+    await authenticate(adminPage);
+    const candidate = (await provider.getSigner(4)).address;
+    const roleField = adminPage.getByLabel('Địa chỉ ví nhà tổ chức mới');
+    const role = await c.getFunction('ORGANIZER_ROLE')();
+    await roleField.fill(candidate);
+    await adminPage.getByRole('button', { name: 'Cấp quyền qua MetaMask' }).click();
+    await adminPage.getByRole('heading', { name: 'Đã cấp quyền nhà tổ chức' }).waitFor();
+    assert.equal(await c.getFunction('hasRole')(role, candidate), true);
+    await roleField.fill(candidate);
+    await adminPage.getByRole('button', { name: 'Thu hồi quyền qua MetaMask' }).click();
+    await adminPage.getByRole('heading', { name: 'Đã thu hồi quyền nhà tổ chức' }).waitFor();
+    assert.equal(await c.getFunction('hasRole')(role, candidate), false);
+    console.log('PASS V4 admin grants and revokes organizer access with matching on-chain receipts');
+    await capture(adminPage, 'v4-admin');
     const evidence = 'Nội dung bằng chứng mô phỏng dùng trong bài kiểm thử.';
     const resolution = hashText('Browser Safe partial refund decision');
     const card = buyerPage.locator('.owned-ticket').filter({ hasText: 'NFT #2' });
@@ -105,6 +128,7 @@ try {
     });
     await card.getByRole('button', { name: 'Ký gửi khiếu nại' }).click();
     await card.getByText('Đã xác nhận khiếu nại cho vé này.').waitFor();
+    await capture(buyerPage, 'v4-buyer-dispute');
     await advance(end + 3 * 86400);
     const pages = [];
     for (const owner of courtOwners.slice(0, 2)) {
@@ -119,6 +143,7 @@ try {
       await page.getByLabel('Hash quyết định của hội đồng').fill(resolution);
       await page.getByRole('button', { name: 'Duyệt trong Safe' }).click();
       await page.locator('.tx-notice.success').waitFor();
+      if (pages.length === 0) await capture(page, 'v4-arbitrator');
       pages.push(page);
     }
     await pages[1]!.getByRole('button', { name: 'Thực thi sau hai lượt duyệt' }).click();
@@ -127,6 +152,7 @@ try {
     await card.getByRole('button', { name: 'Yêu cầu hoàn tiền' }).click();
     await card.getByText('Đã hoàn tiền', { exact: true }).waitFor();
     assert.equal((await c.getFunction('getEventFinancials')(1)).refunded, price / 4n);
+    await capture(buyerPage, 'v4-buyer-refund');
     console.log('PASS V4 browser purchase, private evidence, Safe 2/3 and partial refund');
   } else {
   const organizerPage = await browser.newPage();

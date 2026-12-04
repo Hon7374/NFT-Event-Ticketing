@@ -1,12 +1,12 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Contract, ZeroAddress, concat, id, zeroPadValue } from 'ethers';
-import { type GovernanceStatus } from '@nfticket/shared';
+import { type GovernanceStatus, type TransactionView } from '@nfticket/shared';
 import { useWallet } from '../context/Wallet';
 import { useRemote } from '../hooks/useRemote';
 import { useTransaction } from '../hooks/useTransaction';
 import { api } from '../lib/api';
 import { humanError } from '../lib/errors';
-import { dateTime, ErrorState, Loading, TxNotice } from './UI';
+import { dateTime, ErrorState, Loading, Pagination, TxNotice } from './UI';
 
 const safeAbi = [
   'function nonce() view returns (uint256)',
@@ -30,6 +30,9 @@ function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceSt
   const form = useId();
   const [evidence, setEvidence] = useState<Evidence | null>(null);
   const [evidenceError, setEvidenceError] = useState('');
+  const [historyPage, setHistoryPage] = useState(1);
+  const history = useRemote<{ items: TransactionView[]; total: number }>(
+    `/events/${eventId}/governance/history?page=${historyPage}&limit=10`, wallet.revision);
   async function read(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const tokenId = String(new FormData(event.currentTarget).get('tokenId'));
@@ -72,6 +75,15 @@ function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceSt
   }
 
   return <section aria-label="Trọng tài Safe">
+    <h3>Hồ sơ tranh chấp của sự kiện</h3>
+    {history.error ? <ErrorState message={history.error} retry={history.reload}/> : history.loading ? <Loading/> :
+      history.data?.items.length ? <>
+        <ul>{history.data.items.map(item => <li key={`${item.transactionHash}:${item.type}:${item.tokenId ?? ''}`}>
+          {item.type === 'DisputeFiled' ? `Khiếu nại NFT #${item.tokenId}` :
+            item.type === 'DecisionRecorded' ? 'Ghi quyết định Safe' : 'Đã phân xử'} · block {item.blockNumber}
+        </li>)}</ul>
+        <Pagination page={historyPage} total={history.data.total} limit={10} onChange={setHistoryPage}/>
+      </> : <p>Chưa có khiếu nại đã được xác nhận.</p>}
     <form method="post" onSubmit={event => void read(event)}>
       <label className="field" htmlFor={`${form}-token`}>Mã NFT để xem bằng chứng
         <input id={`${form}-token`} name="tokenId" required pattern="[1-9][0-9]{0,14}" inputMode="numeric"/>

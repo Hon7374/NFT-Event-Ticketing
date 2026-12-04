@@ -82,12 +82,13 @@ function GrantOrganizer() {
   const wallet = useWallet();
   const tx = useTransaction();
   const [input, setInput] = useState('');
-  const [grant, setGrant] = useState<{ recipient: string; granter: string; hash: string } | null>(null);
+  const [grant, setGrant] = useState<{ recipient: string; granter: string; hash: string; revoked: boolean } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (tx.busy || !wallet.session?.admin) return;
+    const revoked = (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'revoke';
     setError(null);
     let recipient: string;
     try {
@@ -104,21 +105,22 @@ function GrantOrganizer() {
     const receipt = await tx.run(async () => {
       if (!(await wallet.ensureSession()).admin) throw new Error('Ví hiện tại chưa có quyền quản trị.');
       const contract = await wallet.contract();
-      if (await contract.getFunction('hasRole')(role, recipient)) {
-        throw new Error(`Ví ${recipient} đã có quyền Nhà tổ chức.`);
+      const hasRole = Boolean(await contract.getFunction('hasRole')(role, recipient));
+      if (hasRole !== revoked) {
+        throw new Error(revoked ? 'Ví này chưa có quyền Nhà tổ chức.' : `Ví ${recipient} đã có quyền Nhà tổ chức.`);
       }
-      return contract.getFunction('grantRole')(role, recipient);
+      return contract.getFunction(revoked ? 'revokeRole' : 'grantRole')(role, recipient);
     }, receipt => {
       const confirmed = receipt.logs.some(log => {
         if (log.address.toLowerCase() !== contractAddress) return false;
         const event = contractInterface.parseLog(log);
-        return event?.name === 'RoleGranted' && event.args.role === role &&
+        return event?.name === (revoked ? 'RoleRevoked' : 'RoleGranted') && event.args.role === role &&
           getAddress(String(event.args.account)) === recipient && getAddress(String(event.args.sender)) === granter;
       });
-      if (!confirmed) throw new Error('Giao dịch chưa ghi nhận quyền mới cho ví này. Hãy kiểm tra lại quyền.');
+      if (!confirmed) throw new Error('Giao dịch chưa ghi nhận thay đổi quyền. Hãy kiểm tra lại quyền của ví.');
     });
     if (receipt) {
-      setGrant({ recipient, granter, hash: receipt.hash });
+      setGrant({ recipient, granter, hash: receipt.hash, revoked });
       setInput('');
     }
   }
@@ -130,16 +132,17 @@ function GrantOrganizer() {
       <label className="field">Địa chỉ ví nhà tổ chức mới
         <input value={input} onChange={event => { setInput(event.target.value); setError(null); tx.reset(); }} placeholder="0x…" autoComplete="off" spellCheck={false} required disabled={tx.busy}/>
       </label>
-      <button className="btn primary" disabled={tx.busy}>Cấp quyền qua MetaMask</button>
+      <button type="submit" className="btn primary" value="grant" disabled={tx.busy}>Cấp quyền qua MetaMask</button>
+      <button type="submit" className="btn secondary" value="revoke" disabled={tx.busy}>Thu hồi quyền qua MetaMask</button>
     </form>
     {error && <p className="form-error" role="alert">{error}</p>}
     <TxNotice state={tx.state}/>
-    {grant && <section className="grant-result" aria-label="Thông tin ví vừa được cấp quyền" aria-live="polite">
-      <h3><CheckCircle2 size={19}/>Đã cấp quyền nhà tổ chức</h3>
+    {grant && <section className="grant-result" aria-label={grant.revoked ? 'Thông tin ví vừa bị thu hồi quyền' : 'Thông tin ví vừa được cấp quyền'} aria-live="polite">
+      <h3><CheckCircle2 size={19}/>{grant.revoked ? 'Đã thu hồi quyền nhà tổ chức' : 'Đã cấp quyền nhà tổ chức'}</h3>
       <dl>
-        <div><dt>Ví nhận quyền</dt><dd><code>{grant.recipient}</code></dd></div>
-        <div><dt>Quyền đã cấp</dt><dd>Nhà tổ chức (ORGANIZER_ROLE)</dd></div>
-        <div><dt>Ví cấp quyền</dt><dd><code>{grant.granter}</code></dd></div>
+        <div><dt>Ví được cập nhật</dt><dd><code>{grant.recipient}</code></dd></div>
+        <div><dt>{grant.revoked ? 'Quyền đã thu hồi' : 'Quyền đã cấp'}</dt><dd>Nhà tổ chức (ORGANIZER_ROLE)</dd></div>
+        <div><dt>Ví quản trị</dt><dd><code>{grant.granter}</code></dd></div>
         <div><dt>Mã giao dịch</dt><dd>{wallet.config?.deployment.explorer
           ? <a className="text-link" href={`${wallet.config.deployment.explorer}/tx/${grant.hash}`} target="_blank" rel="noreferrer"><code>{grant.hash}</code></a>
           : <code>{grant.hash}</code>}</dd></div>

@@ -12,20 +12,26 @@ const mongoUrl = new URL('mongodb://mongo.internal/nfticket');
 mongoUrl.username = 'scoped';
 mongoUrl.password = password;
 const mongo = mongoUrl.toString();
-const rpc = `https://rpc.example.test/${password}`;
 const staging = {
-  NODE_ENV: 'production', APP_ENV: 'staging', CHAIN_ID: '11155111',
+  NODE_ENV: 'production', APP_ENV: 'staging', CHAIN_ID: '31337',
   WEB_ORIGIN: 'https://staging.example.test', PUBLIC_API_URL: 'https://staging.example.test',
-  MONGODB_URI: mongo, RPC_URL: rpc, SESSION_GENERATION: 'staging-1',
+  MONGODB_URI: mongo, RPC_URL: 'http://127.0.0.1:8545', SESSION_GENERATION: 'staging-1',
 };
 
 test('validates deployment environment and rejects local defaults for production', () => {
   assert.equal(readEnvironment({}).APP_ENV, 'development');
+  assert.equal(readEnvironment({}).CONTRACT_VERSION, '4');
   assert.equal(readEnvironment({ NODE_ENV: 'test' }).APP_ENV, 'test');
   assert.equal(readEnvironment(staging).APP_ENV, 'staging');
-  assert.throws(() => readEnvironment({ NODE_ENV: 'production' }), /CHAIN_ID.*MONGODB_URI.*RPC_URL.*SESSION_GENERATION/);
+  assert.throws(() => readEnvironment({ NODE_ENV: 'production' }), /MONGODB_URI.*PUBLIC_API_URL.*SESSION_GENERATION.*WEB_ORIGIN/);
   assert.throws(() => readEnvironment({ ...staging, NODE_ENV: 'development' }), /APP_ENV.*NODE_ENV/);
-  assert.throws(() => readEnvironment({ ...staging, CHAIN_ID: '31337' }), /CHAIN_ID/);
+  for (const chainId of ['1', '11155111', '137', '56']) {
+    assert.throws(() => readEnvironment({ ...staging, CHAIN_ID: chainId }), /CHAIN_ID/);
+  }
+  for (const version of ['1', '2', '3', '4']) {
+    assert.throws(() => readEnvironment({ CONTRACT_VERSION: version, RPC_URL: 'https://rpc.example.test' }), /RPC_URL/);
+  }
+  assert.throws(() => readEnvironment({ ...staging, CONTRACT_VERSION: '2' }), /CONTRACT_VERSION/);
 });
 
 test('loads rotated file-mounted credentials and rejects double configuration without disclosing values', () => {

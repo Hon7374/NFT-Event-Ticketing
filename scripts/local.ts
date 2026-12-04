@@ -6,19 +6,17 @@ import { isIsolatedRpcUrl, type ContractVersion, type Deployment } from '@nftick
 dotenv.config({ path: resolve('.env'), quiet: true });
 export async function localContext() {
   if (process.env.NODE_ENV === 'production') throw new Error('Development scripts are disabled in production.');
-  const version = Number(process.env.CONTRACT_VERSION ?? '1') as ContractVersion;
+  const version = Number(process.env.CONTRACT_VERSION ?? '4') as ContractVersion;
   const manifest = version === 1 ? '.local/deployment.json' : `.local/deployment-v${version}.json`;
   const deployment = JSON.parse(await readFile(resolve(manifest), 'utf8')) as Deployment;
   const url = process.env.RPC_URL ?? 'http://127.0.0.1:8545';
-  if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url).hostname)) throw new Error('Development scripts require loopback RPC.');
-  if (version === 4 && !isIsolatedRpcUrl(url)) throw new Error('V4 scripts require an isolated Hardhat loopback RPC.');
+  if (!isIsolatedRpcUrl(url)) throw new Error('Development scripts require an isolated Hardhat loopback RPC.');
   const provider = new JsonRpcProvider(url, undefined, { cacheTimeout: -1 });
   if ((await provider.getNetwork()).chainId !== 31337n || deployment.chainId !== 31337 || (deployment.version ?? 1) !== version) throw new Error('Local chain 31337 and matching contract version required.');
-  if (version === 4) {
-    const metadata = await provider.send('hardhat_metadata', []) as { instanceId?: string; forkedNetwork?: unknown };
-    if (!deployment.instanceId || metadata?.instanceId !== deployment.instanceId || metadata.forkedNetwork != null) {
-      throw new Error('V4 requires the verified, non-forked local Hardhat instance.');
-    }
+  const metadata = await provider.send('hardhat_metadata', []) as { chainId?: number; instanceId?: string; forkedNetwork?: unknown };
+  if (metadata?.chainId !== 31337 || !metadata.instanceId || metadata.forkedNetwork != null ||
+      (version === 4 && deployment.instanceId !== metadata.instanceId)) {
+    throw new Error('Development scripts require the verified, non-forked local Hardhat instance.');
   }
   return { provider, deployment };
 }

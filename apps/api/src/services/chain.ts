@@ -3,14 +3,17 @@ import { contractAbi, proofDomain, proofMessage, checkinTypes, lifecycles, gover
 import { env } from '../config/index.js';
 import { ApiError } from '../utils/errors.js';
 
+// Runtime bytecode from the locked @safe-global/safe-smart-account 1.5.0 artifact.
+const safeSingletonHash = '0xdda019cbd7c867a533a2a86e5c53434fdc50b13122b5a5ddb4a8df61b31c20f2';
+
 export class ChainService {
   readonly provider: JsonRpcProvider;
   readonly contract: Contract;
   readonly scope: string;
   ready = false;
   constructor(readonly deployment: Deployment, rpcUrl = env.RPC_URL) {
-    if (deployment.version === 4 && (deployment.chainId !== 31337 || !isIsolatedRpcUrl(rpcUrl))) {
-      throw new Error('V4 may connect only to a Hardhat loopback RPC.');
+    if (deployment.chainId !== 31337 || !isIsolatedRpcUrl(rpcUrl)) {
+      throw new Error('NFTicket may connect only to a Hardhat loopback RPC on chain 31337.');
     }
     const request = new FetchRequest(rpcUrl);
     request.timeout = 5000;
@@ -22,26 +25,31 @@ export class ChainService {
   get isV3() { return (this.deployment.version ?? 1) >= 3; }
   async assertReady() {
     try {
-      const network = await this.provider.getNetwork();
-      const receipt = await this.provider.getTransactionReceipt(this.deployment.transactionHash);
-      const code = await this.provider.getCode(this.deployment.address);
+      const [network, receipt, code, metadata, genesis] = await Promise.all([
+        this.provider.getNetwork(),
+        this.provider.getTransactionReceipt(this.deployment.transactionHash),
+        this.provider.getCode(this.deployment.address),
+        this.provider.send('hardhat_metadata', []) as Promise<{ chainId?: number; instanceId?: string; forkedNetwork?: unknown }>,
+        this.provider.getBlock(0),
+      ]);
       if (Number(network.chainId) !== this.deployment.chainId || !receipt || receipt.status !== 1 ||
           receipt.blockHash !== this.deployment.blockHash || receipt.blockNumber !== this.deployment.blockNumber ||
           receipt.contractAddress?.toLowerCase() !== this.deployment.address.toLowerCase() ||
-          code === '0x' ||
+          code === '0x' || metadata?.chainId !== 31337 || !metadata.instanceId || metadata.forkedNetwork != null ||
+          genesis?.hash !== this.deployment.genesisHash ||
           (this.isV2 && await this.contract.getFunction('CONTRACT_VERSION')().catch(() => 0n) !== BigInt(this.deployment.version ?? 1))) {
         throw new ApiError(503, 'DEPLOYMENT_MISMATCH', 'Blockchain đã reset hoặc cấu hình không khớp. Deploy lại và khởi động lại API.');
       }
       if (this.deployment.version === 4) {
-        const [metadata, genesis, court] = await Promise.all([
-          this.provider.send('hardhat_metadata', []) as Promise<{ chainId?: number; instanceId?: string; forkedNetwork?: unknown }>,
-          this.provider.getBlock(0),
-          this.contract.getFunction('court')() as Promise<string>,
-        ]);
-        if (metadata?.chainId !== 31337 || metadata.instanceId !== this.deployment.instanceId || metadata.forkedNetwork != null ||
-            genesis?.hash !== this.deployment.genesisHash || keccak256(code) !== this.deployment.runtimeCodeHash ||
+        const court = await this.contract.getFunction('court')() as string;
+        if (metadata.instanceId !== this.deployment.instanceId || keccak256(code) !== this.deployment.runtimeCodeHash ||
             court.toLowerCase() !== this.deployment.court?.toLowerCase()) {
           throw new ApiError(503, 'DEPLOYMENT_MISMATCH', 'Không xác minh được deployment V4 trên Hardhat Local.');
+        }
+        const proxy = new Contract(court, ['function masterCopy() view returns (address)'], this.provider);
+        const singleton = await proxy.getFunction('masterCopy')() as string;
+        if (keccak256(await this.provider.getCode(singleton)) !== safeSingletonHash) {
+          throw new ApiError(503, 'DEPLOYMENT_MISMATCH', 'Không xác minh được implementation Safe của deployment V4.');
         }
       }
       this.ready = true;

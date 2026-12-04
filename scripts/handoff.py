@@ -45,6 +45,9 @@ def select_demo(source, staging):
                  "packages/contracts/scripts/deploy-v4.ts", "packages/contracts/scripts/local-safe.ts",
                  "packages/contracts/scripts/require-local-deployment.ts"]
         files.update({name: source[name] for name in names})
+    local_startup = "scripts/start-local.mjs" in source
+    if local_startup:
+        files["scripts/start-local.mjs"] = source["scripts/start-local.mjs"]
     files.update({name: path for name, path in source.items() if name.startswith(
         ("apps/api/src/", "apps/web/src/", "apps/web/public/", "packages/shared/src/"))})
     for name, keep in DEMO_SCRIPTS.items():
@@ -52,6 +55,8 @@ def select_demo(source, staging):
         keys = keep.split()
         if v4 and name in {"package.json", "packages/contracts/package.json"}:
             keys = ["deploy:v4" if key == "deploy:sepolia" else key for key in keys]
+        if local_startup and name == "package.json":
+            keys.append("start:local")
         manifest["scripts"] = {key: manifest["scripts"][key] for key in keys}
         save(staging / name, manifest)
         files[name] = staging / name

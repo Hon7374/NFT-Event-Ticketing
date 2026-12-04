@@ -1,4 +1,14 @@
 services:
+  chain:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: build
+    command: [npm, exec, --workspace, '@nfticket/contracts', --, hardhat, node, --hostname, 0.0.0.0]
+    ports: ['127.0.0.1:8545:8545']
+    networks:
+      application:
+        aliases: [api]
   api:
     build:
       context: ..
@@ -6,18 +16,18 @@ services:
       target: api
     environment:
       APP_ENV: staging
-      CONTRACT_VERSION: '2'
-      CHAIN_ID: ${CHAIN_ID:?Configure staging chain ID}
+      CONTRACT_VERSION: '4'
+      CHAIN_ID: '31337'
       WEB_ORIGIN: ${WEB_ORIGIN:?Configure staging HTTPS origin}
       PUBLIC_API_URL: ${WEB_ORIGIN:?Configure staging HTTPS origin}
       SESSION_GENERATION: ${SESSION_GENERATION:?Configure per-environment session generation}
       MONGODB_URI_FILE: /run/secrets/mongodb_uri
-      RPC_URL_FILE: /run/secrets/rpc_url
+      RPC_URL: http://127.0.0.1:8545
       METRICS_TOKEN_FILE: /run/secrets/metrics_token
       DEPLOYMENT_FILE: /run/config/deployment.json
       STRUCTURED_LOGGING: '1'
       TRUST_PROXY_HOPS: '1'
-    secrets: [mongodb_uri, rpc_url, metrics_token]
+    secrets: [mongodb_uri, metrics_token]
     volumes:
       - ${DEPLOYMENT_MANIFEST:?Provide staging deployment manifest}:/run/config/deployment.json:ro
     read_only: true
@@ -32,7 +42,7 @@ services:
       interval: 15s
       timeout: 8s
       retries: 3
-    networks: [application]
+    network_mode: service:chain
   web:
     build:
       context: ..
@@ -117,7 +127,6 @@ volumes:
   grafana_data: {}
 secrets:
   mongodb_uri: {file: '${MONGODB_URI_PATH:?Provide mounted MongoDB URI file}'}
-  rpc_url: {file: '${RPC_URL_PATH:?Provide mounted RPC URL file}'}
   metrics_token: {file: '${METRICS_TOKEN_PATH:?Provide mounted metrics token file}'}
   tls_certificate: {file: '${TLS_CERTIFICATE_PATH:?Provide certificate file}'}
   tls_key: {file: '${TLS_KEY_PATH:?Provide matching TLS key file}'}
