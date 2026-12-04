@@ -10,6 +10,8 @@ import { checkinController } from '../controllers/checkin.js';
 import { financialController } from '../controllers/financial.js';
 import { requireSession, sessionAddress } from '../middlewares/auth.js';
 import type { uploadController } from '../controllers/uploads.js';
+import { parseId } from '../validators/index.js';
+import { governanceController } from '../controllers/governance.js';
 
 export function apiRouter(chain: ChainService, indexer: Indexer, uploads: ReturnType<typeof uploadController>,
   store: (bucket: string) => Store | undefined = () => undefined) {
@@ -20,6 +22,7 @@ export function apiRouter(chain: ChainService, indexer: Indexer, uploads: Return
   const tickets = ticketController(chain, events);
   const checkin = checkinController(chain, events, indexer);
   const financial = financialController(chain, indexer);
+  const governance = governanceController(chain);
   const session = requireSession(chain);
   const authLimit = rateLimit({ store: store('auth'), windowMs: 10 * 60_000, limit: 40, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RATE_LIMIT', message: 'Quá nhiều yêu cầu xác thực. Hãy thử lại sau.' } } });
   const checkinWalletLimit = rateLimit({ store: store('checkin-wallet'), windowMs: 60_000, limit: 60, standardHeaders: 'draft-8', legacyHeaders: false,
@@ -52,6 +55,10 @@ export function apiRouter(chain: ChainService, indexer: Indexer, uploads: Return
   router.post('/events/drafts/:metadataId/publish', session, event.publish);
   router.get('/events/:id', event.detail);
   router.get('/events/:id/financials', financial.event);
+  router.get('/events/:id/governance', async (req, res) => { res.json(await chain.governance(parseId(req.params.id))); });
+  router.get('/events/:id/governance/court', session, governance.courtAccess);
+  router.post('/events/:id/governance/evidence/:tokenId', session, governance.saveEvidence);
+  router.get('/events/:id/governance/evidence/:tokenId', session, governance.readEvidence);
   router.put('/events/:id', session, event.update);
   router.get('/metadata/events/:metadataId', event.metadata);
   router.get('/tickets/owner/:address', tickets.owner);

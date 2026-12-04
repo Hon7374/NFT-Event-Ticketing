@@ -2,8 +2,10 @@ import hre from 'hardhat';
 import type {} from '@nomicfoundation/hardhat-ethers';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { requireLocalDeployment } from './require-local-deployment.js';
 
 const { ethers, artifacts } = hre;
+await requireLocalDeployment(hre);
 const [deployer] = await ethers.getSigners();
 if (!deployer) throw new Error('No deployer account configured');
 const contract = await ethers.deployContract('EventTicketNFT', [deployer.address]);
@@ -17,9 +19,9 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const deployment = {
   address: await contract.getAddress(), chainId, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash,
   transactionHash: receipt.hash, genesisHash: genesis!.hash, admin: deployer.address,
-  rpcUrl: chainId === 31337 ? 'http://127.0.0.1:8545' : undefined,
-  name: chainId === 31337 ? 'Hardhat Local' : 'Sepolia',
-  explorer: chainId === 11155111 ? 'https://sepolia.etherscan.io' : null,
+  rpcUrl: 'http://127.0.0.1:8545',
+  name: 'Hardhat Local',
+  explorer: null,
 };
 await mkdir(`${root}/.local`, { recursive: true });
 await writeFile(`${root}/.local/deployment.json`, JSON.stringify(deployment, null, 2));

@@ -3,17 +3,18 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Server } from 'node:http';
-import { Contract, ContractFactory, JsonRpcProvider, parseEther } from 'ethers';
+import { Contract, ContractFactory, JsonRpcProvider, id as hashText, keccak256, parseEther } from 'ethers';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer } from 'vite';
 import type { Deployment } from '@nfticket/shared';
 import { createTestRpc } from '../packages/contracts/test-rpc.js';
+import { deployLocalDisputeSafe } from '../packages/contracts/scripts/local-safe.js';
 
 const web = 'http://localhost:5186';
 const api = 'http://127.0.0.1:4016';
-const version = process.argv.includes('--v3') ? 3 : 2;
+const version = process.argv.includes('--v4') ? 4 : process.argv.includes('--v3') ? 3 : 2;
 const contractName = `EventTicketNFTV${version}`;
 process.env.NODE_ENV = 'test';
 process.env.WEB_ORIGIN = web;
@@ -34,16 +35,21 @@ try {
   await initModels();
   const [organizer, buyer] = await Promise.all([provider.getSigner(0), provider.getSigner(1)]);
   const artifact = JSON.parse(await readFile(`packages/contracts/artifacts/contracts/${contractName}.sol/${contractName}.json`, 'utf8'));
-  const contract = await new ContractFactory(artifact.abi, artifact.bytecode, organizer).deploy(organizer.address);
+  const courtOwners = await Promise.all([6, 7, 8].map(index => provider.getSigner(index)));
+  const court = version === 4 ? await deployLocalDisputeSafe(organizer, courtOwners.map(owner => owner.address)) : null;
+  const contract = await new ContractFactory(artifact.abi, artifact.bytecode, organizer)
+    .deploy(organizer.address, ...(court ? [await court.getAddress()] : []));
   const receipt = (await contract.deploymentTransaction()!.wait())!;
   const deployment: Deployment = { version, address: await contract.getAddress(), chainId: 31337,
     blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, transactionHash: receipt.hash, genesisHash: (await provider.getBlock(0))!.hash!,
-    admin: organizer.address, rpcUrl, name: 'Browser Finance Local', explorer: null };
+    admin: organizer.address, rpcUrl, name: 'Browser Finance Local', explorer: null,
+    ...(court ? { court: await court.getAddress(), instanceId: (await provider.send('hardhat_metadata', [])).instanceId,
+      runtimeCodeHash: keccak256(await provider.getCode(await contract.getAddress())) } : {}) };
   chain = new ChainService(deployment, rpcUrl);
   const c = new Contract(deployment.address, artifact.abi, organizer);
   const price = parseEther('0.02'), now = await chain.now(), end = now + 7800;
   for (let id = 1; id <= 2; id++) {
-    const walletLimit = version === 3 ? [1] : [];
+    const walletLimit = version >= 3 ? [1] : [];
     await (await c.getFunction('createEvent')(price, 5, ...walletLimit, now - 10, now + 600, now + 7200, end, `https://example.test/event/${id}`)).wait();
   }
   await (await c.connect(buyer).getFunction('buyTicket')(2, 1, { value: price })).wait();
@@ -80,6 +86,49 @@ try {
   assert.equal(purchaser.escrow, price);
   assert.equal(purchaser.withdrawable, 0n);
 
+  if (version === 4) {
+    const advance = async (timestamp: number) => {
+      await provider.send('evm_setNextBlockTimestamp', [timestamp]);
+      await provider.send('evm_mine', []);
+    };
+    await buyerPage.getByText(/ETH GIẢ LẬP/).waitFor();
+    await advance(end);
+    await buyerPage.goto(web + '/my-tickets');
+    const authenticate = (page: Page) => page.getByRole('button', { name: /^Xác thực (ví|quyền)$/ }).first().click();
+    const evidence = 'Nội dung bằng chứng mô phỏng dùng trong bài kiểm thử.';
+    const resolution = hashText('Browser Safe partial refund decision');
+    const card = buyerPage.locator('.owned-ticket').filter({ hasText: 'NFT #2' });
+    await card.getByLabel(/Bằng chứng khiếu nại/).fill(evidence);
+    await card.getByLabel(/Ảnh bằng chứng/).setInputFiles({
+      name: 'synthetic.png', mimeType: 'image/png',
+      buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a47cAAAAASUVORK5CYII=', 'base64'),
+    });
+    await card.getByRole('button', { name: 'Ký gửi khiếu nại' }).click();
+    await card.getByText('Đã xác nhận khiếu nại cho vé này.').waitFor();
+    await advance(end + 3 * 86400);
+    const pages = [];
+    for (const owner of courtOwners.slice(0, 2)) {
+      const page = await browser.newPage();
+      await wallet(page, owner.address, '/events/1');
+      await authenticate(page);
+      await page.getByLabel('Mã NFT để xem bằng chứng').fill('2');
+      await page.getByRole('button', { name: 'Xem bằng chứng' }).click();
+      await page.getByText(evidence, { exact: true }).waitFor();
+      await page.getByRole('link', { name: 'Tải ảnh bằng chứng' }).waitFor();
+      await page.getByLabel(/Tỷ lệ hoàn/).fill('2500');
+      await page.getByLabel('Hash quyết định của hội đồng').fill(resolution);
+      await page.getByRole('button', { name: 'Duyệt trong Safe' }).click();
+      await page.locator('.tx-notice.success').waitFor();
+      pages.push(page);
+    }
+    await pages[1]!.getByRole('button', { name: 'Thực thi sau hai lượt duyệt' }).click();
+    await pages[1]!.getByText(resolution, { exact: true }).waitFor();
+    await buyerPage.reload();
+    await card.getByRole('button', { name: 'Yêu cầu hoàn tiền' }).click();
+    await card.getByText('Đã hoàn tiền', { exact: true }).waitFor();
+    assert.equal((await c.getFunction('getEventFinancials')(1)).refunded, price / 4n);
+    console.log('PASS V4 browser purchase, private evidence, Safe 2/3 and partial refund');
+  } else {
   const organizerPage = await browser.newPage();
   await wallet(organizerPage, organizer.address, '/admin');
   await organizerPage.getByRole('button', { name: 'Xác thực ví', exact: true }).click();
@@ -109,6 +158,7 @@ try {
   assert.equal(await c.getFunction('totalLiability')(), 0n);
   assert.equal(await provider.getBalance(deployment.address), 0n);
   console.log(`PASS V${version} browser settlement and withdrawal reconcile aggregate liability`);
+  }
 } finally {
   await browser?.close();
   await vite?.close();

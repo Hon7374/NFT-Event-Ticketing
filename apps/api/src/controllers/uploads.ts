@@ -11,13 +11,18 @@ const types = new Map([
 ]);
 const maxBytes = 5 * 1024 * 1024;
 
+export function identifyImage(contentType: string, bytes: Buffer) {
+  const format = types.get(contentType);
+  return format?.matches(bytes) ? format : undefined;
+}
+
 export function uploadController(directory: string) {
   const upload: RequestHandler = async (req, res) => {
     const contentType = req.headers['content-type']?.split(';', 1)[0]?.trim().toLowerCase() ?? '';
     const type = types.get(contentType);
     const bytes = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
     if (!type) throw new ApiError(415, 'UNSUPPORTED_IMAGE', 'Chỉ nhận ảnh PNG, JPEG hoặc WebP.');
-    if (bytes.length === 0 || bytes.length > maxBytes || !type.matches(bytes)) throw new ApiError(400, 'INVALID_IMAGE', 'Ảnh không hợp lệ hoặc vượt quá 5 MiB.');
+    if (bytes.length === 0 || bytes.length > maxBytes || !identifyImage(contentType, bytes)) throw new ApiError(400, 'INVALID_IMAGE', 'Ảnh không hợp lệ hoặc vượt quá 5 MiB.');
     const filename = `${randomUUID()}.${type.extension}`;
     await mkdir(directory, { recursive: true });
     await writeFile(join(directory, filename), bytes, { flag: 'wx', mode: 0o600 });

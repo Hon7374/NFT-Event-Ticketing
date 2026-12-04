@@ -44,6 +44,9 @@ export function createApp(chain: ChainService, options: { sharedLimits?: boolean
   });
   app.post('/api/uploads', rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false,
     store: rateLimitStore('upload') }), express.raw({ type: ['image/png', 'image/jpeg', 'image/webp'], limit: '5mb' }));
+  app.post('/api/events/:id/governance/evidence/:tokenId',
+    rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, store: rateLimitStore('evidence-upload') }),
+    express.json({ limit: '750kb' }));
   app.use(express.json({ limit: '24kb' }));
   app.use(cookieParser());
   const isCheckin = (req: Request) => req.method === 'POST' && /^\/checkin\/verify\/?$/i.test(req.path);

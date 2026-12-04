@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { env, loadDeployment } from '../apps/api/src/config/index.js';
-import { EventModel } from '../apps/api/src/models/index.js';
+import { DisputeEvidenceModel, EventModel } from '../apps/api/src/models/index.js';
 import { ChainService } from '../apps/api/src/services/chain.js';
 import { saveBackup } from './backup-store.js';
 
@@ -19,11 +19,14 @@ try {
       const createdAt = new Date().toISOString();
       const rows = await EventModel.find({ scope: chain.scope }).select('-eventId -createdTx').limit(10001).session(session).lean();
       if (rows.length > 10000) throw Error('Snapshot supports at most 10,000 metadata records.');
-      return { rows, createdAt };
+      const evidence = chain.deployment.version === 4
+        ? await DisputeEvidenceModel.find({ scope: chain.scope }).limit(10001).session(session).lean() : undefined;
+      if (evidence && evidence.length > 10000) throw Error('Snapshot supports at most 10,000 evidence records.');
+      return { rows, evidence, createdAt };
     }, { readConcern: { level: 'snapshot' }, readPreference: 'primary' });
     const { rpcUrl: _privateRpc, ...deployment } = chain.deployment;
     const manifest = await saveBackup(file, { version: 1, createdAt: snapshot.createdAt, scope: chain.scope, records: snapshot.rows.length },
-      mongoose.mongo.BSON.EJSON.stringify({ deployment, metadata: snapshot.rows }));
+      mongoose.mongo.BSON.EJSON.stringify({ deployment, metadata: snapshot.rows, ...(snapshot.evidence ? { evidence: snapshot.evidence } : {}) }));
     console.log(JSON.stringify({ ...manifest, durationMs: Math.ceil(performance.now() - started) }));
   } finally {
     await session.endSession();

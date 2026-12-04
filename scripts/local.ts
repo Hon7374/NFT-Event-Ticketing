@@ -2,17 +2,24 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { JsonRpcProvider, type JsonRpcSigner } from 'ethers';
 import dotenv from 'dotenv';
-import type { Deployment } from '@nfticket/shared';
+import { isIsolatedRpcUrl, type ContractVersion, type Deployment } from '@nfticket/shared';
 dotenv.config({ path: resolve('.env'), quiet: true });
 export async function localContext() {
   if (process.env.NODE_ENV === 'production') throw new Error('Development scripts are disabled in production.');
-  const version = Number(process.env.CONTRACT_VERSION ?? '1') as 1 | 2 | 3;
-  const manifest = version === 3 ? '.local/deployment-v3.json' : version === 2 ? '.local/deployment-v2.json' : '.local/deployment.json';
+  const version = Number(process.env.CONTRACT_VERSION ?? '1') as ContractVersion;
+  const manifest = version === 1 ? '.local/deployment.json' : `.local/deployment-v${version}.json`;
   const deployment = JSON.parse(await readFile(resolve(manifest), 'utf8')) as Deployment;
   const url = process.env.RPC_URL ?? 'http://127.0.0.1:8545';
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url).hostname)) throw new Error('Development scripts require loopback RPC.');
+  if (version === 4 && !isIsolatedRpcUrl(url)) throw new Error('V4 scripts require an isolated Hardhat loopback RPC.');
   const provider = new JsonRpcProvider(url, undefined, { cacheTimeout: -1 });
   if ((await provider.getNetwork()).chainId !== 31337n || deployment.chainId !== 31337 || (deployment.version ?? 1) !== version) throw new Error('Local chain 31337 and matching contract version required.');
+  if (version === 4) {
+    const metadata = await provider.send('hardhat_metadata', []) as { instanceId?: string; forkedNetwork?: unknown };
+    if (!deployment.instanceId || metadata?.instanceId !== deployment.instanceId || metadata.forkedNetwork != null) {
+      throw new Error('V4 requires the verified, non-forked local Hardhat instance.');
+    }
+  }
   return { provider, deployment };
 }
 export class ApiClient {

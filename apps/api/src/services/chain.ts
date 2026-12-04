@@ -1,5 +1,5 @@
-import { Contract, FetchRequest, JsonRpcProvider, ZeroHash, verifyTypedData, TypedDataEncoder } from 'ethers';
-import { contractAbi, proofDomain, proofMessage, checkinTypes, lifecycles, type ChainEvent, type Deployment, type CheckinProof, type EventFinancials, type WalletSession } from '@nfticket/shared';
+import { Contract, FetchRequest, JsonRpcProvider, ZeroHash, keccak256, verifyTypedData, TypedDataEncoder } from 'ethers';
+import { contractAbi, proofDomain, proofMessage, checkinTypes, lifecycles, governancePhases, isIsolatedRpcUrl, type ChainEvent, type Deployment, type CheckinProof, type EventFinancials, type GovernanceStatus, type WalletSession } from '@nfticket/shared';
 import { env } from '../config/index.js';
 import { ApiError } from '../utils/errors.js';
 
@@ -9,24 +9,40 @@ export class ChainService {
   readonly scope: string;
   ready = false;
   constructor(readonly deployment: Deployment, rpcUrl = env.RPC_URL) {
+    if (deployment.version === 4 && (deployment.chainId !== 31337 || !isIsolatedRpcUrl(rpcUrl))) {
+      throw new Error('V4 may connect only to a Hardhat loopback RPC.');
+    }
     const request = new FetchRequest(rpcUrl);
     request.timeout = 5000;
     this.provider = new JsonRpcProvider(request, undefined, { cacheTimeout: -1 });
     this.contract = new Contract(deployment.address, contractAbi(deployment.version), this.provider);
     this.scope = `${deployment.chainId}:${deployment.address.toLowerCase()}:${deployment.blockHash}`;
   }
-  get isV2() { return this.deployment.version === 2 || this.deployment.version === 3; }
-  get isV3() { return this.deployment.version === 3; }
+  get isV2() { return (this.deployment.version ?? 1) >= 2; }
+  get isV3() { return (this.deployment.version ?? 1) >= 3; }
   async assertReady() {
     try {
       const network = await this.provider.getNetwork();
       const receipt = await this.provider.getTransactionReceipt(this.deployment.transactionHash);
+      const code = await this.provider.getCode(this.deployment.address);
       if (Number(network.chainId) !== this.deployment.chainId || !receipt || receipt.status !== 1 ||
           receipt.blockHash !== this.deployment.blockHash || receipt.blockNumber !== this.deployment.blockNumber ||
           receipt.contractAddress?.toLowerCase() !== this.deployment.address.toLowerCase() ||
-          await this.provider.getCode(this.deployment.address) === '0x' ||
+          code === '0x' ||
           (this.isV2 && await this.contract.getFunction('CONTRACT_VERSION')().catch(() => 0n) !== BigInt(this.deployment.version ?? 1))) {
         throw new ApiError(503, 'DEPLOYMENT_MISMATCH', 'Blockchain đã reset hoặc cấu hình không khớp. Deploy lại và khởi động lại API.');
+      }
+      if (this.deployment.version === 4) {
+        const [metadata, genesis, court] = await Promise.all([
+          this.provider.send('hardhat_metadata', []) as Promise<{ chainId?: number; instanceId?: string; forkedNetwork?: unknown }>,
+          this.provider.getBlock(0),
+          this.contract.getFunction('court')() as Promise<string>,
+        ]);
+        if (metadata?.chainId !== 31337 || metadata.instanceId !== this.deployment.instanceId || metadata.forkedNetwork != null ||
+            genesis?.hash !== this.deployment.genesisHash || keccak256(code) !== this.deployment.runtimeCodeHash ||
+            court.toLowerCase() !== this.deployment.court?.toLowerCase()) {
+          throw new ApiError(503, 'DEPLOYMENT_MISMATCH', 'Không xác minh được deployment V4 trên Hardhat Local.');
+        }
       }
       this.ready = true;
     } catch (error) {
@@ -62,9 +78,33 @@ export class ChainService {
       this.lifecycle(id, blockTag),
     ]);
     const [gross, escrow, refundLiability, refunded, withdrawable, withdrawn, finalized, cancellationAvailable] = row;
+    const settlementAvailable = this.deployment.version === 4
+      ? await this.governancePhase(id, blockTag) === 'SETTLEMENT_AVAILABLE'
+      : lifecycle === 'COMPLETED' && !finalized;
     return { gross: String(gross), escrow: String(escrow), refundLiability: String(refundLiability), refunded: String(refunded),
       withdrawable: String(withdrawable), withdrawn: String(withdrawn), finalized, cancellationAvailable,
-      settlementAvailable: lifecycle === 'COMPLETED' && !finalized, lifecycle };
+      settlementAvailable, lifecycle };
+  }
+  async governance(eventId: string, blockTag?: number): Promise<GovernanceStatus> {
+    if (this.deployment.version !== 4) throw new ApiError(409, 'GOVERNANCE_UNAVAILABLE', 'Phân xử cần NFTicket V4.');
+    const block = blockTag ?? await this.provider.getBlockNumber();
+    const options = { blockTag: block };
+    const [phase, deadlines, disputeCount, decision, blockData] = await Promise.all([
+      this.governancePhase(eventId, block),
+      this.contract.getFunction('disputeDeadlines')(eventId, options) as Promise<[bigint, bigint]>,
+      this.contract.getFunction('disputeCount')(eventId, options) as Promise<bigint>,
+      this.contract.getFunction('decisionHash')(eventId, options) as Promise<string>,
+      this.provider.getBlock(block),
+    ]);
+    if (!blockData) throw new Error('Missing governance block');
+    return { phase, filingEndsAt: Number(deadlines[0]), resolutionEndsAt: Number(deadlines[1]),
+      disputeCount: Number(disputeCount), decision: decision === ZeroHash ? null : decision, court: this.deployment.court!,
+      chainTimestamp: blockData.timestamp };
+  }
+  private async governancePhase(eventId: string, blockTag: number) {
+    const phase = governancePhases[Number(await this.contract.getFunction('getGovernancePhase')(eventId, { blockTag }))];
+    if (!phase) throw new Error('Unsupported governance phase');
+    return phase;
   }
   requireV2() {
     if (!this.isV2) throw new ApiError(409, 'CONTRACT_VERSION_UNSUPPORTED', 'Nghiệp vụ này cần deployment NFTicket V2 trở lên.');
@@ -84,6 +124,7 @@ export class ChainService {
     try {
       const r = await this.contract.getFunction('getTicketStatus')(tokenId) as readonly [bigint, string, boolean, bigint, bigint?, boolean?, boolean?];
       return { tokenId, eventId: r[0]!.toString(), owner: r[1].toLowerCase(), used: r[2], nonce: r[3].toString(),
+        ...(this.deployment.version === 4 ? { disputeFiled: Boolean(await this.contract.getFunction('disputeFiledByTicket')(tokenId)) } : {}),
         ...(this.isV2 && r[4] !== undefined ? { refund: { amount: String(r[4]!), claimable: r[5] === true, refunded: r[6] === true } } : {}) };
     } catch (err) {
       if ((err as { code?: string }).code === 'CALL_EXCEPTION') throw new ApiError(404, 'TICKET_NOT_FOUND', 'Vé không tồn tại trên Blockchain.');
@@ -105,7 +146,7 @@ export class ChainService {
     if (ticket.used) throw new ApiError(409, 'TICKET_USED', 'Vé đã được sử dụng.');
     if (ticket.refund?.refunded) throw new ApiError(409, 'TICKET_REFUNDED', 'Vé đã được hoàn tiền.');
     if (ticket.nonce !== proof.nonce) throw new ApiError(409, 'STALE_NONCE', 'QR đã bị thu hồi hoặc vé đã chuyển chủ.');
-    const domain = proofDomain(proof.chainId, proof.contract);
+    const domain = proofDomain(proof.chainId, proof.contract, this.deployment.version);
     const message = proofMessage(proof);
     const ownerCode = await this.provider.getCode(ticket.owner);
     let valid = false;

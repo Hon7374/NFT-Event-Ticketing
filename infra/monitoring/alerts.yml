@@ -42,3 +42,8 @@ groups:
         expr: nfticket_escrow_reconciliation_available == 0
         for: 3m
         labels: {severity: warning}
+      - alert: NFTicketGovernanceTimeoutAvailable
+        expr: nfticket_governance_overdue_events > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "An isolated NFTicket event is eligible for timeout recovery"}

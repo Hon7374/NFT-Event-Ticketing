@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "compile": "hardhat compile",
-    "test": "node --import tsx scripts/hardhat-cli.cjs test test/EventTicketNFT.ts test/EventTicketNFTV2.ts test/EventTicketNFTV3.ts test/EventTicketDisputePrototype.ts",
+    "test": "node --import tsx scripts/hardhat-cli.cjs test test/EventTicketNFT.ts test/EventTicketNFTV2.ts test/EventTicketNFTV3.ts test/EventTicketDisputePrototype.ts test/EventTicketNFTV4.ts",
     "node": "hardhat node --hostname 127.0.0.1",
     "deploy": "node --import tsx scripts/hardhat-cli.cjs run scripts/deploy.ts --network localhost",
     "deploy:v2": "node --import tsx scripts/hardhat-cli.cjs run scripts/deploy-v2.ts --network localhost",
     "deploy:v3": "node --import tsx scripts/hardhat-cli.cjs run scripts/deploy-v3.ts --network localhost",
-    "deploy:sepolia": "node --import tsx scripts/hardhat-cli.cjs run scripts/deploy.ts --network sepolia",
+    "deploy:v4": "node --import tsx scripts/hardhat-cli.cjs run scripts/deploy-v4.ts --network localhost",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -20,6 +20,7 @@
     "@nomicfoundation/hardhat-chai-matchers": "2.1.2",
     "@nomicfoundation/hardhat-ethers": "3.1.4",
     "@nomicfoundation/hardhat-network-helpers": "1.1.2",
+    "@safe-global/safe-smart-account": "1.5.0",
     "@typechain/ethers-v6": "0.5.1",
     "@typechain/hardhat": "9.1.0",
     "@types/chai": "4.3.20",

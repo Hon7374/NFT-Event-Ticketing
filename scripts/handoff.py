@@ -38,14 +38,24 @@ LEDGER = "docs/evidence/master-v4/latest.json"
 
 def select_demo(source, staging):
     files = {name: source[name] for name in DEMO_FILES}
+    v4 = "packages/contracts/contracts/EventTicketNFTV4.sol" in source
+    if v4:
+        names = ["packages/contracts/contracts/EventTicketNFTV4.sol",
+                 "packages/contracts/contracts/prototype/EventTicketDisputePrototype.sol",
+                 "packages/contracts/scripts/deploy-v4.ts", "packages/contracts/scripts/local-safe.ts",
+                 "packages/contracts/scripts/require-local-deployment.ts"]
+        files.update({name: source[name] for name in names})
     files.update({name: path for name, path in source.items() if name.startswith(
         ("apps/api/src/", "apps/web/src/", "apps/web/public/", "packages/shared/src/"))})
     for name, keep in DEMO_SCRIPTS.items():
         manifest = read_json(source[name])
-        manifest["scripts"] = {key: manifest["scripts"][key] for key in keep.split()}
+        keys = keep.split()
+        if v4 and name in {"package.json", "packages/contracts/package.json"}:
+            keys = ["deploy:v4" if key == "deploy:sepolia" else key for key in keys]
+        manifest["scripts"] = {key: manifest["scripts"][key] for key in keys}
         save(staging / name, manifest)
         files[name] = staging / name
-    files["README.md"] = source["docs/DEMO_README.md"]
+    files["README.md"] = source["docs/DEMO_V6_3.md" if v4 else "docs/DEMO_README.md"]
     return files
 
 

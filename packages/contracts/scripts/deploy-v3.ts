@@ -2,14 +2,11 @@ import hre from 'hardhat';
 import type {} from '@nomicfoundation/hardhat-ethers';
 import { access, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { requireLocalDeployment } from './require-local-deployment.js';
 
-const { ethers, network } = hre;
+const { ethers } = hre;
 const manifest = fileURLToPath(new URL('../../../.local/deployment-v3.json', import.meta.url));
-if (network.name !== 'localhost' || !('url' in network.config) ||
-    !['127.0.0.1', 'localhost', '[::1]'].includes(new URL(network.config.url).hostname) ||
-    (await ethers.provider.getNetwork()).chainId !== 31337n) {
-  throw new Error('Deploy V3 only to the isolated loopback chain 31337.');
-}
+await requireLocalDeployment(hre);
 const exists = await access(manifest).then(() => true, error => {
   if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
   throw error;

@@ -10,8 +10,7 @@ import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
 
-/// @notice Isolated policy prototype. The configured court and timeout policy are for local tests.
-contract EventTicketDisputePrototype is ERC721Enumerable, AccessControl, EIP712, ReentrancyGuard {
+abstract contract EventTicketDisputeCore is ERC721Enumerable, AccessControl, EIP712, ReentrancyGuard {
     bytes32 public constant ORGANIZER_ROLE = keccak256("ORGANIZER_ROLE");
     bytes32 public constant CHECKIN_TYPEHASH = keccak256("CheckIn(uint256 tokenId,uint256 eventId,uint256 nonce,uint256 deadline)");
     uint256 public constant MAX_BATCH = 10;
@@ -132,8 +131,8 @@ contract EventTicketDisputePrototype is ERC721Enumerable, AccessControl, EIP712,
     event EventFinalized(uint256 indexed eventId);
     event RevenueReleased(uint256 indexed eventId, uint256 amount);
 
-    constructor(address admin, address court_, uint256 resolutionWindow_, uint256 timeoutRefundBps_)
-        ERC721("NFTicket Dispute Prototype", "NFTDP") EIP712("NFTicket Dispute Prototype", "1")
+    constructor(address admin, address court_, uint256 resolutionWindow_, uint256 timeoutRefundBps_, string memory name_, string memory symbol_)
+        ERC721(name_, symbol_) EIP712(name_, "1")
     {
         if (admin == address(0) || court_.code.length == 0 || resolutionWindow_ < 1 days ||
             resolutionWindow_ > 30 days || timeoutRefundBps_ > BPS) revert InvalidEventData();
@@ -177,7 +176,7 @@ contract EventTicketDisputePrototype is ERC721Enumerable, AccessControl, EIP712,
         emit EventStatusUpdated(eventId, active);
     }
 
-    function getEventLifecycle(uint256 eventId) external view returns (Lifecycle) {
+    function getEventLifecycle(uint256 eventId) public view returns (Lifecycle) {
         TicketEvent memory e = getEventDetails(eventId);
         if (_settlements[eventId].cancelled) return Lifecycle.Cancelled;
         if (block.timestamp > e.eventEnd) return Lifecycle.Completed;
@@ -188,7 +187,7 @@ contract EventTicketDisputePrototype is ERC721Enumerable, AccessControl, EIP712,
         return Lifecycle.SaleOpen;
     }
 
-    function getEventFinancials(uint256 eventId) external view returns (EventFinancials memory) {
+    function getEventFinancials(uint256 eventId) public view returns (EventFinancials memory) {
         TicketEvent memory e = getEventDetails(eventId);
         Settlement storage s = _settlements[eventId];
         uint256 refundLiability = s.cancelled ? e.revenue - s.refunded : _disputes[eventId].reservedRefund;
@@ -211,9 +210,9 @@ contract EventTicketDisputePrototype is ERC721Enumerable, AccessControl, EIP712,
         resolutionEnd = filingEnd + resolutionWindow;
     }
 
-    function fileDispute(uint256 tokenId, bytes32 evidenceHash) external nonReentrant {
+    function _fileDispute(uint256 eventId, uint256 tokenId, bytes32 evidenceHash) internal {
         if (_requireOwned(tokenId) != msg.sender) revert NotTicketOwner();
-        uint256 eventId = _ticketEvents[tokenId];
+        if (_ticketEvents[tokenId] != eventId) revert WrongEvent();
         TicketEvent storage e = _events[eventId];
         if (_settlements[eventId].cancelled) revert EventIsCancelled();
         if (block.timestamp < e.eventEnd || block.timestamp >= e.eventEnd + DISPUTE_WINDOW) revert DisputeWindowClosed();
@@ -231,12 +230,16 @@ contract EventTicketDisputePrototype is ERC721Enumerable, AccessControl, EIP712,
         _finalize(eventId, 0);
     }
 
-    function resolveDispute(uint256 eventId, uint256 refundBps) external nonReentrant {
+    function _resolveByCourt(uint256 eventId, uint256 refundBps) internal {
         if (msg.sender != court) revert CourtRequired();
         (uint256 filingEnd, uint256 resolutionEnd) = disputeDeadlines(eventId);
         if (block.timestamp < filingEnd) revert SettlementUnavailable();
         if (block.timestamp >= resolutionEnd) revert ResolutionWindowClosed();
         _resolve(eventId, refundBps, false);
+    }
+
+    function _hasDispute(uint256 eventId) internal view returns (bool) {
+        return _disputes[eventId].opened;
     }
 
     function resolveTimedOutDispute(uint256 eventId) external nonReentrant {
@@ -416,5 +419,20 @@ contract EventTicketDisputePrototype is ERC721Enumerable, AccessControl, EIP712,
 
     function supportsInterface(bytes4 interfaceId) public view override(ERC721Enumerable, AccessControl) returns (bool) {
         return super.supportsInterface(interfaceId);
+    }
+}
+
+/// @notice Isolated V6.2 policy prototype preserved for comparison.
+contract EventTicketDisputePrototype is EventTicketDisputeCore {
+    constructor(address admin, address court_, uint256 resolutionWindow_, uint256 timeoutRefundBps_)
+        EventTicketDisputeCore(admin, court_, resolutionWindow_, timeoutRefundBps_, "NFTicket Dispute Prototype", "NFTDP")
+    {}
+
+    function fileDispute(uint256 tokenId, bytes32 evidenceHash) external nonReentrant {
+        _fileDispute(getTicketEvent(tokenId), tokenId, evidenceHash);
+    }
+
+    function resolveDispute(uint256 eventId, uint256 refundBps) external nonReentrant {
+        _resolveByCourt(eventId, refundBps);
     }
 }

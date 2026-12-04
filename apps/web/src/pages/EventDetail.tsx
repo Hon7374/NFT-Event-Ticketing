@@ -5,12 +5,14 @@ import type { EventView } from '@nfticket/shared';
 import { statusLabels } from '@nfticket/shared';
 import { useWallet } from '../context/Wallet';
 import { useRemote } from '../hooks/useRemote';
+import { EventGovernance } from '../components/EventGovernance';
 import { useTransaction } from '../hooks/useTransaction';
 import { humanError } from '../lib/errors';
 import { dateTime, eth, ErrorState, Loading, short, TxNotice } from '../components/UI';
 export function EventDetailPage() {
   const { id } = useParams(); const wallet = useWallet();
-  const { data: e, loading, error, reload } = useRemote<EventView>(`/events/${id}`, wallet.revision);
+  const v4 = wallet.config?.deployment.version === 4;
+  const { data: e, loading, error, reload } = useRemote<EventView>(`/events/${id}`, v4 ? wallet.config?.deployment.address : wallet.revision);
   const [requestedQuantity, setQuantity] = useState(1);
   const [quota, setQuota] = useState<{ key: string; purchased?: number; error?: string } | null>(null);
   const [quotaRetry, setQuotaRetry] = useState(0);
@@ -32,6 +34,7 @@ export function EventDetailPage() {
     return () => { active = false; };
   }, [quotaKey, id, address, contract]);
   useEffect(() => { setQuantity(1); }, [id, address]);
+  useEffect(() => { if (v4) reload(); }, [reload, v4, wallet.revision]);
   useEffect(() => {
     const timer = setInterval(reload, 15000);
     return () => clearInterval(timer);
@@ -49,7 +52,9 @@ export function EventDetailPage() {
       await wallet.ensureSession();
       const c = await contract();
       const s = await wallet.signer();
-      if (await s.provider.getBalance(s.address) < total) throw new Error('Ví không đủ ETH để mua vé. Bạn cần thêm ETH cho phí gas.');
+      if (await s.provider.getBalance(s.address) < total) throw new Error(wallet.config?.deployment.version === 4
+        ? 'Ví thiếu ETH giả lập. Hãy dùng tài khoản thử nghiệm đã được Hardhat cấp sẵn số dư.'
+        : 'Ví không đủ ETH để mua vé. Bạn cần thêm ETH cho phí gas.');
       return c.getFunction('buyTicket')(id, quantity, { value: total });
     });
     if (receipt) { setQuantity(1); reload(); }
@@ -79,5 +84,5 @@ export function EventDetailPage() {
     <TxNotice state={tx.state}/>
     {tx.state?.phase === 'success' && <Link className="btn secondary full" to="/my-tickets">Xem vé của tôi<Ticket size={17}/></Link>}
     <div className="booking-notes"><span><ShieldCheck size={15}/>Chỉ phát hành khi giao dịch thành công</span><span><Clock3 size={15}/>Đóng bán lúc {dateTime(e.saleEnd)}</span></div>
-  </aside></div></div>;
+  </aside></div>{wallet.config?.deployment.version === 4 && <EventGovernance key={e.eventId} eventId={e.eventId}/>}</div>;
 }

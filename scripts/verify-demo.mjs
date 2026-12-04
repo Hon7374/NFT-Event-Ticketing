@@ -15,7 +15,9 @@ const run = promisify(execFile);
 const root = process.cwd();
 register();
 const { createTestRpc } = await import(pathToFileURL(resolve(root, 'packages/contracts/test-rpc.ts')).href);
-const version = process.argv.includes('--v3') || process.env.NFTICKET_VERIFY_V3 === '1' ? 3 : process.argv.includes('--v2') || process.env.NFTICKET_VERIFY_V2 === '1' ? 2 : 1;
+const version = process.argv.includes('--v4') ? 4
+  : process.argv.includes('--v3') || process.env.NFTICKET_VERIFY_V3 === '1' ? 3
+  : process.argv.includes('--v2') || process.env.NFTICKET_VERIFY_V2 === '1' ? 2 : 1;
 const npm = process.env.npm_execpath ?? process.env.NFTICKET_NPM_CLI ?? resolve(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
 const host = '127.0.0.1';
 async function freePort() {
@@ -46,7 +48,7 @@ try {
     CONTRACT_VERSION: String(version),
   };
   const script = (name) => run(process.execPath, [npm, 'run', name], { cwd: root, env, timeout: 120000, windowsHide: true });
-  await script(version === 3 ? 'deploy:v3' : version === 2 ? 'deploy:v2' : 'deploy');
+  await script(version > 1 ? `deploy:v${version}` : 'deploy');
   console.log('Compiled contract deployed from the extracted archive.');
   async function startApi() {
     const bridge = "process.once('message', () => { process.disconnect(); process.emit('SIGTERM'); process.emit('SIGINT'); });";

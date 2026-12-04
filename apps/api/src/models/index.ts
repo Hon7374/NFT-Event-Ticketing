@@ -38,9 +38,18 @@ const checkinSchema = new Schema({ scope: { type: String, required: true }, even
 checkinSchema.index({ scope: 1, transactionHash: 1, logIndex: 1 }, { unique: true, partialFilterExpression: { transactionHash: { $type: 'string' } } });
 export const CheckinLogModel = mongoose.model('CheckinLog', checkinSchema);
 export const CursorModel = mongoose.model('SyncCursor', new Schema({ scope: { type: String, required: true, unique: true }, blockNumber: { type: Number, required: true }, blockHash: { type: String, required: true } }, { timestamps: true }));
+const evidenceSchema = new Schema({
+  scope: { type: String, required: true }, eventId: { type: String, required: true },
+  tokenId: { type: String, required: true }, owner: { type: String, required: true },
+  commitment: { type: String, required: true }, salt: { type: String, required: true },
+  description: { type: String, required: true, maxlength: 4000 },
+  attachmentType: String, attachmentBase64: String,
+}, { timestamps: true });
+evidenceSchema.index({ scope: 1, eventId: 1, tokenId: 1 }, { unique: true });
+export const DisputeEvidenceModel = mongoose.model('DisputeEvidence', evidenceSchema);
 export async function initModels() {
   // Initialize the existing collections/index definitions only after connect().
-  await Promise.all([EventModel, UserModel, NonceModel, SessionModel, TransactionModel, CheckinLogModel, CursorModel].map(async m => {
+  await Promise.all([EventModel, UserModel, NonceModel, SessionModel, TransactionModel, CheckinLogModel, CursorModel, DisputeEvidenceModel].map(async m => {
     await m.createCollection();
     await m.createIndexes();
   }));

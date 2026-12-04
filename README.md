@@ -1,5 +1,9 @@
 # NFTicket — vé sự kiện ERC-721
 
+## V6.3 · Demo tài chính Hardhat Local
+
+V6.3 dùng V4 và Safe 2/3 với ETH giả lập. Buyer gửi khiếu nại kèm bằng chứng riêng tư, hội đồng duyệt quyết định, và chủ vé tự nhận hoàn tiền theo tỷ lệ đã được chốt. Xem [hướng dẫn chạy](docs/DEMO_V6_3.md), [quản trị tài chính](docs/architecture/FINANCIAL_GOVERNANCE_V6_3.md) và [báo cáo nghiệm thu](docs/MASTER_V6_3_FINAL_REPORT.md).
+
 ## V6.1 · Ứng viên kiểm toán
 
 V6.1 cập nhật thứ tự mint theo lô, chia sẻ lượt đọc dữ liệu sự kiện ở cùng block và thêm giới hạn check-in theo ví đã xác thực. Hồ sơ ghi phạm vi thực nghiệm và các điều kiện production còn mở. [Báo cáo V6.1](docs/MASTER_V6_1_FINAL_REPORT.md) · [Theo dõi nghiệm thu](docs/MASTER_V6_1_TASKS.md) · [Demo local](docs/DEMO_README.md)

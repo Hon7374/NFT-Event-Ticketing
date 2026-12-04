@@ -39,6 +39,7 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
     { name: 'history', path: '/checkin/history?eventId=1', cookie: staffCookie },
     { name: 'health', path: '/health' },
     ...(chain.isV2 ? [{ name: 'escrow', path: '/events/1/financials' }] : []),
+    ...(chain.deployment.version === 4 ? [{ name: 'governance', path: '/events/1/governance' }] : []),
   ];
   let rpc = 0, queries = 0;
   const onRpc = (event: {action: string; payload?: unknown}) => {
@@ -53,6 +54,8 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
       assert.ok(chain.isV2, 'Mixed soak requires an escrow contract fixture');
       const seconds = Number(process.env.NFTICKET_BENCH_SOAK_SECONDS ?? 1800);
       assert.ok(Number.isInteger(seconds) && seconds >= 30 && seconds <= 7200);
+      const concurrency = Number(process.env.NFTICKET_BENCH_SOAK_WORKERS ?? 1);
+      assert.ok(Number.isInteger(concurrency) && concurrency >= 1 && concurrency <= 4);
       const mix = cases.filter(spec => spec.name !== 'verify' && (!selected || selected.includes(spec.name)));
       assert.ok(mix.length > 1, 'Mixed soak requires multiple workloads');
       const app = initial.app;
@@ -76,18 +79,27 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
       const startedAt = new Date().toISOString(), started = performance.now(), cpu = process.cpuUsage();
       const lag = monitorEventLoopDelay({ resolution: 20 });
       const samples: { workload: string; elapsedMs: number; ms: number; status: number }[] = [];
-      const memory = [];
+      const memory: Array<NodeJS.MemoryUsage & { elapsedMs: number; cpuMicros: NodeJS.CpuUsage }> = [];
+      const monitor = setInterval(initial.financialMonitor.poll, 60_000);
+      initial.financialMonitor.poll();
       lag.enable();
       try {
-        while (performance.now() - started < seconds * 1000) {
-          const spec = mix[samples.length % mix.length]!;
-          const at = performance.now();
-          const status = await read(spec).then(response => response.status, () => 0);
-          samples.push({ workload: spec.name, elapsedMs: at - started, ms: performance.now() - at, status });
-          if (samples.length % 15 === 1) memory.push({ elapsedMs: at - started, ...process.memoryUsage(), cpuMicros: process.cpuUsage(cpu) });
-          await delay(Math.max(0, 1000 - (performance.now() - at)));
-        }
-      } finally { lag.disable(); }
+        let requestIndex = 0;
+        await Promise.all(Array.from({ length: concurrency }, async () => {
+          while (performance.now() - started < seconds * 1000) {
+            const spec = mix[requestIndex++ % mix.length]!;
+            const at = performance.now();
+            const status = await read(spec).then(response => response.status, () => 0);
+            samples.push({ workload: spec.name, elapsedMs: at - started, ms: performance.now() - at, status });
+            if (samples.length % 15 === 1) memory.push({ elapsedMs: at - started, ...process.memoryUsage(), cpuMicros: process.cpuUsage(cpu) });
+            await delay(Math.max(0, 1000 - (performance.now() - at)));
+          }
+        }));
+      } finally {
+        lag.disable();
+        clearInterval(monitor);
+        await initial.financialMonitor.stop();
+      }
       const endedAt = new Date().toISOString(), durationMs = performance.now() - started;
       const measuredRpc = rpc, measuredQueries = queries;
       const after = await reconcile();
@@ -97,13 +109,13 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
         return { workload: spec.name, requests: entries.length, errors: entries.filter(sample => sample.status !== 200).length,
           p95Ms: durations[Math.ceil(durations.length * .95) - 1] ?? null };
       });
-      const last = samples.at(-1)!;
+      samples.sort((a, b) => a.elapsedMs - b.elapsedMs);
       const beforeMoney = { ...before, financials: { ...before.financials, lifecycle: undefined, cancellationAvailable: undefined, settlementAvailable: undefined } };
       const afterMoney = { ...after, financials: { ...after.financials, lifecycle: undefined, cancellationAvailable: undefined, settlementAvailable: undefined } };
       const reconciliationPassed = JSON.stringify(beforeMoney) === JSON.stringify(afterMoney);
       const errors = samples.filter(sample => sample.status !== 200).length;
-      rows.push({ profile, workload: 'mixed-read', concurrency: 1, startedAt, endedAt, durationMs,
-        activeLoadMs: last.elapsedMs + last.ms - samples[0]!.elapsedMs,
+      rows.push({ profile, workload: 'mixed-read', concurrency, startedAt, endedAt, durationMs,
+        activeLoadMs: Math.max(...samples.map(sample => sample.elapsedMs + sample.ms)) - samples[0]!.elapsedMs,
         maxRequestIntervalMs: Math.max(0, ...samples.slice(1).map((sample, i) => sample.elapsedMs - samples[i]!.elapsedMs)),
         rateLimited: samples.filter(sample => sample.status === 429).length, eventLoopLagP95Ms: lag.percentile(95) / 1e6,
         rpc: measuredRpc, queries: measuredQueries, seconds, samples, memory, perEndpoint, errors, reconciliationPassed, before, after });
@@ -115,7 +127,7 @@ export async function measureLoad(chain: ChainService, admin: JsonRpcSigner, buy
       const app = createApp(chain).app;
       const message = { tokenId: '1', eventId: '1', nonce: '0', deadline: Math.max(Math.floor(Date.now()/1000), await chain.now()) + 100 };
       const proof = { ...message, version: 1, chainId: 31337, contract: chain.deployment.address,
-        signature: await buyer.signTypedData(proofDomain(31337, chain.deployment.address), checkinTypes, message) };
+        signature: await buyer.signTypedData(proofDomain(31337, chain.deployment.address, chain.deployment.version), checkinTypes, message) };
       function send() {
         const path = '/api' + spec.path;
         const call = spec.name === 'verify' ? request(app).post(path).send({ eventId: '1', proof }) : request(app).get(path);

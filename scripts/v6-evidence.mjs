@@ -68,6 +68,7 @@ const profiles = {
     ['test', ['test']], ['build', ['run', 'build']], ['integration', ['run', 'test:integration']],
     ['browser-dev', ['run', 'test:browser']], ['browser-built', ['run', 'test:browser:build']],
     ...(JSON.parse(readFileSync('package.json', 'utf8')).scripts['test:browser:v2'] ? [['browser-v2', ['run', 'test:browser:v2']]] : []),
+    ...(JSON.parse(readFileSync('package.json', 'utf8')).scripts['test:browser:v4'] ? [['browser-v4', ['run', 'test:browser:v4']]] : []),
     ['release', ['run', 'test:release']], ['preflight', ['run', 'demo:check:test']],
   ],
 };

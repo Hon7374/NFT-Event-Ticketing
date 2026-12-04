@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
-import type { Deployment } from '@nfticket/shared';
+import { addressSchema, hashSchema, isIsolatedRpcUrl, type ContractVersion, type Deployment } from '@nfticket/shared';
 import { readEnvironment } from './environment.js';
 
 function findRoot() {
@@ -21,14 +21,21 @@ if (process.env.NODE_ENV !== 'production' && process.env.APP_ENV !== 'staging' &
   dotenv.config({ path: resolve(root, '.env'), quiet: true });
 }
 export const env = readEnvironment(process.env);
+if (env.CONTRACT_VERSION === '4' && (env.CHAIN_ID !== 31337 || !isIsolatedRpcUrl(env.RPC_URL))) {
+  throw new Error('V4 requires an isolated Hardhat loopback RPC on chain 31337.');
+}
 export const uploadDirectory = resolve(root, env.UPLOAD_DIR);
 export async function loadDeployment(): Promise<Deployment> {
-  const version = Number(env.CONTRACT_VERSION) as 1 | 2 | 3;
-  const file = env.DEPLOYMENT_FILE ?? (version === 3 ? '.local/deployment-v3.json' : version === 2 ? '.local/deployment-v2.json' : '.local/deployment.json');
+  const version = Number(env.CONTRACT_VERSION) as ContractVersion;
+  const file = env.DEPLOYMENT_FILE ?? (version === 1 ? '.local/deployment.json' : `.local/deployment-v${version}.json`);
   const d = await readFile(resolve(root, file), 'utf8').then(contents => JSON.parse(contents) as Deployment)
     .catch(() => { throw new Error('Deployment manifest is missing or invalid.'); });
   if (!/^0x[0-9a-fA-F]{40}$/.test(d.address) || !d.blockHash || d.chainId !== env.CHAIN_ID || (d.version ?? 1) !== version) {
     throw new Error('Invalid deployment, CHAIN_ID or CONTRACT_VERSION. Check the deployment manifest.');
+  }
+  if (version === 4 && (!hashSchema.safeParse(d.instanceId).success || !hashSchema.safeParse(d.runtimeCodeHash).success ||
+      !hashSchema.safeParse(d.genesisHash).success || !addressSchema.safeParse(d.court).success)) {
+    throw new Error('V4 deployment identity is missing or invalid.');
   }
   return d;
 }

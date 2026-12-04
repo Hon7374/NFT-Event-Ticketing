@@ -32,6 +32,7 @@ export function Layout() {
       </div>
     </header>
     {wrongNetwork && <div className="network-warning"><AlertTriangle size={17}/>Ví đang kết nối sai mạng.<button onClick={() => void wallet.switchNetwork()}>Chuyển sang {wallet.config!.deployment.name}<ArrowUpRight size={14}/></button></div>}
+    {wallet.config?.deployment.version === 4 && <p className="network-warning">MÔI TRƯỜNG THỬ NGHIỆM — ETH GIẢ LẬP — KHÔNG SỬ DỤNG TIỀN THẬT</p>}
     <main id="main-content" tabIndex={-1} className="container"><Suspense fallback={<Loading/>}><Outlet/></Suspense></main>
     <footer className="site-footer"><div className="container footer-inner"><div><Link to="/" className="logo"><span className="logo-mark small"><Ticket size={19}/></span>NFTicket.</Link><p>Mỗi tấm vé, một trải nghiệm thuộc về bạn.</p></div><div className="footer-note"><span><ShieldCheck size={16}/>Quyền sở hữu xác thực trên Blockchain</span><small>Đồ án Lập trình Blockchain • Đại học Điện lực</small><small>{wallet.config ? `${wallet.config.deployment.name} · Chain ${wallet.config.deployment.chainId} · ${short(wallet.config.deployment.address)}` : 'Blockchain Event Ticketing'}</small></div></div></footer>
   </>;

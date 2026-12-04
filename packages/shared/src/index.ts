@@ -2,10 +2,13 @@ import { z } from 'zod';
 import { ticketAbi } from './abi.js';
 import { ticketAbiV2 } from './abi-v2.js';
 import { ticketAbiV3 } from './abi-v3.js';
+import { ticketAbiV4 } from './abi-v4.js';
 export { ticketAbi } from './abi.js';
 export { ticketAbiV2 } from './abi-v2.js';
 export { ticketAbiV3 } from './abi-v3.js';
-export const contractAbi = (version?: 1 | 2 | 3) => version === 3 ? ticketAbiV3 : version === 2 ? ticketAbiV2 : ticketAbi;
+export { ticketAbiV4 } from './abi-v4.js';
+export type ContractVersion = 1 | 2 | 3 | 4;
+export const contractAbi = (version?: ContractVersion) => version === 4 ? ticketAbiV4 : version === 3 ? ticketAbiV3 : version === 2 ? ticketAbiV2 : ticketAbi;
 
 export const addressSchema = z.string().regex(/^0x[0-9a-fA-F]{40}$/, 'Địa chỉ ví không hợp lệ');
 export const uintSchema = z.string().regex(/^(0|[1-9][0-9]{0,77})$/, 'Số nguyên không hợp lệ').refine(s => { try { return BigInt(s) <= (1n << 256n) - 1n; } catch { return false; } }, 'Vượt giới hạn uint256');
@@ -22,8 +25,13 @@ export const checkinTypes = { CheckIn: [
   { name: 'tokenId', type: 'uint256' }, { name: 'eventId', type: 'uint256' },
   { name: 'nonce', type: 'uint256' }, { name: 'deadline', type: 'uint256' },
 ] };
-export function proofDomain(chainId: number, contract: string) {
-  return { name: 'NFTicket', version: '1', chainId, verifyingContract: contract };
+export function proofDomain(chainId: number, contract: string, version?: ContractVersion) {
+  return { name: version === 4 ? 'NFTicket V4' : 'NFTicket', version: '1', chainId, verifyingContract: contract };
+}
+export function isIsolatedRpcUrl(input: string) {
+  const url = new URL(input);
+  return url.protocol === 'http:' && ['127.0.0.1', '[::1]'].includes(url.hostname) &&
+    !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash;
 }
 export function proofMessage(proof: Pick<CheckinProof, 'tokenId' | 'eventId' | 'nonce' | 'deadline'>) {
   return { tokenId: proof.tokenId, eventId: proof.eventId, nonce: proof.nonce, deadline: proof.deadline };
@@ -43,6 +51,12 @@ export interface ChainEvent {
 }
 export const lifecycles = ['UPCOMING', 'SALE_OPEN', 'SALE_CLOSED', 'SOLD_OUT', 'ONGOING', 'COMPLETED', 'CANCELLED'] as const;
 export type EventLifecycle = typeof lifecycles[number];
+export const governancePhases = ['UPCOMING', 'SALE_OPEN', 'SALE_CLOSED', 'ONGOING', 'DISPUTE_WINDOW', 'DISPUTED',
+  'RESOLVED', 'REFUND_AVAILABLE', 'FINALIZED', 'CANCELLED', 'SETTLEMENT_AVAILABLE'] as const;
+export interface GovernanceStatus {
+  phase: typeof governancePhases[number]; filingEndsAt: number; resolutionEndsAt: number;
+  disputeCount: number; decision: string | null; court: string; chainTimestamp: number;
+}
 export type SaleStatus = 'open' | 'upcoming' | 'closed' | 'paused' | 'soldout' | 'cancelled';
 export function saleStatus(e: ChainEvent, now = Math.floor(Date.now() / 1000)): SaleStatus {
   if (e.lifecycle === 'CANCELLED') return 'cancelled';
@@ -58,11 +72,14 @@ export interface EventFinancials {
   gross: string; escrow: string; refundLiability: string; refunded: string; withdrawable: string; withdrawn: string;
   finalized: boolean; cancellationAvailable: boolean; settlementAvailable: boolean; lifecycle: EventLifecycle;
 }
-export interface TicketView { tokenId: string; eventId: string; owner: string; used: boolean; nonce: string; tokenURI: string; event: EventView; refund?: RefundStatus; }
+export interface TicketView { tokenId: string; eventId: string; owner: string; used: boolean; nonce: string; tokenURI: string; event: EventView; refund?: RefundStatus; disputeFiled?: boolean; }
 export interface Deployment {
   address: string; chainId: number; blockNumber: number; blockHash: string; transactionHash: string;
   genesisHash: string; admin: string; rpcUrl: string; name: string; explorer: string | null;
-  version?: 1 | 2 | 3;
+  version?: ContractVersion;
+  court?: string;
+  instanceId?: string;
+  runtimeCodeHash?: string;
 }
 export interface AppConfig { deployment: Omit<Deployment, 'rpcUrl'> & { rpcUrl?: string }; proofTtl: number; confirmations: number; }
 export interface WalletSession { address: string; organizer: boolean; admin: boolean; }

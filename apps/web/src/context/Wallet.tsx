@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { BrowserProvider, Contract, getAddress, type Eip1193Provider, type JsonRpcSigner } from 'ethers';
+import { BrowserProvider, Contract, getAddress, keccak256, type Eip1193Provider, type JsonRpcSigner } from 'ethers';
 import { contractAbi, type AppConfig, type CheckinEventsPage, type WalletSession } from '@nfticket/shared';
 import toast from 'react-hot-toast';
 import { api, HttpError, post } from '../lib/api';
@@ -69,6 +69,18 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     if (!config) throw new Error('Chưa tải được cấu hình Blockchain từ API.');
     const provider = new BrowserProvider(window.ethereum);
     if (Number((await provider.getNetwork()).chainId) !== config.deployment.chainId) throw new Error(`Hãy chuyển ví sang ${config.deployment.name}.`);
+    const deployment = config.deployment;
+    if (deployment.version === 4) {
+      const [genesis, receipt, code] = await Promise.all([
+        provider.getBlock(0), provider.getTransactionReceipt(deployment.transactionHash), provider.getCode(deployment.address),
+      ]);
+      if (deployment.chainId !== 31337 || !genesis?.hash || genesis.hash !== deployment.genesisHash ||
+          receipt?.status !== 1 || receipt.blockHash !== deployment.blockHash ||
+          receipt.contractAddress?.toLowerCase() !== deployment.address.toLowerCase() ||
+          code === '0x' || keccak256(code) !== deployment.runtimeCodeHash) {
+        throw new Error('Ví chưa kết nối đúng deployment NFTicket V4 trên Hardhat Local.');
+      }
+    }
     const current = await provider.getSigner();
     if (!accountRef.current || (await current.getAddress()).toLowerCase() !== accountRef.current.toLowerCase()) throw new Error('Tài khoản ví đã thay đổi. Hãy kết nối lại.');
     return current;

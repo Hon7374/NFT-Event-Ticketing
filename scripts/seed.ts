@@ -32,7 +32,7 @@ try {
       const draft = await client.request<{ metadataId: string; metadataURI: string }>('/events', 'POST', demo.metadata);
       const now = Math.max((await provider.getBlock('latest'))!.timestamp, Math.floor(Date.now() / 1000));
       const saleStart = index === 2 ? now + 3600 : now - 60;
-      const args = [parseEther(demo.price), demo.supply, ...(deployment.version === 3 ? [4] : []), saleStart, now + demo.delay - 60, now + demo.delay, now + demo.delay + 10800, draft.metadataURI];
+      const args = [parseEther(demo.price), demo.supply, ...((deployment.version ?? 1) >= 3 ? [4] : []), saleStart, now + demo.delay - 60, now + demo.delay, now + demo.delay + 10800, draft.metadataURI];
       const receipt = await (await organizerContract.getFunction('createEvent')(...args)).wait();
       if (!receipt || receipt.status !== 1) throw new Error('Event transaction failed');
       event = await client.request<EventView>(`/events/drafts/${draft.metadataId}/publish`, 'POST', { transactionHash: receipt.hash });

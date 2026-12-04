@@ -8,7 +8,8 @@ import mongoose from 'mongoose';
 import request from 'supertest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { createTestRpc } from '../packages/contracts/test-rpc.js';
-import { Contract, ContractFactory, JsonRpcProvider } from 'ethers';
+import { Contract, ContractFactory, JsonRpcProvider, keccak256 } from 'ethers';
+import { deployLocalDisputeSafe } from '../packages/contracts/scripts/local-safe.js';
 import { checkinTypes, proofDomain, type Deployment } from '@nfticket/shared';
 
 process.env.NODE_ENV = 'test';
@@ -16,7 +17,7 @@ const { createApp } = await import('../apps/api/src/app.js');
 const { ChainService } = await import('../apps/api/src/services/chain.js');
 const { EventModel, initModels } = await import('../apps/api/src/models/index.js');
 const label = process.argv.find(argument => argument.startsWith('--label='))?.slice(8) ?? 'sample';
-const version = process.argv.includes('--v3') ? 3 : process.argv.includes('--v2') ? 2 : 1;
+const version = process.argv.includes('--v4') ? 4 : process.argv.includes('--v3') ? 3 : process.argv.includes('--v2') ? 2 : 1;
 const escrow = version >= 2;
 const eventCount = Number(process.env.NFTICKET_BENCH_EVENTS ?? 41);
 assert.ok(Number.isInteger(eventCount) && eventCount >= 1 && eventCount <= 1000);
@@ -33,17 +34,22 @@ let chain: InstanceType<typeof ChainService> | undefined;
 try {
   await mongoose.connect(mongo.getUri('nfticket_benchmark')); await initModels();
   const admin = await provider.getSigner(0), buyer = await provider.getSigner(1), staff = await provider.getSigner(2);
-  const contractName = version === 3 ? 'EventTicketNFTV3' : version === 2 ? 'EventTicketNFTV2' : 'EventTicketNFT';
+  const contractName = version === 1 ? 'EventTicketNFT' : `EventTicketNFTV${version}`;
   const artifact = JSON.parse(await readFile(`packages/contracts/artifacts/contracts/${contractName}.sol/${contractName}.json`, 'utf8')) as { abi: ConstructorParameters<typeof ContractFactory>[0]; bytecode: string };
-  const deployed = await new ContractFactory(artifact.abi, artifact.bytecode, admin).deploy(await admin.getAddress());
+  const court = version === 4 ? await deployLocalDisputeSafe(admin,
+    await Promise.all([6, 7, 8].map(async index => (await provider.getSigner(index)).address))) : null;
+  const deployed = await new ContractFactory(artifact.abi, artifact.bytecode, admin)
+    .deploy(admin.address, ...(court ? [await court.getAddress()] : []));
   await deployed.waitForDeployment(); const deployReceipt = (await deployed.deploymentTransaction()!.wait())!;
   const deployment: Deployment = { version, address: await deployed.getAddress(), chainId: 31337, blockNumber: deployReceipt.blockNumber,
-    blockHash: deployReceipt.blockHash, transactionHash: deployReceipt.hash, genesisHash: (await provider.getBlock(0))!.hash!, admin: await admin.getAddress(), rpcUrl, name: 'Isolated benchmark', explorer: null };
+    blockHash: deployReceipt.blockHash, transactionHash: deployReceipt.hash, genesisHash: (await provider.getBlock(0))!.hash!, admin: await admin.getAddress(), rpcUrl, name: 'Isolated benchmark', explorer: null,
+    ...(court ? { court: await court.getAddress(), instanceId: (await provider.send('hardhat_metadata', [])).instanceId,
+      runtimeCodeHash: keccak256(await provider.getCode(await deployed.getAddress())) } : {}) };
   const contract = new Contract(deployment.address, artifact.abi, admin), now = (await provider.getBlock('latest'))!.timestamp;
   let createGas = 0n, createHashValue = '';
   for (let index = 1; index <= eventCount; index++) {
     const metadataURI = `https://example.test/benchmark/${index}`;
-    const config = [10n ** 15n, 50, ...(version === 3 ? [20] : []), now - 60, now + 1800,
+    const config = [10n ** 15n, 50, ...(version >= 3 ? [20] : []), now - 60, now + 1800,
       now + (escrow && index === 2 ? 7200 : 2100), now + 10000, metadataURI];
     const receipt = (await (await contract.getFunction('createEvent')(...config)).wait())!;
     if (index === 1) { createGas = receipt.gasUsed; createHashValue = receipt.hash; }
@@ -89,7 +95,7 @@ try {
   const purchase = (await (await contract.connect(buyer).getFunction('buyTicket')(1, 1, { value: 10n ** 15n })).wait())!;
   await (await contract.getFunction('setCheckinStaff')(1, await staff.getAddress(), true)).wait();
   const message = { tokenId: 13, eventId: 1, nonce: 0, deadline: Math.max((await provider.getBlock('latest'))!.timestamp, Math.floor(Date.now()/1000)) + 90 };
-  const signature = await buyer.signTypedData(proofDomain(31337, deployment.address), checkinTypes, message);
+  const signature = await buyer.signTypedData(proofDomain(31337, deployment.address, version), checkinTypes, message);
   const submittedAt = performance.now();
   const transaction = await contract.connect(staff).getFunction('checkInWithProof')(13, 1, 0, message.deadline, signature);
   const acceptedAt = performance.now();
@@ -110,7 +116,7 @@ try {
     await measureLoad(chain, admin, buyer, staff, eventCount, output, label);
   }
   if (escrow) {
-    await provider.send('evm_setNextBlockTimestamp', [now + 10001]);
+    await provider.send('evm_setNextBlockTimestamp', [now + 10001 + (version === 4 ? 3 * 86400 : 0)]);
     await provider.send('evm_mine', []);
     await (await contract.getFunction('finalizeEvent')(1)).wait();
   }
