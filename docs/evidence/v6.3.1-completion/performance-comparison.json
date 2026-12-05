@@ -1,0 +1,233 @@
+{
+  "before": {
+    "events": 100,
+    "workloads": [
+      {
+        "workload": "filter",
+        "concurrency": 10,
+        "p95MsWorstRound": 582.6,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 22.43,
+        "meanMongoQueriesPerRequest": 1.0
+      },
+      {
+        "workload": "filter",
+        "concurrency": 25,
+        "p95MsWorstRound": 546.0,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 15.22,
+        "meanMongoQueriesPerRequest": 1.0
+      },
+      {
+        "workload": "dashboard",
+        "concurrency": 10,
+        "p95MsWorstRound": 700.8,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 24.25,
+        "meanMongoQueriesPerRequest": 4.1
+      },
+      {
+        "workload": "dashboard",
+        "concurrency": 25,
+        "p95MsWorstRound": 652.0,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 16.5,
+        "meanMongoQueriesPerRequest": 4.07
+      },
+      {
+        "workload": "staff",
+        "concurrency": 10,
+        "p95MsWorstRound": 1218.3,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 123.58,
+        "meanMongoQueriesPerRequest": 2.0
+      },
+      {
+        "workload": "staff",
+        "concurrency": 25,
+        "p95MsWorstRound": 2463.5,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 115.77,
+        "meanMongoQueriesPerRequest": 2.0
+      }
+    ]
+  },
+  "after": {
+    "events": 100,
+    "workloads": [
+      {
+        "workload": "filter",
+        "concurrency": 10,
+        "p95MsWorstRound": 98.3,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 1.1,
+        "meanMongoQueriesPerRequest": 1.0
+      },
+      {
+        "workload": "filter",
+        "concurrency": 25,
+        "p95MsWorstRound": 151.1,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 1.07,
+        "meanMongoQueriesPerRequest": 1.0
+      },
+      {
+        "workload": "dashboard",
+        "concurrency": 10,
+        "p95MsWorstRound": 315.5,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.82,
+        "meanMongoQueriesPerRequest": 3.1
+      },
+      {
+        "workload": "dashboard",
+        "concurrency": 25,
+        "p95MsWorstRound": 306.2,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.28,
+        "meanMongoQueriesPerRequest": 3.07
+      },
+      {
+        "workload": "staff",
+        "concurrency": 10,
+        "p95MsWorstRound": 76.2,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 1.1,
+        "meanMongoQueriesPerRequest": 2.0
+      },
+      {
+        "workload": "staff",
+        "concurrency": 25,
+        "p95MsWorstRound": 135.0,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 1.07,
+        "meanMongoQueriesPerRequest": 2.0
+      }
+    ]
+  },
+  "search-1000-0": {
+    "events": 1000,
+    "workloads": [
+      {
+        "workload": "search",
+        "concurrency": 10,
+        "p95MsWorstRound": 641.6,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.63,
+        "meanMongoQueriesPerRequest": 1.0
+      },
+      {
+        "workload": "search",
+        "concurrency": 25,
+        "p95MsWorstRound": 1126.4,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.57,
+        "meanMongoQueriesPerRequest": 1.0
+      }
+    ]
+  },
+  "search-1000-1": {
+    "events": 1000,
+    "workloads": [
+      {
+        "workload": "search",
+        "concurrency": 10,
+        "p95MsWorstRound": 288.7,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.47,
+        "meanMongoQueriesPerRequest": 2.0
+      },
+      {
+        "workload": "search",
+        "concurrency": 25,
+        "p95MsWorstRound": 331.1,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.35,
+        "meanMongoQueriesPerRequest": 2.0
+      }
+    ]
+  },
+  "search-10000-plain": {
+    "events": 10000,
+    "workloads": [
+      {
+        "workload": "search",
+        "concurrency": 10,
+        "p95MsWorstRound": 4038.6,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 3.5,
+        "meanMongoQueriesPerRequest": 1.0
+      },
+      {
+        "workload": "search",
+        "concurrency": 25,
+        "p95MsWorstRound": 28685.3,
+        "statusCounts": {
+          "200": 59,
+          "0": 1
+        },
+        "meanRpcPerRequest": 2.78,
+        "meanMongoQueriesPerRequest": 1.0
+      }
+    ]
+  },
+  "search-10000-indexed": {
+    "events": 10000,
+    "workloads": [
+      {
+        "workload": "search",
+        "concurrency": 10,
+        "p95MsWorstRound": 776.7,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.85,
+        "meanMongoQueriesPerRequest": 2.0
+      },
+      {
+        "workload": "search",
+        "concurrency": 25,
+        "p95MsWorstRound": 1503.9,
+        "statusCounts": {
+          "200": 60
+        },
+        "meanRpcPerRequest": 2.78,
+        "meanMongoQueriesPerRequest": 2.0
+      }
+    ]
+  }
+}

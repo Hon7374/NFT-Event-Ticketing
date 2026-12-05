@@ -47,3 +47,36 @@ groups:
         for: 2m
         labels: {severity: warning}
         annotations: {summary: "An isolated NFTicket event is eligible for timeout recovery"}
+
+      - alert: NFTicketBackupFailed
+        expr: nfticket_backup_last_attempt_failed == 1
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketBackupTooOld
+        expr: time() - nfticket_backup_last_success_unixtime > 90000
+        for: 5m
+        labels: {severity: warning}
+      - alert: NFTicketRestoreVerificationFailed
+        expr: nfticket_restore_last_attempt_failed == 1 or nfticket_restore_status_available == 0
+        for: 2m
+        labels: {severity: warning}
+      - alert: NFTicketUnexpectedRefundFailureRate
+        expr: increase(nfticket_financial_verification_failures_total{operation="refund"}[5m]) >= 3 and (increase(nfticket_financial_verification_failures_total{operation="refund"}[5m]) / clamp_min(increase(nfticket_financial_verification_requests_total{operation="refund"}[5m]), 1)) > 0.1
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketSettlementFailureRate
+        expr: increase(nfticket_financial_verification_failures_total{operation="settlement"}[5m]) >= 3 and (increase(nfticket_financial_verification_failures_total{operation="settlement"}[5m]) / clamp_min(increase(nfticket_financial_verification_requests_total{operation="settlement"}[5m]), 1)) > 0.1
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketWithdrawalFailureRate
+        expr: increase(nfticket_financial_verification_failures_total{operation="withdrawal"}[5m]) >= 3 and (increase(nfticket_financial_verification_failures_total{operation="withdrawal"}[5m]) / clamp_min(increase(nfticket_financial_verification_requests_total{operation="withdrawal"}[5m]), 1)) > 0.1
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketSharedLimiterUnavailable
+        expr: increase(nfticket_shared_limiter_failures_total[5m]) >= 3
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketIndexerRepeatedFailure
+        expr: nfticket_indexer_consecutive_failures >= 3
+        for: 1m
+        labels: {severity: critical}

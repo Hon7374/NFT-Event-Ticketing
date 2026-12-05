@@ -52,7 +52,8 @@ try {
   });
   await source.insertMany(expected.map(row => ({ ...row })));
   const file = resolve(destination, 'snapshot.enc');
-  const env = { ...process.env, NODE_ENV: 'test', APP_ENV: 'test', PROJECT_ROOT: process.cwd(), CHAIN_ID: '31337', CONTRACT_VERSION: '2',
+  const restoreStatusFile = resolve(destination, 'restore-status.json');
+  const env = { ...process.env, NFTICKET_RESTORE_STATUS_FILE: restoreStatusFile, NODE_ENV: 'test', APP_ENV: 'test', PROJECT_ROOT: process.cwd(), CHAIN_ID: '31337', CONTRACT_VERSION: '2',
     DEPLOYMENT_FILE: manifest, RPC_URL: rpcUrl, MONGODB_URI: mongo.getUri('nfticket_recovery_source'), NFTICKET_RESTORE_MONGO_URI: mongo.getUri().replace(/\/$/, ''),
     NFTICKET_BACKUP_KEY: randomBytes(32).toString('hex'), NFTICKET_BACKUP_KEY_FILE: undefined };
   async function execute(script: string, args: string[], overrides: NodeJS.ProcessEnv = {}) {
@@ -82,6 +83,15 @@ try {
     assert.equal(first.status, 'verified');
     const second = await execute('backup-job', [spool, scope], overrides(keyB, 'fixture-b'));
     assert.equal(second.status, 'verified');
+    const backupStatusFile = resolve(spool, '.status.json');
+    const priorStatus = JSON.parse(await readFile(backupStatusFile, 'utf8'));
+    assert.equal(priorStatus.status, 'success');
+    const invalidKey = resolve(destination, 'invalid-key-fixture');
+    await writeFile(invalidKey, 'fixture: invalid length', { flag: 'wx' });
+    await assert.rejects(execute('backup-job', [spool, scope], overrides(invalidKey, 'invalid-fixture')));
+    const failedStatus = JSON.parse(await readFile(backupStatusFile, 'utf8'));
+    assert.equal(failedStatus.status, 'failed');
+    assert.equal(failedStatus.lastSuccessAt, priorStatus.lastSuccessAt);
     const ids = (await readdir(spool)).filter(entry => /^[a-f0-9-]{36}$/.test(entry));
     assert.equal(ids.length, 2);
     for (const id of ids) {
@@ -131,17 +141,24 @@ try {
       periodic.kill();
       await stopped;
     }
-    results.backupJob = { verifiedSnapshots: ids.length, rotatedKey: true, previousKeyStillVerifies: true, overlapSkipped: true,
+    const periodicStatus = JSON.parse(await readFile(resolve(destination, 'periodic-spool', '.status.json'), 'utf8'));
+    assert.equal(periodicStatus.status, 'success');
+    results.backupJob = { verifiedSnapshots: ids.length, observedFailureMetricInput: true, observedSuccessMetricInput: true, rotatedKey: true, previousKeyStillVerifies: true, overlapSkipped: true,
       retentionPlanPassed: true, periodicTicks: ticks };
   }
   const bad = resolve(destination, 'corrupt.enc');
   await writeFile(bad, Buffer.concat([await readFile(file), Buffer.from('x')]), { flag: 'wx' });
   await writeFile(`${bad}.sha256`, await readFile(`${file}.sha256`), { flag: 'wx' });
   await assert.rejects(execute('restore', [bad, 'nfticket_restore_corrupt']));
+  assert.equal(JSON.parse(await readFile(restoreStatusFile, 'utf8')).status, 'failed');
   await source.insertOne({ ...metadata, metadataId: 'after-snapshot' });
   const report = await execute('restore', [file, 'nfticket_restore_drill']);
   assert.equal(report.restored, records);
   assert.equal(report.linked, 1);
+  const restoreStatus = JSON.parse(await readFile(restoreStatusFile, 'utf8'));
+  assert.equal(restoreStatus.status, 'success');
+  assert.ok(restoreStatus.lastSuccessAt > 0);
+  results.restoreMetricInputVerified = true;
   await assert.rejects(execute('restore', [file, 'nfticket_restore_drill']));
   const db = client.db('nfticket_restore_drill');
   const restored = await db.collection('events').find().project({

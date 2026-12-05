@@ -1,0 +1,1042 @@
+{
+  "fileLevelClassification": {
+    "fixtures": {
+      "counts": {
+        "High": 2,
+        "Medium": 2,
+        "Low": 3,
+        "Informational": 4
+      },
+      "findings": [
+        {
+          "detector": "arbitrary-send-eth",
+          "impact": "High",
+          "files": [
+            "contracts/test/Attackers.sol"
+          ]
+        },
+        {
+          "detector": "arbitrary-send-eth",
+          "impact": "High",
+          "files": [
+            "contracts/test/Attackers.sol"
+          ]
+        },
+        {
+          "detector": "locked-ether",
+          "impact": "Medium",
+          "files": [
+            "contracts/test/Attackers.sol"
+          ]
+        },
+        {
+          "detector": "locked-ether",
+          "impact": "Medium",
+          "files": [
+            "contracts/test/Attackers.sol"
+          ]
+        },
+        {
+          "detector": "calls-loop",
+          "impact": "Low",
+          "files": [
+            "contracts/test/BatchReceiver.sol"
+          ]
+        },
+        {
+          "detector": "calls-loop",
+          "impact": "Low",
+          "files": [
+            "contracts/test/BatchReceiver.sol"
+          ]
+        },
+        {
+          "detector": "calls-loop",
+          "impact": "Low",
+          "files": [
+            "contracts/test/BatchReceiver.sol"
+          ]
+        },
+        {
+          "detector": "pragma",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/access/AccessControl.sol",
+            "../../node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+            "../../node_modules/@openzeppelin/contracts/interfaces/IERC1271.sol",
+            "../../node_modules/@openzeppelin/contracts/interfaces/IERC5267.sol",
+            "../../node_modules/@openzeppelin/contracts/interfaces/IERC7913.sol",
+            "../../node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Enumerable.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/Context.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/Panic.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/ShortStrings.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/Strings.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol",
+            "contracts/EventTicketNFT.sol",
+            "contracts/EventTicketNFTV2.sol",
+            "contracts/EventTicketNFTV3.sol",
+            "contracts/EventTicketNFTV4.sol",
+            "contracts/prototype/EventTicketDisputePrototype.sol",
+            "contracts/test/Attackers.sol",
+            "contracts/test/BatchReceiver.sol",
+            "contracts/test/PrototypeCourtFixture.sol",
+            "contracts/test/V3ReceiverFixture.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/test/Attackers.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/test/Attackers.sol"
+          ]
+        },
+        {
+          "detector": "missing-inheritance",
+          "impact": "Informational",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol",
+            "contracts/test/PrototypeCourtFixture.sol"
+          ]
+        }
+      ]
+    },
+    "dependency_or_toolchain": {
+      "counts": {
+        "High": 1,
+        "Medium": 11,
+        "Informational": 72
+      },
+      "findings": [
+        {
+          "detector": "incorrect-exp",
+          "impact": "High",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "divide-before-multiply",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "unused-return",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol"
+          ]
+        },
+        {
+          "detector": "unused-return",
+          "impact": "Medium",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Strings.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Strings.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Panic.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Strings.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/ShortStrings.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Strings.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Strings.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol"
+          ]
+        },
+        {
+          "detector": "assembly",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "costly-loop",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+          ]
+        },
+        {
+          "detector": "solc-version",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/interfaces/IERC5267.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol"
+          ]
+        },
+        {
+          "detector": "solc-version",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/access/AccessControl.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/Context.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/Panic.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/ShortStrings.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol",
+            "../../node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol"
+          ]
+        },
+        {
+          "detector": "solc-version",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+            "../../node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol"
+          ]
+        },
+        {
+          "detector": "solc-version",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Enumerable.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol"
+          ]
+        },
+        {
+          "detector": "solc-version",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/interfaces/IERC1271.sol",
+            "../../node_modules/@openzeppelin/contracts/interfaces/IERC7913.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol"
+          ]
+        },
+        {
+          "detector": "naming-convention",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol"
+          ]
+        },
+        {
+          "detector": "naming-convention",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol"
+          ]
+        },
+        {
+          "detector": "too-many-digits",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "too-many-digits",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "too-many-digits",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/ShortStrings.sol"
+          ]
+        },
+        {
+          "detector": "too-many-digits",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/math/Math.sol"
+          ]
+        },
+        {
+          "detector": "too-many-digits",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "too-many-digits",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        },
+        {
+          "detector": "too-many-digits",
+          "impact": "Informational",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/utils/Bytes.sol"
+          ]
+        }
+      ]
+    },
+    "legacy": {
+      "counts": {
+        "Low": 20,
+        "Informational": 5
+      },
+      "findings": [
+        {
+          "detector": "reentrancy-benign",
+          "impact": "Low",
+          "files": [
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+            "../../node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+            "contracts/EventTicketNFT.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFT.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFT.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFT.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/EventTicketNFTV3.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/EventTicketNFTV2.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/EventTicketNFT.sol"
+          ]
+        }
+      ]
+    },
+    "v4_or_financial_core": {
+      "counts": {
+        "Low": 13,
+        "Informational": 2
+      },
+      "findings": [
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/EventTicketNFTV4.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "timestamp",
+          "impact": "Low",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        },
+        {
+          "detector": "low-level-calls",
+          "impact": "Informational",
+          "files": [
+            "contracts/prototype/EventTicketDisputePrototype.sol"
+          ]
+        }
+      ]
+    }
+  },
+  "limitation": "File-level attribution. The V4 financial core and legacy prototype wrapper share a Solidity file."
+}

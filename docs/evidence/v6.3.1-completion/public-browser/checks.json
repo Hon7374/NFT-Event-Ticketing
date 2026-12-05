@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "path": "/",
+      "width": 1440,
+      "documentWidth": 1440,
+      "headerTop": 0,
+      "persistentBanner": false
+    },
+    {
+      "path": "/events",
+      "width": 1440,
+      "documentWidth": 1440,
+      "headerTop": 0,
+      "persistentBanner": false
+    },
+    {
+      "path": "/events/2",
+      "width": 1440,
+      "documentWidth": 1440,
+      "headerTop": 0,
+      "persistentBanner": false
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "documentWidth": 390,
+      "headerTop": 0,
+      "persistentBanner": false
+    },
+    {
+      "path": "/events",
+      "width": 390,
+      "documentWidth": 390,
+      "headerTop": 0,
+      "persistentBanner": false
+    },
+    {
+      "path": "/events/2",
+      "width": 390,
+      "documentWidth": 390,
+      "headerTop": 0,
+      "persistentBanner": false
+    }
+  ],
+  "physicalCamera": {
+    "status": "PHYSICAL_STREAM_AVAILABLE",
+    "width": 640,
+    "height": 480,
+    "frameRate": 30,
+    "secureContext": true,
+    "qrDecoded": false
+  },
+  "mediaSaved": false
+}

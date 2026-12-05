@@ -6,6 +6,7 @@ import { isAbsolute, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { z } from 'zod';
+import { recordJobStatus } from './job-status.js';
 import { openBackup } from './backup-store.js';
 import { selectRetainedBackups, type VerifiedBackup } from './backup-retention.js';
 import { acquireBackupLock, recoverBackupLock } from './backup-lock.js';
@@ -88,9 +89,13 @@ async function scheduledBackup() {
       await rename(join(spool, row.id), join(spool, `.expired-${row.id}`));
       quarantined.push(row.id);
     }
+    await recordJobStatus(join(spool, '.status.json'), scope, 'success');
     console.log(JSON.stringify({ status: 'verified', timestamp: new Date().toISOString(), keyId,
       retained: inventory.filter(row => !eligible.some(candidate => candidate.id === row.id)).map(row => row.id),
       expired: eligible.map(row => row.id), quarantined }));
+  } catch (error) {
+    await recordJobStatus(join(spool, '.status.json'), scope, 'failed');
+    throw error;
   } finally {
     await release();
   }

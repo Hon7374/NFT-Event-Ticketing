@@ -17,8 +17,7 @@ export function eventController(chain: ChainService, events: EventService, index
   return {
     overview: async (_req, res) => {
       const address = sessionAddress(res);
-      const all = (await events.all()).filter(e => e.organizer === address);
-      await indexer.sync();
+      const [all] = await Promise.all([events.organized(address), indexer.sync()]);
       const filter = { scope: chain.scope, eventId: { $in: all.map(e => e.eventId) } };
       const [checkedIn, transactions] = await Promise.all([CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }), TransactionModel.find({ ...filter, type: { $in: financialLogTypes } }).sort({ blockNumber: -1, logIndex: -1 }).limit(25).lean()]);
       res.json({ totalEvents: all.length, sold: all.reduce((n, e) => n + e.sold, 0), revenue: all.reduce((n, e) => n + BigInt(e.revenue), 0n).toString(), withdrawable: all.reduce((n, e) => n + BigInt(e.withdrawable), 0n).toString(), checkedIn, transactions });
@@ -29,6 +28,9 @@ export function eventController(chain: ChainService, events: EventService, index
       // its authoritative on-chain ID range without enumerating every event.
       if (!query.managed && !query.staff && !query.search && !query.status && !query.category) {
         res.json(await events.page(query.page, query.limit)); return;
+      }
+      if (query.staff && !query.managed && !query.search && !query.status && !query.category) {
+        res.json(await events.staffPage(sessionAddress(res), query.page, query.limit)); return;
       }
       let all = query.search ? await events.search(query.search) : await events.all();
       let managesEvents = false;
@@ -71,12 +73,8 @@ export function eventController(chain: ChainService, events: EventService, index
       const id = String(created.args.eventId);
       await chain.requireOwner(id, address);
       await indexer.sync();
-      if (indexer.reader) {
-        const published = await EventModel.exists({ _id: draft._id, scope: chain.scope, eventId: id, createdTx: transactionHash });
-        if (!published) throw new ApiError(503, 'INDEXER_NOT_READY', 'Sự kiện đang chờ tiến trình đồng bộ.');
-      } else {
-        await EventModel.updateOne({ _id: draft._id }, { $set: { eventId: id, createdTx: transactionHash } });
-      }
+      const published = await EventModel.exists({ _id: draft._id, scope: chain.scope, eventId: id, createdTx: transactionHash });
+      if (!published) throw new ApiError(503, 'INDEXER_NOT_READY', 'Sự kiện đang chờ tiến trình đồng bộ.');
       res.json(await events.view(id));
     },
     update: async (req, res) => {

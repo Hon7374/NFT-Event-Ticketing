@@ -1,0 +1,17 @@
+[
+  {
+    "name": "grafana",
+    "reference": "nfticket-v631c:grafana-patched",
+    "id": "sha256:6ea85fd4afc2389277187d58382e6f5075b54999893fa415028711202f516a5f",
+    "digests": [
+      "nfticket-v631c@sha256:6ea85fd4afc2389277187d58382e6f5075b54999893fa415028711202f516a5f"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "338a395ea24725b979b24d7c2e05d5fd448f51b075f3037d99e7b93a8d5fa149",
+    "reportSha256": "619a69c4e7951c5e86c04a4d978cd69951bb8133a510bbc21a8b8bb8e88cf621",
+    "sbomSha256": "68f7655de2c1b41d6d82d86bbd1e0f2ee3e98d4be392f28b1d1b6b0cc838f99b",
+    "critical": 0,
+    "high": 16,
+    "secrets": 0
+  }
+]

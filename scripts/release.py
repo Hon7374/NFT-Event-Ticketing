@@ -100,14 +100,17 @@ def write_zip(files, path, manifest_name):
             'files': len(manifest), 'entries': len(manifest) + 1, 'manifest': manifest_name, 'manifestSha256': sha(encoded)}
 
 
-def extract_verified(path, destination, manifest_name, used=None):
+def extract_verified(path, destination, manifest_name, used=None, nested_archives=()):
     used = used if used is not None else set()
+    allowed_nested = set(nested_archives)
+    require(all(safe_name(name) and '/' not in name and name.endswith('.zip') for name in allowed_nested),
+            'Invalid nested archive allowlist')
     destination.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path) as archive:
         names = archive.namelist()
         require(len(names) == len({name.casefold() for name in names}), 'Duplicate ZIP path')
         require(all(safe_name(name) for name in names), 'Unsafe ZIP path')
-        require(all(name in {manifest_name, 'dist-submission/verification.json', 'dist-submission/latest.json'} or permitted(name) for name in names), 'Forbidden runtime/secret ZIP path')
+        require(all(name in {manifest_name, 'dist-submission/verification.json', 'dist-submission/latest.json'} or name in allowed_nested or permitted(name) for name in names), 'Forbidden runtime/secret ZIP path')
         require(sum(entry.file_size for entry in archive.infolist()) <= 512 * 1024 * 1024, 'Archive exceeds public payload size limit')
         require(all((entry.external_attr >> 16) & 0o170000 != 0o120000 for entry in archive.infolist()), 'ZIP symlink forbidden')
         require(not used.intersection(name.casefold() for name in names), 'Overlapping source/evidence files')

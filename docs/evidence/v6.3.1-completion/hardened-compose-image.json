@@ -1,0 +1,5 @@
+﻿{
+    "status":  "PASS",
+    "image":  "sha256:6ea85fd4afc2389277187d58382e6f5075b54999893fa415028711202f516a5f",
+    "scope":  "Isolated Compose container created without starting other services"
+}

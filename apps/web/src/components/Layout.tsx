@@ -1,13 +1,16 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Suspense, useEffect } from 'react';
 import { Ticket, Wallet, ArrowUpRight, LogOut, ShieldCheck, Circle, AlertTriangle } from 'lucide-react';
+import { useRemote } from '../hooks/useRemote';
 import { useWallet } from '../context/Wallet';
 import { AuthenticateWalletButton, short, Loading } from './UI';
 export function Layout() {
   const wallet = useWallet();
+  const court = useRemote<{ isOwner: boolean }>(
+    wallet.config?.deployment.version === 4 && wallet.session ? '/governance/access' : null, wallet.revision);
   const { pathname } = useLocation();
   useEffect(() => {
-    const title = pathname === '/' ? 'Trang chủ' : pathname === '/events' ? 'Khám phá sự kiện' : pathname.startsWith('/events/') ? 'Chi tiết sự kiện' : pathname === '/my-tickets' ? 'Vé của tôi' : pathname === '/admin/events/create' ? 'Tạo sự kiện' : pathname === '/admin' ? 'Quản trị sự kiện' : pathname === '/checkin' ? 'Check-in' : 'Không tìm thấy trang';
+    const title = pathname === '/' ? 'Trang chủ' : pathname === '/events' ? 'Khám phá sự kiện' : pathname.startsWith('/events/') ? 'Chi tiết sự kiện' : pathname === '/my-tickets' ? 'Vé của tôi' : pathname === '/admin/events/create' ? 'Tạo sự kiện' : pathname === '/admin' ? 'Quản trị sự kiện' : pathname === '/checkin' ? 'Check-in' : pathname === '/governance' ? 'Hồ sơ phân xử' : 'Không tìm thấy trang';
     document.title = `${title} | NFTicket`;
   }, [pathname]);
   const wrongNetwork = wallet.address && wallet.config && wallet.chainId !== wallet.config.deployment.chainId;
@@ -23,6 +26,7 @@ export function Layout() {
           <NavLink to="/events">Khám phá</NavLink>
           {wallet.address && <NavLink to="/my-tickets">Vé của tôi</NavLink>}
           {(wallet.session?.admin || wallet.canManageEvents) && <NavLink to="/admin">{wallet.session?.admin ? 'Quản trị' : 'Tổ chức'}</NavLink>}
+          {court.data?.isOwner && <NavLink to="/governance">Phân xử</NavLink>}
           {canCheckIn && <NavLink to="/checkin">Check-in</NavLink>}
         </nav>
         <div className="wallet-nav">{wallet.address ? <>

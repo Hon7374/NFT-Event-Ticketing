@@ -1,0 +1,53 @@
+{
+  "scope": "MongoDB query plan fixture, separate from the 10,000 canonical event browser API load",
+  "rows": [
+    {
+      "term": "benchmark 1",
+      "matches": 1112,
+      "plain": {
+        "documentsExamined": 10000,
+        "keysExamined": 10000,
+        "candidates": 10000,
+        "executionTimeMs": 72
+      },
+      "indexed": {
+        "documentsExamined": 10000,
+        "keysExamined": 10000,
+        "candidates": 1112,
+        "executionTimeMs": 97
+      }
+    },
+    {
+      "term": "benchmark 9999",
+      "matches": 1,
+      "plain": {
+        "documentsExamined": 10000,
+        "keysExamined": 10000,
+        "candidates": 10000,
+        "executionTimeMs": 136
+      },
+      "indexed": {
+        "documentsExamined": 10000,
+        "keysExamined": 10000,
+        "candidates": 19,
+        "executionTimeMs": 172
+      }
+    },
+    {
+      "term": "hà nội",
+      "matches": 10000,
+      "plain": {
+        "documentsExamined": 10000,
+        "keysExamined": 10000,
+        "candidates": 10000,
+        "executionTimeMs": 61
+      },
+      "indexed": {
+        "documentsExamined": 10000,
+        "keysExamined": 10000,
+        "candidates": 10000,
+        "executionTimeMs": 187
+      }
+    }
+  ]
+}

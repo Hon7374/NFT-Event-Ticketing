@@ -7,9 +7,10 @@ import type { ChainEvent, EventView } from '@nfticket/shared';
 describe('EventService list uses a consistent block timestamp', () => {
   it('shares concurrent RPC reads at the same block and fetches metadata per request', async () => {
     let countCalls = 0;
+    let hash = 'head';
     const observed: Array<{ id: string; block?: number }> = [];
     const chain = {
-      provider: { getBlock: async () => ({ number: 7, hash: 'head', timestamp: 1_800_000_000 }) },
+      provider: { getBlock: async () => ({ number: 7, hash, timestamp: 1_800_000_000 }) },
       contract: { getFunction: (name: string) => {
         assert.equal(name, 'eventCount');
         return async ({ blockTag }: { blockTag: number }) => {
@@ -36,7 +37,12 @@ describe('EventService list uses a consistent block timestamp', () => {
     assert.ok(items.every(item => item.status === 'open' && !item.metadataAvailable));
     assert.equal(countCalls, 1);
     await service.all();
+    assert.equal(countCalls, 1);
+    assert.deepEqual(batches, [ids, ids, ids]);
+    hash = 'replacement';
+    await service.all();
     assert.equal(countCalls, 2);
+    assert.deepEqual(batches, [ids, ids, ids, ids]);
   });
   it('rejects a changed chain snapshot and allows a fresh listing on retry', async () => {
     let hash = 'before';

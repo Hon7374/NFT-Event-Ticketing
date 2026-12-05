@@ -19,9 +19,9 @@ export function createApp(chain: ChainService, options: { sharedLimits?: boolean
   if (env.TRUST_PROXY_HOPS) app.set('trust proxy', env.TRUST_PROXY_HOPS);
   const indexer = new Indexer(chain, options.reader ?? env.INDEXER_MODE === 'reader');
   const sharedLimits = options.sharedLimits ?? env.RATE_LIMIT_STORE === 'mongo';
-  const rateLimitStore = (bucket: string) => sharedLimits ? new MongoRateLimitStore(chain.scope, bucket) : undefined;
   const financialMonitor = escrowMonitor(chain);
   const observability = telemetry(chain, indexer, financialMonitor.metrics);
+  const rateLimitStore = (bucket: string) => sharedLimits ? new MongoRateLimitStore(chain.scope, bucket, observability.limiterUnavailable) : undefined;
   const uploads = uploadController(uploadDirectory);
   let draining = false;
   app.get('/metrics', observability.scrape);

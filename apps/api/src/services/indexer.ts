@@ -1,8 +1,13 @@
+import { randomUUID } from 'node:crypto';
+import mongoose from 'mongoose';
 import { CheckinLogModel, CursorModel, EventModel, TransactionModel } from '../models/index.js';
 import type { ChainService } from './chain.js';
 import { ApiError } from '../utils/errors.js';
 import { env } from '../config/index.js';
 import { setTimeout as delay } from 'node:timers/promises';
+
+export const indexerWriterCollection = 'indexer_writer_ownership';
+const durable = { w: 'majority', journal: true } as const;
 
 export class Indexer {
   private pending: Promise<void> | null = null;
@@ -12,6 +17,8 @@ export class Indexer {
   confirmedHead = 0;
   cursorHeight = 0;
   rebuilds = 0;
+  failures = 0;
+  consecutiveFailures = 0;
   constructor(readonly chain: ChainService, readonly reader = false) {}
   private stopped = false;
   get syncing() { return this.pending !== null; }
@@ -22,9 +29,9 @@ export class Indexer {
   sync() {
     if (this.stopped) return Promise.reject(new ApiError(503, 'SERVICE_DRAINING', 'API đang dừng.'));
     if (this.pending) return this.pending;
-    this.pending = (this.reader ? this.waitForWriter() : this.run())
-      .then(() => { this.lastError = null; this.lastSuccessAt = Date.now(); })
-      .catch((err: unknown) => { this.checkUncommitted = true; this.lastError = 'INDEXER_SYNC_FAILED'; throw err; })
+    this.pending = (this.reader ? this.waitForWriter() : this.syncAsWriter())
+      .then(() => { this.lastError = null; this.consecutiveFailures = 0; this.lastSuccessAt = Date.now(); })
+      .catch((err: unknown) => { this.failures++; this.consecutiveFailures++; this.checkUncommitted = true; this.lastError = 'INDEXER_SYNC_FAILED'; throw err; })
       .finally(() => { this.pending = null; });
     return this.pending;
   }
@@ -41,6 +48,26 @@ export class Indexer {
       await delay(150);
     } while (!this.stopped && Date.now() < deadline);
     throw new ApiError(503, 'INDEXER_NOT_READY', 'Dữ liệu tổng hợp đang chờ tiến trình đồng bộ.');
+  }
+
+  private async syncAsWriter() {
+    const db = mongoose.connection.db;
+    if (!db) throw new Error('MongoDB is unavailable for indexer ownership.');
+    const collection = db.collection<{ _id: string; owner: string; acquiredAt: Date }>(indexerWriterCollection);
+    const key = { _id: this.chain.scope, owner: randomUUID() };
+    try {
+      await collection.insertOne({ ...key, acquiredAt: new Date() }, { writeConcern: durable });
+    } catch (error: unknown) {
+      if ((error as { code?: number }).code !== 11000) throw error;
+      // No automatic takeover. A paused writer may still have write operations
+      // in progress even when every network probe fails.
+      return this.waitForWriter();
+    }
+    try {
+      await this.run();
+    } finally {
+      await collection.deleteOne(key, { writeConcern: durable });
+    }
   }
 
   private async run() {

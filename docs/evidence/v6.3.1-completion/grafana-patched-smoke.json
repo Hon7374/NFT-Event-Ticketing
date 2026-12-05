@@ -1,0 +1,19 @@
+{
+  "status": "PASS LOCAL TRIAL",
+  "image": "nfticket-v631c:grafana-patched",
+  "scope": "isolated compatibility smoke of previously patched local image",
+  "digest": "sha256:6ea85fd4afc2389277187d58382e6f5075b54999893fa415028711202f516a5f",
+  "health": {
+    "database": "ok",
+    "version": "13.3.2",
+    "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+  },
+  "unauthenticatedDashboardHttpStatus": 401,
+  "dashboard": {
+    "uid": "nfticket-v6",
+    "panels": 6
+  },
+  "datasourceProxy": "success",
+  "persistenceAfterRestart": "PASS",
+  "alertDelivery": "Prometheus/Alertmanager receiver validated in a separate fixture"
+}

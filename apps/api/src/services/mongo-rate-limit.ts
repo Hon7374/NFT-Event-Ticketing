@@ -11,7 +11,7 @@ export class MongoRateLimitStore implements Store {
   readonly localKeys = false;
   readonly prefix: string;
 
-  constructor(scope: string, bucket: string) {
+  constructor(scope: string, bucket: string, private readonly failed?: () => void) {
     this.prefix = `${scope}:${bucket}:`;
   }
 
@@ -37,6 +37,7 @@ export class MongoRateLimitStore implements Store {
       if (!row) throw new Error('Rate limit counter missing');
       return { totalHits: row.hits, resetTime: row.expiresAt };
     } catch {
+      this.failed?.();
       throw new ApiError(503, 'RATE_LIMIT_STORE_UNAVAILABLE', 'Tạm thời không kiểm tra được hạn mức yêu cầu.');
     }
   }

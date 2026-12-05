@@ -1,0 +1,8 @@
+{
+  "physicalStream": true,
+  "matched": false,
+  "receipt": null,
+  "mediaSaved": false,
+  "rpcPublished": false,
+  "error": "Physical scan timed out"
+}

@@ -17,6 +17,7 @@ function matches(event: Pick<EventView, 'name' | 'description' | 'location'>, te
 export class EventService {
   private listing?: { key: string; rows: Promise<ChainEvent[]> };
   private searchListing?: EventService['listing'];
+  private staffListing?: EventService['listing'];
 
   constructor(readonly chain: ChainService, readonly indexedSearch = env.SEARCH_INDEX_ENABLED) {}
   async metadataBatch(ids: string[]) {
@@ -61,9 +62,53 @@ export class EventService {
     const metadata = ids.length ? await this.metadataBatch(ids) : undefined;
     return { items: await Promise.all(ids.map(id => this.view(id, chainTimestamp, metadata))), total, page, limit };
   }
+  private async head() {
+    const block = await this.chain.provider.getBlock('latest');
+    if (!block?.hash) throw new ApiError(503, 'CHAIN_UNAVAILABLE', 'Không đọc được block mới nhất.');
+    return { number: block.number, hash: block.hash, timestamp: block.timestamp };
+  }
+
+  async organized(address: string): Promise<ChainEvent[]> {
+    const block = await this.head();
+    const rows = await this.snapshot(block.number, block.hash);
+    return rows.filter(event => event.organizer === address);
+  }
+
+  async staffPage(address: string, page: number, limit: number) {
+    const block = await this.head();
+    const rows = await this.snapshot(block.number, block.hash);
+    const key = `${block.hash}:${address}`;
+    let pending = this.staffListing;
+    if (pending?.key !== key) {
+      const result = { key, rows: this.staffAt(rows, address, block.number, block.hash) };
+      this.staffListing = pending = result;
+      void result.rows.catch(() => { if (this.staffListing === result) this.staffListing = undefined; });
+    }
+    const assigned = await pending.rows;
+    const visible = assigned.slice((page - 1) * limit, page * limit);
+    const metadata = visible.length ? await this.metadataBatch(visible.map(event => event.eventId)) : new Map();
+    return {
+      items: visible.map(event => this.decorate(event, metadata.get(event.eventId), block.timestamp)),
+      total: assigned.length, page, limit, managesEvents: rows.some(event => event.organizer === address),
+    };
+  }
+
+  private async staffAt(rows: ChainEvent[], address: string, height: number, hash: string) {
+    const allowed: ChainEvent[] = [];
+    for (let offset = 0; offset < rows.length; offset += 20) {
+      const batch = rows.slice(offset, offset + 20);
+      const permissions = await Promise.all(batch.map(event => event.organizer === address ||
+        this.chain.contract.getFunction('isCheckinStaff')(event.eventId, address, { blockTag: height })));
+      allowed.push(...batch.filter((_event, index) => permissions[index]));
+    }
+    if ((await this.chain.provider.getBlock(height))?.hash !== hash) {
+      throw new ApiError(503, 'CHAIN_CHANGED', 'Blockchain vừa thay đổi. Hãy thử lại.');
+    }
+    return allowed;
+  }
+
   async all(): Promise<EventView[]> {
-    const head = await this.chain.provider.getBlock('latest');
-    if (!head?.hash) throw new ApiError(503, 'CHAIN_UNAVAILABLE', 'Không đọc được block mới nhất.');
+    const head = await this.head();
     const rows = await this.snapshot(head.number, head.hash);
     const result: EventView[] = [];
     // Read metadata independently of the shared RPC work so edits are visible on the next request.
@@ -77,8 +122,7 @@ export class EventService {
 
   async search(search: string): Promise<EventView[]> {
     const term = search.toLocaleLowerCase('vi');
-    const head = await this.chain.provider.getBlock('latest');
-    if (!head?.hash) throw new ApiError(503, 'CHAIN_UNAVAILABLE', 'Không đọc được block mới nhất.');
+    const head = await this.head();
     const count = Number(await this.chain.contract.getFunction('eventCount')({ blockTag: head.number }));
     for (let id = 1; id <= count; id++) {
       const fallback = { name: fallbackName(String(id)), description: fallbackDescription, location: fallbackLocation };
@@ -115,8 +159,9 @@ export class EventService {
     if (pending?.key === key) return pending.rows;
     const current = { key, rows: this.readAt(blockTag, blockHash, ids) };
     this[slot] = current;
-    const clear = () => { if (this[slot] === current) this[slot] = undefined; };
-    void current.rows.then(clear, clear);
+    // Complete reads at a verified block hash are immutable. Keep at most
+    // one answer per read shape and let failures retry at the same block.
+    void current.rows.catch(() => { if (this[slot] === current) this[slot] = undefined; });
     return current.rows;
   }
 

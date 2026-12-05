@@ -17,7 +17,8 @@ import { deployLocalDisputeSafe } from '../../../packages/contracts/scripts/loca
 import { createApp } from '../src/app.js';
 import { ChainService } from '../src/services/chain.js';
 import { reconcileEscrow } from '../src/services/escrow-reconcile.js';
-import { initModels, TransactionModel } from '../src/models/index.js';
+import { Indexer, indexerWriterCollection } from '../src/services/indexer.js';
+import { CursorModel, initModels, TransactionModel } from '../src/models/index.js';
 
 let mongo: MongoMemoryReplSet, rpc: Awaited<ReturnType<typeof createTestRpc>>, chain: ChainService;
 let app: ReturnType<typeof createApp>['app'], indexer: ReturnType<typeof createApp>['indexer'];
@@ -176,4 +177,41 @@ it('restores V4 private evidence from an encrypted snapshot and reconstructs fin
   assert.ok(restored.transactions > 0 && restored.rtoMs > 0 && restored.recoveryPointAgeMs >= 0);
   console.log(JSON.stringify({ test: 'V4 encrypted evidence recovery', evidenceRestored: restored.evidenceRestored,
     recoveredTransactions: restored.transactions, rtoMs: restored.rtoMs, recoveryPointAgeMs: restored.recoveryPointAgeMs }));
+});
+
+it('serializes ownership among independent indexers and resumes from a shared canonical cursor', async () => {
+  await indexer.sync();
+  const blockBefore = await chain.provider.getBlockNumber();
+  const now = await chain.now();
+  const transaction = await ticket.getFunction('createEvent')(price, 2, 1, now, now + 60, now + 7200, now + 7500, 'local:writer-race');
+  await transaction.wait();
+  const primary = new Indexer(chain), peer = new Indexer(chain);
+  const db = mongoose.connection.db!;
+  const locks = db.collection<{ _id: string; owner: string }>(indexerWriterCollection);
+  const readLogs = chain.provider.getLogs.bind(chain.provider);
+  let started!: () => void, resume!: () => void;
+  const entered = new Promise<void>(resolve => { started = resolve; });
+  const paused = new Promise<void>(resolve => { resume = resolve; });
+  chain.provider.getLogs = async filter => { started(); await paused; return readLogs(filter); };
+  const primaryRun = primary.sync();
+  void primaryRun.catch(() => undefined);
+  try {
+    await entered;
+    const owner = await locks.findOne({ _id: chain.scope });
+    assert.ok(owner?.owner);
+    const peerRun = peer.sync();
+    void peerRun.catch(() => undefined);
+    assert.equal(await TransactionModel.countDocuments({ scope: chain.scope, type: 'EventCreated', transactionHash: transaction.hash }), 0);
+    assert.equal((await CursorModel.findOne({ scope: chain.scope }).lean())?.blockNumber, blockBefore);
+    resume();
+    await Promise.all([primaryRun, peerRun]);
+    assert.equal(await TransactionModel.countDocuments({ scope: chain.scope, type: 'EventCreated', transactionHash: transaction.hash }), 1);
+    assert.equal(await locks.countDocuments({ _id: chain.scope }), 0);
+    await new Indexer(chain).sync();
+    assert.equal(await TransactionModel.countDocuments({ scope: chain.scope, type: 'EventCreated', transactionHash: transaction.hash }), 1);
+  } finally {
+    resume();
+    await primaryRun.catch(() => undefined);
+    chain.provider.getLogs = readLogs;
+  }
 });

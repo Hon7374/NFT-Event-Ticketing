@@ -20,7 +20,7 @@ const label = process.argv.find(argument => argument.startsWith('--label='))?.sl
 const version = process.argv.includes('--v4') ? 4 : process.argv.includes('--v3') ? 3 : process.argv.includes('--v2') ? 2 : 1;
 const escrow = version >= 2;
 const eventCount = Number(process.env.NFTICKET_BENCH_EVENTS ?? 41);
-assert.ok(Number.isInteger(eventCount) && eventCount >= 1 && eventCount <= 1000);
+assert.ok(Number.isInteger(eventCount) && eventCount >= 1 && eventCount <= 10000);
 if (!/^[a-z0-9-]+$/i.test(label)) throw Error('Invalid benchmark label');
 const output = resolve(process.env.NFTICKET_EVIDENCE_DIR ?? '.local/benchmarks');
 await mkdir(output, { recursive: true });
@@ -47,15 +47,41 @@ try {
       runtimeCodeHash: keccak256(await provider.getCode(await deployed.getAddress())) } : {}) };
   const contract = new Contract(deployment.address, artifact.abi, admin), now = (await provider.getBlock('latest'))!.timestamp;
   let createGas = 0n, createHashValue = '';
-  for (let index = 1; index <= eventCount; index++) {
-    const metadataURI = `https://example.test/benchmark/${index}`;
-    const config = [10n ** 15n, 50, ...(version >= 3 ? [20] : []), now - 60, now + 1800,
-      now + (escrow && index === 2 ? 7200 : 2100), now + 10000, metadataURI];
-    const receipt = (await (await contract.getFunction('createEvent')(...config)).wait())!;
-    if (index === 1) { createGas = receipt.gasUsed; createHashValue = receipt.hash; }
-    await EventModel.create({ scope: `31337:${deployment.address.toLowerCase()}:${deployment.blockHash}`, eventId: String(index), metadataId: `benchmark-${index}`, metadataURI,
-      organizer: deployment.admin.toLowerCase(), name: `EPU benchmark ${index}`, description: 'Isolated measured fixture', location: 'EPU lab', category: 'Công nghệ', image: '/images/tech.svg' });
+  const eventArgs = (index: number) => [10n ** 15n, 50, ...(version >= 3 ? [20] : []), now - 60, now + 1800,
+    now + (escrow && index === 2 ? 7200 : 2100), now + 10000, `https://example.test/benchmark/${index}`];
+  const metadataRow = (index: number) => ({
+    scope: `31337:${deployment.address.toLowerCase()}:${deployment.blockHash}`, eventId: String(index),
+    metadataId: `benchmark-${index}`, metadataURI: `https://example.test/benchmark/${index}`,
+    organizer: deployment.admin.toLowerCase(), name: `EPU benchmark ${index}`, description: 'Isolated measured fixture',
+    location: 'EPU lab', category: 'Công nghệ', image: '/images/tech.svg',
+  });
+  if (eventCount > 1000) {
+    // Batch only fixture provisioning. Every event still has an EVM receipt and canonical ID.
+    let nonce = await provider.getTransactionCount(admin.address);
+    await provider.send('evm_setAutomine', [false]);
+    try {
+      for (let start = 1; start <= eventCount; start += 40) {
+        const ids = Array.from({ length: Math.min(40, eventCount - start + 1) }, (_, i) => start + i);
+        const hashes = await Promise.all(ids.map(id => provider.send('eth_sendTransaction', [{
+          from: admin.address, to: deployment.address, nonce: '0x' + (nonce++).toString(16), gas: '0x7a120',
+          data: contract.interface.encodeFunctionData('createEvent', eventArgs(id)),
+        }]) as Promise<string>));
+        await provider.send('evm_mine', []);
+        const receipts = await Promise.all(hashes.map(hash => provider.getTransactionReceipt(hash)));
+        assert.ok(receipts.every(receipt => receipt?.status === 1), `Event fixture batch starting at ${start} failed`);
+        if (start === 1) { createGas = receipts[0]!.gasUsed; createHashValue = receipts[0]!.hash; }
+        await EventModel.insertMany(ids.map(metadataRow));
+        if (start % 1000 === 1) console.log(JSON.stringify({ phase: 'provisioning', events: ids.at(-1) }));
+      }
+    } finally { await provider.send('evm_setAutomine', [true]); }
+  } else {
+    for (let index = 1; index <= eventCount; index++) {
+      const receipt = (await (await contract.getFunction('createEvent')(...eventArgs(index))).wait())!;
+      if (index === 1) { createGas = receipt.gasUsed; createHashValue = receipt.hash; }
+      await EventModel.create(metadataRow(index));
+    }
   }
+  assert.equal(await contract.getFunction('eventCount')(), BigInt(eventCount));
   await (await contract.connect(buyer).getFunction('buyTicket')(1, 10, { value: 10n ** 16n })).wait();
   await (await contract.connect(buyer).getFunction('buyTicket')(1, 2, { value: 2n * 10n ** 15n })).wait();
   chain = new ChainService(deployment, rpcUrl);

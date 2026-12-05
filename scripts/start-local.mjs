@@ -1,9 +1,11 @@
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+
+import { acquireStartLock } from './start-lock.mjs';
 
 const manifest = resolve('.local/deployment-v4.json');
 const lockPath = resolve('.local/start-v4.lock');
@@ -67,13 +69,7 @@ async function ready() {
     deployment.address.toLowerCase() === expected.address.toLowerCase() &&
     deployment.blockHash === expected.blockHash && deployment.instanceId === expected.instanceId;
 }
-let lock;
-function unlock() {
-  if (lock === undefined) return;
-  closeSync(lock);
-  unlinkSync(lockPath);
-  lock = undefined;
-}
+let unlock = () => {};
 try {
   const [chain, mongo, api, web] = await Promise.all([8545,27017,4000,5173].map(listening));
   if (api || web) {
@@ -81,12 +77,7 @@ try {
     console.log('Reusing NFTicket V4 at http://localhost:5173.');
   } else {
     mkdirSync(resolve('.local'), { recursive: true });
-    try {
-      lock = openSync(lockPath, 'wx');
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
-      throw new Error('Another startup owns .local/start-v4.lock. Check the startup process and ports before retrying.');
-    }
+    unlock = await acquireStartLock(lockPath);
     process.once('exit', unlock);
     if (chain !== existsSync(manifest)) {
       throw new Error('Existing Hardhat and V4 manifest do not match. Choose an isolated workspace; no chain or deployment was changed.');
@@ -106,6 +97,7 @@ try {
     if (!chain && process.argv.includes('--seed')) await run('seed');
     console.log('NFTicket V4 ready at http://localhost:5173.');
     unlock();
+    process.removeListener('exit', unlock);
     await new Promise(() => {});
   }
 } catch (error) {

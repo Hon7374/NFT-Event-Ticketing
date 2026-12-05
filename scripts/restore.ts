@@ -5,6 +5,7 @@ import { loadDeployment } from '../apps/api/src/config/index.js';
 import { CursorModel, DisputeEvidenceModel, EventModel, initModels, TransactionModel } from '../apps/api/src/models/index.js';
 import { ChainService } from '../apps/api/src/services/chain.js';
 import { Indexer } from '../apps/api/src/services/indexer.js';
+import { recordJobStatus } from './job-status.js';
 import { openBackup } from './backup-store.js';
 
 const [file, database] = process.argv.slice(2);
@@ -14,6 +15,7 @@ if (!file || !database || !/^nfticket_restore_[a-z0-9_]{4,48}$/.test(database) |
   throw Error('Specify a new nfticket_restore_* database and a loopback NFTICKET_RESTORE_MONGO_URI.');
 }
 const started = performance.now();
+const statusFile = process.env.NFTICKET_RESTORE_STATUS_FILE;
 const chain = new ChainService(await loadDeployment());
 try {
   await chain.assertReady();
@@ -58,8 +60,12 @@ try {
     const total = await chain.contract.getFunction('totalLiability')() as bigint;
     if (obligations !== total || total > await chain.provider.getBalance(chain.deployment.address)) throw Error('On-chain reconciliation failed.');
   }
+  if (statusFile) await recordJobStatus(statusFile, chain.scope, 'success');
   console.log(JSON.stringify({ ...header, restored, linked, cursor: cursor.blockNumber, transactions, evidenceRestored,
     rtoMs: Math.ceil(performance.now() - started), recoveryPointAgeMs: Date.now() - Date.parse(header.createdAt) }));
+} catch (error) {
+  if (statusFile) await recordJobStatus(statusFile, chain.scope, 'failed');
+  throw error;
 } finally {
   chain.provider.destroy();
   await mongoose.disconnect().catch(() => undefined);

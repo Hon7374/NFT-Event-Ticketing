@@ -2,11 +2,15 @@ import type { ChainService } from './chain.js';
 import { governancePhases } from '@nfticket/shared';
 import { env } from '../config/index.js';
 
-export async function reconcileEscrow(chain: ChainService) {
+type Reconciliation = { blockNumber: number; blockHash: string; mismatch: boolean; surplus: boolean; sampledAt: number;
+  pendingDisputes?: number; overdueDisputes?: number; eventsWithReserve?: number };
+
+export async function reconcileEscrow(chain: ChainService, previous?: Reconciliation): Promise<Reconciliation> {
   const provider = chain.provider;
   const height = await provider.getBlockNumber() - env.CONFIRMATIONS + 1;
   const block = await provider.getBlock(height);
   if (!block?.hash || height < chain.deployment.blockNumber) throw new Error('No confirmed financial snapshot');
+  if (previous?.blockHash === block.hash) return { ...previous, sampledAt: Date.now() };
   const blockTag = block.number;
   const [count, liability, balance] = await Promise.all([
     chain.contract.getFunction('eventCount')({ blockTag }) as Promise<bigint>,
@@ -31,7 +35,7 @@ export async function reconcileEscrow(chain: ChainService) {
     }
   }
   if ((await provider.getBlock(blockTag))?.hash !== block.hash) throw new Error('Financial snapshot changed');
-  return { blockNumber: blockTag, mismatch: liability !== required || balance < liability,
+  return { blockNumber: blockTag, blockHash: block.hash, mismatch: liability !== required || balance < liability,
     surplus: balance > liability, sampledAt: Date.now(),
     ...(chain.deployment.version === 4 ? { pendingDisputes, overdueDisputes, eventsWithReserve } : {}) };
 }
@@ -43,7 +47,7 @@ export function escrowMonitor(chain: ChainService) {
   const active = env.ESCROW_RECONCILE_ENABLED && chain.isV2 && env.INDEXER_MODE !== 'reader';
   function poll() {
     if (!active || pending) return;
-    pending = reconcileEscrow(chain).then(value => {
+    pending = reconcileEscrow(chain, sample).then(value => {
       sample = value;
       available = true;
     }, () => {

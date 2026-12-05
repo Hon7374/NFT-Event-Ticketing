@@ -19,16 +19,23 @@ const npmPrefix = npmProgram === process.execPath ? [npm] : [];
 const env = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
 const sha = data => createHash('sha256').update(data).digest('hex');
 const fileHash = file => existsSync(file) ? sha(readFileSync(file)) : null;
-const exclude = new Set(['docs', 'node_modules', '.git', '.cache', '.local', '.agents', 'dist-submission', 'dist', 'artifacts', 'cache', 'types', 'coverage', '__pycache__',
+const exclude = new Set(['docs', '.archify', 'node_modules', '.git', '.cache', '.local', '.agents', 'dist-submission', 'dist', 'artifacts', 'cache', 'types', 'coverage', '__pycache__',
   'RELEASE_FREEZE_V6_1.json', 'SUBMISSION-SOURCE_MANIFEST_V6.1.json', 'DEMO_MANIFEST_V6.1.json']);
 
 function sources(path) {
   return readdirSync(path, { withFileTypes: true }).flatMap(entry => {
     const child = join(path, entry.name);
     if (entry.isDirectory() && !exclude.has(entry.name)) return sources(child);
-    if (entry.isFile() && !exclude.has(entry.name) && !/^\.env($|\.(?!example$))/.test(entry.name)) return [child];
+    if (entry.isFile() && !exclude.has(entry.name) && !/^RELEASE_FREEZE_/.test(entry.name) && !/^\.env($|\.(?!example$))/.test(entry.name)) return [child];
     return [];
   });
+}
+
+const candidatePath = process.env.NFTICKET_CANDIDATE_RECORD;
+const candidate = candidatePath ? JSON.parse(readFileSync(candidatePath, 'utf8')) : null;
+if (candidate) {
+  const checked = spawnSync(process.execPath, ['scripts/v631-fingerprint.mjs', 'check', candidatePath], { cwd, env, encoding: 'utf8' });
+  if (checked.status !== 0) throw new Error(checked.stderr || 'Candidate verification failed before running evidence commands.');
 }
 
 function fingerprints() {
@@ -39,6 +46,10 @@ function fingerprints() {
     dependencies: files['package-lock.json'],
     contract: files['packages/contracts/contracts/EventTicketNFT.sol'],
     contractV2: files['packages/contracts/contracts/EventTicketNFTV2.sol'] ?? null,
+    contractV4: files['packages/contracts/contracts/EventTicketNFTV4.sol'] ?? null,
+    canonicalCandidate: candidate ? { runtime: candidate.runtime.sha256, dependencies: candidate.dependencies.sha256,
+      harness: candidate.harness.sha256, infrastructure: candidate.infrastructure.sha256,
+      packaging: candidate.packaging.sha256, v4: candidate.contracts.EventTicketNFTV4.sourceSha256 } : null,
     contractV3: files['packages/contracts/contracts/EventTicketNFTV3.sol'] ?? null,
     disputePrototype: files['packages/contracts/contracts/prototype/EventTicketDisputePrototype.sol'] ?? null,
     databaseSchema: files['apps/api/src/models/index.ts'] ?? null,
@@ -90,7 +101,7 @@ for (const [name, args] of profiles[profile]) {
   const logs = Object.fromEntries(Object.entries(output).map(([stream, content]) => {
     const file = `${name}.${stream}.log`;
     writeFileSync(join(evidence, file), content, { flag: 'wx' });
-    return [stream, { file, sha256: sha(content) }];
+    return [stream, { file, bytes: Buffer.byteLength(content), sha256: sha(content) }];
   }));
   results.push({ name, command: ['npm', ...args], cwd, startedAt, endedAt, durationMs: endedAt - startedAt,
     exitCode: child.status, signal: child.signal, source, logs });

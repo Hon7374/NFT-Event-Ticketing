@@ -1,0 +1,24 @@
+﻿{
+  "filesByScope": {
+    "runtime": 86,
+    "dependencies": 7,
+    "harness": 29,
+    "infrastructure": 15,
+    "packaging": 7
+  },
+  "regression": [
+    12,
+    24
+  ],
+  "container": {
+    "rawLogs": 70,
+    "images": 8,
+    "high": 141,
+    "critical": 8
+  },
+  "soak": {
+    "durationMs": 1804808.8138000001,
+    "requests": 3583,
+    "concurrency": 2
+  }
+}

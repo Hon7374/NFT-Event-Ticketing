@@ -26,6 +26,8 @@ const schema = z.object({
   ESCROW_RECONCILE_ENABLED: z.enum(['0', '1']).default('0').transform(value => value === '1'),
   SESSION_GENERATION: z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/).optional(),
   METRICS_TOKEN: z.string().regex(/^[A-Za-z0-9._~-]{32,256}$/).optional(),
+  BACKUP_STATUS_FILE: z.string().refine(isAbsolute).optional(),
+  RESTORE_STATUS_FILE: z.string().refine(isAbsolute).optional(),
   STRUCTURED_LOGGING: z.enum(['0', '1']).default('0').transform(value => value === '1'),
 });
 

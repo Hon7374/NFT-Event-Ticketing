@@ -47,7 +47,9 @@ def select_demo(source, staging):
         files.update({name: source[name] for name in names})
     local_startup = "scripts/start-local.mjs" in source
     if local_startup:
-        files["scripts/start-local.mjs"] = source["scripts/start-local.mjs"]
+        for script in ("scripts/start-local.mjs", "scripts/start-lock.mjs"):
+            if script in source:
+                files[script] = source[script]
     files.update({name: path for name, path in source.items() if name.startswith(
         ("apps/api/src/", "apps/web/src/", "apps/web/public/", "packages/shared/src/"))})
     for name, keep in DEMO_SCRIPTS.items():

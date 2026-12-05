@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-04T14:01:39.776Z",
+  "walletConfirmation": "user-reported MetaMask popup confirmation",
+  "network": "Hardhat Local",
+  "chainId": 31337,
+  "instanceId": "0xf8b52721ad5d52f6240b215c9b1ab49f1238c0e2722f9478e6995928e4d35e78",
+  "deployment": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "workflow": "purchase",
+  "buyer": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+  "eventId": "2",
+  "tokenId": "2",
+  "quantity": "1",
+  "priceWei": "5000000000000000",
+  "receipt": {
+    "transactionHash": "0xb39c1efe714c12015c45e6da10aec1091602ec1bac6b1e93585b083613a402be",
+    "blockNumber": 12,
+    "blockHash": "0xe5a7fce74f2037b5774906a480607eb41a09e564fe9d9d22cf6ee0b1ae4df3bd",
+    "status": 1
+  },
+  "ownershipAtConfirmedBlock": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+}

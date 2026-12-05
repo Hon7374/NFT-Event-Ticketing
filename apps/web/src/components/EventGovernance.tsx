@@ -31,6 +31,13 @@ function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceSt
   const [evidence, setEvidence] = useState<Evidence | null>(null);
   const [evidenceError, setEvidenceError] = useState('');
   const [historyPage, setHistoryPage] = useState(1);
+  const [proposal, setProposal] = useState({ refundBps: '', decision: '' });
+  const isOpen = status.phase === 'DISPUTED' && status.chainTimestamp < status.resolutionEndsAt;
+  const validDraft = /^\d{1,5}$/.test(proposal.refundBps) && Number(proposal.refundBps) <= 10000 &&
+    /^0x[0-9a-fA-F]{64}$/.test(proposal.decision);
+  const quorum = useRemote<{ nonce: string; threshold: number; owners: Array<{ address: string; approved: boolean }> }>(
+    validDraft && isOpen ? `/events/${eventId}/governance/quorum?${new URLSearchParams(proposal)}` : null, wallet.revision);
+  const approvalCount = quorum.data?.owners.filter(owner => owner.approved).length ?? 0;
   const history = useRemote<{ items: TransactionView[]; total: number }>(
     `/events/${eventId}/governance/history?page=${historyPage}&limit=10`, wallet.revision);
   async function read(event: FormEvent<HTMLFormElement>) {
@@ -93,14 +100,25 @@ function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceSt
     <div role="status">{evidenceError}{evidence && <><p>{evidence.description}</p><code>{evidence.commitment}</code></>}</div>
     {evidence?.attachment && <a download={`bang-chung.${evidence.attachment.type.split('/')[1]}`}
       href={`data:${evidence.attachment.type};base64,${evidence.attachment.base64}`}>Tải ảnh bằng chứng</a>}
-    {status.phase === 'DISPUTED' && status.chainTimestamp < status.resolutionEndsAt &&
+    {isOpen &&
       <form method="post" onSubmit={event => void handleDecision(event)}>
         <label className="field" htmlFor={`${form}-rate`}>Tỷ lệ hoàn (điểm cơ bản, 10.000 = 100%)
-          <input id={`${form}-rate`} name="refundBps" type="number" min={0} max={10000} step={1} required/>
+          <input id={`${form}-rate`} name="refundBps" type="number" min={0} max={10000} step={1} required value={proposal.refundBps}
+            onChange={event => setProposal(previous => ({ ...previous, refundBps: event.target.value }))}/>
         </label>
         <label className="field" htmlFor={`${form}-decision`}>Hash quyết định của hội đồng
-          <input id={`${form}-decision`} name="decision" pattern="0x[0-9A-Fa-f]{64}" required spellCheck={false}/>
+          <input id={`${form}-decision`} name="decision" pattern="0x[0-9A-Fa-f]{64}" required spellCheck={false} value={proposal.decision}
+            onChange={event => setProposal(previous => ({ ...previous, decision: event.target.value }))}/>
         </label>
+        {quorum.error && <ErrorState message={quorum.error} retry={quorum.reload}/>}
+        {quorum.data && <>
+          <p role="status">{approvalCount}/{quorum.data.threshold} lượt duyệt · Safe nonce {quorum.data.nonce}</p>
+          <progress aria-label="Lượt duyệt quyết định trong Safe"
+            max={quorum.data.threshold} value={Math.min(approvalCount, quorum.data.threshold)}/>
+          <ul>{quorum.data.owners.map(owner => <li key={owner.address}>
+            <code>{owner.address}</code> · {owner.approved ? 'Đã duyệt' : 'Chưa duyệt'}
+          </li>)}</ul>
+        </>}
         <button className="btn secondary" type="submit" name="intent" value="approve" disabled={tx.busy}>Duyệt trong Safe</button>
         <button className="btn primary" type="submit" name="intent" value="execute" disabled={tx.busy}>Thực thi sau hai lượt duyệt</button>
       </form>}

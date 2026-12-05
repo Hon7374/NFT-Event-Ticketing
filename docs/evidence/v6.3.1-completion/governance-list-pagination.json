@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "Real sandbox Safe, V4, authorizations and MongoDB",
+  "events": 12,
+  "disputed": 11,
+  "firstPage": [
+    "11",
+    "10",
+    "9"
+  ],
+  "fourthPage": [
+    "2",
+    "1"
+  ],
+  "metadataSearch": [
+    "10"
+  ],
+  "filteredBeforeDeadline": 0,
+  "filteredAfterDeadline": 11,
+  "outsideHttp": 403
+}
