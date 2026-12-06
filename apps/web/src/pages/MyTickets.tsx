@@ -83,7 +83,7 @@ function QrModal({ ticket, close }: { ticket: TicketView; close: () => void }) {
       if (alive.current) { setNow(Date.now()); setProof({ version: 1, chainId: wallet.config!.deployment.chainId, contract: wallet.config!.deployment.address, ...message, signature }); }
     } catch (err) { if (alive.current) setError(humanError(err)); } finally { generating.current = false; if (alive.current) setBusy(false); }
   }
-  return <dialog ref={dialogRef} className="qr-modal" aria-labelledby="qr-title" onClose={close}><button autoFocus className="modal-close icon-button" onClick={() => dialogRef.current?.close()} aria-label="Đóng QR"><X size={22}/></button><span className="eyebrow">VÉ NFT #{ticket.tokenId}</span><h2 id="qr-title">Sẵn sàng cho khoảnh khắc mới.</h2><p>{ticket.event.name}</p><div className={`qr-area ${seconds === 0 ? 'expired' : ''}`}>{activeProof && seconds > 0 ? <QRCodeCanvas ref={qrCanvas} value={JSON.stringify(activeProof)} size={650} style={{ width: 260, maxWidth: '100%', height: 'auto' }} level="M" marginSize={4}/> : <><QrCode size={100} strokeWidth={1}/><span>{activeProof ? 'QR đã hết hạn' : (blocked ?? 'Ký bằng ví để tạo QR check-in')}</span></>}</div>{activeProof && <div className={`qr-timer ${seconds < 15 ? 'urgent' : ''}`}>{seconds > 0 ? `Mã còn hiệu lực ${seconds} giây` : 'Hãy tạo mã mới trước khi vào cổng'}</div>}{error && <p className="form-error" role="alert">{error}</p>}{!blocked && <button className="btn primary full" disabled={busy} onClick={() => void generate()}><RefreshCw size={17}/>{busy ? 'Chờ ký trong MetaMask…' : activeProof ? 'Tạo QR mới' : 'Tạo mã QR check-in'}</button>}{activeProof && seconds > 0 && <><button type="button" className="btn secondary full" onClick={() => void downloadQr()}>Tải ảnh QR (PNG)</button><button className="btn secondary full" onClick={() => void navigator.clipboard.writeText(JSON.stringify(activeProof)).then(() => toast.success('Đã sao chép dữ liệu QR.')).catch(() => toast.error('Trình duyệt không cho sao chép. Hãy chọn dữ liệu bên dưới.'))}><Copy size={16}/>Sao chép dữ liệu QR</button><details className="qr-data"><summary>Dữ liệu để nhập thủ công</summary><textarea aria-label="Dữ liệu QR" readOnly value={JSON.stringify(activeProof)}/></details></>}<small className="qr-warning">Tải ảnh không gia hạn mã. Chỉ đưa mã cho nhân viên tại cổng. Người có bản chụp QR trong thời hạn vẫn có thể dùng mã trước bạn.</small></dialog>;
+  return <dialog ref={dialogRef} className="qr-modal" aria-labelledby="qr-title" onClose={close}><button autoFocus className="modal-close icon-button" onClick={() => dialogRef.current?.close()} aria-label="Đóng QR"><X size={22}/></button><span className="eyebrow">VÉ NFT #{ticket.tokenId}</span><h2 id="qr-title">Mã QR vào cổng</h2><p className="qr-event-name">{ticket.event.name}</p><div className={`qr-area ${seconds === 0 ? 'expired' : ''}`}>{activeProof && seconds > 0 ? <QRCodeCanvas ref={qrCanvas} value={JSON.stringify(activeProof)} size={650} title="Mã QR check-in" role="img" aria-label="Mã QR check-in" level="M" marginSize={4}/> : <><QrCode size={100} strokeWidth={1}/><span>{activeProof ? 'QR đã hết hạn' : (blocked ?? 'Ký bằng ví để tạo QR check-in')}</span></>}</div>{activeProof && <div className={`qr-timer ${seconds < 15 ? 'urgent' : ''}`}>{seconds > 0 ? `Mã còn hiệu lực ${seconds} giây` : 'Hãy tạo mã mới trước khi vào cổng'}</div>}{error && <p className="form-error" role="alert">{error}</p>}{!blocked && <button className="btn primary full" disabled={busy} onClick={() => void generate()}><RefreshCw size={17}/>{busy ? 'Chờ ký trong MetaMask…' : activeProof ? 'Tạo QR mới' : 'Tạo mã QR check-in'}</button>}{activeProof && seconds > 0 && <><button type="button" className="btn secondary full" onClick={() => void downloadQr()}>Tải ảnh QR (PNG)</button><details className="qr-data"><summary>Dữ liệu để nhập thủ công</summary><button className="btn secondary full" onClick={() => void navigator.clipboard.writeText(JSON.stringify(activeProof)).then(() => toast.success('Đã sao chép dữ liệu QR.')).catch(() => toast.error('Trình duyệt không cho sao chép. Hãy chọn dữ liệu bên dưới.'))}><Copy size={16}/>Sao chép dữ liệu QR</button><textarea aria-label="Dữ liệu QR" readOnly value={JSON.stringify(activeProof)}/></details></>}<small className="qr-warning">Tải ảnh không gia hạn mã. Chỉ đưa mã cho nhân viên tại cổng. Người có bản chụp QR trong thời hạn vẫn có thể dùng mã trước bạn.</small></dialog>;
 }
 function DisputeControls({ ticket }: { ticket: TicketView }) {
   const wallet = useWallet(), tx = useTransaction();
@@ -142,8 +142,17 @@ function RefundControls({ ticket }: { ticket: TicketView }) {
   }
   const dispute = wallet.config?.deployment.version === 4 ? <DisputeControls ticket={ticket}/> : null;
   if (!refund || (ticket.event.lifecycle !== 'CANCELLED' && !refund.claimable && !refund.refunded)) return dispute;
+  const price = BigInt(ticket.event.price);
+  const amount = BigInt(refund.amount);
+  const full = amount === price;
+  const rate = price > 0n ? (amount * 10000n + price / 2n) / price : null;
+  const percentage = rate === null ? null : `${rate / 100n},${String(rate % 100n).padStart(2, '0')}%`;
+  const approximate = price > 0n && amount * 10000n % price !== 0n;
+  const progress = refund.refunded ? 'Đã hoàn' : 'Khoản hoàn';
   return <div className="refund-controls">
-    <p>{refund.refunded ? 'Đã hoàn' : 'Khoản hoàn'} {eth(refund.amount)} ETH</p>
+    <p className="refund-outcome"><strong>{progress} {full ? 'toàn bộ' : 'một phần'}</strong>
+      <span>{eth(refund.amount)} ETH{percentage && <> · {approximate ? '≈ ' : ''}{percentage}</>}</span>
+      <span>Giá gốc {eth(ticket.event.price)} ETH</span></p>
     {refund.claimable && <button className="btn secondary full" disabled={tx.busy} onClick={() => void claim()}>Yêu cầu hoàn tiền</button>}
     <TxNotice state={tx.state}/>
     {dispute}
@@ -230,31 +239,59 @@ function TransferControls({ ticket, refresh }: { ticket: TicketView; refresh: ()
   </div>;
 }
 
+const ticketGroups = { all: 'Tất cả', upcoming: 'Sắp sử dụng', used: 'Đã sử dụng', ended: 'Đã kết thúc', refunded: 'Đã hoàn tiền' } as const;
+type TicketGroup = keyof typeof ticketGroups;
+function ticketGroup(ticket: TicketView): Exclude<TicketGroup, 'all'> {
+  if (ticket.refund?.refunded) return 'refunded';
+  if (ticket.used) return 'used';
+  if (ticket.event.lifecycle === 'CANCELLED' || (ticket.event.chainTimestamp ?? Date.now() / 1000) >= ticket.event.eventEnd) return 'ended';
+  return 'upcoming';
+}
+
 function TicketCard({ ticket, openQr, refresh }: { ticket: TicketView; openQr: (ticket: TicketView) => void; refresh: () => void }) {
   const wallet = useWallet();
   const explorer = wallet.config?.deployment.explorer ? `${wallet.config.deployment.explorer}/token/${wallet.config.deployment.address}?a=${ticket.tokenId}` : null;
   const blocked = qrUnavailable(ticket);
   const observedTime = ticket.event.chainTimestamp ?? Math.floor(Date.now() / 1000);
   const ended = observedTime >= ticket.event.eventEnd;
+  const stateTone = ticket.refund?.refunded ? 'neutral'
+    : ticket.event.lifecycle === 'CANCELLED' || ticket.used || ended ? 'closed' : 'open';
   const state = ticket.refund?.refunded ? 'Đã hoàn tiền' : ticket.event.lifecycle === 'CANCELLED' ? 'Sự kiện đã hủy' : ticket.used ? 'Đã check-in' : ended ? 'Đã kết thúc' : observedTime < ticket.event.eventStart ? 'Sắp diễn ra' : 'Sẵn sàng sử dụng';
-  return <article className="owned-ticket">
-    <div className="ticket-cover"><img src={ticket.event.image} alt={`Ảnh sự kiện ${ticket.event.name}`} loading="lazy"/><span className={`badge ${ticket.refund?.refunded || ticket.event.lifecycle === 'CANCELLED' || ticket.used || ended ? 'closed' : 'open'}`}>{state}</span><span className="ticket-number">VÉ NFT <strong>#{ticket.tokenId}</strong></span></div>
+  return <article className="owned-ticket" data-ticket-id={ticket.tokenId}>
+    <div className="ticket-cover"><img src={ticket.event.image} alt={`Ảnh sự kiện ${ticket.event.name}`} loading="lazy"/><span className={`badge ${stateTone}`}>{state}</span><span className="ticket-number">VÉ NFT <strong>#{ticket.tokenId}</strong></span></div>
     <div className="owned-ticket-body"><span className="eyebrow">SỰ KIỆN #{ticket.eventId}</span><h3><Link to={`/events/${ticket.eventId}`}>{ticket.event.name}</Link></h3>
       <div className="ticket-fact"><CalendarDays size={16} aria-hidden="true"/><span>{dateTime(ticket.event.eventStart)}</span></div><div className="ticket-fact"><MapPin size={16} aria-hidden="true"/><span>{ticket.event.location}</span></div>
-      <div className="ticket-divider"/><div className="nft-info"><span>Chủ sở hữu</span><code title={ticket.owner}>{short(ticket.owner)}</code></div>
+      <div className="ticket-divider"/>{!ticket.refund || (!ticket.refund.claimable && !ticket.refund.refunded) ? <p className="ticket-price"><span>Giá mua ban đầu</span><strong>{eth(ticket.event.price)} ETH</strong></p> : null}
       {blocked ? <p className="ticket-blocked" role="status">{ticket.refund?.refunded ? 'Khoản hoàn đã được xác nhận trên Blockchain.' : ticket.used ? 'Vé này đã được dùng để vào sự kiện.' : blocked}</p> : <button type="button" className="btn primary full" onClick={() => openQr(ticket)}><QrCode size={18}/>Mở vé và tạo QR</button>}
       <RefundControls ticket={ticket}/><TransferControls ticket={ticket} refresh={refresh}/>
-      {explorer && <a className="text-link" href={explorer} target="_blank" rel="noreferrer">Xem NFT trên Explorer<ExternalLink size={14}/></a>}
+      <details className="ticket-chain"><summary>Chi tiết Blockchain</summary>
+        <div className="nft-info"><span>Chủ sở hữu</span><code title={ticket.owner}>{short(ticket.owner)}</code></div>
+        <div className="nft-info"><span>Mã vé NFT</span><code>#{ticket.tokenId}</code></div>
+        {explorer && <a className="text-link" href={explorer} target="_blank" rel="noreferrer">Xem NFT trên Explorer<ExternalLink size={14}/></a>}
+      </details>
     </div>
   </article>;
 }
 function TicketList() {
   const wallet = useWallet(); const [page, setPage] = useState(1), [selected, setSelected] = useState<TicketView | null>(null);
+  const [group, setGroup] = useState<TicketGroup>('all');
   const { data, loading, error, reload } = useRemote<{ items: TicketView[]; total: number }>(wallet.address ? `/tickets/owner/${wallet.address}?page=${page}&limit=12` : null, `${wallet.address}:${wallet.revision}`);
   useEffect(() => { setSelected(null); setPage(1); }, [wallet.address, wallet.chainId]);
   useEffect(() => { const t = setInterval(reload, 15000); return () => clearInterval(t); }, [reload]);
   const currentSelection = selected && (data ? data.items.find(ticket => ticket.tokenId === selected.tokenId) : selected);
-  return <>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <><div className="ticket-wallet-intro"><div><span className="eyebrow">VÍ VÉ KỸ THUẬT SỐ</span><h2>Vé của bạn, sẵn sàng cho sự kiện.</h2><p>Trạng thái, quyền sở hữu và giao dịch đều được xác nhận từ Blockchain.</p></div><span className="ticket-wallet-count">{data.total} vé</span></div><div className="ticket-wallet-grid">{data.items.map(ticket => <TicketCard key={ticket.tokenId} ticket={ticket} openQr={setSelected} refresh={reload}/>)}</div><Pagination page={page} total={data.total} limit={12} onChange={setPage}/></> : <Empty title="Tấm vé đầu tiên đang chờ bạn" text="NFT được gửi về ví sau khi giao dịch mua được xác nhận."><Link className="btn primary" to="/events">Khám phá sự kiện</Link></Empty>}{(wallet.config?.deployment.version ?? 1) >= 2 && <RefundHistory key={wallet.address}/>}
+  const visible = data?.items.filter(ticket => group === 'all' || ticketGroup(ticket) === group) ?? [];
+  return <>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <>
+    <div className="ticket-wallet-toolbar">
+      <div className="category-row" role="group" aria-label="Trạng thái vé trên trang">
+        {(Object.keys(ticketGroups) as TicketGroup[]).map(key => <button key={key} type="button"
+          className={`category${group === key ? ' selected' : ''}`} aria-pressed={group === key} onClick={() => setGroup(key)}>{ticketGroups[key]}</button>)}
+      </div>
+      <p role="status">{visible.length}/{data.items.length} vé trên trang · {data.total} vé trong ví</p>
+    </div>
+    {visible.length ? <div className="ticket-wallet-grid">{visible.map(ticket => <TicketCard key={ticket.tokenId} ticket={ticket} openQr={setSelected} refresh={reload}/>)}</div>
+      : <Empty title="Trang này chưa có vé phù hợp" text="Đổi trạng thái hoặc xem trang khác."/>}
+    <Pagination page={page} total={data.total} limit={12} onChange={setPage}/>
+  </> : <Empty title="Tấm vé đầu tiên đang chờ bạn" text="NFT được gửi về ví sau khi giao dịch mua được xác nhận."><Link className="btn primary" to="/events">Khám phá sự kiện</Link></Empty>}{(wallet.config?.deployment.version ?? 1) >= 2 && <RefundHistory key={wallet.address}/>}
   {currentSelection && <QrModal key={`${wallet.address}:${wallet.chainId}:${currentSelection.tokenId}`} ticket={currentSelection} close={() => setSelected(null)}/>}</>;
 }
 export function MyTicketsPage() {

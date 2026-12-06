@@ -1,0 +1,500 @@
+diff --git a/apps/web/src/pages/Admin.tsx b/apps/web/src/pages/Admin.tsx
+index 484028c..77a059d 100644
+--- a/apps/web/src/pages/Admin.tsx
++++ b/apps/web/src/pages/Admin.tsx
+@@ -190,7 +190,7 @@ function AdminContent({ section }: { section: 'dashboard' | 'events' | 'transact
+   const showEvents = section !== 'transactions', showTransactions = section !== 'events';
+   return <>
+     {section === 'dashboard' && (overviewError ? <ErrorState message={overviewError} retry={reloadOverview}/> : <div className="stats-grid">{[{ title: wallet.session?.admin ? 'Sự kiện toàn hệ thống' : 'Sự kiện của bạn', value: overview?.totalEvents, icon: CalendarDays }, { title: 'Vé đã bán', value: overview?.sold, icon: Ticket }, { title: 'Tổng doanh thu', value: overview ? `${eth(overview.revenue)} ETH` : undefined, icon: Wallet }, { title: 'Đã check-in', value: overview?.checkedIn, icon: ScanLine }].map(({ title, value, icon: Icon }) => <div className="stat-card" key={title}><div><small>{title}</small><strong>{value ?? '…'}</strong></div><span><Icon size={23}/></span></div>)}</div>)}
+-    {showEvents && <section aria-labelledby="managed-events-title"><div className="section-heading"><h2 id="managed-events-title">{section === 'dashboard' ? 'Sự kiện gần đây' : 'Quản lý sự kiện'}</h2><span className="muted">Dữ liệu bán vé từ Blockchain</span></div>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <><div className="admin-events">{(section === 'dashboard' ? data.items.slice(0, 3) : data.items).map(e => <article className="admin-event" key={e.eventId}><img src={e.image} alt={e.name}/><div><small>{dateTime(e.eventStart)}</small><h3>{e.name}</h3><span>{e.sold} / {e.maxSupply} vé · {eth(e.revenue)} ETH</span></div>{wallet.session?.admin && e.organizer !== wallet.address ? <Link className="btn secondary" to={`/events/${e.eventId}`}><ArrowUpRight size={17}/>Xem sự kiện</Link> : <button className="btn secondary" onClick={() => setManage(e)}><Settings2 size={17}/>Quản lý</button>}</article>)}</div>{section === 'dashboard' && data.total > 3 ? <Link className="text-link" to="/admin/events">Tất cả sự kiện<ArrowUpRight size={15}/></Link> : <Pagination page={page} total={data.total} limit={6} onChange={setPage}/>}</> : <Empty title="Bắt đầu với sự kiện đầu tiên" text="Tạo sự kiện và phát hành vé NFT trực tiếp từ ví của bạn."><Link className="btn primary" to="/admin/events/create"><Plus size={17}/>Tạo sự kiện</Link></Empty>}{manage && <ManageEvent key={`${manage.eventId}:${wallet.address}`} initial={manage} close={() => setManage(null)}/>}</section>}
++    {showEvents && <section aria-labelledby="managed-events-title"><div className="section-heading"><h2 id="managed-events-title">{section === 'dashboard' ? 'Sự kiện gần đây' : 'Quản lý sự kiện'}</h2><span className="muted">Dữ liệu bán vé từ Blockchain</span></div>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <><div className="admin-events">{(section === 'dashboard' ? data.items.slice(0, 3) : data.items).map(e => <article className="admin-event" key={e.eventId}><img src={e.image} alt={e.name}/><div><small>{dateTime(e.eventStart)}</small><h3>{e.name}</h3><span>{e.sold} / {e.maxSupply} vé · {eth(e.revenue)} ETH</span></div>{wallet.session?.admin && e.organizer.toLowerCase() !== wallet.address?.toLowerCase() ? <Link className="btn secondary" to={`/events/${e.eventId}`}><ArrowUpRight size={17}/>Xem sự kiện</Link> : <button className="btn secondary" onClick={() => setManage(e)}><Settings2 size={17}/>Quản lý</button>}</article>)}</div>{section === 'dashboard' && data.total > 3 ? <Link className="text-link" to="/admin/events">Tất cả sự kiện<ArrowUpRight size={15}/></Link> : <Pagination page={page} total={data.total} limit={6} onChange={setPage}/>}</> : <Empty title="Bắt đầu với sự kiện đầu tiên" text="Tạo sự kiện và phát hành vé NFT trực tiếp từ ví của bạn."><Link className="btn primary" to="/admin/events/create"><Plus size={17}/>Tạo sự kiện</Link></Empty>}{manage && <ManageEvent key={`${manage.eventId}:${wallet.address}`} initial={manage} close={() => setManage(null)}/>}</section>}
+     {showTransactions && <section className="panel"><div className="panel-title"><h2>Giao dịch gần đây</h2><span className="badge open">Đã xác nhận</span></div>{overview ? <Transactions items={overview.transactions}/> : overviewError ? <ErrorState message={overviewError} retry={reloadOverview}/> : <Loading/>}{section === 'dashboard' && <Link className="text-link" to="/admin/transactions">Xem giao dịch gần đây<ArrowUpRight size={15}/></Link>}</section>}
+   </>;
+ }
+diff --git a/apps/web/src/styles.css b/apps/web/src/styles.css
+index 06a7f60..26761a3 100644
+--- a/apps/web/src/styles.css
++++ b/apps/web/src/styles.css
+@@ -912,16 +912,17 @@ button,a,summary { touch-action:manipulation; }
+ /* Event details keep policy, purchase controls and governance visible together. */
+ .detail-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr); align-items:start; gap:clamp(24px,4vw,56px); }
+ .detail-grid>article { min-width:0; }
++.detail-grid > .booking-card { grid-area:auto; min-width:0; }
+ .booking-card { position:sticky; top:84px; max-width:100%; }
+-.detail-poster { overflow:hidden; border-radius:14px; background:#eef0f7; }
+-.detail-poster img { display:block; width:100%; height:clamp(220px,36vw,440px); object-fit:cover; }
++.detail-poster { height:clamp(220px,36vw,440px); aspect-ratio:auto; overflow:hidden; border-radius:14px; background:#eef0f7; }
++.detail-poster img { display:block; width:100%; height:100%; object-fit:cover; }
+ .event-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-block:22px; }
+ .event-facts>div { display:flex; gap:12px; min-width:0; padding:15px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+ .event-facts strong { display:block; overflow-wrap:anywhere; }
+ .booking-notes { display:grid; gap:9px; margin-top:14px; color:var(--text-muted); font-size:12px; }
+ .booking-notes span { display:flex; align-items:center; gap:8px; }
+ @media(max-width:900px) { .detail-grid { grid-template-columns:minmax(0,1fr); } .booking-card { position:static; } }
+-@media(max-width:600px) { .event-facts { grid-template-columns:1fr; } .detail-poster img { height:clamp(190px,58vw,300px); } }
++@media(max-width:600px) { .event-facts { grid-template-columns:1fr; } .detail-poster { height:clamp(190px,58vw,300px); } }
+ .workspace-subnav { display:flex; align-items:center; gap:6px; min-width:0; margin:-8px 0 24px; overflow-x:auto; border-bottom:1px solid var(--line); }
+ .workspace-subnav a { display:inline-flex; flex:0 0 auto; align-items:center; min-height:44px; padding:0 14px; border-bottom:2px solid transparent; color:var(--text-muted); font-weight:600; text-decoration:none; }
+ .workspace-subnav a:hover { color:var(--text); background:#f6f7fb; }
+diff --git a/docs/FUNCTIONAL_PARITY_V4.md b/docs/FUNCTIONAL_PARITY_V4.md
+index c88079a..308a706 100644
+--- a/docs/FUNCTIONAL_PARITY_V4.md
++++ b/docs/FUNCTIONAL_PARITY_V4.md
+@@ -1,5 +1,9 @@
+ # NFTicket V6.3.1 — V4 Functional Parity
+ 
++## Kiểm tra lại tại localhost
++
++Ngày 06/12/2026, checkout `5cccd59` đã chạy stack V4 bằng Hardhat Local 31337 và cơ sở MongoDB riêng. Verifier kiểm receipt triển khai, bytecode, genesis, instance ID, phiên bản hợp đồng, danh sách owner Safe và ngưỡng 2/3. Sáu giao dịch tạo sự kiện được xác nhận và cả sáu metadata khớp scope qua API và MongoDB. [Deployment](evidence/v6.3.1-reconciliation/windows-dec06/deployment-verification-final.json) · [Dữ liệu demo](evidence/v6.3.1-reconciliation/windows-dec06/demo-events-v4.json).
++
+ Statuses below use the acceptance vocabulary. `VERIFIED` means the code path was exercised against a real local V4 contract/API/receipt or by the current contract/API suite. Browser wallet automation uses an injected local EIP-1193 bridge; this is not a claim that a real MetaMask extension was tested.
+ 
+ | Function | Status | Evidence / scope |
+diff --git a/docs/UI_UX_FINAL_ACCEPTANCE_V6_3_1.md b/docs/UI_UX_FINAL_ACCEPTANCE_V6_3_1.md
+index 6fe7504..abfbbaf 100644
+--- a/docs/UI_UX_FINAL_ACCEPTANCE_V6_3_1.md
++++ b/docs/UI_UX_FINAL_ACCEPTANCE_V6_3_1.md
+@@ -1,6 +1,25 @@
+ # NFTicket V6.3.1 — UI/UX Final Acceptance
+ 
+-## Result
++## Nghiệm thu lại trên Windows · 06/12/2026
++
++Demo tại `http://localhost:5173` chạy V4 trên Hardhat Local 31337. API, manifest, bytecode, Safe 2/3 và sáu metadata cùng scope trong MongoDB đã khớp. [Deployment](evidence/v6.3.1-reconciliation/windows-dec06/deployment-verification-final.json)
++
++| Kiểm tra | Kết quả |
++| --- | --- |
++| Compile, typecheck, lint, build và integration | VERIFIED. Lượt đầu phát hiện import type thừa. Lint chạy lại thành công sau khi sửa. |
++| Contract, API và Frontend | VERIFIED. 71 Contract, 55 API, 6 Frontend. |
++| Browser V4 trên build | VERIFIED. Lượt đầy đủ sau bản sửa quyền Admin bao phủ sáu actor và các luồng A–G. Các ca ghi gồm chuyển NFT, QR, Safe 2/3, hoàn tiền 0/30/100%, timeout và đối chiếu số dư. Lượt build cuối kiểm riêng bố cục mới và giao dịch mua. |
++| Browser V4 trên Vite dev | VERIFIED. Lượt chạy lại hoàn thành đủ A–G và 27 kiểm tra được ghi trong raw log. |
++| Browser tổng quát dev và build | VERIFIED. Cả hai chạy thành công sau khi cập nhật locator cho wizard, ví vé, scanner thu gọn và danh sách quản trị đã phân route. Các log lỗi trước khi sửa vẫn có trong thư mục bằng chứng. |
++| Admin đồng thời là chủ sự kiện | VERIFIED. Hồi quy tài chính V2 qua chính màn hình quản lý xác nhận hai ca sau khi sửa xử lý địa chỉ checksum. |
++| Bố cục chi tiết sự kiện và khu mua vé | VERIFIED. Sửa grid area kế thừa khiến booking rơi xuống dưới nội dung và khung ảnh để dư khoảng trống. Đối chiếu 9 chiều rộng trên demo đang chạy và chụp lại pending/success qua giao dịch V4 trên bản build sau khi sửa CSS. |
++| Release tests và preflight | VERIFIED. 7 ca release và 2 ca preflight. |
++| MetaMask thật, Side Panel và camera vật lý | IMPLEMENTED BUT NOT VERIFIED trong lần chạy này. Chrome dùng cầu nối ví EIP-1193 cục bộ. |
++| Trang quản lý người tham gia riêng | NOT SUPPORTED IN BASELINE. Dùng lịch sử check-in và dữ liệu vé theo quyền hiện có. |
++
++[PDF 22 trang đã render kiểm tra](evidence/v6.3.1-reconciliation/windows-dec06/NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf) · [Ảnh và metadata theo actor](evidence/v6.3.1-reconciliation/windows-dec06/review-final/screenshot-manifest.json) · [Receipts và đối chiếu tài chính](evidence/v6.3.1-reconciliation/windows-dec06/v4-dev-retry/financial-receipts.json) · [Danh sách thay đổi và raw logs](evidence/v6.3.1-reconciliation/windows-dec06/CHANGED_FILES.md)
++
++## Hồ sơ nghiệm thu phiên trước
+ 
+ **V6.3.1 review candidate: VERIFIED for local V4 workflows and the listed UI coverage.** This is a reconciled V6.3.1 worktree, not a new product version. The original V6.2 checkout and its runtime were preserved. The interface uses a separate Hardhat Local deployment (31337), a separate API port, and a separate MongoDB database.
+ 
+diff --git a/docs/WORKSPACE_RECONCILIATION.md b/docs/WORKSPACE_RECONCILIATION.md
+index 517df6d..56eace5 100644
+--- a/docs/WORKSPACE_RECONCILIATION.md
++++ b/docs/WORKSPACE_RECONCILIATION.md
+@@ -1,5 +1,15 @@
+ # NFTicket V6.3.1 Workspace Reconciliation
+ 
++## Đối chiếu lại trên máy hiện tại
++
++Checkout `NFTicket-V6.3.1-GitHub` theo nhánh `codex/reconcile-v631-ui` tại `5cccd59e0c0ec7618ed24b2b625ea56fb3786517`. Lịch sử Git nối tiếp ứng viên `95665c0` và mốc `983346b`. Checkout ban đầu sạch. Các địa chỉ đường dẫn ổ `D:` và tiến trình trong phần dưới thuộc phiên nghiệm thu trước.
++
++Máy hiện tại chưa có listener ở 5173, 4000, 8545 và 27017 khi kiểm tra ban đầu. Stack V4 được khởi động từ checkout riêng, dùng MongoDB `nfticket_v631_review_dec06` và Hardhat Local 31337. Manifest, genesis, instance ID, receipt, bytecode, ABI V4 và Safe 2/3 được đối chiếu qua API và RPC. MongoDB có sáu metadata cùng deployment scope. Mỗi sự kiện demo có receipt xác nhận từ Organizer #3. [Đối chiếu deployment](evidence/v6.3.1-reconciliation/windows-dec06/deployment-verification-final.json) · [Receipts bộ dữ liệu](evidence/v6.3.1-reconciliation/windows-dec06/demo-events-v4.json).
++
++Chênh lệch inventory bắt nguồn từ checkout V6.2 tại `7080618`. Cây Git của commit này chưa có `packages/contracts/test/EventTicketNFTV4.ts` và `apps/api/test/governance.test.ts`. Hai tệp đã có ở `983346b` và được mở rộng ở các commit sau. Lần chạy này ghi 71 ca Contract, 55 ca API và 6 ca Frontend. [Kết quả test](evidence/v6.3.1-reconciliation/windows-dec06/test.stdout.log)
++
++## Hồ sơ đối chiếu phiên trước
++
+ Audit date: 2026-12-06 (Asia/Saigon). This reconciliation used the supplied acceptance request, the existing V6.3.1 Git history, the runtime process table, the deployment manifests, API configuration, and live Hardhat RPC responses.
+ 
+ ## Finding
+diff --git a/scripts/browser-financial.ts b/scripts/browser-financial.ts
+index f7c7cbc..35763a4 100644
+--- a/scripts/browser-financial.ts
++++ b/scripts/browser-financial.ts
+@@ -13,8 +13,11 @@ import type { Deployment } from '@nfticket/shared';
+ import { createTestRpc } from '../packages/contracts/test-rpc.js';
+ import { deployLocalDisputeSafe } from '../packages/contracts/scripts/local-safe.js';
+ 
+-const web = 'http://localhost:5186';
+-const api = 'http://127.0.0.1:4016';
++const webPort = Number(process.env.NFTICKET_FINANCIAL_WEB_PORT ?? 5186);
++const apiPort = Number(process.env.NFTICKET_FINANCIAL_API_PORT ?? 4016);
++assert.ok([webPort, apiPort].every(port => Number.isInteger(port) && port > 0 && port <= 65535) && webPort !== apiPort);
++const web = `http://localhost:${webPort}`;
++const api = `http://127.0.0.1:${apiPort}`;
+ const version = process.argv.includes('--v4') ? 4 : process.argv.includes('--v3') ? 3 : 2;
+ const contractName = `EventTicketNFTV${version}`;
+ process.env.NODE_ENV = 'test';
+@@ -60,12 +63,16 @@ try {
+   }
+   const { app, indexer } = createApp(chain);
+   server = await new Promise<Server>((done, fail) => {
+-    const listener = app.listen(4016, '127.0.0.1', () => done(listener));
++    const listener = app.listen(apiPort, '127.0.0.1', () => done(listener));
+     listener.once('error', fail);
+   });
+-  const webServerOptions = { host: '127.0.0.1', port: 5186, strictPort: true, proxy: { '/api': api } };
++  const webServerOptions = { host: '127.0.0.1', port: webPort, strictPort: true, proxy: { '/api': api } };
+   if (process.argv.includes('--built')) {
+-    const production = await preview({ root: resolve('apps/web'), configFile: resolve('apps/web/vite.config.ts'), preview: webServerOptions });
++    const outDir = process.env.NFTICKET_FINANCIAL_BUILD_DIR;
++    const production = await preview({
++      root: resolve('apps/web'), configFile: resolve('apps/web/vite.config.ts'), preview: webServerOptions,
++      ...(outDir ? { build: { outDir: resolve(outDir) } } : {}),
++    });
+     vite = { close: () => new Promise<void>(done => production.httpServer.close(() => done())) };
+   } else {
+     const development = await createServer({ root: resolve('apps/web'), configFile: resolve('apps/web/vite.config.ts'), server: webServerOptions });
+@@ -237,11 +244,12 @@ try {
+     async function capture(page: Page, name: string, redact: string[] = [], viewportFocus?: string) {
+       if (!screenshots) return;
+       await mkdir(screenshots, { recursive: true });
+-      await page.evaluate(async () => {
++      await page.evaluate(() => {
+         window.scrollTo(0, 0);
+-        await document.fonts.ready;
+-        await Promise.all(Array.from(document.images).map(image => image.decode().catch(() => undefined)));
++        for (const image of Array.from(document.images)) image.loading = 'eager';
+       });
++      await page.waitForFunction(() => document.fonts.status === 'loaded' &&
++        Array.from(document.images).every(image => image.complete && image.naturalWidth > 0), undefined, { timeout: 20_000 });
+       await page.screenshot({ path: resolve(screenshots, name + '.png'), animations: 'disabled', fullPage: true,
+         ...(redact.length ? { mask: redact.map(selector => page.locator(selector)), maskColor: '#25355F' } : {}) });
+       if (viewportFocus) await page.locator(viewportFocus).scrollIntoViewIfNeeded();
+@@ -249,10 +257,11 @@ try {
+         ...(redact.length ? { mask: redact.map(selector => page.locator(selector)), maskColor: '#25355F' } : {}) });
+       if (viewportFocus) await page.evaluate(() => window.scrollTo(0, 0));
+       const visibleHeadings = (await page.locator('h1, h2, h3').allTextContents()).map(value => value.trim()).filter(Boolean);
++      const status = await page.locator('.tx-notice:visible strong').allTextContents();
+       screenshotManifest.push({ filename: `${name}.png`, viewportFilename: `${name}-viewport.png`, actor: walletActors.get(page) ?? 'Visitor (no wallet)', wallet: walletAddresses.get(page) ?? null,
+         route: new URL(page.url()).pathname, viewport: page.viewportSize(), contractVersion: deployment.version,
+         deploymentScope: { name: 'Hardhat Local', chainId: 31337, address: deployment.address, court: deployment.court, instanceId: deployment.instanceId, genesisHash: deployment.genesisHash },
+-        viewportFocus: viewportFocus ?? null, expectedState: screenshotStates[name] ?? name, actualState: visibleHeadings });
++        viewportFocus: viewportFocus ?? null, expectedState: screenshotStates[name] ?? name, actualState: [...visibleHeadings, ...status] });
+     }
+     async function checkResponsive(page: Page, actor: string) {
+       const original = page.viewportSize() ?? { width: 1280, height: 900 };
+@@ -304,10 +313,10 @@ try {
+     await checkResponsive(visitorPage, 'Visitor discovery');
+     await visitorPage.goto(web + '/events/1');
+     await visitorPage.locator('.booking-card').waitFor();
+-    await capture(visitorPage, 'v4-visitor-event-detail');
++    await capture(visitorPage, 'v4-visitor-event-detail', [], '.booking-card');
+     await checkResponsive(visitorPage, 'Visitor event detail');
+     await visitorPage.close();
+-    await capture(buyerPage, 'v4-buyer-purchase-success');
++    await capture(buyerPage, 'v4-buyer-purchase-success', [], '.tx-notice.success');
+     const organizer3Address = await (await provider.getSigner(3)).getAddress();
+     const organizerPage = await browser.newPage();
+     await wallet(organizerPage, organizer3Address, '/admin');
+@@ -718,7 +727,7 @@ try {
+     }
+   } else {
+   const organizerPage = await browser.newPage();
+-  await wallet(organizerPage, organizer.address, '/admin');
++  await wallet(organizerPage, organizer.address, '/admin/events');
+   await organizerPage.getByRole('button', { name: 'Xác thực ví', exact: true }).click();
+   await organizerPage.locator('.admin-event').filter({ hasText: 'Sự kiện #1' }).getByRole('button', { name: 'Quản lý' }).click();
+   await organizerPage.getByRole('button', { name: 'Hủy sự kiện', exact: true }).click();
+diff --git a/scripts/browser-test.ts b/scripts/browser-test.ts
+index 9345fdd..ecfad1c 100644
+--- a/scripts/browser-test.ts
++++ b/scripts/browser-test.ts
+@@ -169,12 +169,18 @@ try {
+   await page.getByLabel('Tên sự kiện', { exact: true }).fill('EPU Browser E2E — Vé NFT');
+   await page.getByLabel('Địa điểm', { exact: true }).fill('Hội trường Đại học Điện lực');
+   await page.getByLabel('Mô tả sự kiện', { exact: true }).fill('Sự kiện kiểm thử tự động bằng trình duyệt, với giao dịch Ethereum và MongoDB thực tế.');
+-  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
++  await page.getByLabel(/Ảnh bìa \(URL hoặc ảnh có sẵn\)/).fill('/images/tech.svg');
++  const eventInfoStep = page.locator('fieldset[data-wizard-step="1"]:not([hidden])');
++  await eventInfoStep.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
++  const scheduleStep = page.locator('fieldset[data-wizard-step="2"]:not([hidden])');
++  await scheduleStep.getByRole('heading', { name: 'Thời gian & địa điểm' }).waitFor();
+   const localInput = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}T${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+   const now = Date.now();
+-  for (const [label, offset] of [['Bắt đầu sự kiện', 1800000], ['Kết thúc sự kiện', 10800000], ['Mở bán vé', -60000], ['Đóng bán vé', 1500000]] as const) await page.getByLabel(label, { exact: true }).fill(localInput(new Date(now + offset)));
+-  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
+-  await page.getByRole('button', { name: 'Xem lại', exact: true }).click();
++  for (const [label, offset] of [['Bắt đầu sự kiện', 1800000], ['Kết thúc sự kiện', 10800000], ['Mở bán vé', -60000], ['Đóng bán vé', 1500000]] as const) {
++    await scheduleStep.getByLabel(label, { exact: true }).fill(localInput(new Date(now + offset)));
++  }
++  await scheduleStep.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
++  await page.locator('fieldset[data-wizard-step="3"]:not([hidden])').getByRole('button', { name: 'Xem lại', exact: true }).click();
+   await capture('05-create-event');
+   await page.getByRole('button', { name: 'Xác nhận trong ví', exact: true }).click();
+   await page.getByText('Sự kiện đã được xác nhận!', { exact: true }).waitFor({ timeout: 30000 }); pass('Organizer creates event through UI and confirms real EventCreated receipt');
+@@ -199,8 +205,9 @@ try {
+   await page.getByRole('link', { name: 'Xem vé của tôi', exact: true }).click();
+   await page.locator('.owned-ticket').waitFor(); await capture('09-owned-nfts');
+   const ownedCard = page.locator('.owned-ticket').first();
+-  const cardToken = await ownedCard.locator('.eyebrow').innerText();
+-  await ownedCard.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).focus();
++  const cardToken = await ownedCard.locator('.ticket-number').innerText();
++  const openQr = page.getByRole('button', { name: 'Mở vé và tạo QR', exact: true });
++  await openQr.focus();
+   let releasePoll: (() => void) | undefined;
+   let notifyPolling: (() => void) | undefined;
+   const pollStarted = new Promise<void>(done => { notifyPolling = done; });
+@@ -209,9 +216,9 @@ try {
+   await page.clock.install({ time: Date.now() });
+   await page.clock.fastForward(15001);
+   await pollStarted;
+-  assert.equal(await ownedCard.locator('.eyebrow').innerText(), cardToken);
++  assert.equal(await ownedCard.locator('.ticket-number').innerText(), cardToken);
+   assert.equal(await page.getByText('Đang tải dữ liệu…', { exact: true }).count(), 0);
+-  assert.equal(await ownedCard.getByRole('button').evaluate(element => element === document.activeElement), true);
++  assert.equal(await openQr.evaluate(element => element === document.activeElement), true);
+   await page.screenshot({ path: resolve(out, 'tickets-polling-retains-content.png'), fullPage: true, animations: 'disabled', timeout: 15000 });
+   const pollFinished = page.waitForResponse(response => response.url().includes('/api/tickets/owner/') && response.ok());
+   releasePoll?.(); await pollFinished;
+@@ -226,7 +233,7 @@ try {
+   assert.equal(await page.locator('.owned-ticket').count(), 0);
+   await switchAccount(1); await authenticate(); await page.locator('.owned-ticket').waitFor();
+   pass('Wallet changes clear the prior owner tickets and reload the correct collection');
+-  await page.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).click();
++  await openQr.click();
+   holdTypedSignature = true; rejectTypedSignature = true;
+   const beforeSigning = typedSigningRequests;
+   await page.getByRole('dialog').getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).evaluate(button => {
+@@ -286,8 +293,8 @@ try {
+   pass('Signed QR countdown expires and owner can sign a fresh QR');
+   await page.keyboard.press('Escape'); assert.equal(await page.getByRole('dialog').count(), 0);
+   pass('QR modal excludes background/hidden controls from keyboard focus and closes with Escape');
+-  assert.equal(await page.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).evaluate(element => element === document.activeElement), true);
+-  await page.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).click();
++  assert.equal(await openQr.evaluate(element => element === document.activeElement), true);
++  await openQr.click();
+   await page.getByRole('dialog').waitFor();
+   await page.mouse.click(4, 4);
+   await page.getByRole('dialog').waitFor({ state: 'detached' });
+@@ -317,8 +324,9 @@ try {
+   await page.getByText('Lịch sử tạm mất kết nối (kiểm thử lỗi 503).', { exact: true }).waitFor();
+   await page.unroute('**/api/checkin/history?*');
+   await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
+-  await page.getByText('Chưa có lịch sử kiểm tra.', { exact: true }).waitFor();
++  await page.getByText('Chưa có lượt kiểm tra nào.', { exact: true }).waitFor();
+   pass('Check-in history errors are distinct from empty data and recover with retry');
++  await page.getByText('Quét từ ảnh hoặc nhập QR thủ công', { exact: true }).click();
+   const upload = page.getByLabel('Chọn ảnh QR từ máy');
+   await upload.setInputFiles({ name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('invalid image') });
+   await page.getByText(/Không đọc được mã QR/).waitFor();
+@@ -419,6 +427,7 @@ try {
+   await peer.goto(browserOrigin + '/checkin');
+   await peer.getByRole('button',{name:'Xác thực ví',exact:true}).click();
+   await peer.getByLabel('Sự kiện check-in').selectOption('1');
++  await peer.getByText('Quét từ ảnh hoặc nhập QR thủ công', { exact: true }).click();
+   await peer.getByLabel('Chọn ảnh QR từ máy').setInputFiles(originalFile);
+   await peer.getByRole('button',{name:'Kiểm tra vé',exact:true}).click();
+   await peer.getByRole('heading',{name:'Vé hợp lệ',exact:true}).waitFor();
+@@ -509,6 +518,8 @@ try {
+   const input = page.getByLabel('Dữ liệu QR check-in');
+   async function ready(token: string) {
+     const qr = await admission(token);
++    const manualEntry = page.locator('details.manual-entry:not([open]) > summary');
++    if (await manualEntry.count()) await manualEntry.click();
+     await input.fill(JSON.stringify(qr));
+     await verifyButton.click();
+     await submit.waitFor({timeout:15000});
+@@ -582,13 +593,13 @@ try {
+     }
+   }
+   await switchAccount(0); await page.goto(browserOrigin + '/admin'); await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
+-  await page.locator('article').filter({hasText:'EPU Browser E2E'}).getByRole('button', { name: 'Quản lý', exact: true }).waitFor();
+   await statsLoaded(); await capture('06-admin-dashboard-loaded'); await capture('14-transaction-history'); await capture('15-revenue-statistics');
+   await page.route('**/api/statistics/overview', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'TEST_OUTAGE', message: 'Thống kê tạm mất kết nối (kiểm thử lỗi 503).' } }) }));
+   await page.reload(); await page.getByText('Thống kê tạm mất kết nối (kiểm thử lỗi 503).', { exact: true }).first().waitFor();
+   assert.equal(await page.locator('.panel').getByText('Đang tải dữ liệu…', { exact: true }).count(), 0);
+   await page.unroute('**/api/statistics/overview'); await page.getByRole('button', { name: 'Thử lại', exact: true }).first().click();
+   await statsLoaded(); pass('Dashboard statistics failures show retry and recover instead of endless loading');
++  await page.goto(browserOrigin + '/admin/events');
+   await page.route('**/api/statistics/events/1', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'TEST_OUTAGE', message: 'Thống kê sự kiện tạm mất kết nối (kiểm thử lỗi 503).' } }) }));
+   await page.locator('article').filter({hasText:'EPU Browser E2E'}).getByRole('button', { name: 'Quản lý', exact: true }).click();
+   await page.getByText('Thống kê sự kiện tạm mất kết nối (kiểm thử lỗi 503).', { exact: true }).first().waitFor();
+diff --git a/scripts/build-v631-ui-review-pdf.py b/scripts/build-v631-ui-review-pdf.py
+index 52ac132..17c55e5 100644
+--- a/scripts/build-v631-ui-review-pdf.py
++++ b/scripts/build-v631-ui-review-pdf.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import json
++import os
+ from pathlib import Path
+ 
+ import fitz
+@@ -9,9 +10,9 @@ from PIL import Image
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ EVIDENCE = ROOT / "docs/evidence/v6.3.1-reconciliation"
+-SHOTS = EVIDENCE / "screenshots-v4"
++SHOTS = Path(os.environ.get("NFTICKET_V4_SCREENSHOTS", EVIDENCE / "screenshots-v4"))
+ MANIFEST = SHOTS / "screenshot-manifest.json"
+-OUTPUT = ROOT / "NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf"
++OUTPUT = Path(os.environ.get("NFTICKET_REVIEW_PDF", ROOT / "NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf"))
+ FONT = Path("C:/Windows/Fonts/arial.ttf")
+ FONT_BOLD = Path("C:/Windows/Fonts/arialbd.ttf")
+ 
+diff --git a/scripts/capture-v631-review-live.ts b/scripts/capture-v631-review-live.ts
+index 1774789..c97e2c2 100644
+--- a/scripts/capture-v631-review-live.ts
++++ b/scripts/capture-v631-review-live.ts
+@@ -1,12 +1,12 @@
+ import { existsSync } from 'node:fs';
+ import { mkdir, readFile, writeFile } from 'node:fs/promises';
+ import { resolve } from 'node:path';
+-import { chromium, type Page } from 'playwright';
++import { chromium } from 'playwright';
+ import type { Deployment } from '@nfticket/shared';
+ 
+ const web = process.env.REVIEW_WEB_URL ?? 'http://localhost:5173';
+ const api = process.env.REVIEW_API_URL ?? 'http://localhost:14000';
+-const shots = resolve('docs/evidence/v6.3.1-reconciliation/screenshots-v4');
++const shots = resolve(process.env.NFTICKET_V4_SCREENSHOTS ?? 'docs/evidence/v6.3.1-reconciliation/screenshots-v4');
+ const healthResponse = await fetch(`${api}/api/health`);
+ const configResponse = await fetch(`${api}/api/config`);
+ if (!healthResponse.ok || !configResponse.ok) throw new Error('Review API health/config are not ready.');
+@@ -17,7 +17,7 @@ if (!health.ready || config.deployment.version !== 4 || list.total !== 6 || list
+   throw new Error(`Expected a healthy V4 API with six demo events; got ready=${health.ready}, version=${config.deployment.version}, total=${list.total}.`);
+ }
+ const manifestPath = resolve(shots, 'screenshot-manifest.json');
+-const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as Array<Record<string, unknown>>;
++const manifest = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, 'utf8')) as Array<Record<string, unknown>> : [];
+ const executable = process.env.CHROME_PATH ?? [
+   'C:/Program Files/Google/Chrome/Application/chrome.exe',
+   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+@@ -30,7 +30,9 @@ try {
+   page.setDefaultTimeout(20000);
+   page.on('pageerror', error => errors.push(error.message));
+   page.on('response', response => {
+-    if (response.url().includes(':14000/api/') && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
++    const url = new URL(response.url());
++    if ((url.origin === new URL(web).origin || url.origin === new URL(api).origin) &&
++        url.pathname.startsWith('/api/') && response.status() >= 400) errors.push(`${response.status()} ${url.pathname}`);
+   });
+   const rows: Array<Record<string, unknown>> = [];
+   const capture = async (name: string, actor: string, route: string, expectedState: string) => {
+@@ -43,7 +45,7 @@ try {
+     if (!pageText.trim() || errors.length) throw new Error(`Live review page is not ready: ${errors.join('; ')}`);
+     const headings = (await page.locator('main h1, main h2').allTextContents()).map(value => value.trim()).filter(Boolean);
+     const eventNames = (await page.locator('.event-card h3').allTextContents()).map(value => value.trim()).filter(Boolean);
+-    const booking = await page.locator('.booking-card').textContent().catch(() => null);
++    const booking = route === '/events/1' ? await page.locator('.booking-card').textContent() : null;
+     const actualState = route === '/events/1'
+       ? `Heading: ${headings[0] ?? 'missing'}; booking: ${(booking ?? 'missing').replace(/\s+/g, ' ').trim().slice(0, 150)}`
+       : `${headings.join(' · ')}; ${eventNames.length} event cards${eventNames.length ? `: ${eventNames.slice(0, 6).join(' / ')}` : ''}`;
+@@ -51,6 +53,7 @@ try {
+     const filename = `${name}.png`;
+     const viewportFilename = `${name}-viewport.png`;
+     await page.screenshot({ path: resolve(shots, filename), fullPage: true, animations: 'disabled', timeout: 20000 });
++    if (route === '/events/1') await page.locator('.booking-card').scrollIntoViewIfNeeded();
+     await page.screenshot({ path: resolve(shots, viewportFilename), fullPage: false, animations: 'disabled', timeout: 20000 });
+     rows.push({ filename, viewportFilename, actor, wallet: null, route, viewport,
+       contractVersion: 4,
+@@ -83,6 +86,17 @@ try {
+   await page.goto(`${web}/events/1`, { waitUntil: 'networkidle' });
+   await page.getByRole('heading', { level: 1 }).waitFor();
+   await page.locator('.booking-card').waitFor();
++  for (const width of [320, 375, 390, 430, 768, 1024, 1366, 1440, 1920]) {
++    await page.setViewportSize({ width, height: 1000 });
++    const valid = await page.evaluate(() => {
++      const article = document.querySelector('.detail-grid > article')!.getBoundingClientRect();
++      const booking = document.querySelector('.detail-grid > .booking-card')!.getBoundingClientRect();
++      return document.documentElement.scrollWidth <= innerWidth &&
++        (innerWidth > 900 ? booking.left >= article.right && Math.abs(booking.top - article.top) <= 1 : booking.top >= article.bottom);
++    });
++    if (!valid) throw new Error(`Event detail booking layout is incorrect at ${width}px.`);
++  }
++  await page.setViewportSize({ width: 1440, height: 1000 });
+   await capture('v4-visitor-event-detail', 'Visitor (no wallet)', '/events/1', 'V4 event detail shows verified metadata, sale schedule, ticket terms, and purchase total.');
+   await page.close();
+   if (errors.length) throw new Error(`Live browser errors: ${errors.join('; ')}`);
+diff --git a/scripts/seed-v631-review-demo.ts b/scripts/seed-v631-review-demo.ts
+index 9043f57..7562f03 100644
+--- a/scripts/seed-v631-review-demo.ts
++++ b/scripts/seed-v631-review-demo.ts
+@@ -97,7 +97,7 @@ if (visible.total !== demos.length || visible.items.some(item => !item.name || i
+   throw new Error('The published on-chain demo events are not all visible with their metadata.');
+ }
+ await import('node:fs/promises').then(({ writeFile }) => writeFile(
+-  'docs/evidence/v6.3.1-reconciliation/demo-events-v4.json', JSON.stringify({
++  process.env.REVIEW_DEMO_EVIDENCE ?? 'docs/evidence/v6.3.1-reconciliation/demo-events-v4.json', JSON.stringify({
+     chainId: 31337, contract: deployment.address, instanceId: deployment.instanceId,
+     organizer: organizerAddress, total: results.length, events: results,
+   }, null, 2) + '\n', { flag: 'wx' },
+diff --git a/scripts/verify-v631-review-deployment.ts b/scripts/verify-v631-review-deployment.ts
+index 9441c9f..5fb2af7 100644
+--- a/scripts/verify-v631-review-deployment.ts
++++ b/scripts/verify-v631-review-deployment.ts
+@@ -1,5 +1,7 @@
+ import { readFile, writeFile } from 'node:fs/promises';
++import { execFileSync } from 'node:child_process';
+ import { Contract, JsonRpcProvider, keccak256 } from 'ethers';
++import mongoose from 'mongoose';
+ import { contractAbi } from '@nfticket/shared';
+ import type { Deployment } from '@nfticket/shared';
+ 
+@@ -42,9 +44,28 @@ if (health.ready !== true || network.chainId !== 31337n || rpcMetadata.chainId !
+ const eventTotal = Number(eventCount);
+ const published = await fetch(`${api}/api/events?page=1&limit=20`).then(r => r.json()) as { total: number };
+ if (published.total !== eventTotal) throw new Error('API and on-chain event totals differ.');
++const scope = `${deployment.chainId}:${deployment.address.toLowerCase()}:${deployment.blockHash}`;
++const mongoUri = process.env.MONGODB_URI;
++let mongo = { configuredDatabase: null as string | null, apiConnected: health.mongo === true, scopedEvents: null as number | null };
++if (mongoUri) {
++  const url = new URL(mongoUri);
++  if (url.protocol !== 'mongodb:' || url.hostname !== '127.0.0.1' || !/^\/[\w-]+$/.test(url.pathname)) {
++    throw new Error('Review database verification requires a named loopback MongoDB database.');
++  }
++  const client = new mongoose.mongo.MongoClient(mongoUri, { serverSelectionTimeoutMS: 4000 });
++  try {
++    await client.connect();
++    const db = client.db();
++    const scopedEvents = await db.collection('events').countDocuments({ scope, eventId: { $type: 'string' } });
++    if (scopedEvents !== eventTotal) throw new Error('Mongo metadata count differs in the verified deployment scope.');
++    mongo = { configuredDatabase: db.databaseName, apiConnected: health.mongo === true, scopedEvents };
++  } finally {
++    await client.close();
++  }
++}
+ const record = {
+   capturedAt: new Date().toISOString(),
+-  sourceRevision: '95665c0db418d3fca49008ac945bbb0dcd5603d1',
++  sourceRevision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+   deployment: { ...deployment, rpcUrl },
+   hardhat: { chainId: Number(network.chainId), ...rpcMetadata, genesisHash: genesis.hash },
+   contract: { version: Number(version), runtimeCodeHash: keccak256(code), eventCount: eventTotal },
+@@ -52,9 +73,10 @@ const record = {
+     owners: owners as string[], threshold: Number(threshold), enabledModules: modules.length },
+   api: { ...health, contractVersion: config.deployment.version, rpcUrl: config.deployment.rpcUrl,
+     deploymentAddress: config.deployment.address, publishedEvents: published.total },
+-  mongo: { database: 'nfticket_v631_review', originalDatabaseDropped: false },
++  scope, mongo,
+   isolatedRpc: true, forkedNetwork: false, realCurrencyUsed: false,
+ };
+-await writeFile('docs/evidence/v6.3.1-reconciliation/deployment-verification.json', JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
++await writeFile(process.env.REVIEW_DEPLOYMENT_EVIDENCE ?? 'docs/evidence/v6.3.1-reconciliation/deployment-verification.json',
++  JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
+ console.log('PASS V4 manifest, receipt, bytecode, Safe policy, API, chain scope and database totals agree.');
+ provider.destroy();
+diff --git a/scripts/verify-v631-ui-review-pdf.py b/scripts/verify-v631-ui-review-pdf.py
+index 372a418..aa0208b 100644
+--- a/scripts/verify-v631-ui-review-pdf.py
++++ b/scripts/verify-v631-ui-review-pdf.py
+@@ -1,3 +1,4 @@
++import os
+ from pathlib import Path
+ 
+ import fitz
+@@ -5,8 +6,10 @@ from PIL import Image, ImageDraw
+ 
+ 
+ root = Path(__file__).resolve().parents[1]
+-pdf_path = root / "NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf"
+-contact_path = root / "docs/evidence/v6.3.1-reconciliation/pdf-review-contact-sheet.png"
++pdf_path = Path(os.environ.get("NFTICKET_REVIEW_PDF", root / "NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf"))
++contact_path = Path(os.environ.get(
++    "NFTICKET_REVIEW_CONTACT_SHEET", root / "docs/evidence/v6.3.1-reconciliation/pdf-review-contact-sheet.png"
++))
+ document = fitz.open(pdf_path)
+ if len(document) != 22:
+     raise AssertionError(f"Expected 22 pages, got {len(document)}")
+@@ -33,4 +36,4 @@ for index, tile in enumerate(thumbs):
+     sheet.paste(tile, ((index % 4) * 430, (index // 4) * 320))
+ contact_path.parent.mkdir(parents=True, exist_ok=True)
+ sheet.save(contact_path)
+-print(f"PASS rendered and inspected {len(document)} pages: {contact_path}")
++print(f"PASS rendered and inspected {len(document)} pages: {contact_path.name}")

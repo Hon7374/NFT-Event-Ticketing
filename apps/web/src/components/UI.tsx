@@ -23,7 +23,7 @@ export function EventCard({ event: e }: { event: EventView }) {
 export function TxNotice({ state }: { state: TxState }) {
   const { config } = useWallet();
   if (!state) return null;
-    return <div className={`tx-notice ${state.phase}`} role="status" aria-live="polite">{state.phase === 'success' ? <CheckCircle2 size={20}/> : state.phase === 'error' ? <AlertCircle size={20}/> : <LoaderCircle size={20} className="spin"/>}<div><strong>{state.message}</strong>{config?.deployment.name === 'Hardhat Local' && <small className="tx-network-note">Hardhat Local · ETH giả lập</small>}{state.hash && (config?.deployment.explorer ? <a href={`${config.deployment.explorer}/tx/${state.hash}`} target="_blank" rel="noreferrer">{short(state.hash)} <ExternalLink size={13}/></a> : <code title={state.hash}>Tx: {state.hash}</code>)}</div></div>;
+    return <div className={`tx-notice ${state.phase}`} role="status" aria-live="polite">{state.phase === 'success' ? <CheckCircle2 size={20}/> : state.phase === 'error' ? <AlertCircle size={20}/> : <LoaderCircle size={20} className="spin"/>}<div><strong>{state.message}</strong>{state.outcome === 'replaced' && state.phase === 'success' && <small>Đã xác nhận giao dịch thay thế cùng nội dung.</small>}{config?.deployment.name === 'Hardhat Local' && <small className="tx-network-note">Hardhat Local · ETH giả lập</small>}{state.hash && (config?.deployment.explorer ? <a href={`${config.deployment.explorer}/tx/${state.hash}`} target="_blank" rel="noreferrer">{short(state.hash)} <ExternalLink size={13}/></a> : <code title={state.hash}>Tx: {state.hash}</code>)}</div></div>;
 }
 export function AuthenticateWalletButton({ compact = false }: { compact?: boolean }) {
   const wallet = useWallet();

@@ -5,7 +5,7 @@ import type { Deployment, EventMetadata } from '@nfticket/shared';
 
 const api = process.env.REVIEW_API_URL ?? 'http://127.0.0.1:14000';
 const rpc = process.env.RPC_URL ?? 'http://127.0.0.1:18545';
-const deployment = JSON.parse(await readFile('.local/deployment-v4.json', 'utf8')) as Deployment;
+const deployment = JSON.parse(await readFile(process.env.DEPLOYMENT_FILE ?? '.local/deployment-v4.json', 'utf8')) as Deployment;
 const provider = new JsonRpcProvider(rpc, undefined, { cacheTimeout: -1 });
 const [admin, organizer] = await Promise.all([provider.getSigner(0), provider.getSigner(3)]);
 const contract = new Contract(deployment.address, contractAbi(4), admin);
@@ -97,7 +97,7 @@ if (visible.total !== demos.length || visible.items.some(item => !item.name || i
   throw new Error('The published on-chain demo events are not all visible with their metadata.');
 }
 await import('node:fs/promises').then(({ writeFile }) => writeFile(
-  'docs/evidence/v6.3.1-reconciliation/demo-events-v4.json', JSON.stringify({
+  process.env.REVIEW_DEMO_EVIDENCE ?? 'docs/evidence/v6.3.1-reconciliation/demo-events-v4.json', JSON.stringify({
     chainId: 31337, contract: deployment.address, instanceId: deployment.instanceId,
     organizer: organizerAddress, total: results.length, events: results,
   }, null, 2) + '\n', { flag: 'wx' },

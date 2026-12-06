@@ -54,6 +54,7 @@ function CheckinContent({ events }: { events: EventView[] }) {
   async function verify() {
     if (verifying.current || tx.busy || !selectedEvent || checkinUnavailable(selectedEvent)) return;
     verifying.current = true; const attempt = ++verification.current;
+    tx.reset();
     setCamera(false); setBusy(true); setError(null); setVerified(null);
     try {
       await wallet.ensureSession();
@@ -88,14 +89,14 @@ function CheckinContent({ events }: { events: EventView[] }) {
       <span><ShieldCheck size={18}/>Ví nhân viên: {short(wallet.address!)}</span>
     </div>
     {selectedEvent && !checkinProblem && <section className="gate-summary" aria-label="Tình hình check-in">
-      <div className="gate-event-name"><span className="eyebrow">ĐANG KIỂM SOÁT</span><h2>{selectedEvent.name}</h2><span>{selectedEvent.location}</span></div>
+      <div className="gate-event-name"><h2>{selectedEvent.name}</h2><span>{selectedEvent.location}</span></div>
       <div className="gate-stat"><strong>{selectedEvent.sold}</strong><span>Vé đã bán</span></div>
       <div className="gate-stat"><strong>{history?.confirmed ?? '—'}</strong><span>Đã check-in{historyLoading ? ' · đang tải' : ''}</span></div>
-      <div className="gate-stat"><strong>{history ? Math.max(0, selectedEvent.sold - history.confirmed) : '—'}</strong><span>Đã bán, chưa vào cổng</span></div>
+      <div className="gate-stat"><strong>{history ? Math.max(0, selectedEvent.sold - history.confirmed) : '—'}</strong><span>Chưa vào cổng</span></div>
     </section>}
     {selectedEvent && !checkinProblem ? <div className="checkin-grid">
       <section className="panel scanner-panel">
-        <div className="panel-title"><div><span className="eyebrow">QUÉT VÉ</span><h2>Quét vé tại cổng</h2></div><ScanLine size={24}/></div>
+        <div className="panel-title"><h2>Quét vé tại cổng</h2><ScanLine size={24} aria-hidden="true"/></div>
         <div className="camera-area">{camera ? <CameraScanner onScan={value => { invalidate(value); setCamera(false); toast.success('Đã đọc QR. Nhấn kiểm tra để xác minh vé.'); }}/> : <><span className="scan-frame"><QrIcon/></span><p>Camera sẵn sàng khi bạn bật quét</p><small>Chỉ giao dịch được xác nhận mới ghi nhận check-in.</small></>}</div>
         <button className="btn primary full scanner-start" disabled={busy || tx.busy} onClick={() => { invalidate(); setCamera(v => !v); }}>{camera ? <CameraOff size={18}/> : <Camera size={18}/>} {camera ? 'Tắt camera' : 'Bật camera quét QR'}</button>
         <details className="manual-entry"><summary>Quét từ ảnh hoặc nhập QR thủ công</summary>
@@ -104,8 +105,8 @@ function CheckinContent({ events }: { events: EventView[] }) {
           </label>
           {reading && <p role="status">Đang đọc ảnh QR…</p>}
           <label className="field manual-qr">Dữ liệu QR<textarea disabled={busy || tx.busy} aria-label="Dữ liệu QR check-in" rows={5} value={raw} onChange={e => { invalidate(e.target.value); setCamera(false); }} placeholder="Dán dữ liệu QR của người tham dự" maxLength={10000}/></label>
-          <button className="btn secondary full" disabled={!raw.trim() || busy || tx.busy} onClick={() => void verify()}><ShieldCheck size={18}/>{busy ? 'Đang xác minh…' : 'Kiểm tra vé'}</button>
         </details>
+        <button className="btn secondary full scanner-verify" disabled={!raw.trim() || busy || tx.busy} onClick={() => void verify()}><ShieldCheck size={18}/>{busy ? 'Đang xác minh…' : 'Kiểm tra vé'}</button>
       </section>
       <div>
         <section className="panel verify-panel"><span className="eyebrow">KẾT QUẢ XÁC MINH</span><h2>Trạng thái vé</h2>
@@ -137,7 +138,7 @@ function CheckinWorkspace() {
   if (!access.data?.total) return <Empty title="Chưa được phân công sự kiện" text="Nhà tổ chức cần cấp quyền check-in cho ví của bạn theo từng sự kiện."><button className="btn secondary" onClick={wallet.refresh}>Kiểm tra lại quyền</button></Empty>;
   const events = page === 1 ? access : currentPage;
   return <>
-    <PageTitle title="Check-in sự kiện" text="Xác minh mã QR và ghi nhận vé đã sử dụng."/>
+    <div className="checkin-heading"><PageTitle title="Check-in sự kiện"/></div>
     <Pagination page={page} total={access.data.total} limit={50} onChange={setPage}/>
     {events.loading ? <Loading/> : events.error ? <ErrorState message={events.error} retry={events.reload}/> :
       <CheckinContent key={page} events={events.data?.items ?? []}/>}
@@ -145,5 +146,5 @@ function CheckinWorkspace() {
 }
 export function CheckinPage() {
   const wallet = useWallet();
-  return <AuthGate><CheckinWorkspace key={`${wallet.address}:${wallet.chainId}`}/></AuthGate>;
+  return <AuthGate><div className="checkin-workspace"><CheckinWorkspace key={`${wallet.address}:${wallet.chainId}`}/></div></AuthGate>;
 }

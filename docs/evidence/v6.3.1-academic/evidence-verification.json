@@ -1,0 +1,77 @@
+{
+  "instanceId": "0xb8d43eb65578ee9447e40922a42900a0611f3c46f98b39c9af8ee512f502fb22",
+  "candidateScreenshots": 47,
+  "uniqueScreenshotPixels": 47,
+  "pdfPages": 35,
+  "uniquePDFImages": 35,
+  "pdfSha256": "86f163159609ce78a7fb3652e4a27405834057f4f3932b2a3ee6503b033ed9a7",
+  "captureCrops": {
+    "v4-staff-checkin-pending": {
+      "captureType": "component",
+      "viewportFilename": "v4-staff-checkin-pending-detail.png",
+      "sourceScreenshot": "v4-staff-checkin-pending.png",
+      "sourceSha256": "f820ada99b80697f2eb05fd1df536492e6ee79683ca510c43c44bc1bda7c573c",
+      "cropPixels": [
+        814,
+        405,
+        1246,
+        991
+      ],
+      "imageFingerprint": "65830746b2e56e7d937a24f270431377c650eda018f0e3a47ec25ca197f8d2f7"
+    },
+    "v4-buyer-dispute": {
+      "captureType": "component",
+      "viewportFilename": "v4-buyer-dispute-detail.png",
+      "sourceScreenshot": "v4-buyer-dispute.png",
+      "sourceSha256": "1674e1e65de09286c58c3f0ad13b3052b81779960fc0b42a7b4dc9c557830e9b",
+      "cropPixels": [
+        643,
+        380,
+        1233,
+        715
+      ],
+      "imageFingerprint": "13a1bc84bd325e940f56f8432c09c983eee62649e74dda687043b594c05862f3"
+    },
+    "v4-arbitrator-quorum": {
+      "captureType": "component",
+      "viewportFilename": "v4-arbitrator-quorum-detail.png",
+      "sourceScreenshot": "v4-arbitrator-quorum.png",
+      "sourceSha256": "b5276b44f02f6ed61faa5ca555081f4d36a937e1fc3774de4c5d1d0fd0f40014",
+      "cropPixels": [
+        742,
+        348,
+        1218,
+        1197
+      ],
+      "imageFingerprint": "f634f8db619c7e0a96f6321f44ef812aa4648724f9110a610e67a83cf2a161b4"
+    },
+    "v4-arbitrator-resolution": {
+      "captureType": "component",
+      "viewportFilename": "v4-arbitrator-resolution-detail.png",
+      "sourceScreenshot": "v4-arbitrator-resolution.png",
+      "sourceSha256": "4411cea278a15e042c729080d6314416f525ca8768a7aaeede21d70b8890107c",
+      "cropPixels": [
+        307,
+        248,
+        811,
+        1082
+      ],
+      "imageFingerprint": "d10b6da9f6bc0b8f711a7b0c9499d1bcb110cfb0e6d348a9eb7acf24a26aba27"
+    }
+  },
+  "purchase": {
+    "eventId": 2,
+    "transactionHash": "0x96a571b3e4f66f2d5f3cf6fe5e209aa1be44702716266035b1485691d068771c",
+    "statusAtCapture": [
+      "pending_at_capture",
+      1
+    ]
+  },
+  "safeQuorum": {
+    "proposalHash": "0x8d592dd5881ba3fb59e2e7dd024ef779539ac47dfc05138a46c402d30181307f",
+    "secondApprovalHash": "0x8f6598608497a02981a30d276110df65e4b6b7b400824a71df55bce877e8255a",
+    "receiptStatus": 1
+  },
+  "financialConservation": "PASS",
+  "manualDeviceAcceptance": "PENDING"
+}

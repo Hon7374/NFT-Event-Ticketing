@@ -1,0 +1,64 @@
+{
+  "capturedAt": "2026-12-06T03:00:08.361Z",
+  "sourceRevision": "5cccd59e0c0ec7618ed24b2b625ea56fb3786517",
+  "deployment": {
+    "version": 4,
+    "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+    "chainId": 31337,
+    "instanceId": "0x867fb012f258c22a65c4df8b4f5c15be480fa5f331f4c3cf6c958c5b5208dda5",
+    "genesisHash": "0x795fdb5163f2013efdc8517187abcd5a95a672d602131f60b812bfcd85661717",
+    "blockNumber": 4,
+    "blockHash": "0xe846da99dc144a1a0f340d40532f9b74223427c8283a7218fa04292e1f826a96",
+    "transactionHash": "0x7664ec4ccca7fc3d46ced2cb173666c27463357613807f51c07ea13d220fbc19",
+    "runtimeCodeHash": "0x1e5b2d989f0ac71aaadfc50dccd3aa2119b0326ff21df9196c6203e703c8beaf",
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "name": "NFTicket V4 / Hardhat Local",
+    "explorer": null,
+    "rpcUrl": "http://127.0.0.1:8545"
+  },
+  "hardhat": {
+    "chainId": 31337,
+    "clientVersion": "edr/0.3.8/revm/43.0.3",
+    "instanceId": "0x867fb012f258c22a65c4df8b4f5c15be480fa5f331f4c3cf6c958c5b5208dda5",
+    "latestBlockNumber": 11,
+    "latestBlockHash": "0xc71f6f8ba4d37a984c5ae3fcc36b56c73b0bd6d4212560c01bdf8ca6b2e341f5",
+    "genesisHash": "0x795fdb5163f2013efdc8517187abcd5a95a672d602131f60b812bfcd85661717"
+  },
+  "contract": {
+    "version": 4,
+    "runtimeCodeHash": "0x1e5b2d989f0ac71aaadfc50dccd3aa2119b0326ff21df9196c6203e703c8beaf",
+    "eventCount": 6
+  },
+  "safe": {
+    "address": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+    "singleton": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "singletonCodeHash": "0xdda019cbd7c867a533a2a86e5c53434fdc50b13122b5a5ddb4a8df61b31c20f2",
+    "owners": [
+      "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+      "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f"
+    ],
+    "threshold": 2,
+    "enabledModules": 0
+  },
+  "api": {
+    "ready": true,
+    "mongo": true,
+    "blockchain": true,
+    "indexer": "ready",
+    "contractVersion": 4,
+    "rpcUrl": "http://127.0.0.1:8545",
+    "deploymentAddress": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "publishedEvents": 6
+  },
+  "scope": "31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9:0xe846da99dc144a1a0f340d40532f9b74223427c8283a7218fa04292e1f826a96",
+  "mongo": {
+    "configuredDatabase": "nfticket_v631_review_dec06",
+    "apiConnected": true,
+    "scopedEvents": 6
+  },
+  "isolatedRpc": true,
+  "forkedNetwork": false,
+  "realCurrencyUsed": false
+}

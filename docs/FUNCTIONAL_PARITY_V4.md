@@ -1,5 +1,23 @@
 # NFTicket V6.3.1 — V4 Functional Parity
 
+## Phạm vi V6.3.1 nghiệm thu học thuật
+
+Giao diện tài chính đọc cùng sáu số tiền V4 và các cờ hủy/quyết toán. Quyền ghi giao dịch, chữ ký QR, nonce, cửa sổ khiếu nại và logic toàn bộ/một phần/timeout giữ theo hợp đồng. API quorum bổ sung hash đề xuất tính từ Safe theo block đã đọc. Hash đó xác định đề xuất được duyệt, trong khi hash giao dịch duyệt và hash thực thi là các receipt riêng.
+
+Các mốc bằng chứng mới gồm tạo sự kiện bốn bước, giao dịch tạo chờ xác nhận và được xác nhận, ví nhà tổ chức thứ hai, chuyển nhượng, quyền quét, QR di động và dashboard tài chính. Xem [đối chiếu UI/UX](UI_UX_FINAL_ACCEPTANCE_V6_3_1.md) và [biên bản triển khai](evidence/v6.3.1-academic/live-deployment-verification.json).
+
+
+
+## Đối chiếu khi hoàn thiện UI
+
+Workspace phân xử dùng API hồ sơ hiện có, quyền Safe owner theo sự kiện và cùng lệnh duyệt/thực thi. Tỷ lệ UI được chuyển thành basis points trước khi gọi hợp đồng. Ước tính hoàn từng vé làm tròn xuống ở wei rồi nhân số vé đã bán, đúng thứ tự trong hợp đồng. Quy trình check-in vẫn gửi cùng payload, nonce, deadline và chữ ký. Lần kiểm tra mới xóa kết quả UI trước đó và lịch sử xác nhận dựa trên receipt.
+
+Các lượt có giao dịch chạy trên Hardhat và MongoDB cô lập. Báo cáo từ lượt V4 ghi riêng giá gốc, tỷ lệ, số tiền, dự phòng hoàn và mã giao dịch theo từng hồ sơ. Hợp đồng V4 và cấu hình Safe được đối chiếu theo [deployment trước thay đổi](evidence/v6.3.1-polish/baseline-deployment.json).
+
+## Kiểm tra lại tại localhost
+
+Ngày 06/12/2026, checkout `5cccd59` đã chạy stack V4 bằng Hardhat Local 31337 và cơ sở MongoDB riêng. Verifier kiểm receipt triển khai, bytecode, genesis, instance ID, phiên bản hợp đồng, danh sách owner Safe và ngưỡng 2/3. Sáu giao dịch tạo sự kiện được xác nhận và cả sáu metadata khớp scope qua API và MongoDB. [Deployment](evidence/v6.3.1-reconciliation/windows-dec06/deployment-verification-final.json) · [Dữ liệu demo](evidence/v6.3.1-reconciliation/windows-dec06/demo-events-v4.json).
+
 Statuses below use the acceptance vocabulary. `VERIFIED` means the code path was exercised against a real local V4 contract/API/receipt or by the current contract/API suite. Browser wallet automation uses an injected local EIP-1193 bridge; this is not a claim that a real MetaMask extension was tested.
 
 | Function | Status | Evidence / scope |

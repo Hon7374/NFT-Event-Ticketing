@@ -1,0 +1,12 @@
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts
+
+9:53:46 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+9:53:47 AM [vite] (client) [optimizer] bundling dependencies...
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Guest, Admin, newly granted Organizer and Buyer see only actions their wallet can perform
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain

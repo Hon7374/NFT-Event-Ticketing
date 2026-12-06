@@ -1,11 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { Contract, JsonRpcProvider, keccak256 } from 'ethers';
+import mongoose from 'mongoose';
 import { contractAbi } from '@nfticket/shared';
 import type { Deployment } from '@nfticket/shared';
 
 const api = process.env.REVIEW_API_URL ?? 'http://127.0.0.1:14000';
 const rpcUrl = process.env.RPC_URL ?? 'http://127.0.0.1:18545';
-const deployment = JSON.parse(await readFile('.local/deployment-v4.json', 'utf8')) as Deployment;
+const deployment = JSON.parse(await readFile(process.env.DEPLOYMENT_FILE ?? '.local/deployment-v4.json', 'utf8')) as Deployment;
 const provider = new JsonRpcProvider(rpcUrl, undefined, { cacheTimeout: -1 });
 const response = await fetch(`${api}/api/config`);
 if (!response.ok) throw new Error(`Review API config failed with ${response.status}.`);
@@ -42,9 +44,28 @@ if (health.ready !== true || network.chainId !== 31337n || rpcMetadata.chainId !
 const eventTotal = Number(eventCount);
 const published = await fetch(`${api}/api/events?page=1&limit=20`).then(r => r.json()) as { total: number };
 if (published.total !== eventTotal) throw new Error('API and on-chain event totals differ.');
+const scope = `${deployment.chainId}:${deployment.address.toLowerCase()}:${deployment.blockHash}`;
+const mongoUri = process.env.MONGODB_URI;
+let mongo = { configuredDatabase: null as string | null, apiConnected: health.mongo === true, scopedEvents: null as number | null };
+if (mongoUri) {
+  const url = new URL(mongoUri);
+  if (url.protocol !== 'mongodb:' || url.hostname !== '127.0.0.1' || !/^\/[\w-]+$/.test(url.pathname)) {
+    throw new Error('Review database verification requires a named loopback MongoDB database.');
+  }
+  const client = new mongoose.mongo.MongoClient(mongoUri, { serverSelectionTimeoutMS: 4000 });
+  try {
+    await client.connect();
+    const db = client.db();
+    const scopedEvents = await db.collection('events').countDocuments({ scope, eventId: { $type: 'string' } });
+    if (scopedEvents !== eventTotal) throw new Error('Mongo metadata count differs in the verified deployment scope.');
+    mongo = { configuredDatabase: db.databaseName, apiConnected: health.mongo === true, scopedEvents };
+  } finally {
+    await client.close();
+  }
+}
 const record = {
   capturedAt: new Date().toISOString(),
-  sourceRevision: '95665c0db418d3fca49008ac945bbb0dcd5603d1',
+  sourceRevision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   deployment: { ...deployment, rpcUrl },
   hardhat: { chainId: Number(network.chainId), ...rpcMetadata, genesisHash: genesis.hash },
   contract: { version: Number(version), runtimeCodeHash: keccak256(code), eventCount: eventTotal },
@@ -52,9 +73,10 @@ const record = {
     owners: owners as string[], threshold: Number(threshold), enabledModules: modules.length },
   api: { ...health, contractVersion: config.deployment.version, rpcUrl: config.deployment.rpcUrl,
     deploymentAddress: config.deployment.address, publishedEvents: published.total },
-  mongo: { database: 'nfticket_v631_review', originalDatabaseDropped: false },
+  scope, mongo,
   isolatedRpc: true, forkedNetwork: false, realCurrencyUsed: false,
 };
-await writeFile('docs/evidence/v6.3.1-reconciliation/deployment-verification.json', JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
+await writeFile(process.env.REVIEW_DEPLOYMENT_EVIDENCE ?? 'docs/evidence/v6.3.1-reconciliation/deployment-verification.json',
+  JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
 console.log('PASS V4 manifest, receipt, bytecode, Safe policy, API, chain scope and database totals agree.');
 provider.destroy();

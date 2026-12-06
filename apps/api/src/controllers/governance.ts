@@ -108,7 +108,7 @@ export function governanceController(chain: ChainService, indexer: Indexer, even
     const approved = await Promise.all(owners.map(async owner => ({
       address: owner, approved: (await safe.getFunction('approvedHashes')(owner, hash, options) as bigint) > 0n,
     })));
-    res.set('Cache-Control', 'no-store').json({ nonce: String(nonce), threshold: Number(threshold), owners: approved });
+    res.set('Cache-Control', 'no-store').json({ safeTxHash: hash, nonce: String(nonce), threshold: Number(threshold), owners: approved });
   };
 
   const saveEvidence: RequestHandler = async (req, res) => {

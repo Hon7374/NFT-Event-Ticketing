@@ -1,5 +1,21 @@
 # NFTicket V6.3.1 Workspace Reconciliation
 
+## Final UI polish
+
+Trước khi sửa, kiểm tra lại checkout `5cccd59`, API 4000, Hardhat 8545 và MongoDB 27017. Manifest V4, bytecode, receipt triển khai, genesis, instance ID, Safe 2/3 và sáu metadata đều khớp. Các bài ghi dùng Hardhat Local 31337 và MongoDB riêng theo từng lượt. [Baseline deployment](evidence/v6.3.1-polish/baseline-deployment.json)
+
+Tên tệp có hậu tố `(1)` chưa xuất hiện trong workspace và các thư mục tải xuống đã kiểm tra. Bản PDF 22 trang của lần nghiệm thu trước khớp cả bốn cặp ảnh trùng reviewer nêu. Đối chiếu dùng digest điểm ảnh nhúng và SHA-256 của PDF. [Kết quả đối chiếu ảnh cũ](evidence/v6.3.1-polish/reviewer-pdf-duplicates.json)
+
+## Đối chiếu lại trên máy hiện tại
+
+Checkout `NFTicket-V6.3.1-GitHub` theo nhánh `codex/reconcile-v631-ui` tại `5cccd59e0c0ec7618ed24b2b625ea56fb3786517`. Lịch sử Git nối tiếp ứng viên `95665c0` và mốc `983346b`. Checkout ban đầu sạch. Các địa chỉ đường dẫn ổ `D:` và tiến trình trong phần dưới thuộc phiên nghiệm thu trước.
+
+Máy hiện tại chưa có listener ở 5173, 4000, 8545 và 27017 khi kiểm tra ban đầu. Stack V4 được khởi động từ checkout riêng, dùng MongoDB `nfticket_v631_review_dec06` và Hardhat Local 31337. Manifest, genesis, instance ID, receipt, bytecode, ABI V4 và Safe 2/3 được đối chiếu qua API và RPC. MongoDB có sáu metadata cùng deployment scope. Mỗi sự kiện demo có receipt xác nhận từ Organizer #3. [Đối chiếu deployment](evidence/v6.3.1-reconciliation/windows-dec06/deployment-verification-final.json) · [Receipts bộ dữ liệu](evidence/v6.3.1-reconciliation/windows-dec06/demo-events-v4.json).
+
+Chênh lệch inventory bắt nguồn từ checkout V6.2 tại `7080618`. Cây Git của commit này chưa có `packages/contracts/test/EventTicketNFTV4.ts` và `apps/api/test/governance.test.ts`. Hai tệp đã có ở `983346b` và được mở rộng ở các commit sau. Lần chạy này ghi 71 ca Contract, 55 ca API và 6 ca Frontend. [Kết quả test](evidence/v6.3.1-reconciliation/windows-dec06/test.stdout.log)
+
+## Hồ sơ đối chiếu phiên trước
+
 Audit date: 2026-12-06 (Asia/Saigon). This reconciliation used the supplied acceptance request, the existing V6.3.1 Git history, the runtime process table, the deployment manifests, API configuration, and live Hardhat RPC responses.
 
 ## Finding

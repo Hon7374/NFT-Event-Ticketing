@@ -1,0 +1,45 @@
+
+> nfticket@1.0.0 test:browser:build
+> npm run build -w @nfticket/web && tsx scripts/browser-test.ts --built
+
+
+> @nfticket/web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 2013 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.94 kB │ gzip:  0.51 kB
+dist/assets/index-I8TA-Xjx.css             90.07 kB │ gzip: 19.01 kB
+dist/assets/plus-DYq3BGxZ.js                0.14 kB │ gzip:  0.14 kB
+dist/assets/arrow-left-C74KSjvs.js          0.15 kB │ gzip:  0.15 kB
+dist/assets/clock-3-MSYH3agu.js             0.15 kB │ gzip:  0.15 kB
+dist/assets/eventTiming-6RjahYE4.js         0.34 kB │ gzip:  0.29 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js    0.77 kB │ gzip:  0.44 kB
+dist/assets/financial-CODY7CAJ.js           0.95 kB │ gzip:  0.69 kB
+dist/assets/useTransaction-D4T0g8AB.js      2.38 kB │ gzip:  1.15 kB
+dist/assets/MetadataForm-CskRt-Mn.js        2.47 kB │ gzip:  1.07 kB
+dist/assets/core-DGw0d0dl.js                2.91 kB │ gzip:  1.21 kB
+dist/assets/Court-DnXo6M-x.js               2.94 kB │ gzip:  1.39 kB
+dist/assets/Events-BgSKwCXI.js              8.00 kB │ gzip:  3.02 kB
+dist/assets/code-decoder-DjnLvrzD.js        8.79 kB │ gzip:  2.55 kB
+dist/assets/CreateEvent-CwNJZ_-E.js         9.80 kB │ gzip:  3.36 kB
+dist/assets/EventDetail-RzLgQWkU.js        14.32 kB │ gzip:  5.35 kB
+dist/assets/Checkin-BNsint2I.js            17.26 kB │ gzip:  6.65 kB
+dist/assets/Admin-DCliWo4Q.js              23.31 kB │ gzip:  7.02 kB
+dist/assets/MyTickets-BpX8Zoer.js          33.09 kB │ gzip: 12.02 kB
+dist/assets/validation-CdQAD83J.js         84.95 kB │ gzip: 24.19 kB
+dist/assets/index-BlaDWuq4.js             125.85 kB │ gzip: 21.18 kB
+dist/assets/react-Dl3QtPGo.js             256.32 kB │ gzip: 81.38 kB
+dist/assets/ethereum-CgqZX1Zl.js          257.76 kB │ gzip: 95.07 kB
+dist/assets/zxing-js.umd-BmDAPtyQ.js      286.68 kB │ gzip: 87.03 kB
+
+✓ built in 1.76s
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Guest, Admin, newly granted Organizer and Buyer see only actions their wallet can perform
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain

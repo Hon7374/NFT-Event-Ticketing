@@ -1,0 +1,10 @@
+
+> nfticket@1.0.0 lint
+> eslint .
+
+
+C:\Users\ADMIN\OneDrive\Desktop\NgoVanDuc\HỌC TẬP\Blockchain\NFTicket-V6.3.1-GitHub\scripts\capture-v631-review-live.ts
+  4:25  error  'Page' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+

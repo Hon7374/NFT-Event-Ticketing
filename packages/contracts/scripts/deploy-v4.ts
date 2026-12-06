@@ -1,13 +1,14 @@
 import hre from 'hardhat';
 import type {} from '@nomicfoundation/hardhat-ethers';
 import { access, mkdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deployLocalDisputeSafe } from './local-safe.js';
 import { requireLocalDeployment } from './require-local-deployment.js';
 
 const { ethers } = hre;
 const base = new URL('../../../.local/', import.meta.url);
-const filename = fileURLToPath(new URL('deployment-v4.json', base));
+const filename = process.env.DEPLOYMENT_FILE ? resolve(process.env.DEPLOYMENT_FILE) : fileURLToPath(new URL('deployment-v4.json', base));
 const instanceId = await requireLocalDeployment(hre);
 try {
   await access(filename);
@@ -26,7 +27,7 @@ const genesis = await ethers.provider.getBlock(0);
 if (receipt?.status !== 1 || !genesis?.hash) throw new Error('Unable to verify the local V4 deployment.');
 const address = await ticket.getAddress();
 const code = await ethers.provider.getCode(address);
-await mkdir(fileURLToPath(base), { recursive: true });
+await mkdir(dirname(filename), { recursive: true });
 await writeFile(filename, JSON.stringify({
   version: 4, address, court: courtAddress, chainId: 31337, instanceId,
   genesisHash: genesis.hash, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash,

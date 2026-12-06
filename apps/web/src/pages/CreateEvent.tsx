@@ -36,24 +36,34 @@ function CreateForm() {
     catch (err) { setError(`Sự kiện đã tạo trên Blockchain; cần đồng bộ metadata: ${humanError(err)}`); }
     finally { setSaving(false); }
   }
-  function advance(button: HTMLButtonElement) {
-    const group = button.closest('fieldset[data-wizard-step]');
+  function validateSchedule() {
+    const seconds = Object.fromEntries(Object.entries(times).map(([key, value]) => [key, Math.floor(new Date(value).getTime() / 1000)])) as Record<keyof typeof times, number>;
+    if (Object.values(seconds).some(n => !Number.isFinite(n)) || seconds.saleStart >= seconds.saleEnd ||
+      seconds.saleEnd > seconds.eventStart || seconds.eventStart >= seconds.eventEnd || seconds.saleEnd <= Date.now() / 1000) {
+      throw new Error('Cần: mở bán < đóng bán ≤ bắt đầu < kết thúc; đóng bán ở tương lai.');
+    }
+    return seconds;
+  }
+  function nextStep(group: Element | null | undefined) {
     const invalid = group?.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(':invalid');
     if (invalid && !invalid.reportValidity()) return;
-    setStep(current => Math.min(4, current + 1));
-  }  async function submit(ev: FormEvent) {
+    setError(null);
+    if (step === 2) {
+      try { validateSchedule(); }
+      catch (error) { setError(humanError(error)); return; }
+    }
+    setStep(step + 1);
+  }
+  async function submit(ev: FormEvent) {
     ev.preventDefault(); setError(null);
     if (step < 4) {
-      const group = ev.currentTarget.querySelectorAll('fieldset[data-wizard-step]')[step - 1];
-      const invalid = group?.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(':invalid');
-      if (invalid && !invalid.reportValidity()) return;
-      setStep(step + 1); return;
+      nextStep(ev.currentTarget.querySelectorAll('fieldset[data-wizard-step]')[step - 1]);
+      return;
     }
     let draft: { metadataId: string; metadataURI: string } | null = null;
     const receipt = await tx.run(async () => {
       const data = metadataSchema.parse(metadata);
-      const seconds = Object.fromEntries(Object.entries(times).map(([key, value]) => [key, Math.floor(new Date(value).getTime() / 1000)])) as Record<keyof typeof times, number>;
-      if (Object.values(seconds).some(n => !Number.isFinite(n)) || seconds.saleStart >= seconds.saleEnd || seconds.saleEnd > seconds.eventStart || seconds.eventStart >= seconds.eventEnd || seconds.saleEnd <= Date.now() / 1000) throw new Error('Cần: mở bán < đóng bán ≤ bắt đầu < kết thúc; đóng bán ở tương lai.');
+      const seconds = validateSchedule();
       if (!Number.isInteger(supply) || supply < 1 || supply > 1_000_000) throw new Error('Số lượng vé từ 1 đến 1.000.000.');
       const wei = parseEther(price); if (wei < 0n) throw new Error('Giá vé không được âm.');
       await wallet.ensureSession();
@@ -74,18 +84,18 @@ function CreateForm() {
       <fieldset data-wizard-step="1" className="wizard-panel" hidden={step !== 1} disabled={step !== 1}>
         <div className="form-section"><span className="section-number">01</span><div><h2 ref={element => { headings.current[0] = element; }} tabIndex={-1}>Thông tin sự kiện</h2><p>Cho người tham dự biết sự kiện này có gì đặc biệt.</p></div></div>
         <MetadataFields value={metadata} onChange={setMetadata} onUpload={uploadImage} uploading={uploading}/>
-        <div className="wizard-actions"><span>Bước 1 / 4</span><button type="button" className="btn primary" onClick={ev => advance(ev.currentTarget)}>Tiếp tục<ArrowUpRight size={18}/></button></div>
+        <div className="wizard-actions"><span>Bước 1 / 4</span><button type="button" className="btn primary" onClick={ev => nextStep(ev.currentTarget.closest('fieldset'))}>Tiếp tục<ArrowUpRight size={18}/></button></div>
       </fieldset>
       <fieldset data-wizard-step="2" className="wizard-panel" hidden={step !== 2} disabled={step !== 2}>
         <div className="form-section"><span className="section-number">02</span><div><h2 ref={element => { headings.current[1] = element; }} tabIndex={-1}>Thời gian & địa điểm</h2><p>Thời gian nhập theo múi giờ của thiết bị; kiểm tra thứ tự trước khi ký.</p></div></div>
         <div className="form-row">{([['eventStart', 'Bắt đầu sự kiện'], ['eventEnd', 'Kết thúc sự kiện'], ['saleStart', 'Mở bán vé'], ['saleEnd', 'Đóng bán vé']] as const).map(([key, label]) => <label className="field" key={key}>{label}<input type="datetime-local" required value={times[key]} onChange={e => setTimes({ ...times, [key]: e.target.value })}/></label>)}</div>
         <div className="info-strip"><ShieldCheck size={20}/>Địa điểm và khu vực được lưu cùng metadata sự kiện. Giờ bán phải kết thúc trước giờ bắt đầu sự kiện.</div>
-        <div className="wizard-actions"><button type="button" className="btn secondary" onClick={() => setStep(1)}>Quay lại</button><span>Bước 2 / 4</span><button type="button" className="btn primary" onClick={ev => advance(ev.currentTarget)}>Tiếp tục<ArrowUpRight size={18}/></button></div>
+        <div className="wizard-actions"><button type="button" className="btn secondary" onClick={() => setStep(1)}>Quay lại</button><span>Bước 2 / 4</span><button type="button" className="btn primary" onClick={ev => nextStep(ev.currentTarget.closest('fieldset'))}>Tiếp tục<ArrowUpRight size={18}/></button></div>
       </fieldset>
       <fieldset data-wizard-step="3" className="wizard-panel" hidden={step !== 3} disabled={step !== 3}>
         <div className="form-section"><span className="section-number">03</span><div><h2 ref={element => { headings.current[2] = element; }} tabIndex={-1}>Giá vé & số lượng</h2><p>Các thông số này được ghi cố định vào Smart Contract.</p></div></div>
         <div className="form-row"><label className="field">Giá mỗi vé (ETH)<input type="text" inputMode="decimal" required pattern="[0-9]+(\.[0-9]{1,18})?" value={price} onChange={e => setPrice(e.target.value)}/><small>ETH giả lập trên Hardhat Local.</small></label><label className="field">Tổng số vé<input type="number" required min={1} max={1000000} step={1} value={supply} onChange={e => { const n = Number(e.target.value); setSupply(n); setMaxPerWallet(current => Math.min(current, n)); }}/></label>{(wallet.config?.deployment.version ?? 1) >= 3 && <label className="field">Giới hạn vé mỗi ví<input type="number" required min={1} max={supply} step={1} value={maxPerWallet} onChange={e => setMaxPerWallet(Number(e.target.value))}/><small>Mỗi ví mua tối đa số vé này cho sự kiện.</small></label>}</div>
-        <div className="wizard-actions"><button type="button" className="btn secondary" onClick={() => setStep(2)}>Quay lại</button><span>Bước 3 / 4</span><button type="button" className="btn primary" onClick={ev => advance(ev.currentTarget)}>Xem lại<ArrowUpRight size={18}/></button></div>
+        <div className="wizard-actions"><button type="button" className="btn secondary" onClick={() => setStep(2)}>Quay lại</button><span>Bước 3 / 4</span><button type="button" className="btn primary" onClick={ev => nextStep(ev.currentTarget.closest('fieldset'))}>Xem lại<ArrowUpRight size={18}/></button></div>
       </fieldset>
       <fieldset data-wizard-step="4" className="wizard-panel" hidden={step !== 4} disabled={step !== 4}>
         <div className="form-section"><span className="section-number">04</span><div><h2 ref={element => { headings.current[3] = element; }} tabIndex={-1}>Xem lại & xác nhận</h2><p>Kiểm tra metadata và cấu hình on-chain trước khi mở ví.</p></div></div>

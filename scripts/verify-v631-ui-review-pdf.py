@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import fitz
@@ -5,18 +6,30 @@ from PIL import Image, ImageDraw
 
 
 root = Path(__file__).resolve().parents[1]
-pdf_path = root / "NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf"
-contact_path = root / "docs/evidence/v6.3.1-reconciliation/pdf-review-contact-sheet.png"
+evidence = root / "docs/evidence/v6.3.1-polish"
+pdf_path = Path(os.environ.get("NFTICKET_REVIEW_PDF", evidence / "NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf"))
+contact_path = Path(os.environ.get(
+    "NFTICKET_REVIEW_CONTACT_SHEET", evidence / "pdf-review-contact-sheet.png"
+))
 document = fitz.open(pdf_path)
-if len(document) != 22:
-    raise AssertionError(f"Expected 22 pages, got {len(document)}")
+if len(document) == 0:
+    raise AssertionError("The review PDF has no pages")
 
 thumbs = []
 failures = []
+seen = {}
 for page_number, page in enumerate(document, 1):
     contents = page.get_text().replace("\u00a0", " ")
-    if f"{page_number:02d} / 22" not in contents or "V4 LOCAL REVIEW" not in contents or not page.get_images():
+    images = page.get_image_info(hashes=True)
+    if (f"{page_number:02d} / {len(document)}" not in contents
+            or "NGHIỆM THU V4 CỤC BỘ" not in contents or len(images) != 1
+            or "Kỳ vọng:" not in contents or "Quan sát:" not in contents):
         failures.append(page_number)
+    for image in images:
+        digest = image["digest"]
+        if digest in seen:
+            raise AssertionError(f"Duplicate embedded evidence on pages {seen[digest]} and {page_number}")
+        seen[digest] = page_number
     pixmap = page.get_pixmap(matrix=fitz.Matrix(0.5, 0.5), alpha=False)
     image = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
     image.thumbnail((410, 290))
@@ -28,9 +41,9 @@ for page_number, page in enumerate(document, 1):
 if failures:
     raise AssertionError(f"PDF pages missing labels or screenshot images: {failures}")
 
-sheet = Image.new("RGB", (430 * 4, 320 * 6), "#e5e7eb")
+sheet = Image.new("RGB", (430 * 4, 320 * ((len(thumbs) + 3) // 4)), "#e5e7eb")
 for index, tile in enumerate(thumbs):
     sheet.paste(tile, ((index % 4) * 430, (index // 4) * 320))
 contact_path.parent.mkdir(parents=True, exist_ok=True)
 sheet.save(contact_path)
-print(f"PASS rendered and inspected {len(document)} pages: {contact_path}")
+print(f"PASS rendered and inspected {len(document)} pages: {contact_path.name}")

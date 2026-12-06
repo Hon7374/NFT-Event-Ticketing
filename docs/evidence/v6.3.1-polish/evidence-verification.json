@@ -1,0 +1,116 @@
+{
+  "screenshotCount": 35,
+  "pdfPages": 35,
+  "pdfSha256": "e303d3fb48a7a006708f782e06e14335c254d6ab1ca377be04d9c75b9fcf0555",
+  "duplicateEmbeddedImages": 0,
+  "verifiedRefunds": [
+    {
+      "screenshotId": "v4-buyer-cancel-refund",
+      "eventId": 3,
+      "ticketId": 3,
+      "transactionHash": "0xbfcbdea6813a29ac0294036b3f87b821a95be1df232b72dfd953eeba36804d99",
+      "refundBps": 10000,
+      "originalPrice": "20000000000000000",
+      "refundAmount": "20000000000000000",
+      "refundLiability": "0"
+    },
+    {
+      "screenshotId": "v4-buyer-partial-refund",
+      "eventId": 1,
+      "ticketId": 2,
+      "transactionHash": "0x1866c51124a76ee2dc6ce6cf3528f309d32832159cfe48fcf79b5397152bdf5a",
+      "refundBps": 3000,
+      "originalPrice": "20000000000000000",
+      "refundAmount": "6000000000000000",
+      "refundLiability": "0"
+    },
+    {
+      "screenshotId": "v4-buyer-full-refund",
+      "eventId": 4,
+      "ticketId": 4,
+      "transactionHash": "0x5a67d9cb1174fcb4cda38e25fcf395dd846a574b9f137cb688d94455760a2f49",
+      "refundBps": 10000,
+      "originalPrice": "20000000000000000",
+      "refundAmount": "20000000000000000",
+      "refundLiability": "0"
+    },
+    {
+      "screenshotId": "v4-buyer-timeout-refund",
+      "eventId": 5,
+      "ticketId": 5,
+      "transactionHash": "0x57f13783ea0952fc1540785afff89bfe1822aa7aa9f09347d289d0a8f6c570db",
+      "refundBps": 10000,
+      "originalPrice": "20000000000000000",
+      "refundAmount": "20000000000000000",
+      "refundLiability": "0"
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "typecheck-acceptance",
+      "exitCode": 0,
+      "rawStdout": "typecheck-acceptance.stdout.log",
+      "rawStderr": "typecheck-acceptance.stderr.log"
+    },
+    {
+      "name": "evidence-typecheck",
+      "exitCode": 0,
+      "rawStdout": "evidence-typecheck.stdout.log",
+      "rawStderr": "evidence-typecheck.stderr.log"
+    },
+    {
+      "name": "evidence-lint",
+      "exitCode": 0,
+      "rawStdout": "evidence-lint.stdout.log",
+      "rawStderr": "evidence-lint.stderr.log"
+    },
+    {
+      "name": "viewport-typecheck",
+      "exitCode": 0,
+      "rawStdout": "viewport-typecheck.stdout.log",
+      "rawStderr": "viewport-typecheck.stderr.log"
+    },
+    {
+      "name": "build-final",
+      "exitCode": 0,
+      "rawStdout": "build-final.stdout.log",
+      "rawStderr": "build-final.stderr.log"
+    },
+    {
+      "name": "web-polish",
+      "exitCode": 0,
+      "rawStdout": "web-polish.stdout.log",
+      "rawStderr": "web-polish.stderr.log"
+    },
+    {
+      "name": "test-acceptance",
+      "exitCode": 0,
+      "rawStdout": "test-acceptance.stdout.log",
+      "rawStderr": "test-acceptance.stderr.log"
+    },
+    {
+      "name": "browser-regression",
+      "exitCode": 0,
+      "rawStdout": "browser-regression.stdout.log",
+      "rawStderr": "browser-regression.stderr.log"
+    },
+    {
+      "name": "browser-regression-built",
+      "exitCode": 0,
+      "rawStdout": "browser-regression-built.stdout.log",
+      "rawStderr": "browser-regression-built.stderr.log"
+    },
+    {
+      "name": "final-built",
+      "exitCode": 0,
+      "rawStdout": "final-built.stdout.log",
+      "rawStderr": "final-built.stderr.log"
+    },
+    {
+      "name": "dev-viewport-retry",
+      "exitCode": 0,
+      "rawStdout": "dev-viewport-retry.stdout.log",
+      "rawStderr": "dev-viewport-retry.stderr.log"
+    }
+  ]
+}

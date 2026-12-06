@@ -1,12 +1,13 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Contract, ZeroAddress, concat, id, zeroPadValue } from 'ethers';
-import { type GovernanceStatus, type TransactionView } from '@nfticket/shared';
+import { type EventView, type GovernanceStatus, type TransactionView } from '@nfticket/shared';
+import { Link } from 'react-router-dom';
 import { useWallet } from '../context/Wallet';
 import { useRemote } from '../hooks/useRemote';
 import { useTransaction } from '../hooks/useTransaction';
 import { api } from '../lib/api';
 import { humanError } from '../lib/errors';
-import { dateTime, ErrorState, Loading, Pagination, TxNotice } from './UI';
+import { dateTime, Empty, ErrorState, eth, Loading, Pagination, short, TxNotice } from './UI';
 
 const safeAbi = [
   'function nonce() view returns (uint256)',
@@ -25,19 +26,37 @@ const phaseLabels: Record<GovernanceStatus['phase'], string> = {
   SETTLEMENT_AVAILABLE: 'Có thể quyết toán',
 };
 
-function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceStatus }) {
+function percentToBps(value: string): number | null {
+  const normalized = value.trim().replace(',', '.');
+  if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(normalized)) return null;
+  const [whole, fraction = ''] = normalized.split('.');
+  const bps = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+  return bps <= 10000 ? bps : null;
+}
+
+function CourtPanel({ eventId, status, eventDetails }: { eventId: string; status: GovernanceStatus; eventDetails?: EventView }) {
   const wallet = useWallet(), tx = useTransaction();
   const form = useId();
   const [evidence, setEvidence] = useState<Evidence | null>(null);
   const [evidenceError, setEvidenceError] = useState('');
+  const [decisionAction, setDecisionAction] = useState<'approve' | 'execute' | null>(null);
   const [historyPage, setHistoryPage] = useState(1);
-  const [proposal, setProposal] = useState({ refundBps: '', decision: '' });
+  const [proposal, setProposal] = useState({ percentage: '', decision: '' });
   const isOpen = status.phase === 'DISPUTED' && status.chainTimestamp < status.resolutionEndsAt;
-  const validDraft = /^\d{1,5}$/.test(proposal.refundBps) && Number(proposal.refundBps) <= 10000 &&
-    /^0x[0-9a-fA-F]{64}$/.test(proposal.decision);
-  const quorum = useRemote<{ nonce: string; threshold: number; owners: Array<{ address: string; approved: boolean }> }>(
-    validDraft && isOpen ? `/events/${eventId}/governance/quorum?${new URLSearchParams(proposal)}` : null, wallet.revision);
+  const refundBps = percentToBps(proposal.percentage);
+  const validDraft = refundBps !== null && /^0x[0-9a-fA-F]{64}$/.test(proposal.decision);
+  const exposure = eventDetails && refundBps !== null ? {
+    refundPerTicket: BigInt(eventDetails.price) * BigInt(refundBps) / 10000n,
+    gross: BigInt(eventDetails.revenue),
+    sold: BigInt(eventDetails.sold),
+  } : null;
+  const reserve = exposure ? exposure.refundPerTicket * exposure.sold : null;
+  const quorum = useRemote<{ safeTxHash: string; nonce: string; threshold: number; owners: Array<{ address: string; approved: boolean }> }>(
+    validDraft && isOpen ? `/events/${eventId}/governance/quorum?${new URLSearchParams({ refundBps: String(refundBps), decision: proposal.decision })}` : null, wallet.revision);
   const approvalCount = quorum.data?.owners.filter(owner => owner.approved).length ?? 0;
+  const hasQuorum = Boolean(quorum.data && approvalCount >= quorum.data.threshold);
+  const approvedByWallet = quorum.data?.owners.some(owner =>
+    owner.approved && owner.address.toLowerCase() === wallet.address?.toLowerCase());
   const history = useRemote<{ items: TransactionView[]; total: number }>(
     `/events/${eventId}/governance/history?page=${historyPage}&limit=10`, wallet.revision);
   async function read(event: FormEvent<HTMLFormElement>) {
@@ -54,9 +73,12 @@ function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceSt
   async function handleDecision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget, (event.nativeEvent as SubmitEvent).submitter);
-    const bps = Number(fields.get('refundBps'));
+    const bps = percentToBps(String(fields.get('percentage')));
+    if (bps === null) return;
     const decision = String(fields.get('decision'));
     const execute = fields.get('intent') === 'execute';
+    if (!isOpen || !validDraft || tx.busy || (execute && !hasQuorum)) return;
+    setDecisionAction(execute ? 'execute' : 'approve');
     await tx.run(async () => {
       const signer = await wallet.signer();
       const ticket = await wallet.contract();
@@ -81,14 +103,16 @@ function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceSt
     } : undefined);
   }
 
-  return <section aria-label="Trọng tài Safe">
-    <h3>Hồ sơ tranh chấp của sự kiện</h3>
+  return <section className="court-workspace" aria-label="Trọng tài Safe">
+    <div className="court-evidence">
+    <h3>Dòng thời gian hồ sơ</h3>
     {history.error ? <ErrorState message={history.error} retry={history.reload}/> : history.loading ? <Loading/> :
       history.data?.items.length ? <>
-        <ul>{history.data.items.map(item => <li key={`${item.transactionHash}:${item.type}:${item.tokenId ?? ''}`}>
+        <ol className="case-timeline">{history.data.items.map(item => <li key={`${item.transactionHash}:${item.type}:${item.tokenId ?? ''}`}>
           {item.type === 'DisputeFiled' ? `Khiếu nại NFT #${item.tokenId}` :
             item.type === 'DecisionRecorded' ? 'Ghi quyết định Safe' : 'Đã phân xử'} · block {item.blockNumber}
-        </li>)}</ul>
+          <details className="court-technical"><summary>Mã giao dịch</summary><code>{item.transactionHash}</code></details>
+        </li>)}</ol>
         <Pagination page={historyPage} total={history.data.total} limit={10} onChange={setHistoryPage}/>
       </> : <p>Chưa có khiếu nại đã được xác nhận.</p>}
     <form method="post" onSubmit={event => void read(event)}>
@@ -97,36 +121,57 @@ function CourtPanel({ eventId, status }: { eventId: string; status: GovernanceSt
       </label>
       <button className="btn secondary" type="submit">Xem bằng chứng</button>
     </form>
-    <div role="status">{evidenceError}{evidence && <><p>{evidence.description}</p><code>{evidence.commitment}</code></>}</div>
+    <div role="status">{evidenceError}{evidence && <><p>{evidence.description}</p><details className="court-technical"><summary>Mã xác thực bằng chứng</summary><code>{evidence.commitment}</code></details></>}</div>
     {evidence?.attachment && <a download={`bang-chung.${evidence.attachment.type.split('/')[1]}`}
       href={`data:${evidence.attachment.type};base64,${evidence.attachment.base64}`}>Tải ảnh bằng chứng</a>}
+    </div>
     {isOpen &&
-      <form method="post" onSubmit={event => void handleDecision(event)}>
-        <label className="field" htmlFor={`${form}-rate`}>Tỷ lệ hoàn (điểm cơ bản, 10.000 = 100%)
-          <input id={`${form}-rate`} name="refundBps" type="number" min={0} max={10000} step={1} required value={proposal.refundBps}
-            onChange={event => setProposal(previous => ({ ...previous, refundBps: event.target.value }))}/>
+      <form className="court-proposal" method="post" onSubmit={event => void handleDecision(event)}>
+        <h3>Đề xuất phân xử</h3>
+        <label className="field" htmlFor={`${form}-rate`}>Tỷ lệ hoàn (%)
+          <input id={`${form}-rate`} name="percentage" type="text" inputMode="decimal" maxLength={6} required
+            placeholder="0–100" aria-invalid={Boolean(proposal.percentage && refundBps === null)} value={proposal.percentage}
+            onChange={event => setProposal(previous => ({ ...previous, percentage: event.target.value }))}/>
         </label>
+        {proposal.percentage && refundBps === null && <p className="form-error">Nhập tỷ lệ từ 0 đến 100, tối đa hai chữ số thập phân.</p>}
+        {exposure && reserve !== null && <dl className="court-exposure">
+          <dt>Hoàn mỗi vé</dt><dd>{eth(exposure.refundPerTicket.toString())} ETH</dd>
+          <dt>Tổng dự phòng hoàn</dt><dd>{eth(reserve.toString())} ETH</dd>
+          <dt>Doanh thu còn lại dự kiến</dt><dd>{eth((exposure.gross - reserve).toString())} ETH</dd>
+        </dl>}
+        <details className="court-technical"><summary>Chi tiết kỹ thuật của đề xuất</summary>
         <label className="field" htmlFor={`${form}-decision`}>Hash quyết định của hội đồng
           <input id={`${form}-decision`} name="decision" pattern="0x[0-9A-Fa-f]{64}" required spellCheck={false} value={proposal.decision}
             onChange={event => setProposal(previous => ({ ...previous, decision: event.target.value }))}/>
         </label>
+        {quorum.data && <dl className="court-hashes">
+          <dt>Nonce Safe</dt><dd>{quorum.data.nonce}</dd>
+          <dt>Hash đề xuất Safe</dt><dd><code>{quorum.data.safeTxHash}</code></dd>
+        </dl>}
+        </details>
         {quorum.error && <ErrorState message={quorum.error} retry={quorum.reload}/>}
         {quorum.data && <>
-          <p role="status">{approvalCount}/{quorum.data.threshold} lượt duyệt · Safe nonce {quorum.data.nonce}</p>
-          <progress aria-label="Lượt duyệt quyết định trong Safe"
-            max={quorum.data.threshold} value={Math.min(approvalCount, quorum.data.threshold)}/>
-          <ul>{quorum.data.owners.map(owner => <li key={owner.address}>
-            <code>{owner.address}</code> · {owner.approved ? 'Đã duyệt' : 'Chưa duyệt'}
-          </li>)}</ul>
+          <div className="court-quorum">
+            <p role="status"><strong>{approvalCount}/{quorum.data.owners.length} trọng tài đã duyệt</strong>
+              <span>{decisionAction === 'execute' && tx.state?.phase === 'pending' ? 'Đang thực thi'
+                : hasQuorum ? 'Đủ chữ ký · Chờ thực thi' : `Cần ${quorum.data.threshold} lượt duyệt để thực thi`}</span>
+            </p>
+            <ul>{quorum.data.owners.map(owner => <li key={owner.address}>
+              <code title={owner.address}>{short(owner.address)}</code>
+              <span className={`badge ${owner.approved ? 'open' : 'neutral'}`}>{owner.approved ? 'Đã duyệt' : 'Chưa duyệt'}</span>
+            </li>)}</ul>
+          </div>
         </>}
-        <button className="btn secondary" type="submit" name="intent" value="approve" disabled={tx.busy}>Duyệt trong Safe</button>
-        <button className="btn primary" type="submit" name="intent" value="execute" disabled={tx.busy}>Thực thi sau hai lượt duyệt</button>
+        <div className="court-actions">
+          <button className="btn secondary" type="submit" name="intent" value="approve" disabled={tx.busy || !validDraft || !quorum.data || approvedByWallet}>Duyệt trong Safe</button>
+          <button className="btn primary" type="submit" name="intent" value="execute" disabled={tx.busy || !validDraft || !hasQuorum}>Thực thi sau hai lượt duyệt</button>
+        </div>
       </form>}
     <TxNotice state={tx.state}/>
   </section>;
 }
 
-export function EventGovernance({ eventId }: { eventId: string }) {
+export function EventGovernance({ eventId, caseWorkspace = false, eventDetails }: { eventId: string; caseWorkspace?: boolean; eventDetails?: EventView }) {
   const wallet = useWallet(), tx = useTransaction();
   const endpoint = `/events/${eventId}/governance`;
   const current = useRemote<GovernanceStatus>(endpoint, wallet.config?.deployment.address);
@@ -141,17 +186,21 @@ export function EventGovernance({ eventId }: { eventId: string }) {
   if (current.error) return <ErrorState message={current.error} retry={current.reload}/>;
   const status = current.data;
   if (!status) return null;
+  if (caseWorkspace && court.loading) return <Loading/>;
+  if (caseWorkspace && court.error) return <ErrorState message={court.error} retry={court.reload}/>;
+  if (caseWorkspace && !court.data?.isOwner) return <Empty title="Hồ sơ dành cho trọng tài" text="Cần xác thực ví có quyền trong Safe."/>;
   const timedOut = status.phase === 'DISPUTED' && status.chainTimestamp >= status.resolutionEndsAt;
-  return <section className="panel event-governance">
+  return <section id="governance" className="panel event-governance">
     <h2>Phân xử và quyết toán</h2>
     <p>{phaseLabels[status.phase]} · {status.disputeCount} khiếu nại</p>
     <p>Hạn khiếu nại {dateTime(status.filingEndsAt)}. Hạn phân xử {dateTime(status.resolutionEndsAt)}.</p>
-    {status.decision && <p>Hash quyết định <code>{status.decision}</code></p>}
+    {status.decision && <div className="case-decision"><strong>Quyết định đã thực thi</strong><details className="court-technical"><summary>Hash quyết định</summary><code>{status.decision}</code></details></div>}
     {timedOut && wallet.address && <button className="btn secondary" type="button" disabled={tx.busy}
       onClick={() => void tx.run(async () => (await wallet.contract()).getFunction('resolveTimedOutDispute')(eventId))}>
       Kích hoạt hoàn tiền khi hết hạn phân xử
     </button>}
     <TxNotice state={tx.state}/>
-    {court.data?.isOwner && <CourtPanel eventId={eventId} status={status} key={wallet.session?.address}/>}
+    {court.data?.isOwner && (caseWorkspace ? <CourtPanel eventId={eventId} status={status} eventDetails={eventDetails} key={wallet.session?.address}/>
+      : <Link className="btn secondary" to={`/governance?case=${eventId}`}>Mở hồ sơ phân xử</Link>)}
   </section>;
 }

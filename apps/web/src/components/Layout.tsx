@@ -10,7 +10,7 @@ import { AuthenticateWalletButton, short, Loading } from './UI';
 
 const pageTitles: Record<string, string> = {
   '/': 'Trang chủ', '/events': 'Khám phá sự kiện', '/my-tickets': 'Vé của tôi',
-  '/admin': 'Tổng quan', '/admin/organizers': 'Quản lý Organizer', '/admin/events': 'Quản lý sự kiện', '/admin/transactions': 'Giao dịch hệ thống', '/admin/events/create': 'Tạo sự kiện', '/checkin': 'Check-in sự kiện', '/governance': 'Hồ sơ phân xử',
+  '/admin': 'Tổng quan', '/admin/organizers': 'Quản lý nhà tổ chức', '/admin/events': 'Quản lý sự kiện', '/admin/transactions': 'Giao dịch hệ thống', '/admin/events/create': 'Tạo sự kiện', '/checkin': 'Check-in sự kiện', '/governance': 'Hồ sơ phân xử',
 };
 
 function Brand() {
@@ -60,7 +60,7 @@ export function Layout() {
       </header>
       <div className="workspace-frame">
         <aside className="workspace-sidebar" aria-label="Điều hướng không gian quản lý">
-          <div className="sidebar-heading">KHÔNG GIAN LÀM VIỆC</div>
+
           <nav className="workspace-nav" aria-label="Quản lý">
             {(wallet.session?.admin || wallet.canManageEvents) && <NavLink end to="/admin" className={({ isActive }) => `workspace-link${isActive ? ' active' : ''}`}>
               <LayoutDashboard size={18} aria-hidden="true"/><span>{wallet.session?.admin ? 'Tổng quan quản trị' : 'Tổng quan tổ chức'}</span>
@@ -81,7 +81,7 @@ export function Layout() {
           <div className="sidebar-divider"/>
           <Link className="workspace-link public-link" to="/events"><Compass size={18} aria-hidden="true"/><span>Khám phá sự kiện</span></Link>
           <Link className="workspace-link public-link" to="/my-tickets"><Ticket size={18} aria-hidden="true"/><span>Vé của tôi</span></Link>
-          <div className="sidebar-note"><ShieldCheck size={17} aria-hidden="true"/><span>Quyền truy cập được xác minh từ ví và hệ thống.</span></div>
+
         </aside>
         <main id="main-content" tabIndex={-1} className="workspace-main">
           <Suspense fallback={<Loading/>}><Outlet/></Suspense>

@@ -1,0 +1,90 @@
+[
+  {
+    "filename": "v4-visitor-home-desktop.png",
+    "viewportFilename": "v4-visitor-home-desktop-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "NFTicket V4 / Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0x867fb012f258c22a65c4df8b4f5c15be480fa5f331f4c3cf6c958c5b5208dda5",
+      "genesisHash": "0x795fdb5163f2013efdc8517187abcd5a95a672d602131f60b812bfcd85661717"
+    },
+    "expectedState": "Homepage hero and six metadata-complete V4 demo events loaded from the review API.",
+    "actualState": "Tìm sự kiện.Chọn cuộc hẹn. · Ngày Hội Sinh Viên Kết Nối · Khám phá sự kiện · Trải nghiệm trọn vẹn.An tâm từ tấm vé đầu tiên.; 6 event cards: Ngày Hội Sinh Viên Kết Nối / Hội Thảo Nghiên Cứu & Đổi Mới / Sắc Màu Đương Đại — Triển Lãm 2027 / Workshop Thiết Kế Sản Phẩm Số / Future Tech Vietnam 2027 / Đêm nhạc Thành Phố Sáng Đèn"
+  },
+  {
+    "filename": "v4-visitor-home-mobile.png",
+    "viewportFilename": "v4-visitor-home-mobile-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "NFTicket V4 / Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0x867fb012f258c22a65c4df8b4f5c15be480fa5f331f4c3cf6c958c5b5208dda5",
+      "genesisHash": "0x795fdb5163f2013efdc8517187abcd5a95a672d602131f60b812bfcd85661717"
+    },
+    "expectedState": "Mobile homepage with six real local V4 events, no horizontal page overflow.",
+    "actualState": "Tìm sự kiện.Chọn cuộc hẹn. · Ngày Hội Sinh Viên Kết Nối · Khám phá sự kiện · Trải nghiệm trọn vẹn.An tâm từ tấm vé đầu tiên.; 6 event cards: Ngày Hội Sinh Viên Kết Nối / Hội Thảo Nghiên Cứu & Đổi Mới / Sắc Màu Đương Đại — Triển Lãm 2027 / Workshop Thiết Kế Sản Phẩm Số / Future Tech Vietnam 2027 / Đêm nhạc Thành Phố Sáng Đèn"
+  },
+  {
+    "filename": "v4-visitor-discovery.png",
+    "viewportFilename": "v4-visitor-discovery-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/events",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "NFTicket V4 / Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0x867fb012f258c22a65c4df8b4f5c15be480fa5f331f4c3cf6c958c5b5208dda5",
+      "genesisHash": "0x795fdb5163f2013efdc8517187abcd5a95a672d602131f60b812bfcd85661717"
+    },
+    "expectedState": "Event discovery shows all six V4 events with category and status filters.",
+    "actualState": "Tìm sự kiện phù hợp với bạn; 6 event cards: Ngày Hội Sinh Viên Kết Nối / Hội Thảo Nghiên Cứu & Đổi Mới / Sắc Màu Đương Đại — Triển Lãm 2027 / Workshop Thiết Kế Sản Phẩm Số / Future Tech Vietnam 2027 / Đêm nhạc Thành Phố Sáng Đèn"
+  },
+  {
+    "filename": "v4-visitor-event-detail.png",
+    "viewportFilename": "v4-visitor-event-detail-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/events/1",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "NFTicket V4 / Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0x867fb012f258c22a65c4df8b4f5c15be480fa5f331f4c3cf6c958c5b5208dda5",
+      "genesisHash": "0x795fdb5163f2013efdc8517187abcd5a95a672d602131f60b812bfcd85661717"
+    },
+    "expectedState": "V4 event detail shows verified metadata, sale schedule, ticket terms, and purchase total.",
+    "actualState": "Heading: Đêm nhạc Thành Phố Sáng Đèn; booking: VÉ THAM DỰ SỰ KIỆN0.018ETH giả lập / véCòn 1200 / 1200 vé0% đã bánKết nối ví để mua véChỉ phát hành khi giao dịch thành côngĐóng bán lúc 03:49 14 thg "
+  }
+]

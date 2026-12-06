@@ -1,0 +1,1125 @@
+[
+  {
+    "screenshotId": "v4-buyer-purchase-pending",
+    "testId": "v4-buyer-purchase-pending",
+    "filename": "v4-buyer-purchase-pending.png",
+    "viewportFilename": "v4-buyer-purchase-pending-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/events/2",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "eventId": 2,
+    "transactionHash": "0x96a571b3e4f66f2d5f3cf6fe5e209aa1be44702716266035b1485691d068771c",
+    "expectedState": "Giao dịch mua đã gửi; vé chưa được phát hành.",
+    "actualState": "Giao dịch đã gửi, đang chờ Blockchain xác nhận…\nTx: 0x96a571b3e4f66f2d5f3cf6fe5e209aa1be44702716266035b1485691d068771c",
+    "imageFingerprint": "e77221e82204d1e342faa0b225b2a0d9b9b2fe2eee87fb04f89f8146eb61ef6b"
+  },
+  {
+    "screenshotId": "v4-visitor-home-desktop",
+    "testId": "v4-visitor-home-desktop",
+    "filename": "v4-visitor-home-desktop.png",
+    "viewportFilename": "v4-visitor-home-desktop-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Trang chủ sự kiện đã tải.",
+    "actualState": [
+      "Tìm sự kiện.Chọn cuộc hẹn.",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Khám phá sự kiện",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Sự kiện #3 — Workshop thiết kế sản phẩm số",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Trải nghiệm trọn vẹn.An tâm từ tấm vé đầu tiên.",
+      "Vé nằm trong ví của bạn",
+      "Check-in bằng chữ ký ví"
+    ],
+    "imageFingerprint": "099beec1da3ed3846d77657fb2f98ef5aac92ac9af80ba456b96be2c531c1ee5"
+  },
+  {
+    "screenshotId": "v4-visitor-home-mobile",
+    "testId": "v4-visitor-home-mobile",
+    "filename": "v4-visitor-home-mobile.png",
+    "viewportFilename": "v4-visitor-home-mobile-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Trang chủ đã tải tại viewport di động 390px.",
+    "actualState": [
+      "Tìm sự kiện.Chọn cuộc hẹn.",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Khám phá sự kiện",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Sự kiện #3 — Workshop thiết kế sản phẩm số",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Trải nghiệm trọn vẹn.An tâm từ tấm vé đầu tiên.",
+      "Vé nằm trong ví của bạn",
+      "Check-in bằng chữ ký ví"
+    ],
+    "imageFingerprint": "a27d5fd176e723b940bd02ca3b44b7fa64fe466e4fe97e7478b974b2d30dd3ba"
+  },
+  {
+    "screenshotId": "v4-visitor-discovery",
+    "testId": "v4-visitor-discovery",
+    "filename": "v4-visitor-discovery.png",
+    "viewportFilename": "v4-visitor-discovery-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/events",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Danh sách sự kiện đã tải.",
+    "actualState": [
+      "Tìm sự kiện phù hợp với bạn",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Sự kiện #3 — Workshop thiết kế sản phẩm số",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026"
+    ],
+    "imageFingerprint": "a9e813933f3d8c53138fd281417f0ad326d6cd025300dfe931fd2bde08faef83"
+  },
+  {
+    "screenshotId": "v4-visitor-event-detail",
+    "testId": "v4-visitor-event-detail",
+    "filename": "v4-visitor-event-detail.png",
+    "viewportFilename": "v4-visitor-event-detail-viewport.png",
+    "actor": "Visitor (no wallet)",
+    "wallet": null,
+    "route": "/events/1",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".booking-card",
+    "eventId": 1,
+    "expectedState": "Chi tiết sự kiện và booking đã tải.",
+    "actualState": [
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Về sự kiện",
+      "Thông tin vé NFT",
+      "Phân xử và quyết toán"
+    ],
+    "imageFingerprint": "8abff261303ea2833823642e4f3405f8a27cbd041fd2c4fe6a2b26fe92f1c39a"
+  },
+  {
+    "screenshotId": "v4-buyer-purchase-success",
+    "testId": "v4-buyer-purchase-success",
+    "filename": "v4-buyer-purchase-success.png",
+    "viewportFilename": "v4-buyer-purchase-success-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/events/1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".tx-notice.success",
+    "eventId": 1,
+    "transactionHash": "0xb3703dc90c698ecf37407c47968bbeca57f2689ca63211e516403d49796febdf",
+    "expectedState": "Mua vé đã nhận receipt on-chain thành công.",
+    "actualState": [
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Về sự kiện",
+      "Thông tin vé NFT",
+      "Phân xử và quyết toán",
+      "Blockchain đã xác nhận giao dịch thành công."
+    ],
+    "imageFingerprint": "8cd05a06b55d58ba5f18b2992708ec9ddd8f578c86d92d8c4ec679cca619078b"
+  },
+  {
+    "screenshotId": "v4-organizer-dashboard",
+    "testId": "v4-organizer-dashboard",
+    "filename": "v4-organizer-dashboard.png",
+    "viewportFilename": "v4-organizer-dashboard-viewport.png",
+    "actor": "Organizer #3",
+    "wallet": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "route": "/admin",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Dashboard Organizer #3 đã tải.",
+    "actualState": [
+      "Tổng quan tổ chức",
+      "Sự kiện gần đây",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Giao dịch gần đây"
+    ],
+    "imageFingerprint": "3511f1d91662ed74aa55bdeec91dfd6af760543580c0d8d8ed587511044385a3"
+  },
+  {
+    "screenshotId": "v4-organizer-create-event",
+    "testId": "v4-organizer-create-event",
+    "filename": "v4-organizer-create-event.png",
+    "viewportFilename": "v4-organizer-create-event-viewport.png",
+    "actor": "Organizer #3",
+    "wallet": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "route": "/admin/events/create",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Form tạo sự kiện nhiều bước đã mở.",
+    "actualState": [
+      "Tạo sự kiện",
+      "Thông tin sự kiện",
+      "Thời gian & địa điểm",
+      "Giá vé & số lượng",
+      "Xem lại & xác nhận",
+      "Chưa có tên sự kiện"
+    ],
+    "imageFingerprint": "66467384f2216d5d499f18237adfcb1c2896d406e9cf6e6e53f1649f8c2d41a9"
+  },
+  {
+    "screenshotId": "v4-organizer-event-management",
+    "testId": "v4-organizer-event-management",
+    "filename": "v4-organizer-event-management.png",
+    "viewportFilename": "v4-organizer-event-management-viewport.png",
+    "actor": "Organizer #3",
+    "wallet": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "route": "/admin/events",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": "[aria-label=\"Tài chính sự kiện theo Blockchain\"]",
+    "expectedState": "Tài chính V4 và quản lý sự kiện đã tải.",
+    "actualState": [
+      "Quản lý sự kiện",
+      "Danh sách sự kiện",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Đang mở bán",
+      "Nhân viên kiểm soát",
+      "Giao dịch sự kiện"
+    ],
+    "imageFingerprint": "4a3f8f457456df39c62a1d5d999755861449bcda5494aa9a88ab8f195bfb5b93"
+  },
+  {
+    "screenshotId": "v4-admin-organizer-management",
+    "testId": "v4-admin-organizer-management",
+    "filename": "v4-admin-organizer-management.png",
+    "viewportFilename": "v4-admin-organizer-management-viewport.png",
+    "actor": "Admin #0",
+    "wallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "route": "/admin/organizers",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Quản lý Organizer đã tải.",
+    "actualState": [
+      "Quản lý Organizer",
+      "Nhà tổ chức",
+      "Danh sách ví Organizer"
+    ],
+    "imageFingerprint": "901ba130c4f70d4d4f1062928a97559a210bda1e7850e08c6748cf40e5e31432"
+  },
+  {
+    "screenshotId": "v4-admin-grant",
+    "testId": "v4-admin-grant",
+    "filename": "v4-admin-grant.png",
+    "viewportFilename": "v4-admin-grant-viewport.png",
+    "actor": "Admin #0",
+    "wallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "route": "/admin/organizers",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".grant-result",
+    "transactionHash": "0x1398a51650729337796f8a80240d9bdd2e41c7c85b0c56ea98eae95829f60153",
+    "expectedState": "Cấp quyền Organizer đã xác nhận on-chain.",
+    "actualState": "Đã cấp quyền nhà tổ chức\nVí thay đổi\n0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65\nVai trò\nNhà tổ chức (ORGANIZER_ROLE)\nVí quản trị\n0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\nMã giao dịch\n0x1398a51650729337796f8a80240d9bdd2e41c7c85b0c56ea98eae95829f60153",
+    "imageFingerprint": "6b84431a0e8f96f408d8177e51cb8f3c8f61944cb3f5a131dbbbb7677c59c2ea"
+  },
+  {
+    "screenshotId": "v4-admin-dashboard",
+    "testId": "v4-admin-dashboard",
+    "filename": "v4-admin-dashboard.png",
+    "viewportFilename": "v4-admin-dashboard-viewport.png",
+    "actor": "Admin #0",
+    "wallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "route": "/admin",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Dashboard Admin đã tải với dữ liệu sự kiện.",
+    "actualState": [
+      "Tổng quan quản trị",
+      "Sự kiện gần đây",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Giao dịch gần đây"
+    ],
+    "imageFingerprint": "5e4fdb41da43847d2340bef67193d84bd04ff88ab95fd2c8237363bc024360e4"
+  },
+  {
+    "screenshotId": "v4-admin-events",
+    "testId": "v4-admin-events",
+    "filename": "v4-admin-events.png",
+    "viewportFilename": "v4-admin-events-viewport.png",
+    "actor": "Admin #0",
+    "wallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "route": "/admin/events",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Danh sách sự kiện Admin đã tải.",
+    "actualState": [
+      "Quản lý sự kiện",
+      "Danh sách sự kiện"
+    ],
+    "imageFingerprint": "429e393a00a1693181362c14e7d9b544ed6160304f4c9ab4ae7d290877d12578"
+  },
+  {
+    "screenshotId": "v4-admin-transactions",
+    "testId": "v4-admin-transactions",
+    "filename": "v4-admin-transactions.png",
+    "viewportFilename": "v4-admin-transactions-viewport.png",
+    "actor": "Admin #0",
+    "wallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "route": "/admin/transactions",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Bảng giao dịch có các giao dịch đã xác nhận.",
+    "actualState": [
+      "Giao dịch hệ thống",
+      "Giao dịch gần đây"
+    ],
+    "imageFingerprint": "13ba80726e67c6b5a68a216b1cca640da89f345fbb9284e13f66569ce5fcecaf"
+  },
+  {
+    "screenshotId": "v4-admin-revoke",
+    "testId": "v4-admin-revoke",
+    "filename": "v4-admin-revoke.png",
+    "viewportFilename": "v4-admin-revoke-viewport.png",
+    "actor": "Admin #0",
+    "wallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "route": "/admin/organizers",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".grant-result",
+    "transactionHash": "0x9b4e9f3383bd48decc3176029154b31d2aa722ebfc594f77027677bc34076a06",
+    "expectedState": "Thu hồi quyền Organizer đã xác nhận on-chain.",
+    "actualState": "Đã thu hồi quyền nhà tổ chức\nVí thay đổi\n0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65\nVai trò\nNhà tổ chức (ORGANIZER_ROLE)\nVí quản trị\n0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\nMã giao dịch\n0x9b4e9f3383bd48decc3176029154b31d2aa722ebfc594f77027677bc34076a06",
+    "imageFingerprint": "c59fc333eff5dea04c0ab389106cc6ec5fcf0b79140e78c7079647930c45a94a"
+  },
+  {
+    "screenshotId": "v4-buyer-transfer",
+    "testId": "v4-buyer-transfer",
+    "filename": "v4-buyer-transfer.png",
+    "viewportFilename": "v4-buyer-transfer-viewport.png",
+    "actor": "Buyer · ví nhận",
+    "wallet": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Vé NFT đã được chuyển đến chủ sở hữu mới.",
+    "actualState": [
+      "Vé của tôi",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Lịch sử hoàn tiền"
+    ],
+    "imageFingerprint": "e11faa267f64d2ab704570764404ee468b9a6f1af35c838f7f3eaaccad348925"
+  },
+  {
+    "screenshotId": "v4-buyer-ticket-wallet",
+    "testId": "v4-buyer-ticket-wallet",
+    "filename": "v4-buyer-ticket-wallet.png",
+    "viewportFilename": "v4-buyer-ticket-wallet-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Ví vé Buyer đã tải.",
+    "actualState": [
+      "Vé của tôi",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Sự kiện #3 — Workshop thiết kế sản phẩm số",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Lịch sử hoàn tiền"
+    ],
+    "imageFingerprint": "53c322b0290349e43416fd154c2b78bfaa9f5dfed2b6047d8e0d21c4ef82efba"
+  },
+  {
+    "screenshotId": "v4-buyer-cancel-refund",
+    "testId": "v4-buyer-cancel-refund",
+    "filename": "v4-buyer-cancel-refund.png",
+    "viewportFilename": "v4-buyer-cancel-refund-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".owned-ticket[data-ticket-id=\"3\"]",
+    "eventId": 3,
+    "ticketId": 3,
+    "transactionHash": "0xbfcbdea6813a29ac0294036b3f87b821a95be1df232b72dfd953eeba36804d99",
+    "refundBps": 10000,
+    "originalPrice": "20000000000000000",
+    "refundAmount": "20000000000000000",
+    "refundLiability": "0",
+    "expectedState": "Hoàn tiền sau hủy sự kiện đã xác nhận.",
+    "actualState": "Đã hoàn tiền\nVÉ NFT #3\nSỰ KIỆN #3\nSự kiện #3 — Workshop thiết kế sản phẩm số\n22:50 6 thg 12, 2026\nPhòng Lab đổi mới sáng tạo\nChủ sở hữu\n0x7099…79c8\n\nKhoản hoàn đã được xác nhận trên Blockchain.\n\nĐã hoàn toàn bộ · 0.02 ETH",
+    "imageFingerprint": "8ce0bdfb41f5a401a977cb1032c58045ed4e4d749818041d3bd0ba46c15dbef5"
+  },
+  {
+    "screenshotId": "v4-buyer-qr",
+    "testId": "v4-buyer-qr",
+    "filename": "v4-buyer-qr.png",
+    "viewportFilename": "v4-buyer-qr-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "QR EIP-712 được ký và tạo; vùng mã đã được che trong ảnh.",
+    "actualState": [
+      "Vé của tôi",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Sự kiện #3 — Workshop thiết kế sản phẩm số",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Lịch sử hoàn tiền",
+      "Sẵn sàng cho khoảnh khắc mới."
+    ],
+    "imageFingerprint": "af551d7dba356eb8c89e843f291dccddf0c5f3b0bffa9aaf782816929b3bd527"
+  },
+  {
+    "screenshotId": "v4-staff-checkin-pending",
+    "testId": "v4-staff-checkin-pending",
+    "filename": "v4-staff-checkin-pending.png",
+    "viewportFilename": "v4-staff-checkin-pending-viewport.png",
+    "actor": "Staff #2",
+    "wallet": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "route": "/checkin",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "transactionHash": "0x4f717b7a7cb6b09f9a4bf66774488247a469dd4347eca861f316a60d2c2afe6e",
+    "expectedState": "Check-in đã gửi; chưa được báo thành công trước receipt.",
+    "actualState": [
+      "Check-in sự kiện",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Quét vé tại cổng",
+      "Trạng thái vé",
+      "Vé hợp lệ",
+      "Lịch sử kiểm tra vé",
+      "Giao dịch đã gửi, đang chờ Blockchain xác nhận…"
+    ],
+    "imageFingerprint": "89f0b8f9143c6500dd63fa02ff2899c2ab8a7d9fb183a56914bcd84f716e4180"
+  },
+  {
+    "screenshotId": "v4-staff-checkin",
+    "testId": "v4-staff-checkin",
+    "filename": "v4-staff-checkin.png",
+    "viewportFilename": "v4-staff-checkin-viewport.png",
+    "actor": "Staff #2",
+    "wallet": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "route": "/checkin",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".verify-panel",
+    "transactionHash": "0x4f717b7a7cb6b09f9a4bf66774488247a469dd4347eca861f316a60d2c2afe6e",
+    "eventId": 2,
+    "ticketId": 1,
+    "expectedState": "Staff đã xác nhận check-in thành công.",
+    "actualState": "KẾT QUẢ XÁC MINH\nTrạng thái vé\nCheck-in thành công\n\nGiao dịch đã được xác nhận. Sẵn sàng quét vé tiếp theo.\n\nBlockchain đã xác nhận giao dịch thành công.\nTx: 0x4f717b7a7cb6b09f9a4bf66774488247a469dd4347eca861f316a60d2c2afe6e",
+    "imageFingerprint": "006bae13db083c55cd24e443f342f5b743a1eeb301b3081d3e81ff5d53cd6b7d"
+  },
+  {
+    "screenshotId": "v4-staff-duplicate-rejected",
+    "testId": "v4-staff-duplicate-rejected",
+    "filename": "v4-staff-duplicate-rejected.png",
+    "viewportFilename": "v4-staff-duplicate-rejected-viewport.png",
+    "actor": "Staff #2",
+    "wallet": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "route": "/checkin",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".verify-panel",
+    "eventId": 2,
+    "ticketId": 1,
+    "expectedState": "QR đã dùng bị từ chối khi xác minh lại.",
+    "actualState": "KẾT QUẢ XÁC MINH\nTrạng thái vé\nKhông thể chấp nhận vé\n\nVé đã được sử dụng.",
+    "imageFingerprint": "a0563cb528bbe006ea69882bdaf6d07cf459e964ba3e00231a82c3d64e64ce0f"
+  },
+  {
+    "screenshotId": "v4-staff-scanner",
+    "testId": "v4-staff-scanner",
+    "filename": "v4-staff-scanner.png",
+    "viewportFilename": "v4-staff-scanner-viewport.png",
+    "actor": "Staff #2",
+    "wallet": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "route": "/checkin",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Scanner chờ vé mới; camera vật lý chưa được mở trong automation.",
+    "actualState": [
+      "Check-in sự kiện",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Quét vé tại cổng",
+      "Trạng thái vé",
+      "Chờ một tấm vé",
+      "Lịch sử kiểm tra vé"
+    ],
+    "imageFingerprint": "13a1984a98e2d1ced73a1a8955138333fc0c4d948dec65e8d7d652cc15c74815"
+  },
+  {
+    "screenshotId": "v4-staff-scanner-mobile",
+    "testId": "v4-staff-scanner-mobile",
+    "filename": "v4-staff-scanner-mobile.png",
+    "viewportFilename": "v4-staff-scanner-mobile-viewport.png",
+    "actor": "Staff #2",
+    "wallet": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "route": "/checkin",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Scanner Staff tại viewport 390×844; camera vật lý chưa được mở trong automation.",
+    "actualState": [
+      "Check-in sự kiện",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Quét vé tại cổng",
+      "Trạng thái vé",
+      "Chờ một tấm vé",
+      "Lịch sử kiểm tra vé"
+    ],
+    "imageFingerprint": "b51aa48a72e53e0b70af92a2b5fc36a6a7a1ab45767cc7ddfd6c65a8229b1b8a"
+  },
+  {
+    "screenshotId": "v4-buyer-dispute",
+    "testId": "v4-buyer-dispute",
+    "filename": "v4-buyer-dispute.png",
+    "viewportFilename": "v4-buyer-dispute-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Tranh chấp của Buyer đã được gửi.",
+    "actualState": [
+      "Vé của tôi",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Sự kiện #3 — Workshop thiết kế sản phẩm số",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Lịch sử hoàn tiền"
+    ],
+    "imageFingerprint": "efbab79211946e3228c4299208c0a2e759ff06ddb7cca30dd3959d8f5f7f2f21"
+  },
+  {
+    "screenshotId": "v4-organizer-settlement",
+    "testId": "v4-organizer-settlement",
+    "filename": "v4-organizer-settlement.png",
+    "viewportFilename": "v4-organizer-settlement-viewport.png",
+    "actor": "Organizer #3",
+    "wallet": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "route": "/admin/events",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": "[aria-label=\"Tài chính sự kiện theo Blockchain\"]",
+    "transactionHash": "0x14473eebdc8ecd1b40824a5ef3f765886c87f5576e9698e2483e3e42b3f2537b",
+    "expectedState": "Quyết toán và rút doanh thu đã xác nhận.",
+    "actualState": [
+      "Quản lý sự kiện",
+      "Danh sách sự kiện",
+      "Sự kiện #2 — Đêm nhạc Chạm đến tương lai",
+      "Đã kết thúc",
+      "Nhân viên kiểm soát",
+      "Giao dịch sự kiện",
+      "Blockchain đã xác nhận giao dịch thành công."
+    ],
+    "imageFingerprint": "dc9336f049f8067326f8b244e6b89008c32a6ece542d40ddd7cbf813282d8337"
+  },
+  {
+    "screenshotId": "v4-arbitrator-case-list",
+    "testId": "v4-arbitrator-case-list",
+    "filename": "v4-arbitrator-case-list.png",
+    "viewportFilename": "v4-arbitrator-case-list-viewport.png",
+    "actor": "Arbitrator #6",
+    "wallet": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+    "route": "/governance",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": null,
+    "expectedState": "Arbitrator đã mở danh sách hồ sơ.",
+    "actualState": [
+      "Hồ sơ phân xử",
+      "Sự kiện #6 — Ngày hội kết nối sinh viên",
+      "Sự kiện #5 — Hội thảo học thuật dữ liệu mở",
+      "Sự kiện #4 — Triển lãm sáng tạo công nghệ trẻ",
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026"
+    ],
+    "imageFingerprint": "1120bb8ab348675afce62b9334123f8fe0842d18008f20cee78a135ffbd57420"
+  },
+  {
+    "screenshotId": "v4-arbitrator-evidence-review",
+    "testId": "v4-arbitrator-evidence-review",
+    "filename": "v4-arbitrator-evidence-review.png",
+    "viewportFilename": "v4-arbitrator-evidence-review-viewport.png",
+    "actor": "Arbitrator #6",
+    "wallet": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+    "route": "/governance?case=1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".court-evidence",
+    "eventId": 1,
+    "ticketId": 2,
+    "expectedState": "Arbitrator truy xuất bằng chứng riêng được phân quyền.",
+    "actualState": "Dòng thời gian hồ sơ\nKhiếu nại NFT #2 · block 28\nMã NFT để xem bằng chứng\nXem bằng chứng\n\nNội dung bằng chứng mô phỏng dùng trong bài kiểm thử.\n\n0xa81b9a53b9018c3876b32f6e44293be1058464f16b133fad6a66b7615dcd59d1\nTải ảnh bằng chứng",
+    "imageFingerprint": "7fb84c82740989a3597f935151a4133a0325de267934e984ed6fe9b5468acc4d"
+  },
+  {
+    "screenshotId": "v4-arbitrator-resolution-proposal",
+    "testId": "v4-arbitrator-resolution-proposal",
+    "filename": "v4-arbitrator-resolution-proposal.png",
+    "viewportFilename": "v4-arbitrator-resolution-proposal-viewport.png",
+    "actor": "Arbitrator #6",
+    "wallet": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+    "route": "/governance?case=1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".court-proposal",
+    "eventId": 1,
+    "ticketId": 2,
+    "expectedState": "Tỷ lệ hoàn tiền và hash quyết định đã được nhập trước khi ký.",
+    "actualState": "Đề xuất phân xử\nTỷ lệ hoàn (%)\nHoàn mỗi vé\n0.006 ETH\nTổng dự phòng hoàn\n0.006 ETH\nDoanh thu còn lại dự kiến\n0.014 ETH\nChi tiết kỹ thuật của đề xuất\nHash quyết định của hội đồng\n\nSafe nonce 0\n\n0/2 lượt duyệt · Chờ đủ chữ ký\n\n0x976E…0aa9 · Chưa duyệt\n0x14dC…9955 · Chưa duyệt\n0x2361…1E8f · Chưa duyệt\nDuyệt trong Safe\nThực thi sau hai lượt duyệt",
+    "imageFingerprint": "8a8c8c64e09d9d4cacc7b6223b4989a74d0fd361c51f4fa7f0c7453dd69be30e"
+  },
+  {
+    "screenshotId": "v4-arbitrator-single-approval",
+    "testId": "v4-arbitrator-single-approval",
+    "filename": "v4-arbitrator-single-approval.png",
+    "viewportFilename": "v4-arbitrator-single-approval-viewport.png",
+    "actor": "Arbitrator #6",
+    "wallet": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+    "route": "/governance?case=1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": "section[aria-label=\"Trọng tài Safe\"]",
+    "eventId": 1,
+    "expectedState": "Một signer duyệt; Safe chưa đạt quorum.",
+    "actualState": [
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Phân xử và quyết toán",
+      "Dòng thời gian hồ sơ",
+      "Đề xuất phân xử",
+      "Cần hai trọng tài duyệt chính xác cùng quyết định và cùng nonce Safe."
+    ],
+    "imageFingerprint": "d678177d517cfacfc5744482e8b76a715b9c76c5724274c7f0638800b0584bdc"
+  },
+  {
+    "screenshotId": "v4-arbitrator-quorum",
+    "testId": "v4-arbitrator-quorum",
+    "filename": "v4-arbitrator-quorum.png",
+    "viewportFilename": "v4-arbitrator-quorum-viewport.png",
+    "actor": "Arbitrator #7",
+    "wallet": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+    "route": "/governance?case=1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".court-proposal",
+    "eventId": 1,
+    "transactionHash": "0x8f6598608497a02981a30d276110df65e4b6b7b400824a71df55bce877e8255a",
+    "ticketId": 2,
+    "expectedState": "Hai trọng tài đã duyệt cùng đề xuất; giao dịch thực thi chưa được gửi.",
+    "actualState": "Đề xuất phân xử\nTỷ lệ hoàn (%)\nHoàn mỗi vé\n0.006 ETH\nTổng dự phòng hoàn\n0.006 ETH\nDoanh thu còn lại dự kiến\n0.014 ETH\nChi tiết kỹ thuật của đề xuất\nHash quyết định của hội đồng\n\nSafe nonce 0\n\n2/2 lượt duyệt · Đủ chữ ký\n\n0x976E…0aa9 · Đã duyệt\n0x14dC…9955 · Đã duyệt\n0x2361…1E8f · Chưa duyệt\nDuyệt trong Safe\nThực thi sau hai lượt duyệt",
+    "imageFingerprint": "e49f8bf04b6393b156cf8c9f2d9fcaa105fc0fac17bf5bcd1142fc1f62f8ccbc"
+  },
+  {
+    "screenshotId": "v4-arbitrator-resolution",
+    "testId": "v4-arbitrator-resolution",
+    "filename": "v4-arbitrator-resolution.png",
+    "viewportFilename": "v4-arbitrator-resolution-viewport.png",
+    "actor": "Arbitrator #7",
+    "wallet": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+    "route": "/governance?case=1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": "section[aria-label=\"Trọng tài Safe\"]",
+    "eventId": 1,
+    "transactionHash": "0x1b6dc4fddf07fb8a4c24d1bee24aab1acacaa36052c6543f5568dac04dcd80db",
+    "expectedState": "Hai signer đạt quorum và resolution đã thực thi.",
+    "actualState": [
+      "Sự kiện #1 — Hội nghị Công nghệ Blockchain 2026",
+      "Phân xử và quyết toán",
+      "Dòng thời gian hồ sơ",
+      "Blockchain đã xác nhận giao dịch thành công."
+    ],
+    "imageFingerprint": "e8d05fba1556f0e1d832f61c3912cc64dcf116692c79d900e15449d8877feece"
+  },
+  {
+    "screenshotId": "v4-buyer-partial-refund",
+    "testId": "v4-buyer-partial-refund",
+    "filename": "v4-buyer-partial-refund.png",
+    "viewportFilename": "v4-buyer-partial-refund-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".owned-ticket[data-ticket-id=\"2\"]",
+    "eventId": 1,
+    "ticketId": 2,
+    "transactionHash": "0x1866c51124a76ee2dc6ce6cf3528f309d32832159cfe48fcf79b5397152bdf5a",
+    "refundBps": 3000,
+    "originalPrice": "20000000000000000",
+    "refundAmount": "6000000000000000",
+    "refundLiability": "0",
+    "expectedState": "Claim hoàn tiền một phần đã xác nhận.",
+    "actualState": "Đã hoàn tiền\nVÉ NFT #2\nSỰ KIỆN #1\nSự kiện #1 — Hội nghị Công nghệ Blockchain 2026\n22:50 6 thg 12, 2026\nTrung tâm hội thảo · Đại học Điện lực\nChủ sở hữu\n0x7099…79c8\n\nKhoản hoàn đã được xác nhận trên Blockchain.\n\nĐã hoàn một phần · 0.006 ETH / giá gốc 0.02 ETH\n\nĐã xác nhận khiếu nại cho vé này.",
+    "imageFingerprint": "c7b622baefa8287c7b434a3f2a5a015abe0dcb89a01dc3810aa5df6febf2597e"
+  },
+  {
+    "screenshotId": "v4-buyer-full-refund",
+    "testId": "v4-buyer-full-refund",
+    "filename": "v4-buyer-full-refund.png",
+    "viewportFilename": "v4-buyer-full-refund-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".owned-ticket[data-ticket-id=\"4\"]",
+    "eventId": 4,
+    "ticketId": 4,
+    "transactionHash": "0x5a67d9cb1174fcb4cda38e25fcf395dd846a574b9f137cb688d94455760a2f49",
+    "refundBps": 10000,
+    "originalPrice": "20000000000000000",
+    "refundAmount": "20000000000000000",
+    "refundLiability": "0",
+    "expectedState": "Claim hoàn tiền 100% sau phân xử đã xác nhận.",
+    "actualState": "Đã hoàn tiền\nVÉ NFT #4\nSỰ KIỆN #4\nSự kiện #4 — Triển lãm sáng tạo công nghệ trẻ\n22:50 6 thg 12, 2026\nSảnh triển lãm A\nChủ sở hữu\n0x7099…79c8\n\nKhoản hoàn đã được xác nhận trên Blockchain.\n\nĐã hoàn toàn bộ · 0.02 ETH\n\nĐã xác nhận khiếu nại cho vé này.",
+    "imageFingerprint": "b38325a82fc4350dc7d14090f663904fc53d2b56a6c7ec6b061d069942e9c948"
+  },
+  {
+    "screenshotId": "v4-buyer-timeout-refund",
+    "testId": "v4-buyer-timeout-refund",
+    "filename": "v4-buyer-timeout-refund.png",
+    "viewportFilename": "v4-buyer-timeout-refund-viewport.png",
+    "actor": "Buyer #1",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "route": "/my-tickets",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "contractVersion": 4,
+    "deploymentScope": {
+      "name": "Hardhat Local",
+      "chainId": 31337,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+      "instanceId": "0xb759953257d4403baeebfd07f826d3cc917342895dbce2ac9fd9e1334ac907c6",
+      "genesisHash": "0x95c9c5158845ec865d63bb277bff97684a2ec989281c1065dbf4864ecf52b58b"
+    },
+    "viewportFocus": ".owned-ticket[data-ticket-id=\"5\"]",
+    "eventId": 5,
+    "ticketId": 5,
+    "transactionHash": "0x57f13783ea0952fc1540785afff89bfe1822aa7aa9f09347d289d0a8f6c570db",
+    "refundBps": 10000,
+    "originalPrice": "20000000000000000",
+    "refundAmount": "20000000000000000",
+    "refundLiability": "0",
+    "expectedState": "Claim hoàn tiền sau hết hạn phân xử đã xác nhận.",
+    "actualState": "Đã hoàn tiền\nVÉ NFT #5\nSỰ KIỆN #5\nSự kiện #5 — Hội thảo học thuật dữ liệu mở\n22:50 6 thg 12, 2026\nHội trường A\nChủ sở hữu\n0x7099…79c8\n\nKhoản hoàn đã được xác nhận trên Blockchain.\n\nĐã hoàn toàn bộ · 0.02 ETH\n\nĐã xác nhận khiếu nại cho vé này.",
+    "imageFingerprint": "f02ff8c858646035664d8db61fcddc9881c88d849673b6369851f6337cf1cba6"
+  }
+]

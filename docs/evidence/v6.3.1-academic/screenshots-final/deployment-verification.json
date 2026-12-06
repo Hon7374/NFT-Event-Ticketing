@@ -1,0 +1,27 @@
+{
+  "deployment": {
+    "version": 4,
+    "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "chainId": 31337,
+    "blockNumber": 4,
+    "blockHash": "0xf9977baf4fcc4294ec4698018f2be9c4c84107aeb556c20e87e473d37fc2c140",
+    "transactionHash": "0x4dfa86444e64053fe2df4ce76ad568b654b6e85078a4bcc272d9ebda39d6cfa8",
+    "genesisHash": "0x3d4a7c5a8debb16c612eb8012ba08902f9ccedc62a3613d99952931bb074ae04",
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "rpcUrl": "http://127.0.0.1:54729",
+    "name": "Browser Finance Local",
+    "explorer": null,
+    "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+    "instanceId": "0xb8d43eb65578ee9447e40922a42900a0611f3c46f98b39c9af8ee512f502fb22",
+    "runtimeCodeHash": "0x1e5b2d989f0ac71aaadfc50dccd3aa2119b0326ff21df9196c6203e703c8beaf"
+  },
+  "receiptStatus": 1,
+  "threshold": "2",
+  "owners": [
+    "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+    "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+    "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f"
+  ],
+  "headAtVerification": 53,
+  "rpcScope": "loopback-only ephemeral integration fixture"
+}

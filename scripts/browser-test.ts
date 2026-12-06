@@ -130,7 +130,7 @@ try {
   await switchAccount(5); await page.goto(browserOrigin + '/admin/organizers');
   await page.getByRole('button', { name: 'Xác thực ví', exact: true }).click();
   await assertWorkspaceMenu(['Tổng quan quản trị', 'Nhà tổ chức', 'Sự kiện', 'Giao dịch']);
-  const grantInput = page.getByLabel('Địa chỉ ví nhà tổ chức');
+  const grantInput = page.getByLabel('Địa chỉ ví nhà tổ chức', { exact: true });
   await grantInput.fill(grantRecipient);
   assert.equal(await page.getByRole('link', { name: 'Tạo sự kiện', exact: true }).count(), 0);
   await page.getByRole('button', { name: 'Cấp quyền qua MetaMask' }).click();
@@ -169,12 +169,18 @@ try {
   await page.getByLabel('Tên sự kiện', { exact: true }).fill('EPU Browser E2E — Vé NFT');
   await page.getByLabel('Địa điểm', { exact: true }).fill('Hội trường Đại học Điện lực');
   await page.getByLabel('Mô tả sự kiện', { exact: true }).fill('Sự kiện kiểm thử tự động bằng trình duyệt, với giao dịch Ethereum và MongoDB thực tế.');
-  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
+  await page.getByLabel(/Ảnh bìa \(URL hoặc ảnh có sẵn\)/).fill('/images/tech.svg');
+  const eventInfoStep = page.locator('fieldset[data-wizard-step="1"]:not([hidden])');
+  await eventInfoStep.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
+  const scheduleStep = page.locator('fieldset[data-wizard-step="2"]:not([hidden])');
+  await scheduleStep.getByRole('heading', { name: 'Thời gian & địa điểm' }).waitFor();
   const localInput = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}T${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
   const now = Date.now();
-  for (const [label, offset] of [['Bắt đầu sự kiện', 1800000], ['Kết thúc sự kiện', 10800000], ['Mở bán vé', -60000], ['Đóng bán vé', 1500000]] as const) await page.getByLabel(label, { exact: true }).fill(localInput(new Date(now + offset)));
-  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
-  await page.getByRole('button', { name: 'Xem lại', exact: true }).click();
+  for (const [label, offset] of [['Bắt đầu sự kiện', 1800000], ['Kết thúc sự kiện', 10800000], ['Mở bán vé', -60000], ['Đóng bán vé', 1500000]] as const) {
+    await scheduleStep.getByLabel(label, { exact: true }).fill(localInput(new Date(now + offset)));
+  }
+  await scheduleStep.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
+  await page.locator('fieldset[data-wizard-step="3"]:not([hidden])').getByRole('button', { name: 'Xem lại', exact: true }).click();
   await capture('05-create-event');
   await page.getByRole('button', { name: 'Xác nhận trong ví', exact: true }).click();
   await page.getByText('Sự kiện đã được xác nhận!', { exact: true }).waitFor({ timeout: 30000 }); pass('Organizer creates event through UI and confirms real EventCreated receipt');
@@ -199,8 +205,9 @@ try {
   await page.getByRole('link', { name: 'Xem vé của tôi', exact: true }).click();
   await page.locator('.owned-ticket').waitFor(); await capture('09-owned-nfts');
   const ownedCard = page.locator('.owned-ticket').first();
-  const cardToken = await ownedCard.locator('.eyebrow').innerText();
-  await ownedCard.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).focus();
+  const cardToken = await ownedCard.locator('.ticket-number').innerText();
+  const openQr = page.getByRole('button', { name: 'Mở vé và tạo QR', exact: true });
+  await openQr.focus();
   let releasePoll: (() => void) | undefined;
   let notifyPolling: (() => void) | undefined;
   const pollStarted = new Promise<void>(done => { notifyPolling = done; });
@@ -209,9 +216,9 @@ try {
   await page.clock.install({ time: Date.now() });
   await page.clock.fastForward(15001);
   await pollStarted;
-  assert.equal(await ownedCard.locator('.eyebrow').innerText(), cardToken);
+  assert.equal(await ownedCard.locator('.ticket-number').innerText(), cardToken);
   assert.equal(await page.getByText('Đang tải dữ liệu…', { exact: true }).count(), 0);
-  assert.equal(await ownedCard.getByRole('button').evaluate(element => element === document.activeElement), true);
+  assert.equal(await openQr.evaluate(element => element === document.activeElement), true);
   await page.screenshot({ path: resolve(out, 'tickets-polling-retains-content.png'), fullPage: true, animations: 'disabled', timeout: 15000 });
   const pollFinished = page.waitForResponse(response => response.url().includes('/api/tickets/owner/') && response.ok());
   releasePoll?.(); await pollFinished;
@@ -226,7 +233,7 @@ try {
   assert.equal(await page.locator('.owned-ticket').count(), 0);
   await switchAccount(1); await authenticate(); await page.locator('.owned-ticket').waitFor();
   pass('Wallet changes clear the prior owner tickets and reload the correct collection');
-  await page.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).click();
+  await openQr.click();
   holdTypedSignature = true; rejectTypedSignature = true;
   const beforeSigning = typedSigningRequests;
   await page.getByRole('dialog').getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).evaluate(button => {
@@ -286,8 +293,8 @@ try {
   pass('Signed QR countdown expires and owner can sign a fresh QR');
   await page.keyboard.press('Escape'); assert.equal(await page.getByRole('dialog').count(), 0);
   pass('QR modal excludes background/hidden controls from keyboard focus and closes with Escape');
-  assert.equal(await page.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).evaluate(element => element === document.activeElement), true);
-  await page.getByRole('button', { name: 'Tạo mã QR check-in', exact: true }).click();
+  assert.equal(await openQr.evaluate(element => element === document.activeElement), true);
+  await openQr.click();
   await page.getByRole('dialog').waitFor();
   await page.mouse.click(4, 4);
   await page.getByRole('dialog').waitFor({ state: 'detached' });
@@ -317,8 +324,9 @@ try {
   await page.getByText('Lịch sử tạm mất kết nối (kiểm thử lỗi 503).', { exact: true }).waitFor();
   await page.unroute('**/api/checkin/history?*');
   await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
-  await page.getByText('Chưa có lịch sử kiểm tra.', { exact: true }).waitFor();
+  await page.getByText('Chưa có lượt kiểm tra nào.', { exact: true }).waitFor();
   pass('Check-in history errors are distinct from empty data and recover with retry');
+  await page.getByText('Quét từ ảnh hoặc nhập QR thủ công', { exact: true }).click();
   const upload = page.getByLabel('Chọn ảnh QR từ máy');
   await upload.setInputFiles({ name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('invalid image') });
   await page.getByText(/Không đọc được mã QR/).waitFor();
@@ -419,6 +427,7 @@ try {
   await peer.goto(browserOrigin + '/checkin');
   await peer.getByRole('button',{name:'Xác thực ví',exact:true}).click();
   await peer.getByLabel('Sự kiện check-in').selectOption('1');
+  await peer.getByText('Quét từ ảnh hoặc nhập QR thủ công', { exact: true }).click();
   await peer.getByLabel('Chọn ảnh QR từ máy').setInputFiles(originalFile);
   await peer.getByRole('button',{name:'Kiểm tra vé',exact:true}).click();
   await peer.getByRole('heading',{name:'Vé hợp lệ',exact:true}).waitFor();
@@ -509,6 +518,8 @@ try {
   const input = page.getByLabel('Dữ liệu QR check-in');
   async function ready(token: string) {
     const qr = await admission(token);
+    const manualEntry = page.locator('details.manual-entry:not([open]) > summary');
+    if (await manualEntry.count()) await manualEntry.click();
     await input.fill(JSON.stringify(qr));
     await verifyButton.click();
     await submit.waitFor({timeout:15000});
@@ -582,15 +593,15 @@ try {
     }
   }
   await switchAccount(0); await page.goto(browserOrigin + '/admin'); await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
-  await page.locator('article').filter({hasText:'EPU Browser E2E'}).getByRole('button', { name: 'Quản lý', exact: true }).waitFor();
   await statsLoaded(); await capture('06-admin-dashboard-loaded'); await capture('14-transaction-history'); await capture('15-revenue-statistics');
   await page.route('**/api/statistics/overview', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'TEST_OUTAGE', message: 'Thống kê tạm mất kết nối (kiểm thử lỗi 503).' } }) }));
   await page.reload(); await page.getByText('Thống kê tạm mất kết nối (kiểm thử lỗi 503).', { exact: true }).first().waitFor();
   assert.equal(await page.locator('.panel').getByText('Đang tải dữ liệu…', { exact: true }).count(), 0);
   await page.unroute('**/api/statistics/overview'); await page.getByRole('button', { name: 'Thử lại', exact: true }).first().click();
   await statsLoaded(); pass('Dashboard statistics failures show retry and recover instead of endless loading');
+  await page.goto(browserOrigin + '/admin/events');
   await page.route('**/api/statistics/events/1', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'TEST_OUTAGE', message: 'Thống kê sự kiện tạm mất kết nối (kiểm thử lỗi 503).' } }) }));
-  await page.locator('article').filter({hasText:'EPU Browser E2E'}).getByRole('button', { name: 'Quản lý', exact: true }).click();
+  await page.locator('.admin-event-row').filter({hasText:'EPU Browser E2E'}).getByRole('button', { name: 'Quản lý', exact: true }).click();
   await page.getByText('Thống kê sự kiện tạm mất kết nối (kiểm thử lỗi 503).', { exact: true }).first().waitFor();
   assert.equal(await page.locator('.management-panel').getByText('Đang tải dữ liệu…', { exact: true }).count(), 0);
   await page.unroute('**/api/statistics/events/1');
@@ -609,7 +620,7 @@ try {
   };
   page.on('request', countSearch);
   const searched = page.waitForResponse(response => new URL(response.url()).searchParams.get('search') === 'EPU Browser' && response.ok());
-  await page.getByRole('textbox', { name: 'Tìm kiếm sự kiện' }).pressSequentially('EPU Browser', { delay: 40 });
+  await page.getByRole('searchbox', { name: 'Tìm kiếm sự kiện' }).pressSequentially('EPU Browser', { delay: 40 });
   await searched; await page.locator('.event-card').first().waitFor();
   assert.equal(searchRequests.length, 1);
   page.off('request', countSearch);

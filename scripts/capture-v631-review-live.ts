@@ -1,12 +1,12 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { chromium, type Page } from 'playwright';
+import { chromium } from 'playwright';
 import type { Deployment } from '@nfticket/shared';
 
 const web = process.env.REVIEW_WEB_URL ?? 'http://localhost:5173';
 const api = process.env.REVIEW_API_URL ?? 'http://localhost:14000';
-const shots = resolve('docs/evidence/v6.3.1-reconciliation/screenshots-v4');
+const shots = resolve(process.env.NFTICKET_V4_SCREENSHOTS ?? 'docs/evidence/v6.3.1-reconciliation/screenshots-v4');
 const healthResponse = await fetch(`${api}/api/health`);
 const configResponse = await fetch(`${api}/api/config`);
 if (!healthResponse.ok || !configResponse.ok) throw new Error('Review API health/config are not ready.');
@@ -17,7 +17,7 @@ if (!health.ready || config.deployment.version !== 4 || list.total !== 6 || list
   throw new Error(`Expected a healthy V4 API with six demo events; got ready=${health.ready}, version=${config.deployment.version}, total=${list.total}.`);
 }
 const manifestPath = resolve(shots, 'screenshot-manifest.json');
-const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as Array<Record<string, unknown>>;
+const manifest = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, 'utf8')) as Array<Record<string, unknown>> : [];
 const executable = process.env.CHROME_PATH ?? [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -30,7 +30,9 @@ try {
   page.setDefaultTimeout(20000);
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => {
-    if (response.url().includes(':14000/api/') && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+    const url = new URL(response.url());
+    if ((url.origin === new URL(web).origin || url.origin === new URL(api).origin) &&
+        url.pathname.startsWith('/api/') && response.status() >= 400) errors.push(`${response.status()} ${url.pathname}`);
   });
   const rows: Array<Record<string, unknown>> = [];
   const capture = async (name: string, actor: string, route: string, expectedState: string) => {
@@ -43,7 +45,7 @@ try {
     if (!pageText.trim() || errors.length) throw new Error(`Live review page is not ready: ${errors.join('; ')}`);
     const headings = (await page.locator('main h1, main h2').allTextContents()).map(value => value.trim()).filter(Boolean);
     const eventNames = (await page.locator('.event-card h3').allTextContents()).map(value => value.trim()).filter(Boolean);
-    const booking = await page.locator('.booking-card').textContent().catch(() => null);
+    const booking = route === '/events/1' ? await page.locator('.booking-card').textContent() : null;
     const actualState = route === '/events/1'
       ? `Heading: ${headings[0] ?? 'missing'}; booking: ${(booking ?? 'missing').replace(/\s+/g, ' ').trim().slice(0, 150)}`
       : `${headings.join(' · ')}; ${eventNames.length} event cards${eventNames.length ? `: ${eventNames.slice(0, 6).join(' / ')}` : ''}`;
@@ -51,6 +53,7 @@ try {
     const filename = `${name}.png`;
     const viewportFilename = `${name}-viewport.png`;
     await page.screenshot({ path: resolve(shots, filename), fullPage: true, animations: 'disabled', timeout: 20000 });
+    if (route === '/events/1') await page.locator('.booking-card').scrollIntoViewIfNeeded();
     await page.screenshot({ path: resolve(shots, viewportFilename), fullPage: false, animations: 'disabled', timeout: 20000 });
     rows.push({ filename, viewportFilename, actor, wallet: null, route, viewport,
       contractVersion: 4,
@@ -83,6 +86,17 @@ try {
   await page.goto(`${web}/events/1`, { waitUntil: 'networkidle' });
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.locator('.booking-card').waitFor();
+  for (const width of [320, 375, 390, 430, 768, 1024, 1366, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const valid = await page.evaluate(() => {
+      const article = document.querySelector('.detail-grid > article')!.getBoundingClientRect();
+      const booking = document.querySelector('.detail-grid > .booking-card')!.getBoundingClientRect();
+      return document.documentElement.scrollWidth <= innerWidth &&
+        (innerWidth > 900 ? booking.left >= article.right && Math.abs(booking.top - article.top) <= 1 : booking.top >= article.bottom);
+    });
+    if (!valid) throw new Error(`Event detail booking layout is incorrect at ${width}px.`);
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await capture('v4-visitor-event-detail', 'Visitor (no wallet)', '/events/1', 'V4 event detail shows verified metadata, sale schedule, ticket terms, and purchase total.');
   await page.close();
   if (errors.length) throw new Error(`Live browser errors: ${errors.join('; ')}`);

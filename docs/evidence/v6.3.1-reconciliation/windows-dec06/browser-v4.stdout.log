@@ -1,0 +1,7 @@
+
+> nfticket@1.0.0 test:browser:v4
+> tsx scripts/browser-financial.ts --v4
+
+PASS V4 independent Organizer account #3 created six metadata-complete events through the four-step form
+PASS V4 responsive viewport sweep Visitor home: 320, 375, 390, 430, 768, 1024, 1366, 1440, 1920px
+9:59:03 AM [vite] (client) hmr update /src/pages/Admin.tsx, /src/styles.css

@@ -1,0 +1,62 @@
+﻿[
+    {
+        "name":  "browser-dev-admin",
+        "exitCode":  0,
+        "stdout":  "browser-dev-admin.stdout.log",
+        "stderr":  "browser-dev-admin.stderr.log"
+    },
+    {
+        "name":  "browser-built-admin",
+        "exitCode":  0,
+        "stdout":  "browser-built-admin.stdout.log",
+        "stderr":  "browser-built-admin.stderr.log"
+    },
+    {
+        "name":  "browser-v4-built-acceptance",
+        "exitCode":  0,
+        "stdout":  "browser-v4-built-acceptance.stdout.log",
+        "stderr":  "browser-v4-built-acceptance.stderr.log"
+    },
+    {
+        "name":  "browser-v4-dev-retry",
+        "exitCode":  0,
+        "stdout":  "browser-v4-dev-retry.stdout.log",
+        "stderr":  "browser-v4-dev-retry.stderr.log"
+    },
+    {
+        "name":  "browser-v4-layout",
+        "exitCode":  0,
+        "stdout":  "browser-v4-layout.stdout.log",
+        "stderr":  "browser-v4-layout.stderr.log"
+    },
+    {
+        "name":  "browser-v2-final",
+        "exitCode":  0,
+        "stdout":  "browser-v2-final.stdout.log",
+        "stderr":  "browser-v2-final.stderr.log"
+    },
+    {
+        "name":  "release-direct",
+        "exitCode":  0,
+        "stdout":  "release-direct.stdout.log",
+        "stderr":  "release-direct.stderr.log"
+    },
+    {
+        "name":  "lint-capture-final",
+        "exitCode":  0,
+        "stdout":  "lint-capture-final.stdout.log",
+        "stderr":  "lint-capture-final.stderr.log"
+    },
+    {
+        "name":  "typecheck-acceptance",
+        "exitCode":  0,
+        "stdout":  "typecheck-acceptance.stdout.log",
+        "stderr":  "typecheck-acceptance.stderr.log"
+    },
+    {
+        "name":  "typecheck-capture-final",
+        "exitCode":  0,
+        "stdout":  "typecheck-capture-final.stdout.log",
+        "stderr":  "typecheck-capture-final.stderr.log"
+    }
+]
