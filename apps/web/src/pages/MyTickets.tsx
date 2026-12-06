@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef, useId, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { Interface, getAddress, ZeroAddress } from 'ethers';
 import { QRCodeCanvas } from 'qrcode.react';
-import { Copy, X, QrCode, ShieldCheck, RefreshCw, ExternalLink } from 'lucide-react';
-import { checkinTypes, proofDomain, type CheckinProof, type GovernanceStatus, type TicketView, type TransactionView } from '@nfticket/shared';
+import { CalendarDays, Copy, ExternalLink, MapPin, QrCode, RefreshCw, ShieldCheck, Ticket, X } from 'lucide-react';
+import { checkinTypes, contractAbi, proofDomain, type CheckinProof, type GovernanceStatus, type TicketView, type TransactionView } from '@nfticket/shared';
 import toast from 'react-hot-toast';
 import { useWallet } from '../context/Wallet';
 import { api, post } from '../lib/api';
@@ -163,13 +164,97 @@ function RefundHistory() {
   </section>;
 }
 
+function TransferControls({ ticket, refresh }: { ticket: TicketView; refresh: () => void }) {
+  const wallet = useWallet(), tx = useTransaction();
+  const [open, setOpen] = useState(false), [recipient, setRecipient] = useState(''), [error, setError] = useState<string | null>(null);
+  const observedTime = ticket.event.chainTimestamp ?? Math.floor(Date.now() / 1000);
+  const eligible = Boolean(wallet.config && wallet.address && ticket.owner.toLowerCase() === wallet.address.toLowerCase() &&
+    !ticket.used && !ticket.refund?.refunded && !ticket.refund?.claimable && !ticket.disputeFiled && ticket.event.lifecycle !== 'CANCELLED' &&
+    observedTime < ticket.event.eventEnd);
+  if (!eligible) return null;
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    let to: string;
+    try {
+      to = getAddress(recipient.trim());
+      if (to === ZeroAddress || to.toLowerCase() === ticket.owner.toLowerCase()) throw new Error();
+    } catch {
+      setError('Nhập địa chỉ ví nhận hợp lệ và khác ví đang sở hữu vé.');
+      return;
+    }
+    if (!wallet.config || !wallet.address) { setError('Ví chưa sẵn sàng. Hãy kết nối lại và thử lần nữa.'); return; }
+    const deployment = wallet.config.deployment;
+    const iface = new Interface(contractAbi(deployment.version));
+    const receipt = await tx.run(async () => {
+      await wallet.ensureSession();
+      const from = wallet.address;
+      if (!from) throw new Error('Connect the current ticket owner wallet again.');
+      const latest = await api<TicketView>(`/tickets/${ticket.tokenId}`);
+      if (latest.owner.toLowerCase() !== wallet.address!.toLowerCase() || latest.used || latest.refund?.refunded ||
+          latest.disputeFiled || latest.event.lifecycle === 'CANCELLED') throw new Error('Vé đã thay đổi hoặc không còn đủ điều kiện chuyển.');
+      const contract = await wallet.contract();
+      const chainOwner = String(await contract.getFunction('ownerOf')(ticket.tokenId));
+      if (chainOwner.toLowerCase() !== wallet.address!.toLowerCase()) throw new Error('Ví hiện tại không còn sở hữu vé này.');
+      await contract.getFunction('safeTransferFrom(address,address,uint256)').staticCall(from, to, ticket.tokenId);
+      return contract.getFunction('safeTransferFrom(address,address,uint256)')(from, to, ticket.tokenId);
+    }, receipt => {
+      const matched = receipt.logs.some(log => {
+        if (log.address.toLowerCase() !== deployment.address.toLowerCase()) return false;
+        try {
+          const parsed = iface.parseLog(log);
+          return parsed?.name === 'Transfer' && String(parsed.args.from).toLowerCase() === ticket.owner.toLowerCase() &&
+            String(parsed.args.to).toLowerCase() === to.toLowerCase() && String(parsed.args.tokenId) === ticket.tokenId;
+        } catch { return false; }
+      });
+      if (!matched) throw new Error('Receipt chưa xác nhận chuyển đúng vé đến ví nhận.');
+    });
+    if (receipt) {
+      toast.success(`Đã chuyển vé NFT #${ticket.tokenId} đến ví nhận.`);
+      setOpen(false);
+      setRecipient('');
+      refresh();
+    }
+  }
+
+  return <div className="ticket-transfer">
+    {!open ? <button type="button" className="btn secondary full" onClick={() => setOpen(true)}><Ticket size={17}/>Chuyển nhượng vé NFT</button> :
+      <form className="ticket-transfer-form" onSubmit={event => void submit(event)}>
+        <label className="field">Địa chỉ ví nhận<input autoComplete="off" inputMode="text" value={recipient} onChange={event => setRecipient(event.target.value)} placeholder="0x…" required pattern="0x[0-9a-fA-F]{40}" aria-describedby={`transfer-help-${ticket.tokenId}`}/></label>
+        <small id={`transfer-help-${ticket.tokenId}`}>Việc chuyển chỉ hoàn tất sau khi giao dịch được xác nhận trên Blockchain. Vé đã dùng, có khoản hoàn chờ nhận, đang tranh chấp hoặc qua giờ sự kiện không thể chuyển.</small>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <div className="ticket-transfer-actions"><button type="button" className="btn secondary" disabled={tx.busy} onClick={() => { setOpen(false); setError(null); }}>Hủy</button><button type="submit" className="btn primary" disabled={tx.busy || !recipient.trim()}>{tx.busy ? 'Đang xác nhận…' : 'Xác nhận chuyển'}</button></div>
+        <TxNotice state={tx.state}/>
+      </form>}
+  </div>;
+}
+
+function TicketCard({ ticket, openQr, refresh }: { ticket: TicketView; openQr: (ticket: TicketView) => void; refresh: () => void }) {
+  const wallet = useWallet();
+  const explorer = wallet.config?.deployment.explorer ? `${wallet.config.deployment.explorer}/token/${wallet.config.deployment.address}?a=${ticket.tokenId}` : null;
+  const blocked = qrUnavailable(ticket);
+  const observedTime = ticket.event.chainTimestamp ?? Math.floor(Date.now() / 1000);
+  const ended = observedTime >= ticket.event.eventEnd;
+  const state = ticket.refund?.refunded ? 'Đã hoàn tiền' : ticket.event.lifecycle === 'CANCELLED' ? 'Sự kiện đã hủy' : ticket.used ? 'Đã check-in' : ended ? 'Đã kết thúc' : observedTime < ticket.event.eventStart ? 'Sắp diễn ra' : 'Sẵn sàng sử dụng';
+  return <article className="owned-ticket">
+    <div className="ticket-cover"><img src={ticket.event.image} alt={`Ảnh sự kiện ${ticket.event.name}`} loading="lazy"/><span className={`badge ${ticket.refund?.refunded || ticket.event.lifecycle === 'CANCELLED' || ticket.used || ended ? 'closed' : 'open'}`}>{state}</span><span className="ticket-number">VÉ NFT <strong>#{ticket.tokenId}</strong></span></div>
+    <div className="owned-ticket-body"><span className="eyebrow">SỰ KIỆN #{ticket.eventId}</span><h3><Link to={`/events/${ticket.eventId}`}>{ticket.event.name}</Link></h3>
+      <div className="ticket-fact"><CalendarDays size={16} aria-hidden="true"/><span>{dateTime(ticket.event.eventStart)}</span></div><div className="ticket-fact"><MapPin size={16} aria-hidden="true"/><span>{ticket.event.location}</span></div>
+      <div className="ticket-divider"/><div className="nft-info"><span>Chủ sở hữu</span><code title={ticket.owner}>{short(ticket.owner)}</code></div>
+      {blocked ? <p className="ticket-blocked" role="status">{ticket.refund?.refunded ? 'Khoản hoàn đã được xác nhận trên Blockchain.' : ticket.used ? 'Vé này đã được dùng để vào sự kiện.' : blocked}</p> : <button type="button" className="btn primary full" onClick={() => openQr(ticket)}><QrCode size={18}/>Mở vé và tạo QR</button>}
+      <RefundControls ticket={ticket}/><TransferControls ticket={ticket} refresh={refresh}/>
+      {explorer && <a className="text-link" href={explorer} target="_blank" rel="noreferrer">Xem NFT trên Explorer<ExternalLink size={14}/></a>}
+    </div>
+  </article>;
+}
 function TicketList() {
   const wallet = useWallet(); const [page, setPage] = useState(1), [selected, setSelected] = useState<TicketView | null>(null);
   const { data, loading, error, reload } = useRemote<{ items: TicketView[]; total: number }>(wallet.address ? `/tickets/owner/${wallet.address}?page=${page}&limit=12` : null, `${wallet.address}:${wallet.revision}`);
   useEffect(() => { setSelected(null); setPage(1); }, [wallet.address, wallet.chainId]);
   useEffect(() => { const t = setInterval(reload, 15000); return () => clearInterval(t); }, [reload]);
   const currentSelection = selected && (data ? data.items.find(ticket => ticket.tokenId === selected.tokenId) : selected);
-  return <>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <><div className="ticket-grid">{data.items.map(t => { const blocked = qrUnavailable(t); return <article className="owned-ticket" key={t.tokenId}><img src={t.event.image} alt={t.event.name}/><div className="owned-ticket-body"><div className="ticket-id-row"><span className="eyebrow">NFT #{t.tokenId}</span><span className={`badge ${blocked ? 'closed' : 'open'}`}>{t.refund?.refunded ? 'Đã hoàn tiền' : t.event.lifecycle === 'CANCELLED' ? 'Sự kiện đã hủy' : t.used ? 'Đã sử dụng' : 'Chưa sử dụng'}</span></div><h3><Link to={`/events/${t.eventId}`}>{t.event.name}</Link></h3><p>{dateTime(t.event.eventStart)}</p><small>{t.event.location}</small><div className="ticket-divider"/><div className="nft-info"><span>Chủ sở hữu</span><code title={t.owner}>{short(t.owner)}</code></div>{blocked ? <p className="muted">{t.used ? 'Vé đã check-in' : blocked}</p> : <button className="btn primary full" onClick={() => setSelected(t)}><QrCode size={18}/>Tạo mã QR check-in</button>}<RefundControls ticket={t}/>{wallet.config?.deployment.explorer && <a className="text-link" href={`${wallet.config.deployment.explorer}/token/${wallet.config.deployment.address}?a=${t.tokenId}`} target="_blank" rel="noreferrer">Xem NFT trên Explorer<ExternalLink size={14}/></a>}</div></article>; })}</div><Pagination page={page} total={data.total} limit={12} onChange={setPage}/></> : <Empty title="Tấm vé đầu tiên đang chờ bạn" text="NFT được gửi về ví sau khi giao dịch mua được xác nhận."><Link className="btn primary" to="/events">Khám phá sự kiện</Link></Empty>}{(wallet.config?.deployment.version ?? 1) >= 2 && <RefundHistory key={wallet.address}/>}
+  return <>{loading ? <Loading/> : error ? <ErrorState message={error} retry={reload}/> : data?.items.length ? <><div className="ticket-wallet-intro"><div><span className="eyebrow">VÍ VÉ KỸ THUẬT SỐ</span><h2>Vé của bạn, sẵn sàng cho sự kiện.</h2><p>Trạng thái, quyền sở hữu và giao dịch đều được xác nhận từ Blockchain.</p></div><span className="ticket-wallet-count">{data.total} vé</span></div><div className="ticket-wallet-grid">{data.items.map(ticket => <TicketCard key={ticket.tokenId} ticket={ticket} openQr={setSelected} refresh={reload}/>)}</div><Pagination page={page} total={data.total} limit={12} onChange={setPage}/></> : <Empty title="Tấm vé đầu tiên đang chờ bạn" text="NFT được gửi về ví sau khi giao dịch mua được xác nhận."><Link className="btn primary" to="/events">Khám phá sự kiện</Link></Empty>}{(wallet.config?.deployment.version ?? 1) >= 2 && <RefundHistory key={wallet.address}/>}
   {currentSelection && <QrModal key={`${wallet.address}:${wallet.chainId}:${currentSelection.tokenId}`} ticket={currentSelection} close={() => setSelected(null)}/>}</>;
 }
 export function MyTicketsPage() {

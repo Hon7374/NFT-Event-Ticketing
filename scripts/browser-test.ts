@@ -104,31 +104,37 @@ try {
   })();` });
   const switchAccount = async (index: number) => { await page.evaluate(async n => { await (window as unknown as { testSwitchWallet: (i: number) => Promise<void> }).testSwitchWallet(n); }, index); };
   const authenticate = async () => { await page.getByRole('button', { name: 'Xác thực ví', exact: true }).click(); };
-  await page.goto(browserOrigin + '/'); await page.getByText('Chưa tìm thấy sự kiện', { exact: true }).waitFor(); pass('Home loads with honest empty on-chain state');
+  await page.goto(browserOrigin + '/'); await page.getByRole('heading', { name: 'Chưa có sự kiện mở bán', exact: true }).waitFor(); pass('Home loads with honest empty on-chain state');
   await page.evaluate(async () => { await (window as unknown as { testSwitchChain: (i: number) => Promise<void> }).testSwitchChain(1); });
-  await page.locator('.network-warning').waitFor();
   await page.goto(browserOrigin + '/admin'); await page.getByRole('heading', { name: 'Chuyển sang đúng mạng', exact: true }).waitFor();
   await page.evaluate(async () => { await (window as unknown as { testSwitchChain: (i: number) => Promise<void> }).testSwitchChain(31337); }); pass('Wrong network blocks protected workflows and displays switch action');
   const menu = page.getByRole('navigation', { name: 'Điều hướng chính' });
-  const assertMenu = async (labels: string[]) => {
-    await page.waitForFunction(expected => {
-      const links = document.querySelectorAll('.main-nav a');
-      return Array.from(links, link => link.textContent).join('|') === expected.join('|');
-    }, labels);
+  const assertLinks = async (selector: string, labels: string[]) => {
+    try {
+      await page.waitForFunction(({ selector: query, expected }) => {
+        const links = document.querySelectorAll(query);
+        return Array.from(links, link => link.textContent?.trim()).join('|') === expected.join('|');
+      }, { selector, expected: labels });
+    } catch {
+      const actual = (await page.locator(selector).allTextContents()).map(text => text.trim());
+      assert.deepEqual(actual, labels, `Navigation mismatch at ${page.url()}`);
+    }
   };
+  const assertMenu = (labels: string[]) => assertLinks('.main-nav a', labels);
+  const assertWorkspaceMenu = (labels: string[]) => assertLinks('.workspace-nav a', labels);
   await switchAccount(-1); await page.goto(browserOrigin + '/events');
-  await assertMenu(['Khám phá']);
+  await assertMenu(['Trang chủ', 'Khám phá', 'Vé của tôi']);
   const adminAddress = await signers[5]!.getAddress();
   const grantRecipient = await signers[3]!.getAddress();
   await (await c.connect(signers[0]!).getFunction('grantRole')(ZeroHash, adminAddress)).wait();
-  await switchAccount(5); await page.goto(browserOrigin + '/admin');
+  await switchAccount(5); await page.goto(browserOrigin + '/admin/organizers');
   await page.getByRole('button', { name: 'Xác thực ví', exact: true }).click();
-  await assertMenu(['Khám phá', 'Vé của tôi', 'Quản trị']);
-  const grantInput = page.getByLabel('Địa chỉ ví nhà tổ chức mới');
+  await assertWorkspaceMenu(['Tổng quan quản trị', 'Nhà tổ chức', 'Sự kiện', 'Giao dịch']);
+  const grantInput = page.getByLabel('Địa chỉ ví nhà tổ chức');
   await grantInput.fill(grantRecipient);
   assert.equal(await page.getByRole('link', { name: 'Tạo sự kiện', exact: true }).count(), 0);
   await page.getByRole('button', { name: 'Cấp quyền qua MetaMask' }).click();
-  const grantResult = page.getByRole('region', { name: 'Thông tin ví vừa được cấp quyền' });
+  const grantResult = page.getByRole('region', { name: 'Thông tin thay đổi quyền vừa xác nhận' });
   await grantResult.getByText(grantRecipient, { exact: true }).waitFor();
   await grantResult.getByText(adminAddress, { exact: true }).waitFor();
   assert.match(await grantResult.textContent() ?? '', /ORGANIZER_ROLE.*0x[0-9a-f]{64}/s);
@@ -147,13 +153,13 @@ try {
   await switchAccount(3); await page.goto(browserOrigin + '/events');
   await page.getByRole('button', { name: 'Xác thực quyền', exact: true }).click();
   await menu.getByRole('link', { name: 'Tổ chức', exact: true }).click();
-  await assertMenu(['Khám phá', 'Vé của tôi', 'Tổ chức']);
+  await assertWorkspaceMenu(['Tổng quan tổ chức', 'Sự kiện', 'Tạo sự kiện']);
   await page.getByRole('link', { name: 'Tạo sự kiện', exact: true }).first().waitFor();
   assert.equal(await page.getByRole('heading', { name: 'Cấp quyền nhà tổ chức' }).count(), 0);
   await switchAccount(1); await page.goto(browserOrigin + '/admin');
   await page.getByRole('button', { name: 'Xác thực ví', exact: true }).click();
   await page.getByRole('heading', { name: 'Ví chưa có quyền quản trị sự kiện' }).waitFor();
-  await assertMenu(['Khám phá', 'Vé của tôi']);
+  await assertWorkspaceMenu([]);
   await page.goto(browserOrigin + '/checkin');
   await page.getByRole('heading', { name: 'Chưa được phân công sự kiện' }).waitFor();
   assert.equal(await page.getByLabel('Sự kiện check-in').count(), 0);
@@ -163,11 +169,14 @@ try {
   await page.getByLabel('Tên sự kiện', { exact: true }).fill('EPU Browser E2E — Vé NFT');
   await page.getByLabel('Địa điểm', { exact: true }).fill('Hội trường Đại học Điện lực');
   await page.getByLabel('Mô tả sự kiện', { exact: true }).fill('Sự kiện kiểm thử tự động bằng trình duyệt, với giao dịch Ethereum và MongoDB thực tế.');
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   const localInput = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}T${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
   const now = Date.now();
   for (const [label, offset] of [['Bắt đầu sự kiện', 1800000], ['Kết thúc sự kiện', 10800000], ['Mở bán vé', -60000], ['Đóng bán vé', 1500000]] as const) await page.getByLabel(label, { exact: true }).fill(localInput(new Date(now + offset)));
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
+  await page.getByRole('button', { name: 'Xem lại', exact: true }).click();
   await capture('05-create-event');
-  await page.getByRole('button', { name: 'Xác nhận tạo qua MetaMask', exact: true }).click();
+  await page.getByRole('button', { name: 'Xác nhận trong ví', exact: true }).click();
   await page.getByText('Sự kiện đã được xác nhận!', { exact: true }).waitFor({ timeout: 30000 }); pass('Organizer creates event through UI and confirms real EventCreated receipt');
   await page.getByRole('link', { name: 'Xem sự kiện', exact: true }).click(); await page.getByRole('heading', { name: 'EPU Browser E2E — Vé NFT' }).waitFor();
   await capture('03-event-detail');
@@ -296,7 +305,7 @@ try {
   assert.equal(await page.getByRole('button', { name: 'Mua vé NFT', exact: true }).count(), 0);
   await switchAccount(2); await page.goto(browserOrigin + '/checkin');
   await page.getByRole('button', { name: 'Xác thực ví', exact: true }).waitFor(); await authenticate();
-  await assertMenu(['Khám phá', 'Vé của tôi', 'Check-in']);
+  await assertWorkspaceMenu(['Check-in']);
   const checkinOptions = page.getByLabel('Sự kiện check-in');
   assert.equal(await checkinOptions.locator('option[value="3"]').count(), 0);
   await checkinOptions.selectOption('4');

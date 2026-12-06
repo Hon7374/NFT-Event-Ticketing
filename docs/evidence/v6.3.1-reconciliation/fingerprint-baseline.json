@@ -1,0 +1,638 @@
+{
+  "format": 1,
+  "revision": "95665c0db418d3fca49008ac945bbb0dcd5603d1",
+  "capturedAt": "2026-12-05T13:46:45.349Z",
+  "algorithm": "SHA-256 of raw file bytes. Scope hash over sorted POSIX path + NUL + lowercase hex SHA-256 + LF. Bytecode uses Keccak-256.",
+  "runtime": {
+    "sha256": "a3ab423f1c80e444a8d9c0be3bebf33151a7e3034e29e4b9969384c5e5143036",
+    "files": [
+      {
+        "path": ".env.example",
+        "sha256": "163ccc218995bcb245d5a7de18c5b2ee18d38cd74dc52555879758eee8f9a300"
+      },
+      {
+        "path": "apps/api/src/app.ts",
+        "sha256": "76947aca201125355bc73b18f998156e1cdf2e64fb1e9bc114372bc2f2fa1ee0"
+      },
+      {
+        "path": "apps/api/src/config/environment.ts",
+        "sha256": "10c4d59bbec95fad587702afd647b1c07f21f8b14d07675f9f00a76b1a3712a9"
+      },
+      {
+        "path": "apps/api/src/config/index.ts",
+        "sha256": "f65d770a8896295e261daa5fb45d83ae5b3ac7a585ba74a892c9ecc1f6953b5d"
+      },
+      {
+        "path": "apps/api/src/controllers/auth.ts",
+        "sha256": "3483a6479dce68d0885fa2d2373309d3ddaf55de913cbe8ca347ca768cca3f87"
+      },
+      {
+        "path": "apps/api/src/controllers/checkin.ts",
+        "sha256": "86861e10fad1ec8e9b00d5da12af3496c450970a3d88b98e6a215a79f37349d2"
+      },
+      {
+        "path": "apps/api/src/controllers/events.ts",
+        "sha256": "b305cacb91e496807bfcda9588079b2c8fbf076e93a8d75f556d0b21443f50c1"
+      },
+      {
+        "path": "apps/api/src/controllers/financial.ts",
+        "sha256": "05e6b64f52133f8f614f7088ba00861209e28e99c69853b3bcda6c024c5dd1ee"
+      },
+      {
+        "path": "apps/api/src/controllers/governance.ts",
+        "sha256": "09440cda13af444916255714da62794adb6ceea31f3783f5ef16e3c114afe755"
+      },
+      {
+        "path": "apps/api/src/controllers/tickets.ts",
+        "sha256": "8df872549af58a74bde1d41202e90cf45eb2fefc3fa809bb2395f82f6d2389ce"
+      },
+      {
+        "path": "apps/api/src/controllers/uploads.ts",
+        "sha256": "9e27b5abf322773974b9895a91c8ab2672c4924b15480e826919573e28765ff6"
+      },
+      {
+        "path": "apps/api/src/middlewares/auth.ts",
+        "sha256": "e91baab6e660325be5a6e21cfed9322dc3b75695ffdfb0b0880ce4c688fb6c71"
+      },
+      {
+        "path": "apps/api/src/models/index.ts",
+        "sha256": "ddfc35fbfc1676713a3e3a18b565778ebb2a7827a3a1778c6f1330a26dba04fd"
+      },
+      {
+        "path": "apps/api/src/routes/index.ts",
+        "sha256": "86d076b419cfc0553e68108758bc30242a241358386394ff6db71b6eb45bc95a"
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "sha256": "82db2b238ad639755310ef2dc64f7f6a35196e720e95f7019e54467262e78bf8"
+      },
+      {
+        "path": "apps/api/src/services/chain.ts",
+        "sha256": "f4958a136bcaebf11813cecd34bd47ad1782c5abf2136d741dad166afc637c09"
+      },
+      {
+        "path": "apps/api/src/services/escrow-reconcile.ts",
+        "sha256": "98583c83dbbe5048f7b7f56fddca87f5e3eebab77e542e9744f315937a21ac36"
+      },
+      {
+        "path": "apps/api/src/services/event-search-index.ts",
+        "sha256": "fbc99529302bed65eaa451f21e0faca54592796a2db8e4b07f01fcf72f8fe336"
+      },
+      {
+        "path": "apps/api/src/services/events.ts",
+        "sha256": "652e19ca9a42f4ceead08c7718bd40a160be42c7fc84a4fe1a76265d3a808a64"
+      },
+      {
+        "path": "apps/api/src/services/indexer.ts",
+        "sha256": "641465af86385197efbc8f23eea11ba9733fc8baccf50b83d011975af93c22c7"
+      },
+      {
+        "path": "apps/api/src/services/mongo-rate-limit.ts",
+        "sha256": "08046f038a9994a465cdfcdd82404bbf94acfdd86beb89c242103b08eab99b39"
+      },
+      {
+        "path": "apps/api/src/services/telemetry.ts",
+        "sha256": "474b4b41037b1037833173b11f1fd8f80887f07604af0aa3de1e25c057304283"
+      },
+      {
+        "path": "apps/api/src/shutdown.ts",
+        "sha256": "030819c76397e92dc95ef72ffdcd57ad6ab4fc95f1dd32af0dff71926d36ce5c"
+      },
+      {
+        "path": "apps/api/src/utils/errors.ts",
+        "sha256": "8e0f5c003f4b1c76217d2b4f2bd87c4fe326ca46464f361e604b4fb3e05e5f31"
+      },
+      {
+        "path": "apps/api/src/validators/index.ts",
+        "sha256": "c6d2a971ebf957f57c499a80828402db5a57b2a7625b8aa2ef0c1ccaa5c2f4d3"
+      },
+      {
+        "path": "apps/web/public/favicon.svg",
+        "sha256": "8ec17b55eeb494487c79c238aac366298cee0047ff5a0152ceeb70933383487f"
+      },
+      {
+        "path": "apps/web/public/images/academic.svg",
+        "sha256": "18b41682c5c6d2be4378758047083404cae53ab68c2f86392b5c895ab2adb030"
+      },
+      {
+        "path": "apps/web/public/images/music.svg",
+        "sha256": "fcd68def0ddfdfbfbbabb6f0965e0c5ea90256c84e1a3c1fddea2bcc974e5f86"
+      },
+      {
+        "path": "apps/web/public/images/tech.svg",
+        "sha256": "5a105525cb586b15e26b9e11aa95cd1b2a3a498d247d6bbba930841806d0becf"
+      },
+      {
+        "path": "apps/web/src/App.tsx",
+        "sha256": "e4fce86fbdfa6b1b3524148ad46ed9c59a4cbcb4dcb361bb52a17dc10d77692e"
+      },
+      {
+        "path": "apps/web/src/components/EventGovernance.tsx",
+        "sha256": "42d054596702859c1629d45cdf59fbb4b94c3263f532642761ff2946eb3e6b01"
+      },
+      {
+        "path": "apps/web/src/components/Layout.tsx",
+        "sha256": "c9891d7abe69d2564c2bbb2515b81d4a55c7a9b5f2d5242c5a8e7fb6c4776668"
+      },
+      {
+        "path": "apps/web/src/components/MetadataForm.tsx",
+        "sha256": "e5235b52e8dc0bee69bea90dff47c3dcdbbbe14ad61c15c2cecea3d330886e89"
+      },
+      {
+        "path": "apps/web/src/components/QrCamera.tsx",
+        "sha256": "186ea18e1946d09f82802a576bf36f7e6627b1d844c053272161b4b81071cb99"
+      },
+      {
+        "path": "apps/web/src/components/UI.tsx",
+        "sha256": "73cfd18823c089b30575d38b0e789f053cf7f937677b07837cc883960faba7f6"
+      },
+      {
+        "path": "apps/web/src/context/Wallet.tsx",
+        "sha256": "608fc39412874e82eea2571e558c8a4e848204cb085e6795a26fb5364205fded"
+      },
+      {
+        "path": "apps/web/src/hooks/useRemote.ts",
+        "sha256": "9fd503e37a255b092dbc9d5243540164427a9953c39b19bf0796715bb3851576"
+      },
+      {
+        "path": "apps/web/src/hooks/useTransaction.ts",
+        "sha256": "8e499186d2bf189fd05f30a35b96b2f0718fb80aba165c612fd645a03a65a748"
+      },
+      {
+        "path": "apps/web/src/lib/api.ts",
+        "sha256": "2bf0b6007268ecdbd8ef1a4c9252a8847a0acb2c8a56c54591343deaf521e9ff"
+      },
+      {
+        "path": "apps/web/src/lib/camera.ts",
+        "sha256": "c477f55f312ae602b488cf764ffbaf1b0f0173be246ebab5d7682724ef03fb09"
+      },
+      {
+        "path": "apps/web/src/lib/errors.ts",
+        "sha256": "cc2604c7476ef24a15322e74b979f3c194eeffc097f1ea366dd8e19ba13c7015"
+      },
+      {
+        "path": "apps/web/src/lib/eventTiming.ts",
+        "sha256": "0929bdff3e6640bfebd5f2365b3437e985e66f37213e2f58527cf2108880604f"
+      },
+      {
+        "path": "apps/web/src/lib/financial.ts",
+        "sha256": "0cfa03f9d60d7f87a1c9fa65169eda00f398691865830fb85c57b7db49dcbcb4"
+      },
+      {
+        "path": "apps/web/src/lib/qrImage.ts",
+        "sha256": "837fee7a3df8f0eb4a01c1bcbb53f86bb9781f2008ffde58e9fe20689db29b4f"
+      },
+      {
+        "path": "apps/web/src/main.tsx",
+        "sha256": "f176dcaa87652f4cc2c5e2c020850b8e7cffc00bb68d22816168cd879c259831"
+      },
+      {
+        "path": "apps/web/src/pages/Admin.tsx",
+        "sha256": "95475ffd3c00aacd452752d1b904cde4b05ccd9cd8409f62f85138e3eccc7e6f"
+      },
+      {
+        "path": "apps/web/src/pages/Checkin.tsx",
+        "sha256": "c009bda2ef7d46093c1c98598d782ef041cedd390909af20617f374ab47d9586"
+      },
+      {
+        "path": "apps/web/src/pages/Court.tsx",
+        "sha256": "2c7d86e3a1e3a8b59f80c4374582a1015c31808442875869f4b470c826556cf5"
+      },
+      {
+        "path": "apps/web/src/pages/CreateEvent.tsx",
+        "sha256": "c7600d24bc085ce650282426f6a0406470f717e6a783d47b6e5176d60c6319bf"
+      },
+      {
+        "path": "apps/web/src/pages/EventDetail.tsx",
+        "sha256": "c401e269c83b8d3c2256edcf2c5f59d5b2c79b6cab67865b6223f3b2b3e0d3ba"
+      },
+      {
+        "path": "apps/web/src/pages/Events.tsx",
+        "sha256": "9a9130d944f7adb38b52c869e4b5da0af9d8309d8dc919fbbefb50060696c175"
+      },
+      {
+        "path": "apps/web/src/pages/MyTickets.tsx",
+        "sha256": "1c45dde68a3882cbf87fe8cad1ee2c7f606610fdfe96baae4328a349f68650ea"
+      },
+      {
+        "path": "apps/web/src/styles.css",
+        "sha256": "2fa824ad10d497c20324b171778bd1dd71a4af5297c34bcca9fadd97545aa906"
+      },
+      {
+        "path": "packages/contracts/contracts/EventTicketNFT.sol",
+        "sha256": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b"
+      },
+      {
+        "path": "packages/contracts/contracts/EventTicketNFTV2.sol",
+        "sha256": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155"
+      },
+      {
+        "path": "packages/contracts/contracts/EventTicketNFTV3.sol",
+        "sha256": "d0db684d749a7f79214aa67868c29cd32984e7e4868bb20667b51421c48849c5"
+      },
+      {
+        "path": "packages/contracts/contracts/EventTicketNFTV4.sol",
+        "sha256": "c8614ac3cfc163d4f75fdfba6187d3155815e998d86d16641b3f13f11be76a39"
+      },
+      {
+        "path": "packages/contracts/contracts/prototype/EventTicketDisputePrototype.sol",
+        "sha256": "0b9c8edaab097ac605a570d027246f4437ac98cba6b1bb89b9d7d1dc6b660ba9"
+      },
+      {
+        "path": "packages/contracts/contracts/test/Attackers.sol",
+        "sha256": "e76d1128808ad362676c4253c2a8c4b34097e76a0d6e7d3c6d75774e4e58c043"
+      },
+      {
+        "path": "packages/contracts/contracts/test/BatchReceiver.sol",
+        "sha256": "d8ea22fb0a25fc860a9cd1e7545ceeba11c6135b8842cd0340d97a1425772dbb"
+      },
+      {
+        "path": "packages/contracts/contracts/test/PrototypeCourtFixture.sol",
+        "sha256": "a76e94c5c1110987eb6ea548b3e53b1ac92b057b4f70ce3eb3056cc3b46b2310"
+      },
+      {
+        "path": "packages/contracts/contracts/test/V3ReceiverFixture.sol",
+        "sha256": "50e0d363375ff5d8295cd75e8bceab6bc4ef529b3c8832eea55bdbf2e391e6ae"
+      },
+      {
+        "path": "packages/contracts/scripts/deploy-v2.ts",
+        "sha256": "5a9381207312a481888006287dcfb7b5a93ab891f04394ea6009b914e7a9bfd8"
+      },
+      {
+        "path": "packages/contracts/scripts/deploy-v3.ts",
+        "sha256": "7ba54df00e0e344eb0b3c660434e0580942a1abc3bf136fbd2dca4142b85a838"
+      },
+      {
+        "path": "packages/contracts/scripts/deploy-v4.ts",
+        "sha256": "9e4146dc71f2610e586514e446ba53400384618674e61b7d952dac57a23204c7"
+      },
+      {
+        "path": "packages/contracts/scripts/deploy.ts",
+        "sha256": "2cea70b7853842f39c26920b8394a23610229a4beac25730045ccb6bbc60db2a"
+      },
+      {
+        "path": "packages/contracts/scripts/hardhat-cli.cjs",
+        "sha256": "db2792f058d957dcad25ff94f223202534f6a7a8132485c6b89e0730ad2fbbdf"
+      },
+      {
+        "path": "packages/contracts/scripts/local-safe.ts",
+        "sha256": "76cdde4e29c4163fedfa3ad5074d910561cbb398ebc13c311a562cc16acb54bd"
+      },
+      {
+        "path": "packages/contracts/scripts/require-local-deployment.ts",
+        "sha256": "6c95f3ab9f2efc11a58981d6067fa026bd2be4a6bf0f04fa7dfa8ccdffc5f333"
+      },
+      {
+        "path": "packages/shared/src/abi-v2.ts",
+        "sha256": "060332ef02147061e7bfe298aff7217e581f8c26e2404a30de8edc9bd239910e"
+      },
+      {
+        "path": "packages/shared/src/abi-v3.ts",
+        "sha256": "8cf474a998ec9b7c48191b6229fd8200cec6eed484bcf93009f822bf70a6b085"
+      },
+      {
+        "path": "packages/shared/src/abi-v4.ts",
+        "sha256": "8dcc8743dfa17535e0cb9a15bb682c1cbacc33bdc9610856851eb40fa9d88dbc"
+      },
+      {
+        "path": "packages/shared/src/abi.ts",
+        "sha256": "1c98b45c4aa0dd5197ed604605e911cc46ba6ac85827acc7a0e38f5308243217"
+      },
+      {
+        "path": "packages/shared/src/index.ts",
+        "sha256": "50dd688908a303345ad930d64245299f0f7dfaeb1a5f6fe46e7456e88058e4a2"
+      },
+      {
+        "path": "scripts/backup-job.ts",
+        "sha256": "dd666b830e85feba5d9ef40c8b3600decaaf57fcd40e54b03b023433f9ba25f4"
+      },
+      {
+        "path": "scripts/backup-lock.ts",
+        "sha256": "cdeb73920dd3b8920a11107b2e40f80605a5fb9da96de34b342fe4d86014e90e"
+      },
+      {
+        "path": "scripts/backup-retention.ts",
+        "sha256": "6352103b2f6e79f33200506680b41cc2a82eb3d89b7c82477891390b1cf6db1c"
+      },
+      {
+        "path": "scripts/backup-store.ts",
+        "sha256": "c376df0eed685389b6aeb5c960a8c0ce2a80b52f98910b82720bc91a2735a4ab"
+      },
+      {
+        "path": "scripts/backup.ts",
+        "sha256": "ef8c25790fdbe918da024d833bc1587bd2e2cef0e2fd6bb94f0ab77125fd1b54"
+      },
+      {
+        "path": "scripts/job-status.ts",
+        "sha256": "d1dfebf15525b5cba001591b64f68e770a343e83f577afa256558b71cdf7c19a"
+      },
+      {
+        "path": "scripts/local.ts",
+        "sha256": "e3da01fb27654f5e3d2cfe39faab03c76c73ec06f3c928102601f18a2c106f03"
+      },
+      {
+        "path": "scripts/mongo.ts",
+        "sha256": "db04f1fd50df0cdabfa6e5c53a85a8ae2afcc64eb3d61160cd043d821d737f86"
+      },
+      {
+        "path": "scripts/restore.ts",
+        "sha256": "19fea68b12f01f0d07a1c605876dbb8255518970b97738b21ac98d15d9d9286c"
+      },
+      {
+        "path": "scripts/seed.ts",
+        "sha256": "c1099ed6fb64d95df63bd6fd47826bf6f97cb954a017f9e906a4f22453eb41f7"
+      },
+      {
+        "path": "scripts/start-local.mjs",
+        "sha256": "ced74c3a534a7fd9fc1c5eb9e5353b4a8b3aa29c6614e17022ab58de56283cbb"
+      },
+      {
+        "path": "scripts/start-lock.mjs",
+        "sha256": "bb9a4615515a6c39437fcbea3d2ac60cc7f452b6d8b4c1baa9a956133144136e"
+      }
+    ]
+  },
+  "dependencies": {
+    "sha256": "ceed9fa0d5412ded83389b7244324f42a59ef700dd6a4ab4157be2952a3e2dde",
+    "files": [
+      {
+        "path": ".npmrc",
+        "sha256": "2674db0ee4525e0dd5f4362d761c4764c60701d1826916852ce27a9a599e6613"
+      },
+      {
+        "path": "apps/api/package.json",
+        "sha256": "d7b53f5ba426d5a7e58ac3188214861b14377e3aac15e69d134c837327fdbf55"
+      },
+      {
+        "path": "apps/web/package.json",
+        "sha256": "730fc52fb0084105aa18364a7bef1616b80496a60257fabbfdb7791932e73f95"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "e16e1adb7cdced11ab74ae736bd356436a0fa014bdaf7d64cf408615691048a2"
+      },
+      {
+        "path": "package.json",
+        "sha256": "29ac6fd91f6fa54311863daa77d8ceee0c9fdb73dd65bfca9276bd0a667a4d46"
+      },
+      {
+        "path": "packages/contracts/package.json",
+        "sha256": "e28dd020c4a2ce5d7f77d975a077c31bb1bfd31dad46e2f5a6a7f7326cd5ab0c"
+      },
+      {
+        "path": "packages/shared/package.json",
+        "sha256": "15953a96cfb89770a21647c957525c5c6df2441e0b4cee3af4bd99dd35513fec"
+      }
+    ]
+  },
+  "harness": {
+    "sha256": "5e2afa261664b877b22fd86b8c547f7dbce6d526e01ea9438ca1368dd3dc61d3",
+    "files": [
+      {
+        "path": "apps/api/test/api.test.ts",
+        "sha256": "d532f7859b505de1eefe5ccd767445c17034695f87f305006c0c0871077cf93b"
+      },
+      {
+        "path": "apps/api/test/environment.test.ts",
+        "sha256": "9b2933ff1e0767635a2a18b346532842564521fd883ba0de6e1311ef33ebee09"
+      },
+      {
+        "path": "apps/api/test/escrow-reconcile.test.ts",
+        "sha256": "3c5981408847d425904a5b7f18ce2f8c0c803f1b3cc0f527881b0d0e2311f2ed"
+      },
+      {
+        "path": "apps/api/test/event-list-performance.test.ts",
+        "sha256": "526ed36686ce95aa7e4db5dd326f368fca162aa0c8e97d7603c5692193dc35ec"
+      },
+      {
+        "path": "apps/api/test/financial.test.ts",
+        "sha256": "03dba56f69812e57957c37d6ea677a111c9010cd2c7c37a2ce267e9bbffa1f68"
+      },
+      {
+        "path": "apps/api/test/governance.test.ts",
+        "sha256": "f411c764e08712f1fd95daec273e6f1cbc1d9f9db3b59049c6fdcc5542f35a36"
+      },
+      {
+        "path": "apps/api/test/indexed-discovery.test.ts",
+        "sha256": "34c55745a73009c794fa0b5145befd4756dd8f743a1bde392208309182547cbb"
+      },
+      {
+        "path": "apps/api/test/mongo-rate-limit.test.ts",
+        "sha256": "474b5c8b44357be1ae1694c765a5d496ec5f0639777363c45bc0c9e98d3fe473"
+      },
+      {
+        "path": "apps/api/test/shutdown.test.ts",
+        "sha256": "881e4595e49a4191ac8ac9c8d602e29c40ada347a12daf82ede9c7e95fa798eb"
+      },
+      {
+        "path": "apps/web/test/camera.test.ts",
+        "sha256": "1abf8b88692fc2c0d8058a25e981fbb7cb23aba12e839b098ffa019aeaa7d77c"
+      },
+      {
+        "path": "apps/web/test/errors.test.ts",
+        "sha256": "2d3445dffbae2c92a24517fc8650c48f4e06728f32828de279884497214adafb"
+      },
+      {
+        "path": "foundry.toml",
+        "sha256": "d560410676ba1695387548cca9265657a4ef163c6ddea43335669cb0f41f427c"
+      },
+      {
+        "path": "packages/contracts/test/EventTicketDisputePrototype.ts",
+        "sha256": "95bd6c76ce399beed480ee494112b034bc80b5f760fe7b5cf8b1de5597e435da"
+      },
+      {
+        "path": "packages/contracts/test/EventTicketNFT.ts",
+        "sha256": "5a6b3abbcbe5abc05a8763408f75e00059e85ef4ff1c95c834c6bfe4b03fc15a"
+      },
+      {
+        "path": "packages/contracts/test/EventTicketNFTV2.ts",
+        "sha256": "81a14ce1c3f6021fde51f1793f77ab479e3366495204872308c9e38f47787069"
+      },
+      {
+        "path": "packages/contracts/test/EventTicketNFTV3.ts",
+        "sha256": "96eb995c1e7e4999320a4678a4f9c5471d440c5cef3f007a671d863df1c3b2bf"
+      },
+      {
+        "path": "packages/contracts/test/EventTicketNFTV4.ts",
+        "sha256": "e100fbe904c7dc01fdf5025478180f7165508ee64c9fd09ea2ca315fc9e4c3c0"
+      },
+      {
+        "path": "scripts/benchmark.ts",
+        "sha256": "873dc55cdda8c0d7feb9a90f0dd806c5a5fdbd136c11e1ad8a604ad3922a4acf"
+      },
+      {
+        "path": "scripts/browser-financial.ts",
+        "sha256": "59356cbff2995282c057af1c3da58a7bed44d63a74d1ce9cd2bc5586eec97a54"
+      },
+      {
+        "path": "scripts/browser-test.ts",
+        "sha256": "b1b880920ed7d8890eb8149b005fe0694f7b96597c9dd1e0ac7195a0c58d9ea5"
+      },
+      {
+        "path": "scripts/integration.ts",
+        "sha256": "ffebb7bb0c0a1a20c7b0cc71cd72f079b084c74bf9d749d504e19a31fdf325b7"
+      },
+      {
+        "path": "scripts/load-benchmark.ts",
+        "sha256": "ffc2781b9521b91843d9dd61981bb092e4cecac46e2f42487fe37b7f72f235d8"
+      },
+      {
+        "path": "scripts/v6-evidence.mjs",
+        "sha256": "144e32d5df184eeea9dde31e77a0ba121bb8a33c5cfa86850aadac33c4a03f6f"
+      },
+      {
+        "path": "scripts/v631-fingerprint.mjs",
+        "sha256": "53fed804741982387a678b636de52d4626a4fa0852d396b481053b280567ba50"
+      },
+      {
+        "path": "scripts/v631-verify-evidence.py",
+        "sha256": "780a71a07926e4830af432659de85b7ed9843f02668710a2d1457f5cfe93950e"
+      },
+      {
+        "path": "tests/security/escrow-model.py",
+        "sha256": "b2b7ab3d0f95d89bc36a2dbf917c033d26f53728a6958fd96acc7235122d5860"
+      },
+      {
+        "path": "tests/security/forge/Escrow.t.sol",
+        "sha256": "3f7d7c6c2f04fceaa0f8a22d8d79fffd4a9b429926115de4af26fca342c23ee5"
+      },
+      {
+        "path": "tests/security/forge/EscrowSymbolic.t.sol",
+        "sha256": "55f6efd6b3db4be769fbe98111ec747144daefc765309614b71f831861a10fa3"
+      },
+      {
+        "path": "tests/security/forge/GovernanceV4.t.sol",
+        "sha256": "a56d71f3547b8d783f3d2838346455395a9f28aa50321635ac876ecbb5830051"
+      }
+    ]
+  },
+  "infrastructure": {
+    "sha256": "9cc6a2c8f1b155e825b85067be67204f1c87092088c9b7af747a26f3956a4699",
+    "files": [
+      {
+        "path": ".github/workflows/verification.yml",
+        "sha256": "ce5fdf725bc93b3dcbd5b550a5e17f83dee0d76984d6cc1074194c482d6127de"
+      },
+      {
+        "path": "docker-compose.yml",
+        "sha256": "592c716a0b74aff7edda628ab4ea9b973d3c3fcd0681680bdf40c95e582718d9"
+      },
+      {
+        "path": "infra/Dockerfile",
+        "sha256": "3e82ba96dc6d381bd8130e49fb4d9fc57958c5d284f9ce6c00d865d43633fd40"
+      },
+      {
+        "path": "infra/Dockerfile.grafana",
+        "sha256": "f7fafdc71b861cabee1db29534d374bf6251aaed2e9e4398c671f3cc0151443f"
+      },
+      {
+        "path": "infra/compose.monitoring-hardened.yml",
+        "sha256": "fb42d378b720ede9f2d755d16a31daa9aca2f3d27d524c4c17f1573b9ab2a48b"
+      },
+      {
+        "path": "infra/compose.staging.yml",
+        "sha256": "a3afbbcb835ef9614b2f14a05584fb80190e397894bbc787a90a99738555eaf5"
+      },
+      {
+        "path": "infra/monitoring/alertmanager.yml",
+        "sha256": "b02750646ff2bd23e509b69dd314b33ba68f365cccbb7bed3c5f636a28d9ae62"
+      },
+      {
+        "path": "infra/monitoring/alerts.yml",
+        "sha256": "28752a7dd8fc5883561ae6b903e5fde9ee4a9c241a711e08867653cc7def447d"
+      },
+      {
+        "path": "infra/monitoring/grafana/dashboard.json",
+        "sha256": "10fad5225d247ee2be8a5110a462e9c94c655c89844b44ca654b20de741d0409"
+      },
+      {
+        "path": "infra/monitoring/grafana/provisioning/dashboards/nfticket.yml",
+        "sha256": "389ca7cbde52f9cc4fc0a871924c02a9a2401ea65e2c2a26652187c03656b36d"
+      },
+      {
+        "path": "infra/monitoring/grafana/provisioning/datasources/prometheus.yml",
+        "sha256": "79c2819c5ddacb761ea86c5c66588f0a4623767c7436f295a917d12d3157a60c"
+      },
+      {
+        "path": "infra/monitoring/local-alerts.mjs",
+        "sha256": "70ce61505a78420807c56f790da6b5ab0009e83b300a862d6c401c23f2e2effc"
+      },
+      {
+        "path": "infra/monitoring/prometheus.yml",
+        "sha256": "e3ad38f2bc22cf217067ccc57eee1bc35ae5be92c5fcdc48f12acd9403a3ed3d"
+      },
+      {
+        "path": "infra/nginx.conf",
+        "sha256": "51d37138273848735ae37231c8b86610e8d0a7adcd3c026f3b3d8446481e6285"
+      },
+      {
+        "path": "infra/staging.env.example",
+        "sha256": "a8111ffd9d7cfdad3dc36f8cb85f091dc76598c8ace331f1ebf1025ae74ed76c"
+      }
+    ]
+  },
+  "packaging": {
+    "sha256": "2e8567f7363d3a4ce3170aa017d857f0cd4588b59312f864beb641ecda71d818",
+    "files": [
+      {
+        "path": "scripts/handoff-v6.py",
+        "sha256": "1dec7ac7205a2019d4ae92d819a55a279461347334aee58eedec08d614d2d090"
+      },
+      {
+        "path": "scripts/handoff-v631-completion.py",
+        "sha256": "22cdf779bbf40b9416aee03ba13e9b4995883e507868291f16686f8c548a2edd"
+      },
+      {
+        "path": "scripts/handoff.py",
+        "sha256": "deb7a94a959e818145eebd8644ed86e568496bfa25cc152193257b11d6664824"
+      },
+      {
+        "path": "scripts/handoff_check.py",
+        "sha256": "119c357f50e3af97ae492a1cdc4ee6e0c7a692f20259d1ee1114f8261093aed0"
+      },
+      {
+        "path": "scripts/release.py",
+        "sha256": "e88f41c068823003bf1c172f30ed6e805a2bbfacdc40c43b89cfc8c6ae5b30e3"
+      },
+      {
+        "path": "scripts/release_security.py",
+        "sha256": "d18e31428230bc322f49fe7db743aeaa783ee9676eab92c39daba20ae77fc2c5"
+      },
+      {
+        "path": "scripts/release_test.py",
+        "sha256": "1af1f48ca17446423dfd28b5321a7215d5f0f2709f219326d2f707c9700723cb"
+      }
+    ]
+  },
+  "contracts": {
+    "EventTicketNFT": {
+      "sourceSha256": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+      "abiSha256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+      "creationBytecodeKeccak256": "0xd13805fa1080d972ad157f74bb46bd7dc984960fa76fb31b2dd76b7a417b8b5e",
+      "runtimeTemplateKeccak256": "0x6587f48f04a8e4e08384543c5c6ccbec97bd328c8b488d59ef795989e9f43c1a"
+    },
+    "EventTicketNFTV2": {
+      "sourceSha256": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+      "abiSha256": "d3ec9cf9a61893a0602a7cd80578da231968f0f0a5aa8726f5748bded59f13a4",
+      "creationBytecodeKeccak256": "0xb273438003fc6e68aac226c933dde8628c9aa268dc54df799be521797d3cc034",
+      "runtimeTemplateKeccak256": "0xc22195b3b6a446b1f24a5edbf00633e4e283e8ee92f467360f7013bf08413ea9"
+    },
+    "EventTicketNFTV3": {
+      "sourceSha256": "d0db684d749a7f79214aa67868c29cd32984e7e4868bb20667b51421c48849c5",
+      "abiSha256": "a4add0c76b5b5d68589b9cf7ced8648aa3d1b2d9334be79c74c42738ee077ca4",
+      "creationBytecodeKeccak256": "0x8fc0468dd66d85bceb53b6678c94a2d2f0b231a9962caaf1dce5663e863b0445",
+      "runtimeTemplateKeccak256": "0x1366d82b03840ce24e613d666ea3b2b516faff8774780fcd8f3eb87751b09757"
+    },
+    "EventTicketNFTV4": {
+      "sourceSha256": "c8614ac3cfc163d4f75fdfba6187d3155815e998d86d16641b3f13f11be76a39",
+      "abiSha256": "2f39cd220034261852a9bfc498ee3757e403cb9f60fd980a59944dd7307918f4",
+      "creationBytecodeKeccak256": "0x1d2394c7251e6b8474082109afb396d885ad6f75b41c5cedb0d17f7b99d2856c",
+      "runtimeTemplateKeccak256": "0xfc2af929fccd39d5eec6284d213d6385385f5c16d30bea797386bfdc4b319990"
+    }
+  },
+  "financialCoreSha256": "0b9c8edaab097ac605a570d027246f4437ac98cba6b1bb89b9d7d1dc6b660ba9",
+  "safe": {
+    "packageArtifactSha256": "6bf7c1e86f9c6af3e70e96538002258aeb89846dffd73cf04906d622872cc2e5",
+    "runtimeKeccak256": "0xdda019cbd7c867a533a2a86e5c53434fdc50b13122b5a5ddb4a8df61b31c20f2"
+  }
+}

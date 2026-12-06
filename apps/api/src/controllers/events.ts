@@ -17,7 +17,8 @@ export function eventController(chain: ChainService, events: EventService, index
   return {
     overview: async (_req, res) => {
       const address = sessionAddress(res);
-      const [all] = await Promise.all([events.organized(address), indexer.sync()]);
+      const [roles] = await Promise.all([chain.roles(address), indexer.sync()]);
+      const all = roles.admin ? await events.all() : await events.organized(address);
       const filter = { scope: chain.scope, eventId: { $in: all.map(e => e.eventId) } };
       const [checkedIn, transactions] = await Promise.all([CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }), TransactionModel.find({ ...filter, type: { $in: financialLogTypes } }).sort({ blockNumber: -1, logIndex: -1 }).limit(25).lean()]);
       res.json({ totalEvents: all.length, sold: all.reduce((n, e) => n + e.sold, 0), revenue: all.reduce((n, e) => n + BigInt(e.revenue), 0n).toString(), withdrawable: all.reduce((n, e) => n + BigInt(e.withdrawable), 0n).toString(), checkedIn, transactions });

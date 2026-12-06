@@ -34,8 +34,12 @@ export function checkinController(chain: ChainService, events: EventService, ind
       await chain.requireStaff(eventId, sessionAddress(res));
       await indexer.sync();
       const filter = { scope: chain.scope, eventId };
-      const [items, total] = await Promise.all([CheckinLogModel.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(), CheckinLogModel.countDocuments(filter)]);
-      res.json({ items, total, page, limit });
+      const [items, total, confirmed] = await Promise.all([
+        CheckinLogModel.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+        CheckinLogModel.countDocuments(filter),
+        CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }),
+      ]);
+      res.json({ items, total, confirmed, page, limit });
     },
   };
 }

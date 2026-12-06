@@ -77,7 +77,7 @@ export function createApp(chain: ChainService, options: { sharedLimits?: boolean
     await chain.assertReady();
     // RPC credentials must never be sent to the browser. Local public RPC is safe to expose.
     const { rpcUrl: _rpcUrl, ...deployment } = chain.deployment;
-    res.json({ deployment: { ...deployment, ...(deployment.chainId === 31337 ? { rpcUrl: 'http://127.0.0.1:8545' } : {}) }, proofTtl: 90, confirmations: env.CONFIRMATIONS });
+    res.json({ deployment: { ...deployment, ...(deployment.chainId === 31337 ? { rpcUrl: env.RPC_URL } : {}) }, proofTtl: 90, confirmations: env.CONFIRMATIONS });
   });
   app.get('/api/uploads/:filename', uploads.get);
   app.use('/api', (_req, res, next) => {

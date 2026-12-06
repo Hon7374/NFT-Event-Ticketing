@@ -142,7 +142,7 @@ export function EventGovernance({ eventId }: { eventId: string }) {
   const status = current.data;
   if (!status) return null;
   const timedOut = status.phase === 'DISPUTED' && status.chainTimestamp >= status.resolutionEndsAt;
-  return <section className="panel">
+  return <section className="panel event-governance">
     <h2>Phân xử và quyết toán</h2>
     <p>{phaseLabels[status.phase]} · {status.disputeCount} khiếu nại</p>
     <p>Hạn khiếu nại {dateTime(status.filingEndsAt)}. Hạn phân xử {dateTime(status.resolutionEndsAt)}.</p>

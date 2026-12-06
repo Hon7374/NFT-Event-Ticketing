@@ -529,4 +529,26 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
     } finally { await EventModel.deleteMany({_id:{$in:[foreign._id,draft._id]}}); }
   });
 
+  it('shows admins system-wide event totals while organizers see only their own events', async () => {
+    const role = await c.getFunction('ORGANIZER_ROLE')();
+    const organizerAddress = await stranger.getAddress();
+    await (await c.getFunction('grantRole')(role, organizerAddress)).wait();
+    const now = Math.max(await chain.now(), Math.floor(Date.now() / 1000));
+    await (await c.connect(stranger).getFunction('createEvent')(
+      price, 1, now - 1, now + 600, now + 900, now + 3600, 'system-wide-overview-fixture',
+    )).wait();
+    await indexer.sync();
+
+    const publicEvents = await request(app).get('/api/events?limit=50').expect(200);
+    const adminOverview = await request(app).get('/api/statistics/overview').set('Cookie', adminCookie).expect(200);
+    assert.equal(adminOverview.body.totalEvents, publicEvents.body.total);
+
+    const organizerCookie = (await login(stranger)).cookie;
+    const organizerEvents = await request(app).get('/api/events?managed=true&limit=50').set('Cookie', organizerCookie).expect(200);
+    const organizerOverview = await request(app).get('/api/statistics/overview').set('Cookie', organizerCookie).expect(200);
+    assert.equal(organizerEvents.body.total, 1);
+    assert.equal(organizerOverview.body.totalEvents, 1);
+    assert.equal(organizerEvents.body.items[0].organizer, organizerAddress.toLowerCase());
+  });
+
 });

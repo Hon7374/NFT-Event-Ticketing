@@ -17,7 +17,7 @@ function CheckinContent({ events }: { events: EventView[] }) {
   const wallet = useWallet(), tx = useTransaction(); const [eventId, setEventId] = useState(''), [raw, setRaw] = useState(''), [camera, setCamera] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null), [verified, setVerified] = useState<{ proof: CheckinProof; ticket: TicketView } | null>(null), [now, setNow] = useState(Date.now());
   const selectedEvent = events.find(event => event.eventId === eventId);
   const checkinProblem = selectedEvent ? checkinUnavailable(selectedEvent, now) : null;
-  const { data: history, loading: historyLoading, error: historyError, reload: reloadHistory } = useRemote<{ items: CheckinLogView[] }>(selectedEvent ? `/checkin/history?eventId=${selectedEvent.eventId}&limit=20` : null, wallet.revision);
+  const { data: history, loading: historyLoading, error: historyError, reload: reloadHistory } = useRemote<{ items: CheckinLogView[]; total: number; confirmed: number }>(selectedEvent ? `/checkin/history?eventId=${selectedEvent.eventId}&limit=20` : null, wallet.revision);
   useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
   const verification = useRef(0);
   const verifying = useRef(false);
@@ -77,15 +77,46 @@ function CheckinContent({ events }: { events: EventView[] }) {
     if (receipt) toast.success('Check-in thành công trên Blockchain.');
   }
   const expired = verified ? verified.proof.deadline <= Math.floor(now / 1000) : false;
-  return <><div className="checkin-selector panel"><label className="field">Sự kiện đang kiểm soát<select disabled={busy || tx.busy} aria-label="Sự kiện check-in" value={eventId} onChange={ev => { invalidate(); setEventId(ev.target.value); setCamera(false); }}><option value="">Chọn sự kiện được phân quyền</option>{events.map(e => <option key={e.eventId} value={e.eventId}>{e.name} (#{e.eventId})</option>)}</select></label><span><ShieldCheck size={18}/>Ví nhân viên: {short(wallet.address!)}</span></div>{selectedEvent && !checkinProblem ? <div className="checkin-grid"><section className="panel scanner-panel"><div className="panel-title"><h2>Quét vé tại cổng</h2><ScanLine size={24}/></div><div className="camera-area">{camera ? <CameraScanner onScan={value => { invalidate(value); setCamera(false); toast.success('Đã đọc QR. Nhấn kiểm tra để xác minh vé.'); }}/> : <><span className="scan-frame"><QrIcon/></span><p>Đưa mã QR vào khung hình</p><small>Dùng camera, chọn ảnh QR hoặc dán dữ liệu vé.</small></>}</div><button className="btn secondary full" disabled={busy || tx.busy} onClick={() => { invalidate(); setCamera(v => !v); }}>{camera ? <CameraOff size={18}/> : <Camera size={18}/>}{camera ? 'Tắt camera' : 'Bật camera quét QR'}</button>
-    <label className="field manual-qr">Chọn ảnh QR từ máy
-      <input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy || tx.busy} onChange={ev => {
-        const file = ev.currentTarget.files?.[0];
-        ev.currentTarget.value = '';
-        if (file) void readQrImage(file);
-      }}/>
-    </label>{reading && <p role="status">Đang đọc ảnh QR…</p>}
-    <label className="field manual-qr">Hoặc nhập dữ liệu QR thủ công<textarea disabled={busy || tx.busy} aria-label="Dữ liệu QR check-in" rows={5} value={raw} onChange={e => { invalidate(e.target.value); setCamera(false); }} placeholder="Dán toàn bộ JSON từ mã QR của người tham dự" maxLength={10000}/></label><button className="btn primary full" disabled={!raw.trim() || busy || tx.busy} onClick={() => void verify()}><ShieldCheck size={18}/>{busy ? 'Đang xác minh…' : 'Kiểm tra vé'}</button></section><div><section className="panel verify-panel"><h2>Kết quả xác thực</h2>{error ? <div className="verification-error" role="alert"><ShieldCheck size={35}/><h3>Không thể chấp nhận vé</h3><p>{error}</p></div> : verified ? <div className="verification-success"><CheckCircle2 size={42}/><h3>{expired ? 'QR đã hết hạn' : 'Vé hợp lệ'}</h3><p>{verified.ticket.event.name}</p><dl><dt>Token ID</dt><dd>#{verified.ticket.tokenId}</dd><dt>Chủ sở hữu</dt><dd title={verified.ticket.owner}>{short(verified.ticket.owner)}</dd><dt>Trạng thái</dt><dd>Chưa sử dụng</dd><dt>Hiệu lực QR</dt><dd>{Math.max(0, verified.proof.deadline - Math.floor(now / 1000))} giây</dd></dl><button className="btn primary full" disabled={expired || tx.busy} onClick={() => void checkin()}>{tx.busy ? 'Đang xác nhận…' : 'Xác nhận check-in qua MetaMask'}</button></div> : <Empty title={tx.state?.phase === 'success' ? 'Check-in thành công' : 'Chờ một tấm vé'} text={tx.state?.phase === 'success' ? 'Giao dịch đã được xác nhận. Sẵn sàng quét vé tiếp theo.' : 'Quét hoặc nhập QR để kiểm tra với Blockchain.'}/>}<TxNotice state={tx.state}/></section><div className="info-strip"><Clock3 size={20}/>Xác minh QR chưa sử dụng vé. Chỉ giao dịch check-in được xác nhận mới thay đổi trạng thái.</div></div></div> : <Empty title={selectedEvent ? 'Chưa thể check-in' : 'Chọn sự kiện để bắt đầu'} text={checkinProblem ?? 'Chọn một sự kiện bạn được phân công.'}/>}{selectedEvent && <section className="panel"><h2>Lịch sử kiểm tra & check-in</h2>{historyLoading ? <Loading text="Đang tải lịch sử…"/> : historyError ? <ErrorState message={historyError} retry={reloadHistory}/> : history?.items.length ? <div className="table-scroll"><table><thead><tr><th>Thời gian</th><th>Vé NFT</th><th>Kết quả</th><th>Giao dịch</th></tr></thead><tbody>{history.items.map((h, i) => <tr key={`${h.createdAt}:${i}`}><td>{new Date(h.createdAt).toLocaleTimeString('vi-VN')}</td><td>#{h.tokenId}</td><td><span className={`badge ${h.result === 'confirmed' ? 'open' : 'neutral'}`}>{resultLabels[h.result] ?? h.result}</span></td><td title={h.transactionHash}>{h.transactionHash ? short(h.transactionHash) : 'Chưa có giao dịch'}</td></tr>)}</tbody></table></div> : <p className="muted">Chưa có lịch sử kiểm tra.</p>}</section>}</>;
+  return <>
+    <div className="checkin-selector panel">
+      <label className="field">Sự kiện đang kiểm soát
+        <select disabled={busy || tx.busy} aria-label="Sự kiện check-in" value={eventId} onChange={ev => { invalidate(); setEventId(ev.target.value); setCamera(false); }}>
+          <option value="">Chọn sự kiện được phân quyền</option>
+          {events.map(e => <option key={e.eventId} value={e.eventId}>{e.name} (#{e.eventId})</option>)}
+        </select>
+      </label>
+      <span><ShieldCheck size={18}/>Ví nhân viên: {short(wallet.address!)}</span>
+    </div>
+    {selectedEvent && !checkinProblem && <section className="gate-summary" aria-label="Tình hình check-in">
+      <div className="gate-event-name"><span className="eyebrow">ĐANG KIỂM SOÁT</span><h2>{selectedEvent.name}</h2><span>{selectedEvent.location}</span></div>
+      <div className="gate-stat"><strong>{selectedEvent.sold}</strong><span>Vé đã bán</span></div>
+      <div className="gate-stat"><strong>{history?.confirmed ?? '—'}</strong><span>Đã check-in{historyLoading ? ' · đang tải' : ''}</span></div>
+      <div className="gate-stat"><strong>{history ? Math.max(0, selectedEvent.sold - history.confirmed) : '—'}</strong><span>Đã bán, chưa vào cổng</span></div>
+    </section>}
+    {selectedEvent && !checkinProblem ? <div className="checkin-grid">
+      <section className="panel scanner-panel">
+        <div className="panel-title"><div><span className="eyebrow">QUÉT VÉ</span><h2>Quét vé tại cổng</h2></div><ScanLine size={24}/></div>
+        <div className="camera-area">{camera ? <CameraScanner onScan={value => { invalidate(value); setCamera(false); toast.success('Đã đọc QR. Nhấn kiểm tra để xác minh vé.'); }}/> : <><span className="scan-frame"><QrIcon/></span><p>Camera sẵn sàng khi bạn bật quét</p><small>Chỉ giao dịch được xác nhận mới ghi nhận check-in.</small></>}</div>
+        <button className="btn primary full scanner-start" disabled={busy || tx.busy} onClick={() => { invalidate(); setCamera(v => !v); }}>{camera ? <CameraOff size={18}/> : <Camera size={18}/>} {camera ? 'Tắt camera' : 'Bật camera quét QR'}</button>
+        <details className="manual-entry"><summary>Quét từ ảnh hoặc nhập QR thủ công</summary>
+          <label className="field manual-qr">Chọn ảnh QR từ máy
+            <input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy || tx.busy} onChange={ev => { const file = ev.currentTarget.files?.[0]; ev.currentTarget.value = ''; if (file) void readQrImage(file); }}/>
+          </label>
+          {reading && <p role="status">Đang đọc ảnh QR…</p>}
+          <label className="field manual-qr">Dữ liệu QR<textarea disabled={busy || tx.busy} aria-label="Dữ liệu QR check-in" rows={5} value={raw} onChange={e => { invalidate(e.target.value); setCamera(false); }} placeholder="Dán dữ liệu QR của người tham dự" maxLength={10000}/></label>
+          <button className="btn secondary full" disabled={!raw.trim() || busy || tx.busy} onClick={() => void verify()}><ShieldCheck size={18}/>{busy ? 'Đang xác minh…' : 'Kiểm tra vé'}</button>
+        </details>
+      </section>
+      <div>
+        <section className="panel verify-panel"><span className="eyebrow">KẾT QUẢ XÁC MINH</span><h2>Trạng thái vé</h2>
+          {error ? <div className="verification-error" role="alert"><ShieldCheck size={35}/><h3>Không thể chấp nhận vé</h3><p>{error}</p></div> : verified ? <div className="verification-success"><CheckCircle2 size={42}/><h3>{expired ? 'QR đã hết hạn' : 'Vé hợp lệ'}</h3><p>{verified.ticket.event.name}</p><dl><dt>Token ID</dt><dd>#{verified.ticket.tokenId}</dd><dt>Chủ sở hữu</dt><dd title={verified.ticket.owner}>{short(verified.ticket.owner)}</dd><dt>Trạng thái</dt><dd>Chưa sử dụng</dd><dt>Hiệu lực QR</dt><dd>{Math.max(0, verified.proof.deadline - Math.floor(now / 1000))} giây</dd></dl><button className="btn primary full" disabled={expired || tx.busy} onClick={() => void checkin()}>{tx.busy ? 'Đang xác nhận…' : 'Xác nhận check-in qua MetaMask'}</button></div> : <Empty title={tx.state?.phase === 'success' ? 'Check-in thành công' : 'Chờ một tấm vé'} text={tx.state?.phase === 'success' ? 'Giao dịch đã được xác nhận. Sẵn sàng quét vé tiếp theo.' : 'Quét hoặc nhập QR để kiểm tra với Blockchain.'}/>}<TxNotice state={tx.state}/>
+        </section>
+        <div className="info-strip"><Clock3 size={20}/>Xác minh QR chưa sử dụng vé. Chỉ giao dịch được xác nhận trên Blockchain mới ghi nhận check-in.</div>
+      </div>
+    </div> : <Empty title={selectedEvent ? 'Chưa thể check-in' : 'Chọn sự kiện để bắt đầu'} text={checkinProblem ?? 'Chọn một sự kiện bạn được phân công.'}/>}
+    {selectedEvent && <section className="panel checkin-history"><div className="section-heading"><div><span className="eyebrow">HOẠT ĐỘNG TẠI CỔNG</span><h2>Lịch sử kiểm tra vé</h2></div><span className="badge neutral">{history?.total ?? 0} lượt ghi nhận</span></div>{historyLoading ? <Loading text="Đang tải lịch sử…"/> : historyError ? <ErrorState message={historyError} retry={reloadHistory}/> : history?.items.length ? <div className="table-scroll" role="region" aria-label="Lịch sử kiểm tra và check-in" tabIndex={0}><table><thead><tr><th>Thời gian</th><th>Vé NFT</th><th>Kết quả</th><th>Giao dịch</th></tr></thead><tbody>{history.items.map((h, i) => <tr key={`${h.createdAt}:${i}`}><td>{new Date(h.createdAt).toLocaleTimeString('vi-VN')}</td><td>#{h.tokenId}</td><td><span className={`badge ${h.result === 'confirmed' ? 'open' : 'neutral'}`}>{resultLabels[h.result] ?? h.result}</span></td><td title={h.transactionHash}>{h.transactionHash ? short(h.transactionHash) : 'Chưa có giao dịch'}</td></tr>)}</tbody></table></div> : <p className="muted">Chưa có lượt kiểm tra nào.</p>}</section>}
+  </>;
+
 }
 function QrIcon() { return <ScanLine size={76} strokeWidth={1}/>; }
 function CheckinWorkspace() {
