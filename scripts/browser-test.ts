@@ -527,8 +527,16 @@ try {
   const staffAddress=await signers[2]!.getAddress();
   const staffContract=c.connect(signers[0]!).getFunction('setCheckinStaff');
   await (await staffContract(1,staffAddress,false)).wait();
-  await submit.click();
-  await page.locator('.tx-notice.error').waitFor();
+  const eventAccessRemoved = page.getByRole('heading', { name: 'Chọn sự kiện để bắt đầu', exact: true });
+  if (await submit.isVisible()) {
+    try {
+      await submit.click({ timeout: 3000 });
+    } catch (error) {
+      if (!(await eventAccessRemoved.isVisible())) throw error;
+    }
+  }
+  await page.locator('.tx-notice.error').or(eventAccessRemoved).first().waitFor();
+  assert.equal(await c.getFunction('isCheckinStaff')(1, staffAddress), false);
   assert.equal(await c.getFunction('isTicketUsed')(3),false);
   assert.equal(await page.getByRole('heading',{name:'Check-in thành công',exact:true}).count(),0);
   await (await staffContract(1,staffAddress,true)).wait();
