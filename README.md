@@ -1,5 +1,24 @@
 # NFTicket — vé sự kiện ERC-721
 
+## V6.3.1 · Nghiệm thu học thuật trên Hardhat Local
+
+Dùng Node.js 22.13 trở lên. Từ thư mục gốc của kho mã trên Windows, chạy:
+
+```powershell
+npm.cmd ci
+$env:MONGODB_URI = 'mongodb://127.0.0.1:27017/nfticket_v631_demo'
+npm.cmd run start:local
+```
+
+Mở `http://localhost:5173`. MetaMask dùng RPC `http://127.0.0.1:8545`, chain ID `31337` và tài khoản Hardhat thử nghiệm. Chỉ thêm `-- --seed` vào lệnh khởi động khi tạo sandbox mới. Trình khởi động kiểm tra manifest V4 và các cổng trước khi dùng lại một phiên đang chạy.
+
+- [Hướng dẫn demo V4](docs/DEMO_V6_3.md)
+- [PDF nghiệm thu](docs/evidence/v6.3.1-academic/NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf) và [gói REVIEW](docs/evidence/v6.3.1-academic/NFTicket-V6.3.1-ACADEMIC-REVIEW.zip)
+- [Biên bản kiểm thử thiết bị](docs/evidence/v6.3.1-academic/MANUAL_ACCEPTANCE.md) và [các điều kiện triển khai còn mở](docs/MASTER_V6_3_1_FINAL_REPORT.md)
+
+Các hướng dẫn phiên bản trước được lưu bên dưới.
+
+
 ## V6.3 · Demo tài chính Hardhat Local
 
 V6.3 dùng V4 và Safe 2/3 với ETH giả lập. Buyer gửi khiếu nại kèm bằng chứng riêng tư, hội đồng duyệt quyết định, và chủ vé tự nhận hoàn tiền theo tỷ lệ đã được chốt. Xem [hướng dẫn chạy](docs/DEMO_V6_3.md), [quản trị tài chính](docs/architecture/FINANCIAL_GOVERNANCE_V6_3.md) và [báo cáo nghiệm thu](docs/MASTER_V6_3_FINAL_REPORT.md).

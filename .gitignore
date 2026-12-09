@@ -20,3 +20,9 @@ dist-submission/
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Local reports and editor caches
+playwright-report/
+.vite/
+.eslintcache
+.envrc.local
