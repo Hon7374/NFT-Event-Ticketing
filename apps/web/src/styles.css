@@ -375,7 +375,8 @@ dd { color: #263047; }
   .header-inner { flex-wrap: wrap; row-gap: 7px; padding-block: 10px; }
   .main-nav { order: 3; flex: 1 0 100%; flex-wrap: wrap; justify-content: flex-start; overflow: visible; gap: 2px 22px; border-top: 1px solid #edf0f4; padding-inline: 2px; }
   .main-nav a { flex: 0 0 auto; }
-  .workspace-topbar { min-height: 64px; }
+  .workspace-topbar { min-height: 64px; flex-wrap: wrap; }
+  .workspace-top-actions { flex-wrap: wrap; }
   .workspace-frame { min-height: calc(100vh - 64px); grid-template-columns: minmax(0, 1fr); }
   .workspace-sidebar { position: static; height: auto; min-height: 0; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px; }
   .sidebar-heading, .sidebar-divider, .sidebar-note, .workspace-sidebar > .public-link { display: none; }
@@ -429,10 +430,9 @@ dd { color: #263047; }
   .event-facts { grid-template-columns: minmax(0, 1fr); }
   .booking-card { padding: 20px; }
   .workspace-topbar { align-items: flex-start; gap: 12px; padding: 10px 14px; }
-  .workspace-topbar { flex-wrap: wrap; }
   .workspace-brand { gap: 10px; }
   .workspace-label, .topbar-divider { display: none; }
-  .workspace-top-actions { max-width: 100%; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: auto; }
+  .workspace-top-actions { max-width: 100%; justify-content: flex-end; gap: 6px; margin-left: auto; }
   .workspace-top-actions .network-status { max-width: 142px; min-height: 36px; overflow: hidden; padding: 6px 9px; font-size: 10px; text-overflow: ellipsis; }
   .workspace-top-actions .network-switch { max-width: 112px; min-height: 36px; overflow: hidden; padding: 6px 8px; font-size: 10px; text-overflow: ellipsis; }
   .workspace-top-actions .wallet-chip { max-width: 120px; }
