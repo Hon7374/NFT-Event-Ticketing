@@ -943,7 +943,8 @@ try {
   await organizerPage.locator('.admin-event').filter({ hasText: 'Sự kiện #1' }).getByRole('button', { name: 'Quản lý' }).click();
   await organizerPage.getByRole('button', { name: 'Hủy sự kiện', exact: true }).click();
   await organizerPage.getByRole('button', { name: 'Xác nhận hủy', exact: true }).click();
-  await organizerPage.getByText('Đã hủy', { exact: true }).first().waitFor();
+  const financialSummary = organizerPage.getByRole('region', { name: 'Tài chính sự kiện theo Blockchain' });
+  await financialSummary.getByText('Đã hủy', { exact: true }).waitFor();
   assert.equal(await c.getFunction('getEventLifecycle')(1), 6n);
 
   await buyerPage.goto(`${web}/my-tickets`);
