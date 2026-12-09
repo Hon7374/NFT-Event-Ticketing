@@ -1,0 +1,82 @@
+groups:
+  - name: nfticket
+    rules:
+      - alert: NFTicketAPIDown
+        expr: up{job="nfticket"} == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketMongoUnavailable
+        expr: nfticket_mongo_connected == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketChainUnavailable
+        expr: nfticket_chain_ready == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketIndexerBehind
+        expr: nfticket_indexer_confirmed_head - nfticket_indexer_cursor > 20 or nfticket_indexer_up == 0
+        for: 2m
+        labels: {severity: warning}
+      - alert: NFTicketAPILatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(nfticket_http_request_duration_seconds_bucket[5m]))) > 1
+        for: 5m
+        labels: {severity: warning}
+      - alert: NFTicketAPIErrorRate
+        expr: sum(rate(nfticket_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(nfticket_http_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels: {severity: warning}
+      - alert: NFTicketMemoryPressure
+        expr: nfticket_process_resident_bytes > 650000000
+        for: 5m
+        labels: {severity: warning}
+      - alert: NFTicketApiCpuSustained
+        expr: rate(nfticket_process_cpu_seconds_total[5m]) > 1.2
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "API is using over 1.2 CPU cores against its staging quota of 1.5 cores"}
+      - alert: NFTicketEscrowReconciliationMismatch
+        expr: nfticket_escrow_reconciliation_mismatch == 1
+        for: 2m
+        labels: {severity: critical}
+      - alert: NFTicketEscrowReconciliationUnavailable
+        expr: nfticket_escrow_reconciliation_available == 0
+        for: 3m
+        labels: {severity: warning}
+      - alert: NFTicketGovernanceTimeoutAvailable
+        expr: nfticket_governance_overdue_events > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "An isolated NFTicket event is eligible for timeout recovery"}
+
+      - alert: NFTicketBackupFailed
+        expr: nfticket_backup_last_attempt_failed == 1
+        for: 1m
+        labels: {severity: critical}
+      - alert: NFTicketBackupTooOld
+        expr: time() - nfticket_backup_last_success_unixtime > 90000
+        for: 5m
+        labels: {severity: warning}
+      - alert: NFTicketRestoreVerificationFailed
+        expr: nfticket_restore_last_attempt_failed == 1 or nfticket_restore_status_available == 0
+        for: 2m
+        labels: {severity: warning}
+      - alert: NFTicketUnexpectedRefundFailureRate
+        expr: increase(nfticket_financial_verification_failures_total{operation="refund"}[5m]) >= 3 and (increase(nfticket_financial_verification_failures_total{operation="refund"}[5m]) / clamp_min(increase(nfticket_financial_verification_requests_total{operation="refund"}[5m]), 1)) > 0.1
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketSettlementFailureRate
+        expr: increase(nfticket_financial_verification_failures_total{operation="settlement"}[5m]) >= 3 and (increase(nfticket_financial_verification_failures_total{operation="settlement"}[5m]) / clamp_min(increase(nfticket_financial_verification_requests_total{operation="settlement"}[5m]), 1)) > 0.1
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketWithdrawalFailureRate
+        expr: increase(nfticket_financial_verification_failures_total{operation="withdrawal"}[5m]) >= 3 and (increase(nfticket_financial_verification_failures_total{operation="withdrawal"}[5m]) / clamp_min(increase(nfticket_financial_verification_requests_total{operation="withdrawal"}[5m]), 1)) > 0.1
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketSharedLimiterUnavailable
+        expr: increase(nfticket_shared_limiter_failures_total[5m]) >= 3
+        for: 1m
+        labels: {severity: warning}
+      - alert: NFTicketIndexerRepeatedFailure
+        expr: nfticket_indexer_consecutive_failures >= 3
+        for: 1m
+        labels: {severity: critical}

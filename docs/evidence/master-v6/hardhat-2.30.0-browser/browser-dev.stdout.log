@@ -1,0 +1,4 @@
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts
+

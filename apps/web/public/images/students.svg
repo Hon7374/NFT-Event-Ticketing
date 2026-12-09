@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Student community event</title>
+  <desc id="desc">A lively campus gathering with a stage, students and warm lights.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#312e81"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fde68a" stop-opacity=".95"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" rx="36" fill="url(#bg)"/>
+  <path d="M190 0h165l250 525H440zM845 0h165L760 525H590z" fill="url(#light)" opacity=".6"/>
+  <path d="M0 490q175-80 350 0t350 0 350 0 350 0v185H0z" fill="#1e1b4b" opacity=".78"/>
+  <rect x="425" y="305" width="350" height="190" rx="18" fill="#f8fafc" opacity=".94"/>
+  <rect x="455" y="335" width="290" height="18" rx="9" fill="#8b5cf6"/>
+  <rect x="455" y="370" width="208" height="12" rx="6" fill="#cbd5e1"/>
+  <circle cx="550" cy="436" r="24" fill="#f59e0b"/><circle cx="650" cy="436" r="24" fill="#38bdf8"/>
+  <g fill="#f8fafc"><circle cx="145" cy="468" r="26"/><circle cx="250" cy="520" r="22"/><circle cx="355" cy="465" r="28"/><circle cx="845" cy="470" r="27"/><circle cx="950" cy="520" r="22"/><circle cx="1060" cy="460" r="29"/></g>
+  <g fill="#c4b5fd"><path d="M105 500h80l28 175H77z"/><path d="M215 545h70l25 130h-120z"/><path d="M310 500h90l30 175H280z"/><path d="M800 505h90l30 170H770z"/><path d="M915 545h70l24 130H890z"/><path d="M1010 498h100l34 177H980z"/></g>
+  <text x="600" y="104" fill="#fff" font-family="Arial,sans-serif" font-size="44" font-weight="700" text-anchor="middle">CAMPUS · CONNECT · CREATE</text>
+</svg>

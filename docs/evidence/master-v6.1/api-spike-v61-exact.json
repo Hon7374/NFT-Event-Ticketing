@@ -1,0 +1,309 @@
+{
+  "label": "spike-v61-exact",
+  "startedAt": "2026-12-02T08:49:32.480Z",
+  "endedAt": "2026-12-02T08:50:55.304Z",
+  "command": "npm run benchmark -- --label=spike-v61-exact",
+  "environment": {
+    "node": "v24.12.0",
+    "platform": "win32",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logicalCPUs": 20,
+    "ramBytes": 25459482624,
+    "network": "Loopback RPC and real MongoDB; no throttling",
+    "fixtures": "100 real on-chain events, 12 owned NFTs for measured queries",
+    "warmupsPerWorkload": 2,
+    "measuredRunsPerWorkload": 10
+  },
+  "checkinTimingMs": {
+    "submit": 81.15420000000086,
+    "waitForReceipt": 15.531199999999444,
+    "syncIncludingBacklog": 1480.729299999999
+  },
+  "results": [
+    {
+      "workload": "events-page-2-limit-12",
+      "samples": [
+        {
+          "elapsedMs": 83.92000000000007,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 90.8101000000006,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 91.65499999999884,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 86.99519999999939,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 74.92699999999968,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 84.35100000000057,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 96.95100000000093,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 82.16180000000168,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 76.73309999999947,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        },
+        {
+          "elapsedMs": 77.29100000000108,
+          "rpcRequests": 28,
+          "rpcMethods": {
+            "eth_chainId": 2,
+            "eth_getBlockByNumber": 1,
+            "eth_call": 25
+          },
+          "mongoQueries": {
+            "events.find": 1
+          }
+        }
+      ],
+      "p50Ms": 83.92000000000007,
+      "p95Ms": 96.95100000000093,
+      "sequentialRequestsPerSecond": 11.823193132332712,
+      "rssBytes": 283938816,
+      "responseFingerprint": "5f4ea50781779348cd6b68e7a2348e93425bc8f2e9d92d6af054325111cb0eaf"
+    },
+    {
+      "workload": "owner-12-same-event",
+      "samples": [
+        {
+          "elapsedMs": 125.10859999999957,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 116.19889999999941,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 91.08179999999993,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 114.16399999999885,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 125.09319999999934,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 121.17579999999907,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 94.59920000000056,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 89.83119999999872,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 205.91229999999996,
+          "rpcRequests": 39,
+          "rpcMethods": {
+            "eth_chainId": 8,
+            "eth_getTransactionReceipt": 1,
+            "eth_getCode": 1,
+            "eth_call": 28,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        },
+        {
+          "elapsedMs": 119.28319999999985,
+          "rpcRequests": 32,
+          "rpcMethods": {
+            "eth_call": 27,
+            "eth_chainId": 4,
+            "eth_getBlockByNumber": 1
+          },
+          "mongoQueries": {
+            "events.findOne": 1
+          }
+        }
+      ],
+      "p50Ms": 116.19889999999941,
+      "p95Ms": 205.91229999999996,
+      "sequentialRequestsPerSecond": 8.31636655949091,
+      "rssBytes": 279408640,
+      "responseFingerprint": "d6b25c64114359de24ea8959057b8bda4d3258a18cfde5e0953b73bb80d2cb37"
+    }
+  ],
+  "gas": {
+    "scope": "Actual gasUsed from isolated EVM receipts, not mainnet cost or gas optimization claim",
+    "createEvent": {
+      "gasUsed": "351236",
+      "hash": "0x434b4780456944411b24b1acb6bd56b12c7669a9f037128602190dd3f32af3c4"
+    },
+    "buyAndMintOne": {
+      "gasUsed": "225736",
+      "hash": "0x98a33699badee1eb215d269d8ea6e811147f58d176d95e80c70ecc83e000c4d8"
+    },
+    "checkin": {
+      "gasUsed": "128208",
+      "hash": "0xad4fd62dec252eb428021b8932b1701f3cd1101de78ef631c35ee1da14d35d23"
+    },
+    "withdraw": {
+      "gasUsed": "89508",
+      "hash": "0x2743532ae03df63325e3c477956fc847228088548138112613084c4dbb8c7efb"
+    }
+  },
+  "contractVersion": 2,
+  "refundGas": "117031",
+  "originalMongoAndBlockchainUntouched": true,
+  "passed": true
+}

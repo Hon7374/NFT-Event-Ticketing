@@ -1,0 +1,56 @@
+﻿[
+    {
+        "image":  "nfticket-v61-candidate:api",
+        "id":  "sha256:07531cfaf15a46fec6168d5fb7b1f7a734d79a2c49f601de29517415fab5af1e",
+        "digests":  [
+                        "nfticket-v61-candidate@sha256:07531cfaf15a46fec6168d5fb7b1f7a734d79a2c49f601de29517415fab5af1e"
+                    ],
+        "user":  "node",
+        "created":  "2026-12-02T08:47:37.08398856Z"
+    },
+    {
+        "image":  "nfticket-v61-candidate:web",
+        "id":  "sha256:97286fe5dc9046a5085fd42d0d44530fd20c155104a88d4dc7ddb8c0d0f4ea9f",
+        "digests":  [
+                        "nfticket-v61-candidate@sha256:97286fe5dc9046a5085fd42d0d44530fd20c155104a88d4dc7ddb8c0d0f4ea9f"
+                    ],
+        "user":  "101",
+        "created":  "2026-12-02T08:47:49.824498025Z"
+    },
+    {
+        "image":  "prom/prometheus:v3.8.0",
+        "id":  "sha256:d936808bdea528155c0154a922cd42fd75716b8bb7ba302641350f9f3eaeba09",
+        "digests":  [
+                        "prom/prometheus@sha256:d936808bdea528155c0154a922cd42fd75716b8bb7ba302641350f9f3eaeba09"
+                    ],
+        "user":  "nobody",
+        "created":  "2025-12-02T09:56:58.997476181Z"
+    },
+    {
+        "image":  "prom/alertmanager:v0.30.0",
+        "id":  "sha256:abb750ac7b63116761c16dd481ae92496fbe04721686c0920f0fa4d0728cd4a6",
+        "digests":  [
+                        "prom/alertmanager@sha256:abb750ac7b63116761c16dd481ae92496fbe04721686c0920f0fa4d0728cd4a6"
+                    ],
+        "user":  "nobody",
+        "created":  "2025-12-15T16:14:16.508010484Z"
+    },
+    {
+        "image":  "grafana/grafana:12.3.0",
+        "id":  "sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8",
+        "digests":  [
+                        "grafana/grafana@sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8"
+                    ],
+        "user":  "472",
+        "created":  "2025-11-19T10:05:50.933932173Z"
+    },
+    {
+        "image":  "node:24.14.1-bookworm-slim",
+        "id":  "sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c",
+        "digests":  [
+                        "node@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c"
+                    ],
+        "user":  null,
+        "created":  "2026-04-07T02:02:16.404507929Z"
+    }
+]

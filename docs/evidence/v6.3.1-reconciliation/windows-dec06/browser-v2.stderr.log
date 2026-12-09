@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for locator('.admin-event').filter({ hasText: 'Sự kiện #1' }).getByRole('button', { name: 'Quản lý' })
+
+    at <anonymous> (C:\Users\ADMIN\OneDrive\Desktop\NgoVanDuc\HỌC TẬP\Blockchain\NFTicket-V6.3.1-GitHub\scripts\browser-financial.ts:731:122) {
+  log: [
+    "  - waiting for locator('.admin-event').filter({ hasText: 'Sự kiện #1' }).getByRole('button', { name: 'Quản lý' })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.14.1

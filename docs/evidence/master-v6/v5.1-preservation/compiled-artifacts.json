@@ -1,0 +1,96 @@
+﻿{
+  "reference": {
+    "workspace": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V5.1-Baseline",
+    "solc": "0.8.28+commit.7893614a",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "cancun",
+    "remappings": [
+      "project/:@openzeppelin/contracts/=npm/@openzeppelin/contracts@5.6.1/"
+    ],
+    "sourceName": "project/contracts/EventTicketNFT.sol",
+    "compiledSourceSha256": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+    "abiSha256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+    "creation": {
+      "fullHexSha256": "42d7925894e90417b8e0876e2dd2d39d85bec576978e2e1b83c95e4644e4eaf9",
+      "executableSha256": "f83a365ff53c1ee53f1cb408a190a65f4ebb668e3ce34c5df0a13d472a212094",
+      "metadataSha256": "f3c710f57a1534cc08dbe6b7160a392d6d9f91df4f43c08d00d3908630304f87",
+      "bytes": 14132
+    },
+    "runtime": {
+      "fullHexSha256": "84113a7ddb4a95f91dc9b1db096c4ce2f1c7a941d98a2551eea9980f6d739533",
+      "executableSha256": "5ea3a4afe709a52651b0eeaa2e6012efeb59cd14f75f0e48640160c3aac0d0c4",
+      "metadataSha256": "f3c710f57a1534cc08dbe6b7160a392d6d9f91df4f43c08d00d3908630304f87",
+      "bytes": 12801
+    },
+    "typedDataSourceSha256": "9858c29b57387c123318eca481bf79f5cb872f2a3f46732c536d58ef3b80a85a"
+  },
+  "comparison": [
+    {
+      "workspace": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH324",
+      "solc": "0.8.28+commit.7893614a",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "evmVersion": "cancun",
+      "remappings": [
+        "project/:@openzeppelin/contracts/=npm/@openzeppelin/contracts@5.6.1/"
+      ],
+      "sourceName": "project/contracts/EventTicketNFT.sol",
+      "compiledSourceSha256": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+      "abiSha256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+      "creation": {
+        "fullHexSha256": "42d7925894e90417b8e0876e2dd2d39d85bec576978e2e1b83c95e4644e4eaf9",
+        "executableSha256": "f83a365ff53c1ee53f1cb408a190a65f4ebb668e3ce34c5df0a13d472a212094",
+        "metadataSha256": "f3c710f57a1534cc08dbe6b7160a392d6d9f91df4f43c08d00d3908630304f87",
+        "bytes": 14132
+      },
+      "runtime": {
+        "fullHexSha256": "84113a7ddb4a95f91dc9b1db096c4ce2f1c7a941d98a2551eea9980f6d739533",
+        "executableSha256": "5ea3a4afe709a52651b0eeaa2e6012efeb59cd14f75f0e48640160c3aac0d0c4",
+        "metadataSha256": "f3c710f57a1534cc08dbe6b7160a392d6d9f91df4f43c08d00d3908630304f87",
+        "bytes": 12801
+      },
+      "typedDataSourceSha256": "9858c29b57387c123318eca481bf79f5cb872f2a3f46732c536d58ef3b80a85a",
+      "identicalAbi": true,
+      "identicalCompiler": true,
+      "identicalExecutableBytecode": true,
+      "identicalFullBytecode": true,
+      "identicalTypedDataSource": true
+    },
+    {
+      "workspace": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH230",
+      "solc": "0.8.28+commit.7893614a",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "evmVersion": "cancun",
+      "remappings": [],
+      "sourceName": "contracts/EventTicketNFT.sol",
+      "compiledSourceSha256": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+      "abiSha256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+      "creation": {
+        "fullHexSha256": "421ba9cd122b6e2102ac8e1fa7d7226d964b7675bde9748520a1000e59cb165e",
+        "executableSha256": "f83a365ff53c1ee53f1cb408a190a65f4ebb668e3ce34c5df0a13d472a212094",
+        "metadataSha256": "275ffd5c5d787902a43cb845619117471a7ab97d5dfa5ef6500695100fcb8345",
+        "bytes": 14132
+      },
+      "runtime": {
+        "fullHexSha256": "7e6294ad0da8d657d6c51146425fc8a8acf2ac07395b4a86a7028224da23bace",
+        "executableSha256": "5ea3a4afe709a52651b0eeaa2e6012efeb59cd14f75f0e48640160c3aac0d0c4",
+        "metadataSha256": "275ffd5c5d787902a43cb845619117471a7ab97d5dfa5ef6500695100fcb8345",
+        "bytes": 12801
+      },
+      "typedDataSourceSha256": "9858c29b57387c123318eca481bf79f5cb872f2a3f46732c536d58ef3b80a85a",
+      "identicalAbi": true,
+      "identicalCompiler": true,
+      "identicalExecutableBytecode": true,
+      "identicalFullBytecode": false,
+      "identicalTypedDataSource": true
+    }
+  ]
+}

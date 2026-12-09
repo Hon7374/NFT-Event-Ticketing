@@ -1,0 +1,18 @@
+{
+  "solver": "5.4.1",
+  "model": "V2 abstract financial transitions",
+  "meaning": "UNSAT for a violation of the transition invariants under model assumptions",
+  "assumptions": [
+    "authorized state transitions",
+    "refund amount at most event liability",
+    "reverted transfers leave state unchanged",
+    "other events held constant"
+  ],
+  "results": {
+    "purchase": "unsat",
+    "cancel": "unsat",
+    "refund": "unsat",
+    "finalize": "unsat",
+    "withdraw": "unsat"
+  }
+}

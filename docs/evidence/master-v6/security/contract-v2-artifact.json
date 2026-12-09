@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-02T04:08:44.248Z",
+  "compiler": "0.8.28+commit.7893614a",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "cancun",
+  "sourceSha256": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+  "compilerInputSourceSha256": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+  "creationBytecodeSha256": "488d9ef2d85d02a4c77765c7c414ad2d1c8e97658eb0c2a40b11d7cd68d379d5",
+  "deployedBytecodeSha256": "da568b7a5d84047fe1860d6d72c7b530fb8e5761ccf9a42ac093bb8616d7156e",
+  "abiSha256": "d3ec9cf9a61893a0602a7cd80578da231968f0f0a5aa8726f5748bded59f13a4",
+  "dependencyFingerprint": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b"
+}

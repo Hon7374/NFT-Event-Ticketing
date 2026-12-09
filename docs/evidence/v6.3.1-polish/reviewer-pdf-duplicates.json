@@ -1,0 +1,59 @@
+{
+  "file": "docs\\evidence\\v6.3.1-reconciliation\\windows-dec06\\NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf",
+  "sha256": "7b8e74a9ca5dbe63e326f7d673447928cdf3128f42fb47a7d11b23613f2bbc93",
+  "pages": 22,
+  "duplicates": [
+    {
+      "decodedImageDigest": "a4ffb4e817607e61e15e5a867ad9ff18",
+      "locations": [
+        {
+          "page": 7,
+          "image": 1
+        },
+        {
+          "page": 10,
+          "image": 1
+        }
+      ]
+    },
+    {
+      "decodedImageDigest": "59094747d594f36bb11df01780a6077e",
+      "locations": [
+        {
+          "page": 10,
+          "image": 2
+        },
+        {
+          "page": 12,
+          "image": 1
+        }
+      ]
+    },
+    {
+      "decodedImageDigest": "1ee19e0dec9578413d0c9d39f20cd9a1",
+      "locations": [
+        {
+          "page": 14,
+          "image": 1
+        },
+        {
+          "page": 14,
+          "image": 2
+        }
+      ]
+    },
+    {
+      "decodedImageDigest": "f499afa789973d8879594ad031ca561b",
+      "locations": [
+        {
+          "page": 21,
+          "image": 3
+        },
+        {
+          "page": 21,
+          "image": 4
+        }
+      ]
+    }
+  ]
+}

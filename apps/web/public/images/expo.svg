@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs><linearGradient id="bg" x1="40" y1="0" x2="1080" y2="675" gradientUnits="userSpaceOnUse"><stop stop-color="#EEF5FF"/><stop offset="1" stop-color="#E9E2FF"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1200v675H0z"/><path d="M0 490h1200v185H0z" fill="#25355F"/>
+  <rect x="155" y="114" width="272" height="330" rx="14" fill="#fff"/><rect x="464" y="80" width="272" height="364" rx="14" fill="#fff"/><rect x="773" y="129" width="272" height="315" rx="14" fill="#fff"/>
+  <rect x="183" y="143" width="216" height="202" rx="8" fill="#DDE6FF"/><path d="m183 318 62-65 49 38 61-82 44 42v94H183v-27Z" fill="#5369B7"/><circle cx="337" cy="185" r="22" fill="#F4B95F"/>
+  <rect x="492" y="109" width="216" height="238" rx="8" fill="#F1EFFF"/><circle cx="600" cy="218" r="72" fill="#7057D9" fill-opacity=".82"/><path d="M535 249c42-62 91-63 130 0" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="600" cy="193" r="20" fill="#fff"/>
+  <rect x="801" y="158" width="216" height="190" rx="8" fill="#E7F5F2"/><path d="M837 306 893 230l45 42 47-67 32 43v58H837Z" fill="#398F8B"/><circle cx="958" cy="193" r="17" fill="#F4B95F"/>
+  <g fill="#CBD5F0"><rect x="183" y="370" width="170" height="12" rx="6"/><rect x="183" y="394" width="120" height="10" rx="5"/><rect x="492" y="374" width="170" height="12" rx="6"/><rect x="492" y="398" width="120" height="10" rx="5"/><rect x="801" y="374" width="170" height="12" rx="6"/><rect x="801" y="398" width="120" height="10" rx="5"/></g>
+  <text x="600" y="557" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="700" text-anchor="middle">TRIỂN LÃM SÁNG TẠO</text>
+</svg>

@@ -1,0 +1,26 @@
+﻿{
+  "archive": "D:/NFTicket-v63/dist-submission/v6.3.1-final/NFTicket-FINAL-HANDOFF-V6.3.1.zip",
+  "sha256": "bc3e20bbc08d3e18125a6485be20141fc3d574e062b77f73dbc47e69dda9b8d3",
+  "bytes": 18036564,
+  "bundleEntries": 52,
+  "verifiedArchives": [
+    "DEFENSE",
+    "DEMO",
+    "EVIDENCE",
+    "INFRASTRUCTURE",
+    "REVIEW",
+    "SMART-CONTRACT-AUDIT",
+    "SUBMISSION-SOURCE"
+  ],
+  "soak": {
+    "concurrency": 2,
+    "activeLoadMs": 1804338.2127999999,
+    "errors": 0,
+    "rateLimited": 0,
+    "reconciliationPassed": true,
+    "requests": 3450,
+    "workloads": 12,
+    "measurement": "docs/evidence/master-v6.3.1/performance/load-v631-final.json",
+    "sha256": "f48d51c7effef684626d2264cda14be01a5f4f0e42bd9f74173f7dcf8f044f9d"
+  }
+}

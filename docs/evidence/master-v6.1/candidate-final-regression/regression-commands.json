@@ -1,0 +1,364 @@
+{
+  "environment": {
+    "node": "v24.12.0",
+    "npm": "11.6.2",
+    "platform": "win32",
+    "arch": "x64",
+    "hardhat": "2.30.0",
+    "mongoSystemBinarySha256": "a8dd02ace2f649ff6cfd0b3ee3c6081b9e93b57fe5fc1719ba02252bca132111",
+    "usedSystemCertificateStore": false
+  },
+  "results": [
+    {
+      "name": "compile",
+      "command": [
+        "npm",
+        "run",
+        "compile"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:34:46.230Z",
+      "endedAt": "2026-12-02T08:34:47.433Z",
+      "durationMs": 1203,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "17f66a060c6aed27b45dc6491e32f7741f1501566e068af6c548978149fdb4d7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "16f23d7b0759c3bd4435aa6d53368feb52168766f77c06a3ece6ab64ba6ac1fe"
+      },
+      "logs": {
+        "stdout": {
+          "file": "compile.stdout.log",
+          "sha256": "617af2ecffbedafb80ad61ab35bc9b57d7ca65bea4861f7650d88bc08ab9df50"
+        },
+        "stderr": {
+          "file": "compile.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:34:47.438Z",
+      "endedAt": "2026-12-02T08:35:01.884Z",
+      "durationMs": 14446,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "17f66a060c6aed27b45dc6491e32f7741f1501566e068af6c548978149fdb4d7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "16f23d7b0759c3bd4435aa6d53368feb52168766f77c06a3ece6ab64ba6ac1fe"
+      },
+      "logs": {
+        "stdout": {
+          "file": "typecheck.stdout.log",
+          "sha256": "922c638bf539c9f0c3ab2d8083968ce2bde8685c6d9258df288f2cc8f0771be4"
+        },
+        "stderr": {
+          "file": "typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "lint",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:35:01.885Z",
+      "endedAt": "2026-12-02T08:35:04.407Z",
+      "durationMs": 2522,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "17f66a060c6aed27b45dc6491e32f7741f1501566e068af6c548978149fdb4d7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "16f23d7b0759c3bd4435aa6d53368feb52168766f77c06a3ece6ab64ba6ac1fe"
+      },
+      "logs": {
+        "stdout": {
+          "file": "lint.stdout.log",
+          "sha256": "fb2e3ae11fdfebbc98024c0149adefbac76b43267b169479e4453ef2410cdfd8"
+        },
+        "stderr": {
+          "file": "lint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "test",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:35:04.412Z",
+      "endedAt": "2026-12-02T08:35:36.974Z",
+      "durationMs": 32562,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "17f66a060c6aed27b45dc6491e32f7741f1501566e068af6c548978149fdb4d7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "16f23d7b0759c3bd4435aa6d53368feb52168766f77c06a3ece6ab64ba6ac1fe"
+      },
+      "logs": {
+        "stdout": {
+          "file": "test.stdout.log",
+          "sha256": "53ade25cfc6bde760f7691c2542efa34420d5dfa8c265cfc66da6bfefae9be46"
+        },
+        "stderr": {
+          "file": "test.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:35:36.975Z",
+      "endedAt": "2026-12-02T08:35:43.035Z",
+      "durationMs": 6060,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "17f66a060c6aed27b45dc6491e32f7741f1501566e068af6c548978149fdb4d7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "16f23d7b0759c3bd4435aa6d53368feb52168766f77c06a3ece6ab64ba6ac1fe"
+      },
+      "logs": {
+        "stdout": {
+          "file": "build.stdout.log",
+          "sha256": "92443b3ddf622a606828bac6803e76d2b8333ca02e4b3552b04244b45e7728ab"
+        },
+        "stderr": {
+          "file": "build.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "integration",
+      "command": [
+        "npm",
+        "run",
+        "test:integration"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:35:43.036Z",
+      "endedAt": "2026-12-02T08:36:09.332Z",
+      "durationMs": 26296,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "17f66a060c6aed27b45dc6491e32f7741f1501566e068af6c548978149fdb4d7",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "16f23d7b0759c3bd4435aa6d53368feb52168766f77c06a3ece6ab64ba6ac1fe"
+      },
+      "logs": {
+        "stdout": {
+          "file": "integration.stdout.log",
+          "sha256": "aa7b02475c718e1043d3e9050f3cfcaca930b14fbd42567d175eaa974c8a4a1d"
+        },
+        "stderr": {
+          "file": "integration.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "browser-dev",
+      "command": [
+        "npm",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:36:09.334Z",
+      "endedAt": "2026-12-02T08:36:36.812Z",
+      "durationMs": 27478,
+      "exitCode": 1,
+      "signal": null,
+      "source": {
+        "runtimeSource": "05ff5f549d00dc6eb72520f5017344137c4ca430f975664de195b432d0dc6219",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "ffa438fe49e2a93b2a7bace11d741f1929f22062fcb97838ee264d6412e84e18"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-dev.stdout.log",
+          "sha256": "fe8207ff04b3a7774427d0785dc58241a996541b49f4fc70f65d33f756d7ab33"
+        },
+        "stderr": {
+          "file": "browser-dev.stderr.log",
+          "sha256": "fe78c283ee7c363efd8c9fda7a01121181a5ae8de61ef69f0b0d9ae43e6d8a3a"
+        }
+      }
+    },
+    {
+      "name": "browser-built",
+      "command": [
+        "npm",
+        "run",
+        "test:browser:build"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:36:36.813Z",
+      "endedAt": "2026-12-02T08:37:06.414Z",
+      "durationMs": 29601,
+      "exitCode": 1,
+      "signal": null,
+      "source": {
+        "runtimeSource": "05ff5f549d00dc6eb72520f5017344137c4ca430f975664de195b432d0dc6219",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "ffa438fe49e2a93b2a7bace11d741f1929f22062fcb97838ee264d6412e84e18"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-built.stdout.log",
+          "sha256": "7b4ecd362989eef4fe243d67d9f9fea479735982b4e7bef7c9d1301a06f7efa7"
+        },
+        "stderr": {
+          "file": "browser-built.stderr.log",
+          "sha256": "fe78c283ee7c363efd8c9fda7a01121181a5ae8de61ef69f0b0d9ae43e6d8a3a"
+        }
+      }
+    },
+    {
+      "name": "browser-v2",
+      "command": [
+        "npm",
+        "run",
+        "test:browser:v2"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:37:06.415Z",
+      "endedAt": "2026-12-02T08:37:21.094Z",
+      "durationMs": 14679,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "05ff5f549d00dc6eb72520f5017344137c4ca430f975664de195b432d0dc6219",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "ffa438fe49e2a93b2a7bace11d741f1929f22062fcb97838ee264d6412e84e18"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-v2.stdout.log",
+          "sha256": "9eb4c326d3b7e8b6227aad8179bb84d21610177cf42e3e47412976779a8e5bfd"
+        },
+        "stderr": {
+          "file": "browser-v2.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "release",
+      "command": [
+        "npm",
+        "run",
+        "test:release"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:37:21.096Z",
+      "endedAt": "2026-12-02T08:37:22.004Z",
+      "durationMs": 908,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "da95d40bee4d9a6b892f3031615301fdc428b427a6869adadc53f2299fdaf89d",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "cb1d8c154f3731cd54e3104958fd01110a4d9acd9b64f5eb67eaeb0782d905b1"
+      },
+      "logs": {
+        "stdout": {
+          "file": "release.stdout.log",
+          "sha256": "d34b5eb3264ca7a070190534356790929d97bc6ea81fa730507cde12059b9a53"
+        },
+        "stderr": {
+          "file": "release.stderr.log",
+          "sha256": "83eeb7010a2e5c1475a1de450e88891aefb71f3baeab667aefbbbfb3647c0d5e"
+        }
+      }
+    },
+    {
+      "name": "preflight",
+      "command": [
+        "npm",
+        "run",
+        "demo:check:test"
+      ],
+      "cwd": "D:\\NFT-Event-Ticketing",
+      "startedAt": "2026-12-02T08:37:22.006Z",
+      "endedAt": "2026-12-02T08:37:22.358Z",
+      "durationMs": 352,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "da95d40bee4d9a6b892f3031615301fdc428b427a6869adadc53f2299fdaf89d",
+        "dependencies": "b106ad04bc6ed2037cdcc1d639ada8dce0c9c45472bf18ec416a13fd3d7e5a6b",
+        "contract": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+        "contractV2": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+        "compilerConfiguration": "b6a7ae2f62f99ccca778ad992692cc9853fe6ec0e4b207b0208f0bdb3ae57f69",
+        "testHarness": "cb1d8c154f3731cd54e3104958fd01110a4d9acd9b64f5eb67eaeb0782d905b1"
+      },
+      "logs": {
+        "stdout": {
+          "file": "preflight.stdout.log",
+          "sha256": "4c5466f62ebc04b806b62109f968e73bbf319ed345cd9c215f97a4013048c93b"
+        },
+        "stderr": {
+          "file": "preflight.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ]
+}

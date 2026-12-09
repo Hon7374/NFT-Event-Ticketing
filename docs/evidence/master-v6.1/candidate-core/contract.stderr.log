@@ -1,0 +1,26 @@
+node:internal/modules/esm/resolve:313
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './internal/cli/bootstrap' is not defined by "exports" in D:\NFT-Event-Ticketing\node_modules\hardhat\package.json
+    at exportsNotFound (node:internal/modules/esm/resolve:313:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:661:9)
+    at resolveExports (node:internal/modules/cjs/loader:679:36)
+    at Module._findPath (node:internal/modules/cjs/loader:746:31)
+    at node:internal/modules/cjs/loader:1406:27
+    at nextResolveSimple (D:\NFT-Event-Ticketing\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+    at D:\NFT-Event-Ticketing\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+    at D:\NFT-Event-Ticketing\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+    at resolveTsPaths (D:\NFT-Event-Ticketing\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+    at D:\NFT-Event-Ticketing\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203 {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v24.12.0
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path D:\NFT-Event-Ticketing\packages\contracts
+npm error workspace @nfticket/contracts@1.0.0
+npm error location D:\NFT-Event-Ticketing\packages\contracts
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c node --import tsx scripts/hardhat-cli.cjs test test/EventTicketNFT.ts test/EventTicketNFTV2.ts

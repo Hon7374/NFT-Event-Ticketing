@@ -1,0 +1,5 @@
+services:
+  grafana:
+    # This local image ID identifies the exact image rebuilt, scanned and tested for this profile.
+    image: "sha256:6ea85fd4afc2389277187d58382e6f5075b54999893fa415028711202f516a5f"
+    pull_policy: never

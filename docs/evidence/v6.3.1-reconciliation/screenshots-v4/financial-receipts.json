@@ -1,0 +1,765 @@
+[
+  {
+    "name": "B cancellation and owner refund",
+    "eventId": 3,
+    "before": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "20000000000000000",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": false,
+        "cancellationAvailable": true,
+        "settlementAvailable": false,
+        "lifecycle": "SALE_OPEN"
+      },
+      "governance": {
+        "phase": "SALE_OPEN",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796490726
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x8614b866945deffa986894c327788a171180a66dbb60acafa2ff0f60db5d8312",
+          "blockNumber": 8
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0x9483e4b7879787a610f15ad78c9c2a67fe5d119be16fcec30bc405754201a3a1",
+          "blockNumber": 16
+        }
+      ]
+    },
+    "after": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "0",
+        "refundLiability": "0",
+        "refunded": "20000000000000000",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": false,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "CANCELLED"
+      },
+      "governance": {
+        "phase": "CANCELLED",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796490756
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x8614b866945deffa986894c327788a171180a66dbb60acafa2ff0f60db5d8312",
+          "blockNumber": 8
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0x9483e4b7879787a610f15ad78c9c2a67fe5d119be16fcec30bc405754201a3a1",
+          "blockNumber": 16
+        },
+        {
+          "type": "EventCancelled",
+          "transactionHash": "0x09f86c9416e048015850aa23d7e45e53807b17f588d29438d0a8c0b5b90c067a",
+          "blockNumber": 22
+        },
+        {
+          "type": "TicketRefunded",
+          "transactionHash": "0xbfcbdea6813a29ac0294036b3f87b821a95be1df232b72dfd953eeba36804d99",
+          "blockNumber": 23
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "hash": "0x8614b866945deffa986894c327788a171180a66dbb60acafa2ff0f60db5d8312",
+        "blockNumber": 8
+      },
+      {
+        "hash": "0x9483e4b7879787a610f15ad78c9c2a67fe5d119be16fcec30bc405754201a3a1",
+        "blockNumber": 16
+      },
+      {
+        "hash": "0x09f86c9416e048015850aa23d7e45e53807b17f588d29438d0a8c0b5b90c067a",
+        "blockNumber": 22
+      },
+      {
+        "hash": "0xbfcbdea6813a29ac0294036b3f87b821a95be1df232b72dfd953eeba36804d99",
+        "blockNumber": 23
+      }
+    ]
+  },
+  {
+    "name": "A admission, settlement and withdrawal",
+    "eventId": 2,
+    "before": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "20000000000000000",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": false,
+        "cancellationAvailable": true,
+        "settlementAvailable": false,
+        "lifecycle": "SALE_OPEN"
+      },
+      "governance": {
+        "phase": "SALE_OPEN",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796490756
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x27cd1c57f6d71a25de56c0549d59513649f4caa0982fb84578dbae42c896ee78",
+          "blockNumber": 7
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0x96a571b3e4f66f2d5f3cf6fe5e209aa1be44702716266035b1485691d068771c",
+          "blockNumber": 12
+        }
+      ]
+    },
+    "after": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "0",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "20000000000000000",
+        "finalized": true,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "FINALIZED",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796757568
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x27cd1c57f6d71a25de56c0549d59513649f4caa0982fb84578dbae42c896ee78",
+          "blockNumber": 7
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0x96a571b3e4f66f2d5f3cf6fe5e209aa1be44702716266035b1485691d068771c",
+          "blockNumber": 12
+        },
+        {
+          "type": "CheckinStaffUpdated",
+          "transactionHash": "0x9a200d3ba557d1ae6bc597007e8e678250878e9227a799e652aa134f3b6faa8c",
+          "blockNumber": 24
+        },
+        {
+          "type": "TicketCheckedIn",
+          "transactionHash": "0x0ec4ad8afc0d00f02411e120e29ca1b5f825bb1b131fd5163d933b2f5ccdad8c",
+          "blockNumber": 26
+        },
+        {
+          "type": "EventFinalized",
+          "transactionHash": "0x2b9ab8a4377634b7dfe1894209726a320da200b8f689e939d5c216bb76222b7e",
+          "blockNumber": 33
+        },
+        {
+          "type": "RevenueReleased",
+          "transactionHash": "0x2b9ab8a4377634b7dfe1894209726a320da200b8f689e939d5c216bb76222b7e",
+          "blockNumber": 33
+        },
+        {
+          "type": "RevenueWithdrawn",
+          "transactionHash": "0xfc79d7a3f019dae9483311ded5e8e53386f2bb8eb198308cbb2fddb2c8f556fa",
+          "blockNumber": 34
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "hash": "0x27cd1c57f6d71a25de56c0549d59513649f4caa0982fb84578dbae42c896ee78",
+        "blockNumber": 7
+      },
+      {
+        "hash": "0x96a571b3e4f66f2d5f3cf6fe5e209aa1be44702716266035b1485691d068771c",
+        "blockNumber": 12
+      },
+      {
+        "hash": "0x9a200d3ba557d1ae6bc597007e8e678250878e9227a799e652aa134f3b6faa8c",
+        "blockNumber": 24
+      },
+      {
+        "hash": "0x0ec4ad8afc0d00f02411e120e29ca1b5f825bb1b131fd5163d933b2f5ccdad8c",
+        "blockNumber": 26
+      },
+      {
+        "hash": "0x2b9ab8a4377634b7dfe1894209726a320da200b8f689e939d5c216bb76222b7e",
+        "blockNumber": 33
+      },
+      {
+        "hash": "0xfc79d7a3f019dae9483311ded5e8e53386f2bb8eb198308cbb2fddb2c8f556fa",
+        "blockNumber": 34
+      }
+    ]
+  },
+  {
+    "name": "G unauthorized evidence, list and approval UI",
+    "statuses": [
+      403,
+      403
+    ],
+    "safeApprovalVisible": false
+  },
+  {
+    "name": "C partial refund and residual revenue",
+    "eventId": 1,
+    "before": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "20000000000000000",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": false,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "ONGOING"
+      },
+      "governance": {
+        "phase": "DISPUTE_WINDOW",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796498340
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0xf58d4a31b6467029249d55a8b59e3b02fa03f05c0d129b939e0afc611eed4087",
+          "blockNumber": 6
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0xb3703dc90c698ecf37407c47968bbeca57f2689ca63211e516403d49796febdf",
+          "blockNumber": 13
+        }
+      ]
+    },
+    "after": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "0",
+        "refundLiability": "0",
+        "refunded": "6000000000000000",
+        "withdrawable": "0",
+        "withdrawn": "14000000000000000",
+        "finalized": true,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "FINALIZED",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 1,
+        "decision": "0xc372577741eb0a35e40bc4f8419154e6201d13fa78291d2730531fb7d32e221f",
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796757664
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0xf58d4a31b6467029249d55a8b59e3b02fa03f05c0d129b939e0afc611eed4087",
+          "blockNumber": 6
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0xb3703dc90c698ecf37407c47968bbeca57f2689ca63211e516403d49796febdf",
+          "blockNumber": 13
+        },
+        {
+          "type": "DisputeFiled",
+          "transactionHash": "0x011d95f045571d371ede77d9e8c3c669945b5ccfecd7221208f585915546ae74",
+          "blockNumber": 28
+        },
+        {
+          "type": "EventFinalized",
+          "transactionHash": "0x1b6dc4fddf07fb8a4c24d1bee24aab1acacaa36052c6543f5568dac04dcd80db",
+          "blockNumber": 38
+        },
+        {
+          "type": "RevenueReleased",
+          "transactionHash": "0x1b6dc4fddf07fb8a4c24d1bee24aab1acacaa36052c6543f5568dac04dcd80db",
+          "blockNumber": 38
+        },
+        {
+          "type": "DisputeResolved",
+          "transactionHash": "0x1b6dc4fddf07fb8a4c24d1bee24aab1acacaa36052c6543f5568dac04dcd80db",
+          "blockNumber": 38
+        },
+        {
+          "type": "DecisionRecorded",
+          "transactionHash": "0x1b6dc4fddf07fb8a4c24d1bee24aab1acacaa36052c6543f5568dac04dcd80db",
+          "blockNumber": 38
+        },
+        {
+          "type": "TicketRefunded",
+          "transactionHash": "0x1866c51124a76ee2dc6ce6cf3528f309d32832159cfe48fcf79b5397152bdf5a",
+          "blockNumber": 39
+        },
+        {
+          "type": "RevenueWithdrawn",
+          "transactionHash": "0x9e33153044c88c002e2933489622d5ac4511b74f6952effdfffb2e8cc0898af8",
+          "blockNumber": 40
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "hash": "0xf58d4a31b6467029249d55a8b59e3b02fa03f05c0d129b939e0afc611eed4087",
+        "blockNumber": 6
+      },
+      {
+        "hash": "0x011d95f045571d371ede77d9e8c3c669945b5ccfecd7221208f585915546ae74",
+        "blockNumber": 28
+      },
+      {
+        "hash": "0x00cc070597724c3d2a8929a62c4d3283c2d98b7ef8e0688dea1017130bce6aa1",
+        "blockNumber": 35
+      },
+      {
+        "hash": "0x8f6598608497a02981a30d276110df65e4b6b7b400824a71df55bce877e8255a",
+        "blockNumber": 37
+      },
+      {
+        "hash": "0x1b6dc4fddf07fb8a4c24d1bee24aab1acacaa36052c6543f5568dac04dcd80db",
+        "blockNumber": 38
+      },
+      {
+        "hash": "0x1866c51124a76ee2dc6ce6cf3528f309d32832159cfe48fcf79b5397152bdf5a",
+        "blockNumber": 39
+      },
+      {
+        "hash": "0x9e33153044c88c002e2933489622d5ac4511b74f6952effdfffb2e8cc0898af8",
+        "blockNumber": 40
+      }
+    ]
+  },
+  {
+    "name": "D full refund",
+    "eventId": 4,
+    "before": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "20000000000000000",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": false,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "DISPUTE_WINDOW",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796498343
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x8c388a4e0e21cdac75f68c4eed0886bfebf335aa3e3b8c177412c52d08456c93",
+          "blockNumber": 9
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0x91a79c35e6b08831697f5cd8863311fda3cfc84aa8f541201f5ecef3ad0ba30c",
+          "blockNumber": 17
+        }
+      ]
+    },
+    "after": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "0",
+        "refundLiability": "0",
+        "refunded": "20000000000000000",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": true,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "FINALIZED",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 1,
+        "decision": "0xe0130ffc7d89fc9edd545e08ce7a35f1a66e5e42f2d8eb3b7d620d62b62be543",
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796757749
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x8c388a4e0e21cdac75f68c4eed0886bfebf335aa3e3b8c177412c52d08456c93",
+          "blockNumber": 9
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0x91a79c35e6b08831697f5cd8863311fda3cfc84aa8f541201f5ecef3ad0ba30c",
+          "blockNumber": 17
+        },
+        {
+          "type": "DisputeFiled",
+          "transactionHash": "0x8b3befdaff0922a713c212cbf8f96a124b2ecd9d4f89eed07e61aa26a7b9165b",
+          "blockNumber": 29
+        },
+        {
+          "type": "EventFinalized",
+          "transactionHash": "0xbcbf8c3a918524bdc1d8ce064736467b18da94f932144c2c5a3964a0260bf5fb",
+          "blockNumber": 43
+        },
+        {
+          "type": "RevenueReleased",
+          "transactionHash": "0xbcbf8c3a918524bdc1d8ce064736467b18da94f932144c2c5a3964a0260bf5fb",
+          "blockNumber": 43
+        },
+        {
+          "type": "DisputeResolved",
+          "transactionHash": "0xbcbf8c3a918524bdc1d8ce064736467b18da94f932144c2c5a3964a0260bf5fb",
+          "blockNumber": 43
+        },
+        {
+          "type": "DecisionRecorded",
+          "transactionHash": "0xbcbf8c3a918524bdc1d8ce064736467b18da94f932144c2c5a3964a0260bf5fb",
+          "blockNumber": 43
+        },
+        {
+          "type": "TicketRefunded",
+          "transactionHash": "0x5a67d9cb1174fcb4cda38e25fcf395dd846a574b9f137cb688d94455760a2f49",
+          "blockNumber": 44
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "hash": "0x8c388a4e0e21cdac75f68c4eed0886bfebf335aa3e3b8c177412c52d08456c93",
+        "blockNumber": 9
+      },
+      {
+        "hash": "0x91a79c35e6b08831697f5cd8863311fda3cfc84aa8f541201f5ecef3ad0ba30c",
+        "blockNumber": 17
+      },
+      {
+        "hash": "0x8b3befdaff0922a713c212cbf8f96a124b2ecd9d4f89eed07e61aa26a7b9165b",
+        "blockNumber": 29
+      },
+      {
+        "hash": "0xd00605e2b24cdedae46ec0a52dceedef878a1efe1388669f59f7085ae86098ab",
+        "blockNumber": 41
+      },
+      {
+        "hash": "0x7270cbf12d86e574c6bd07cf35cfa93c55bd925470d9182fe316a43611ea7f15",
+        "blockNumber": 42
+      },
+      {
+        "hash": "0xbcbf8c3a918524bdc1d8ce064736467b18da94f932144c2c5a3964a0260bf5fb",
+        "blockNumber": 43
+      },
+      {
+        "hash": "0x5a67d9cb1174fcb4cda38e25fcf395dd846a574b9f137cb688d94455760a2f49",
+        "blockNumber": 44
+      }
+    ]
+  },
+  {
+    "name": "F denied dispute and revenue release",
+    "eventId": 6,
+    "before": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "20000000000000000",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": false,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "DISPUTE_WINDOW",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796498351
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x3c63e73e51aa48be0e9a62493df43cfac4379a3c4e4307480f20dc877335dc81",
+          "blockNumber": 11
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0xb132eb9de1c4445a483712903fcd44decf5786b4538824504cf6196d3d54634b",
+          "blockNumber": 19
+        }
+      ]
+    },
+    "after": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "0",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "20000000000000000",
+        "finalized": true,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "FINALIZED",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 1,
+        "decision": "0x53028baf29b700eb5dafb1783403fb186f03b1cfffcf221044a9f255880ce3d4",
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796757811
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x3c63e73e51aa48be0e9a62493df43cfac4379a3c4e4307480f20dc877335dc81",
+          "blockNumber": 11
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0xb132eb9de1c4445a483712903fcd44decf5786b4538824504cf6196d3d54634b",
+          "blockNumber": 19
+        },
+        {
+          "type": "DisputeFiled",
+          "transactionHash": "0xc597d947a60f210f417728b6398b6b0b7749adddb6b0b3b582eb34501ea0221f",
+          "blockNumber": 31
+        },
+        {
+          "type": "EventFinalized",
+          "transactionHash": "0x3b309122ef5b69e8853c7c6800ff1fe0f84a8730798218621ed3a5aea517d11e",
+          "blockNumber": 47
+        },
+        {
+          "type": "RevenueReleased",
+          "transactionHash": "0x3b309122ef5b69e8853c7c6800ff1fe0f84a8730798218621ed3a5aea517d11e",
+          "blockNumber": 47
+        },
+        {
+          "type": "DisputeResolved",
+          "transactionHash": "0x3b309122ef5b69e8853c7c6800ff1fe0f84a8730798218621ed3a5aea517d11e",
+          "blockNumber": 47
+        },
+        {
+          "type": "DecisionRecorded",
+          "transactionHash": "0x3b309122ef5b69e8853c7c6800ff1fe0f84a8730798218621ed3a5aea517d11e",
+          "blockNumber": 47
+        },
+        {
+          "type": "RevenueWithdrawn",
+          "transactionHash": "0xac81bd21271f6331e7cf6498c005cd7f3202b08609ccf1e4c4350fce37d1cf8c",
+          "blockNumber": 48
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "hash": "0x3c63e73e51aa48be0e9a62493df43cfac4379a3c4e4307480f20dc877335dc81",
+        "blockNumber": 11
+      },
+      {
+        "hash": "0xb132eb9de1c4445a483712903fcd44decf5786b4538824504cf6196d3d54634b",
+        "blockNumber": 19
+      },
+      {
+        "hash": "0xc597d947a60f210f417728b6398b6b0b7749adddb6b0b3b582eb34501ea0221f",
+        "blockNumber": 31
+      },
+      {
+        "hash": "0x90b2091b32061f76513a697233d7fb7c0ffa052479cfa7084bbe67209d94f19f",
+        "blockNumber": 45
+      },
+      {
+        "hash": "0x4cd68f8874d4fdad9df1d7bf6d8568626018df232e7e4c3216baf0de45d28585",
+        "blockNumber": 46
+      },
+      {
+        "hash": "0x3b309122ef5b69e8853c7c6800ff1fe0f84a8730798218621ed3a5aea517d11e",
+        "blockNumber": 47
+      },
+      {
+        "hash": "0xac81bd21271f6331e7cf6498c005cd7f3202b08609ccf1e4c4350fce37d1cf8c",
+        "blockNumber": 48
+      }
+    ]
+  },
+  {
+    "name": "E timeout and refund",
+    "eventId": 5,
+    "before": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "20000000000000000",
+        "refundLiability": "0",
+        "refunded": "0",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": false,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "DISPUTE_WINDOW",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 0,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1796498347
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x0b24341b2eb4c923141e2a9ec15344f008c1d45a092cc15d65cc2c166876bf98",
+          "blockNumber": 10
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0xbf647aea6913b9b3c6937e1241de2b26cb980b00c368144bdfcbd7a7c5bd4b67",
+          "blockNumber": 18
+        }
+      ]
+    },
+    "after": {
+      "financials": {
+        "gross": "20000000000000000",
+        "escrow": "0",
+        "refundLiability": "0",
+        "refunded": "20000000000000000",
+        "withdrawable": "0",
+        "withdrawn": "0",
+        "finalized": true,
+        "cancellationAvailable": false,
+        "settlementAvailable": false,
+        "lifecycle": "COMPLETED"
+      },
+      "governance": {
+        "phase": "FINALIZED",
+        "filingEndsAt": 1796757540,
+        "resolutionEndsAt": 1797967140,
+        "disputeCount": 1,
+        "decision": null,
+        "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+        "chainTimestamp": 1797967168
+      },
+      "projection": [
+        {
+          "type": "EventCreated",
+          "transactionHash": "0x0b24341b2eb4c923141e2a9ec15344f008c1d45a092cc15d65cc2c166876bf98",
+          "blockNumber": 10
+        },
+        {
+          "type": "TicketPurchased",
+          "transactionHash": "0xbf647aea6913b9b3c6937e1241de2b26cb980b00c368144bdfcbd7a7c5bd4b67",
+          "blockNumber": 18
+        },
+        {
+          "type": "DisputeFiled",
+          "transactionHash": "0xd6ea692f7039a2229c979619095aeb316c3b4410956d55d5743ad5c517d4a1df",
+          "blockNumber": 30
+        },
+        {
+          "type": "EventFinalized",
+          "transactionHash": "0xc0aabbf566ba65b18b570cad47bbca76e501e6c4d9ebc225754bae7fe0e4f973",
+          "blockNumber": 50
+        },
+        {
+          "type": "RevenueReleased",
+          "transactionHash": "0xc0aabbf566ba65b18b570cad47bbca76e501e6c4d9ebc225754bae7fe0e4f973",
+          "blockNumber": 50
+        },
+        {
+          "type": "DisputeResolved",
+          "transactionHash": "0xc0aabbf566ba65b18b570cad47bbca76e501e6c4d9ebc225754bae7fe0e4f973",
+          "blockNumber": 50
+        },
+        {
+          "type": "TicketRefunded",
+          "transactionHash": "0x57f13783ea0952fc1540785afff89bfe1822aa7aa9f09347d289d0a8f6c570db",
+          "blockNumber": 51
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "hash": "0x0b24341b2eb4c923141e2a9ec15344f008c1d45a092cc15d65cc2c166876bf98",
+        "blockNumber": 10
+      },
+      {
+        "hash": "0xbf647aea6913b9b3c6937e1241de2b26cb980b00c368144bdfcbd7a7c5bd4b67",
+        "blockNumber": 18
+      },
+      {
+        "hash": "0xd6ea692f7039a2229c979619095aeb316c3b4410956d55d5743ad5c517d4a1df",
+        "blockNumber": 30
+      },
+      {
+        "hash": "0xc0aabbf566ba65b18b570cad47bbca76e501e6c4d9ebc225754bae7fe0e4f973",
+        "blockNumber": 50
+      },
+      {
+        "hash": "0x57f13783ea0952fc1540785afff89bfe1822aa7aa9f09347d289d0a8f6c570db",
+        "blockNumber": 51
+      }
+    ]
+  }
+]

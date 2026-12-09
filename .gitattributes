@@ -1,0 +1,3 @@
+# Preserve the exact bytes referenced by the V6 verification checksums.
+docs/evidence/master-v6/** -text
+docs/evidence/master-v6.1/** -text

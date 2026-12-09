@@ -1,0 +1,104 @@
+{
+  "scope": "Exact rule file with synthetic metric transitions. Real Prometheus, Alertmanager and NFTicket receiver. No business transactions.",
+  "firing": [
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:05:06.954Z",
+      "name": "NFTicketBackupFailed",
+      "status": "firing"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:05:06.961Z",
+      "name": "NFTicketIndexerRepeatedFailure",
+      "status": "firing"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:05:10.928Z",
+      "name": "NFTicketSharedLimiterUnavailable",
+      "status": "firing"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:05:10.929Z",
+      "name": "NFTicketUnexpectedRefundFailureRate",
+      "status": "firing"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:05:10.929Z",
+      "name": "NFTicketSettlementFailureRate",
+      "status": "firing"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:05:10.930Z",
+      "name": "NFTicketWithdrawalFailureRate",
+      "status": "firing"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:06:06.929Z",
+      "name": "NFTicketRestoreVerificationFailed",
+      "status": "firing"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:09:06.957Z",
+      "name": "NFTicketBackupTooOld",
+      "status": "firing"
+    }
+  ],
+  "resolved": [
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:09:11.943Z",
+      "name": "NFTicketBackupTooOld",
+      "status": "resolved"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:09:11.955Z",
+      "name": "NFTicketRestoreVerificationFailed",
+      "status": "resolved"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:09:11.983Z",
+      "name": "NFTicketIndexerRepeatedFailure",
+      "status": "resolved"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:09:11.986Z",
+      "name": "NFTicketBackupFailed",
+      "status": "resolved"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:14:11.011Z",
+      "name": "NFTicketUnexpectedRefundFailureRate",
+      "status": "resolved"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:14:11.012Z",
+      "name": "NFTicketWithdrawalFailureRate",
+      "status": "resolved"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:14:11.013Z",
+      "name": "NFTicketSettlementFailureRate",
+      "status": "resolved"
+    },
+    {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-04T14:14:11.013Z",
+      "name": "NFTicketSharedLimiterUnavailable",
+      "status": "resolved"
+    }
+  ],
+  "status": "PASS"
+}

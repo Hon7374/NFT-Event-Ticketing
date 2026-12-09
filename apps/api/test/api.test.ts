@@ -6,8 +6,7 @@ import { createServer as httpServer } from 'node:http';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createHardhatRuntimeEnvironment } from 'hardhat/hre';
-import type { JsonRpcServer } from 'hardhat/types/network';
+import { createTestRpc } from '../../../packages/contracts/test-rpc.js';
 import { Contract, ContractFactory, JsonRpcProvider, parseEther, type JsonRpcSigner } from 'ethers';
 import { checkinTypes, proofDomain, type CheckinProof, type Deployment, type EventMetadata, type EventView, type TicketView } from '@nfticket/shared';
 import { createApp } from '../src/app.js';
@@ -18,7 +17,7 @@ import { EventModel, CheckinLogModel, CursorModel, NonceModel, TransactionModel,
 import { Indexer } from '../src/services/indexer.js';
 
 describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, () => {
-  let mongo: MongoMemoryServer, rpc: JsonRpcServer, provider: JsonRpcProvider, chain: ChainService;
+  let mongo: MongoMemoryServer, rpc: Awaited<ReturnType<typeof createTestRpc>>, provider: JsonRpcProvider, chain: ChainService;
   let app: ReturnType<typeof createApp>['app'], indexer: ReturnType<typeof createApp>['indexer'];
   let c: Contract, admin: JsonRpcSigner, buyer: JsonRpcSigner, staff: JsonRpcSigner, stranger: JsonRpcSigner;
   const metadata: EventMetadata = { name: 'Integration — EPU', description: 'Sự kiện được tạo và kiểm thử bằng giao dịch thật trong EVM.', location: 'Hội trường EPU', image: '/images/tech.svg', category: 'Công nghệ' };
@@ -35,8 +34,7 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
   before(async () => {
     mongo = await MongoMemoryServer.create({ binary: { version: '8.0.17', downloadDir: resolve(root, '.cache/mongodb') } });
     await mongoose.connect(mongo.getUri('nfticket_api_test'), { serverSelectionTimeoutMS: 1500, heartbeatFrequencyMS: 500 }); await initModels();
-    const hre = await createHardhatRuntimeEnvironment({ networks: { integration: { type: 'edr-simulated', chainType: 'l1', chainId: 31337, loggingEnabled: false } } }, {}, resolve(root, 'packages/contracts'));
-    rpc = await hre.network.createServer('integration', '127.0.0.1', 0); const address = await rpc.listen();
+    rpc = await createTestRpc(); const address = await rpc.listen();
     const rpcUrl = `http://127.0.0.1:${address.port}`;
     provider = new JsonRpcProvider(rpcUrl, undefined, { cacheTimeout: -1 });
     admin = await provider.getSigner(0); buyer = await provider.getSigner(1); staff = await provider.getSigner(2); stranger = await provider.getSigner(3);
@@ -62,6 +60,16 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
     await request(app).get('/api/events?managed=true').expect(401);
     await request(app).get('/api/checkin/history?eventId=1').expect(401);
     await request(app).get('/api/statistics/events/1').expect(401);
+  });
+  it('isolates check-in quotas per authenticated wallet on the same network', async () => {
+    const checkinApp = createApp(chain).app;
+    const secondStaffCookie = (await login(staff)).cookie;
+    const verify = (cookie: string) => request(checkinApp).post('/api/checkin/verify').set('Cookie', cookie).send({});
+    await verify('').expect(401);
+    for (let attempt = 0; attempt < 60; attempt++) await verify(staffCookie).expect(400);
+    await verify(secondStaffCookie).expect(429);
+    await verify(adminCookie).expect(400);
+    await request(checkinApp).get('/api/health').expect(200);
   });
   it('requires the deployment receipt to identify the configured contract', async () => {
     const artifact = JSON.parse(await readFile(resolve(root, 'packages/contracts/artifacts/contracts/EventTicketNFT.sol/EventTicketNFT.json'), 'utf8'));
@@ -315,6 +323,22 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
     assert.equal(empty.body.total, 0);
     assert.deepEqual(empty.body.items, []);
   });
+  it('accepts search candidates only when their metadata owner and URI match the chain', async () => {
+    const filter = { scope: chain.scope, eventId };
+    const original = await EventModel.findOne(filter).orFail().lean();
+    try {
+      await EventModel.updateOne(filter, { $set: { name: 'Vé Thử Nghiệm' } });
+      const query = encodeURIComponent('VÉ THỬ NGHIỆM');
+      const search = () => request(app).get(`/api/events?search=${query}&limit=2`).expect(200);
+      assert.deepEqual((await search()).body.items.map((row: EventView) => row.eventId), [eventId]);
+      await EventModel.updateOne(filter, { $set: { metadataURI: 'https://example.test/stale' } });
+      assert.equal((await search()).body.total, 0);
+      await EventModel.updateOne(filter, { $set: { metadataURI: original.metadataURI, organizer: stranger.address.toLowerCase() } });
+      assert.equal((await search()).body.total, 0);
+    } finally {
+      await EventModel.updateOne(filter, { $set: { name: original.name, metadataURI: original.metadataURI, organizer: original.organizer } });
+    }
+  });
   it('groups NFT metadata across events while retaining live ownership, used flags and nonces', async () => {
     const now = await chain.now();
     await (await c.getFunction('createEvent')(price, 5, now - 1, now + 600, now + 900, now + 3600, 'unpublished-owner-fixture')).wait();
@@ -503,6 +527,28 @@ describe('Express + real MongoDB + real Hardhat EVM', { concurrency: false }, ()
         assert.equal((await EventModel.findById(foreign._id).lean().orFail()).eventId,'99999');
       }
     } finally { await EventModel.deleteMany({_id:{$in:[foreign._id,draft._id]}}); }
+  });
+
+  it('shows admins system-wide event totals while organizers see only their own events', async () => {
+    const role = await c.getFunction('ORGANIZER_ROLE')();
+    const organizerAddress = await stranger.getAddress();
+    await (await c.getFunction('grantRole')(role, organizerAddress)).wait();
+    const now = Math.max(await chain.now(), Math.floor(Date.now() / 1000));
+    await (await c.connect(stranger).getFunction('createEvent')(
+      price, 1, now - 1, now + 600, now + 900, now + 3600, 'system-wide-overview-fixture',
+    )).wait();
+    await indexer.sync();
+
+    const publicEvents = await request(app).get('/api/events?limit=50').expect(200);
+    const adminOverview = await request(app).get('/api/statistics/overview').set('Cookie', adminCookie).expect(200);
+    assert.equal(adminOverview.body.totalEvents, publicEvents.body.total);
+
+    const organizerCookie = (await login(stranger)).cookie;
+    const organizerEvents = await request(app).get('/api/events?managed=true&limit=50').set('Cookie', organizerCookie).expect(200);
+    const organizerOverview = await request(app).get('/api/statistics/overview').set('Cookie', organizerCookie).expect(200);
+    assert.equal(organizerEvents.body.total, 1);
+    assert.equal(organizerOverview.body.totalEvents, 1);
+    assert.equal(organizerEvents.body.items[0].organizer, organizerAddress.toLowerCase());
   });
 
 });

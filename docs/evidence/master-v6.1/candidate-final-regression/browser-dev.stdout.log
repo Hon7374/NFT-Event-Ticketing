@@ -1,0 +1,15 @@
+
+> nfticket@1.0.0 test:browser
+> tsx scripts/browser-test.ts
+
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Canvas export failure is recoverable and the new PNG uses the signed token ID

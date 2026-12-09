@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "Actual Express and Mongo limiter code with controlled RPC/driver faults on isolated chain. Expected 409 excluded.",
+  "metricSamples": [
+    "nfticket_indexer_consecutive_failures 3",
+    "nfticket_shared_limiter_failures_total 3",
+    "nfticket_financial_verification_requests_total{operation=\"refund\"} 4",
+    "nfticket_financial_verification_failures_total{operation=\"refund\"} 3",
+    "nfticket_financial_verification_requests_total{operation=\"settlement\"} 4",
+    "nfticket_financial_verification_failures_total{operation=\"settlement\"} 3",
+    "nfticket_financial_verification_requests_total{operation=\"withdrawal\"} 4",
+    "nfticket_financial_verification_failures_total{operation=\"withdrawal\"} 3"
+  ],
+  "recovery": true
+}

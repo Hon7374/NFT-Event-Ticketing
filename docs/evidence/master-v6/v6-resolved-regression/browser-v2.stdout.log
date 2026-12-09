@@ -1,0 +1,5 @@
+
+> nfticket@1.0.0 test:browser:v2
+> tsx scripts/browser-financial.ts
+
+PASS V2 browser purchase, cancellation, owner refund and confirmed history

@@ -1,0 +1,94 @@
+﻿{
+  "checkedAt": "2026-12-04T13:35:34.988Z",
+  "frontend": 200,
+  "health": {
+    "ready": true,
+    "mongo": true,
+    "blockchain": true,
+    "indexer": "ready"
+  },
+  "deployment": {
+    "version": 4,
+    "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "court": "0x34c385Fc34C3a2C4c66b668bfa4690794a9DF3bb",
+    "chainId": 31337,
+    "instanceId": "0xf8b52721ad5d52f6240b215c9b1ab49f1238c0e2722f9478e6995928e4d35e78",
+    "genesisHash": "0x05d56ab121779884ecf05eca58e64cf477f7eb5293cfd47e50b94ffea777213d",
+    "blockNumber": 4,
+    "blockHash": "0x387b6730a3f695e4c0d72d623a9019e06a2860f1ad49aa297f84af793f04b876",
+    "transactionHash": "0x9c6dc79ec26f4d57bbd063673bf5ea216814ca8e5a70611b8881414a44fe3c91",
+    "runtimeCodeHash": "0x3b6b56f851e26f25ed4787d5ebd6d41d915c754ee85145fe586a0a4f7a94d6f7",
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "name": "NFTicket V4 / Hardhat Local",
+    "explorer": null,
+    "rpcUrl": "http://127.0.0.1:8545"
+  },
+  "events": 3,
+  "threshold": 2,
+  "roles": [
+    {
+      "number": 0,
+      "address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "admin": true,
+      "organizer": true,
+      "safeOwner": false,
+      "event1Staff": false
+    },
+    {
+      "number": 1,
+      "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "admin": false,
+      "organizer": false,
+      "safeOwner": false,
+      "event1Staff": false
+    },
+    {
+      "number": 2,
+      "address": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "admin": false,
+      "organizer": false,
+      "safeOwner": false,
+      "event1Staff": true
+    },
+    {
+      "number": 3,
+      "address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "admin": false,
+      "organizer": true,
+      "safeOwner": false,
+      "event1Staff": true
+    },
+    {
+      "number": 5,
+      "address": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "admin": true,
+      "organizer": false,
+      "safeOwner": false,
+      "event1Staff": false
+    },
+    {
+      "number": 6,
+      "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "admin": false,
+      "organizer": false,
+      "safeOwner": true,
+      "event1Staff": false
+    },
+    {
+      "number": 7,
+      "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+      "admin": false,
+      "organizer": false,
+      "safeOwner": true,
+      "event1Staff": false
+    },
+    {
+      "number": 8,
+      "address": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+      "admin": false,
+      "organizer": false,
+      "safeOwner": true,
+      "event1Staff": false
+    }
+  ]
+}

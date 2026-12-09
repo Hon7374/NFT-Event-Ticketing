@@ -18,5 +18,6 @@ export function useRemote<T>(path: string | null, revision: string | number = 0)
     if (path) void api<T>(path, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) setData(value); }).catch(err => { if (!controller.signal.aborted) setError(humanError(err)); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [path, revision, retry]);
-  return { data, loading, error, reload: useCallback(() => setRetry(n => n + 1), []) };
+  const matches = previous.current?.path === path && previous.current?.revision === revision;
+  return { data: matches ? data : null, loading: matches ? loading : Boolean(path), error: matches ? error : null, reload: useCallback(() => setRetry(n => n + 1), []) };
 }

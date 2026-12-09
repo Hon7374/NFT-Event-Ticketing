@@ -1,0 +1,89 @@
+
+> nfticket@1.0.0 test:browser:build
+> npm run build -w @nfticket/web && tsx scripts/browser-test.ts --built
+
+
+> @nfticket/web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 2013 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.94 kB │ gzip:  0.51 kB
+dist/assets/index-C7dDp3bI.css             43.68 kB │ gzip: 10.44 kB
+dist/assets/plus-N05fk-I9.js                0.14 kB │ gzip:  0.14 kB
+dist/assets/arrow-left-kB8kG8cT.js          0.15 kB │ gzip:  0.15 kB
+dist/assets/clock-3-CP8yafyK.js             0.15 kB │ gzip:  0.15 kB
+dist/assets/scan-line-BwfDQcYV.js           0.32 kB │ gzip:  0.21 kB
+dist/assets/eventTiming-BI1wpYZq.js         0.34 kB │ gzip:  0.29 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js    0.77 kB │ gzip:  0.44 kB
+dist/assets/financial-W2Jim04h.js           0.95 kB │ gzip:  0.69 kB
+dist/assets/useTransaction-DtF5ouFw.js      2.38 kB │ gzip:  1.14 kB
+dist/assets/MetadataForm-CwGPKrl7.js        2.47 kB │ gzip:  1.06 kB
+dist/assets/core-DGw0d0dl.js                2.91 kB │ gzip:  1.21 kB
+dist/assets/Court-BJwwVoFu.js               2.94 kB │ gzip:  1.39 kB
+dist/assets/CreateEvent-DpOaLrEu.js         5.78 kB │ gzip:  2.44 kB
+dist/assets/Events-BVyy87-A.js              7.94 kB │ gzip:  3.11 kB
+dist/assets/code-decoder-DjnLvrzD.js        8.79 kB │ gzip:  2.55 kB
+dist/assets/EventDetail-2K8nBbJm.js        14.30 kB │ gzip:  5.34 kB
+dist/assets/Checkin-CSXMkBC7.js            15.85 kB │ gzip:  6.34 kB
+dist/assets/Admin-DkqoWZuI.js              15.97 kB │ gzip:  5.32 kB
+dist/assets/MyTickets-AnGErXUG.js          28.36 kB │ gzip: 10.77 kB
+dist/assets/validation-CdQAD83J.js         84.95 kB │ gzip: 24.19 kB
+dist/assets/index-C6uEaaeJ.js             120.72 kB │ gzip: 20.30 kB
+dist/assets/react-Dl3QtPGo.js             256.32 kB │ gzip: 81.38 kB
+dist/assets/ethereum-CgqZX1Zl.js          257.76 kB │ gzip: 95.07 kB
+dist/assets/zxing-js.umd-BmDAPtyQ.js      286.68 kB │ gzip: 87.03 kB
+
+✓ built in 310ms
+PASS Home loads with honest empty on-chain state
+PASS Wrong network blocks protected workflows and displays switch action
+PASS Guest, Admin, newly granted Organizer and Buyer see only actions their wallet can perform
+PASS Organizer creates event through UI and confirms real EventCreated receipt
+PASS Pending purchase disables repeated submissions and has exactly one real transaction
+PASS Buyer purchases NFT through UI; ERC721 ownership verified on-chain
+PASS My Tickets retains rendered NFT and keyboard focus during a delayed 15-second poll
+PASS Wallet changes clear the prior owner tickets and reload the correct collection
+PASS Repeated QR clicks create one pending signing request and rejection releases the lock for retry
+PASS QR modal makes background controls inert even to programmatic focus
+PASS Owner signs EIP712 and receives a QR with countdown
+PASS Canvas export failure is recoverable and the new PNG uses the signed token ID
+PASS Signed QR countdown expires and owner can sign a fresh QR
+PASS QR modal excludes background/hidden controls from keyboard focus and closes with Escape
+PASS QR dialog restores invoker focus and supports backdrop dismissal
+PASS Staff sees assigned events only, and time-gated purchase and check-in actions stay hidden
+PASS Check-in history errors are distinct from empty data and recover with retry
+PASS Downloaded ticket PNG decodes to the signed proof after retrying an invalid image
+PASS Malformed JSON and incomplete QR schema produce clear errors without using a ticket
+PASS QR-E2E-02/03/09/10: JPEG and WebP verify; blank, wrong type, oversized and damaged images recover
+PASS Late image decode cannot overwrite a newer manual input or restore its verification
+PASS QR-E2E-06: unmodified image refused at a different actual event
+PASS QR-E2E-04/05: expired and wrong-signer images rejected; event, nonce and chain bindings enforced
+PASS Camera access failure leaves the manual QR workflow available
+PASS QR-E2E-11: a late synthetic media permission result releases its track after switching to image
+PASS Pending check-in locks event/input and never reports success before a real receipt
+PASS QR-E2E-08: both independent staff browser contexts verified and submitted the same image
+PASS Two pending admissions yield one confirmed UI check-in and one reverted receipt
+PASS Authorized staff verifies QR and commits a real on-chain check-in
+PASS QR-E2E-01: downloaded PNG to real staff receipt, used, nonce and unique history; same image reimported
+PASS UI rejects QR reuse after successful check-in
+PASS Losing UI receives status zero, displays an error, sees one confirmed entry and verifies another ticket without reload
+{"loserHash":"0xb8d8953de249c176c904302d24f433c2f343c7cb133dedf801215f7856ce490a","winnerHash":"0x4498f04653d29317cec2773610c1690b57e85307a0b6475badd4ce213e209897","tokenId":"2","receiptStatuses":[0,1]}
+PASS Revoking staff permission after verification prevents check-in; reauthorization allows a fresh verify
+PASS Explicit wallet rejection keeps the admission unused
+PASS Cancellation replaces pending admission and UI shows failure
+PASS Repriced admission follows replacement receipt and shows one success
+PASS QR-E2E-07: original owner image rejected after actual NFT transfer
+PASS Pending receipt stays on chain without a stale success in new wallet context: chain
+PASS Pending receipt stays on chain without a stale success in new wallet context: disconnect
+PASS Dashboard statistics failures show retry and recover instead of endless loading
+PASS Event management statistics recover from errors without permanent ellipses
+PASS Dashboard displays confirmed data and withdraws real event revenue
+PASS Search batches rapid input into one real API request and preserves category filtering
+PASS Keyboard skip link bypasses repeated navigation and route title identifies the page
+Viewport checks start after HTTP 200 with rate limit "300-in-1min"; r=294; t=60.
+PASS All required routes fit mobile 390px and tablet 768px viewports
+PASS A browser without MetaMask receives an actionable connection error
+PASS No uncaught browser JavaScript errors

@@ -1,0 +1,13 @@
+
+> nfticket@1.0.0 test:browser:v4
+> tsx scripts/browser-financial.ts --v4
+
+PASS V4 Organizer created and published named events in the browser
+PASS V4 admin grants and revokes organizer access with matching on-chain receipts
+PASS V4 B cancellation and owner refund
+PASS V4 A admission, settlement and withdrawal
+PASS V4 G unauthorized case and evidence access
+PASS V4 C partial refund and residual revenue
+PASS V4 D full refund
+PASS V4 F denied dispute and revenue release
+PASS V4 E timeout and refund

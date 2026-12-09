@@ -18,17 +18,18 @@ BUNDLES = {
     "demo": ("NFTicket-DEMO-V4.zip", "DEMO_MANIFEST.json"),
 }
 DEMO_SCRIPTS = {
-    "package.json": "chain compile deploy deploy:sepolia seed grant mongo dev dev:api dev:web demo:check demo build typecheck",
+    "package.json": "chain compile deploy deploy:v2 deploy:v3 deploy:sepolia seed grant mongo dev dev:api dev:web demo:check demo build typecheck",
     "apps/api/package.json": "dev start build typecheck",
     "apps/web/package.json": "dev build preview typecheck",
-    "packages/contracts/package.json": "compile node deploy deploy:sepolia typecheck",
+    "packages/contracts/package.json": "compile node deploy deploy:v2 deploy:v3 deploy:sepolia typecheck",
 }
 DEMO_FILES = set("""
 .env.example .gitignore .npmrc docker-compose.yml package-lock.json tsconfig.base.json
 apps/api/.env.example apps/api/tsconfig.json apps/api/tsup.config.ts
 apps/web/.env.example apps/web/index.html apps/web/tsconfig.json apps/web/vite.config.ts
-packages/contracts/contracts/EventTicketNFT.sol packages/contracts/hardhat.config.ts
-packages/contracts/scripts/deploy.ts packages/contracts/tsconfig.json packages/shared/package.json packages/shared/tsconfig.json
+packages/contracts/contracts/EventTicketNFT.sol packages/contracts/contracts/EventTicketNFTV2.sol packages/contracts/contracts/EventTicketNFTV3.sol packages/contracts/hardhat.config.cjs
+packages/contracts/scripts/deploy.ts packages/contracts/scripts/deploy-v2.ts packages/contracts/scripts/deploy-v3.ts packages/contracts/scripts/hardhat-cli.cjs
+packages/contracts/tsconfig.json packages/contracts/test-rpc.ts packages/shared/package.json packages/shared/tsconfig.json
 scripts/demo-preflight.mjs scripts/demo.mjs scripts/grant-organizer.ts scripts/local.ts scripts/mongo.ts
 scripts/seed.ts scripts/sync-abi.ts scripts/tsconfig.json
 """.split())
@@ -37,14 +38,31 @@ LEDGER = "docs/evidence/master-v4/latest.json"
 
 def select_demo(source, staging):
     files = {name: source[name] for name in DEMO_FILES}
+    v4 = "packages/contracts/contracts/EventTicketNFTV4.sol" in source
+    if v4:
+        names = ["packages/contracts/contracts/EventTicketNFTV4.sol",
+                 "packages/contracts/contracts/prototype/EventTicketDisputePrototype.sol",
+                 "packages/contracts/scripts/deploy-v4.ts", "packages/contracts/scripts/local-safe.ts",
+                 "packages/contracts/scripts/require-local-deployment.ts"]
+        files.update({name: source[name] for name in names})
+    local_startup = "scripts/start-local.mjs" in source
+    if local_startup:
+        for script in ("scripts/start-local.mjs", "scripts/start-lock.mjs"):
+            if script in source:
+                files[script] = source[script]
     files.update({name: path for name, path in source.items() if name.startswith(
         ("apps/api/src/", "apps/web/src/", "apps/web/public/", "packages/shared/src/"))})
     for name, keep in DEMO_SCRIPTS.items():
         manifest = read_json(source[name])
-        manifest["scripts"] = {key: manifest["scripts"][key] for key in keep.split()}
+        keys = keep.split()
+        if v4 and name in {"package.json", "packages/contracts/package.json"}:
+            keys = ["deploy:v4" if key == "deploy:sepolia" else key for key in keys]
+        if local_startup and name == "package.json":
+            keys.append("start:local")
+        manifest["scripts"] = {key: manifest["scripts"][key] for key in keys}
         save(staging / name, manifest)
         files[name] = staging / name
-    files["README.md"] = source["docs/DEMO_README.md"]
+    files["README.md"] = source["docs/DEMO_V6_3.md" if v4 else "docs/DEMO_README.md"]
     return files
 
 

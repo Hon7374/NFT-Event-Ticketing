@@ -1,5 +1,9 @@
 # Kiến trúc NFTicket
 
+V6.1 chốt sở hữu của cả lô trước callback ERC-721 và giữ ledger V2 theo từng event. Discover lọc đọc một snapshot theo block, chia sẻ phần RPC giữa các yêu cầu đồng thời. Metadata MongoDB chỉ được gắn khi khớp organizer và URI trên chain. [Bảo mật contract](security/SMART_CONTRACT_SECURITY.md) · [Quyết toán và tranh chấp](architecture/EVENT_FAILURE_POLICY_V6_1.md)
+
+V6 chọn ABI theo deployment. Hợp đồng V2 thêm escrow, hủy, hoàn và quyết toán. Indexer chiếu lịch sử theo scope và đọc lại chain sau reorg. Overlay staging có reverse proxy, secret mounts và endpoint giám sát riêng. [Contract V2](architecture/SMART_CONTRACT_V2.md) · [Sao lưu](operations/BACKUP_POLICY.md) · [Giám sát](operations/MONITORING.md).
+
 Hệ thống gồm React SPA, Express API, MongoDB và hợp đồng `EventTicketNFT` trên EVM. Ví người dùng ký mọi giao dịch thay đổi chain; API không giữ private key hoặc gửi giao dịch thay người dùng.
 
 | Thành phần | Trách nhiệm | Nguồn sự thật |

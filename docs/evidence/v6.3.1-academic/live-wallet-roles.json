@@ -1,0 +1,63 @@
+{
+  "instanceId": "0x6827492ac90bf6505d2e06697fbbce5bfc9c80b44f5dbb7f5a6b10c7b969d3cd",
+  "chainId": 31337,
+  "roles": [
+    {
+      "index": 0,
+      "address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "admin": true,
+      "organizer": true,
+      "event1Checkin": false,
+      "safeOwner": false
+    },
+    {
+      "index": 1,
+      "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "admin": false,
+      "organizer": false,
+      "event1Checkin": false,
+      "safeOwner": false
+    },
+    {
+      "index": 2,
+      "address": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "admin": false,
+      "organizer": false,
+      "event1Checkin": false,
+      "safeOwner": false
+    },
+    {
+      "index": 3,
+      "address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "admin": false,
+      "organizer": true,
+      "event1Checkin": true,
+      "safeOwner": false
+    },
+    {
+      "index": 6,
+      "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "admin": false,
+      "organizer": false,
+      "event1Checkin": false,
+      "safeOwner": true
+    },
+    {
+      "index": 7,
+      "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+      "admin": false,
+      "organizer": false,
+      "event1Checkin": false,
+      "safeOwner": true
+    },
+    {
+      "index": 8,
+      "address": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+      "admin": false,
+      "organizer": false,
+      "event1Checkin": false,
+      "safeOwner": true
+    }
+  ],
+  "staffRoleScope": "#2 requires an event-specific assignment from #3 before the manual check-in"
+}

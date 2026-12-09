@@ -1,0 +1,122 @@
+[
+  {
+    "name": "api",
+    "reference": "nfticket-v631c:api",
+    "id": "sha256:67d47dce173ee35ca653a90c558fb7a97f77d96974e418518fe35ee8a6fc9c8b",
+    "digests": [
+      "nfticket-v631c@sha256:67d47dce173ee35ca653a90c558fb7a97f77d96974e418518fe35ee8a6fc9c8b"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "1116c63745c69dda34ca0f7b4deefb12e374bdaa8b96205c3371d8dee16aa53d",
+    "reportSha256": "4f4269ff8b1c992c02fa0fe5716066c856f9e3b6e1664a00b1f9887d777d677c",
+    "sbomSha256": "fd86cbbf8ec12ecea4747f68438c2b49eebf41e837b4892e9075f6a80dfa9ead",
+    "critical": 0,
+    "high": 2,
+    "secrets": 0
+  },
+  {
+    "name": "web",
+    "reference": "nfticket-v631c:web",
+    "id": "sha256:8e1dc77b8f6d818668c5e5ebde6e49137007ecbf11e86ddc66ce5c23cd58e42e",
+    "digests": [
+      "nfticket-v631c@sha256:8e1dc77b8f6d818668c5e5ebde6e49137007ecbf11e86ddc66ce5c23cd58e42e"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "28ed33a58b30f9e943eaf2244f89e6aad5f54a085ba88d38b44609bb57142912",
+    "reportSha256": "5e41ba1d1d294d576f1d976eb7d2b6096b2470b5a6761db0501a93fa055b5b02",
+    "sbomSha256": "66653ee49e7ed5eed0eabb384eae29ce6de706af9b4f6b5928e93c5a97ff4044",
+    "critical": 0,
+    "high": 0,
+    "secrets": 0
+  },
+  {
+    "name": "prometheus",
+    "reference": "prom/prometheus:v3.16.0",
+    "id": "sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
+    "digests": [
+      "prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "acffff8e75c9301c8ae2d5f3078205af0e94136e30a365d62402cdc99b664558",
+    "reportSha256": "396c36b404c26efa8c2131160a6e19357d5932e5f3fcca59bb464497d032cdcc",
+    "sbomSha256": "7cb6cb3bb3895322541d16774a7173549ae35143f5d350a13ce90caa955c6af6",
+    "critical": 0,
+    "high": 2,
+    "secrets": 0
+  },
+  {
+    "name": "alertmanager",
+    "reference": "prom/alertmanager:v0.35.1",
+    "id": "sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36",
+    "digests": [
+      "prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "528eb62f41e5d8b67e5225405e7519c6e55003c33e9526114d07a64a97a54ee1",
+    "reportSha256": "6bc88086e83dfee584a13fb95b1f813cd0149d955f0f09ba571012a4b4986932",
+    "sbomSha256": "5a9384f4b3cb8076ffd314ddf7e10fd3c56a4aaf86ab07c53fd79da9796f53ad",
+    "critical": 0,
+    "high": 2,
+    "secrets": 0
+  },
+  {
+    "name": "grafana",
+    "reference": "grafana/grafana:13.3.2",
+    "id": "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
+    "digests": [
+      "grafana/grafana@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "e68c002c4a8ff18dcae587e438cd8a28a7c839301720f8538136a4195c854328",
+    "reportSha256": "7145f97ada82186456c7be0328caf5817897a53cec92e95930acb77420f55fbf",
+    "sbomSha256": "9bd8d9df571a7b5b568b7f93bbc5f0236c06c88b05af2b4257db4c8c7356b35e",
+    "critical": 0,
+    "high": 23,
+    "secrets": 0
+  },
+  {
+    "name": "alert-receiver",
+    "reference": "gcr.io/distroless/nodejs24-debian13:nonroot",
+    "id": "sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7",
+    "digests": [
+      "gcr.io/distroless/nodejs24-debian13@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "c3a5d2d6eb111010fde6c91372c5e41f511ccb0f0a7cfa2eccce482c58623132",
+    "reportSha256": "dd825398f58bba4e4b135de310e4bb242d6e5d16e4fb4d0227bc0fc51eac8af4",
+    "sbomSha256": "0f76682489a8323efe8383a52df845949d7cdf1cd288667c608d57369a180dad",
+    "critical": 0,
+    "high": 2,
+    "secrets": 0
+  },
+  {
+    "name": "mongo",
+    "reference": "mongo:8.0",
+    "id": "sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01",
+    "digests": [
+      "mongo@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "f2dba64625ee99cc9564508b5fd4173e938602e03a7daf7a1b1a5ae48f5d269c",
+    "reportSha256": "cecdc0a4f51d1f77563353545e689ffad43aa283b2eff8098885c350dd5119f7",
+    "sbomSha256": "2444b2da43da451b32546a753bff421730a6d106cd1a369a51eab47ffe879f55",
+    "critical": 1,
+    "high": 36,
+    "secrets": 0
+  },
+  {
+    "name": "local-build-and-hardhat",
+    "reference": "nfticket-v631c:build",
+    "id": "sha256:ca773e1807351a3bc6f5338865e6779f18850f27dea5a3a26b6a4563b492c205",
+    "digests": [
+      "nfticket-v631c@sha256:ca773e1807351a3bc6f5338865e6779f18850f27dea5a3a26b6a4563b492c205"
+    ],
+    "platform": "linux/amd64",
+    "archiveSha256": "5b1239f85b0f66ae6e6653589b35d063434e5917bb0f96e638663e1d9b90efb6",
+    "reportSha256": "0e4c04fa982baa15afad680ab7e07ed4a48c0c33bc2fadf5c06e826164a229a1",
+    "sbomSha256": "706fd39ef9242701904613069cf717dbde613fc1ef6b2d019b3f2d57afa818b5",
+    "critical": 7,
+    "high": 74,
+    "secrets": 0
+  }
+]

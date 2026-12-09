@@ -1,0 +1,40 @@
+{
+  "file": "NFTicket-V6.3.1-ACADEMIC-REVIEW.zip",
+  "bytes": 19751517,
+  "sha256": "8cb2f78d83b5b22b9b326d7909705f015a0bfb6487c12bfe3b7e48b38a2f2b49",
+  "files": 480,
+  "entries": 481,
+  "manifest": "REVIEW_MANIFEST.json",
+  "manifestSha256": "5604fbc7554cbd39ce17597654fd984a2f482b15f1e794359a1da449d5f10240",
+  "verification": {
+    "status": "PASS",
+    "files": 480,
+    "entries": 481,
+    "missing": [],
+    "extra": [],
+    "hashMismatches": [],
+    "duplicates": [],
+    "unsafePaths": [],
+    "crc": true
+  },
+  "secretScan": {
+    "passed": true,
+    "textFiles": 345,
+    "pngValidated": 121,
+    "pngOCRScanned": 0,
+    "englishBIP39ChecksumScanned": true,
+    "findings": [],
+    "rawOCRSaved": false,
+    "rules": [
+      "private-key-block",
+      "private-key-assignment",
+      "credential-assignment",
+      "provider-token",
+      "npm-auth",
+      "mongodb-password",
+      "session-or-bearer"
+    ],
+    "limitation": "Contextual patterns, English BIP39 checksum and optional English OCR; no finding is not a mathematical guarantee for arbitrary/obscured secrets."
+  },
+  "archiveCRC": "PASS"
+}

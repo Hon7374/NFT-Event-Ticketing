@@ -1,0 +1,198 @@
+
+> nfticket@1.0.0 test
+> npm run test -w @nfticket/contracts && npm run test -w @nfticket/api && npm run test:unit -w @nfticket/web
+
+
+> @nfticket/contracts@1.0.0 test
+> node --import tsx scripts/hardhat-cli.cjs test test/EventTicketNFT.ts test/EventTicketNFTV2.ts test/EventTicketNFTV3.ts test/EventTicketDisputePrototype.ts test/EventTicketNFTV4.ts
+
+
+
+  EventTicketNFT — real EVM admission and payments
+    √ advertises ERC165, ERC721, metadata and enumeration interfaces (1759ms)
+    √ rejects NFT transfer and approval by an unapproved third party (141ms)
+    √ keeps revenue isolated between organizers and events
+    √ blocks reentrancy from the event organizer while withdrawing revenue (45ms)
+    √ authorized organizer creates an event with validated schedule
+    √ rejects event creation by an unauthorized wallet
+    √ rejects invalid event date ordering and zero supply
+    √ mints the exact quantity to the buyer and exposes ownership/URI (39ms)
+    √ rejects underpayment and overpayment atomically
+    √ rejects overselling
+    √ rejects zero or unbounded batch quantities
+    √ rejects purchase before sale starts
+    √ rejects purchase after sale ends
+    √ only the corresponding organizer can pause sales or assign staff
+    √ checks in a valid signed proof and increments nonce (60ms)
+    √ rejects a second check-in with the same ticket
+    √ rejects a forged owner signature
+    √ rejects an expired QR
+    √ rejects proofs with excessive lifetime
+    √ rejects an old nonce after owner invalidates a proof
+    √ rejects unauthorized staff and revoked staff
+    √ rejects old-owner proof after transfer, including transfer back (43ms)
+    √ rejects an old-owner signature using a current nonce
+    √ rejects a proof for the wrong event and a nonexistent token
+    √ binds signatures to chainId and contract address
+    √ rejects check-in outside the admission window
+    √ allows only one of two competing admission transactions
+    √ locks used tickets against transfer
+    √ rejects unauthorized revenue withdrawal
+    √ withdraws once without changing cumulative revenue
+    √ restores revenue balance if the recipient rejects ETH
+    √ blocks reentrancy through the ERC721 receiver callback (53ms)
+
+  EventTicketNFTV2 escrow, cancellation and settlement
+    √ exposes complete ownership and escrow to each receiver callback for every batch size (456ms)
+    √ rolls back all mints and accounting when a later callback rejects the ticket (78ms)
+    √ distinguishes sales pause, sold out, admission and settlement boundaries
+    √ locks cancelled sales, transfer, admission and organizer withdrawals (56ms)
+    √ refunds the current owner at the original price once and records the retained NFT (101ms)
+    √ keeps failed payouts claimable and treats a zero-price ticket as zero liability (82ms)
+    √ isolates cancellations, refunds and withdrawals and excludes unsolicited ETH (210ms)
+    √ reconciles every event and aggregate ETH after seeded purchase, cancellation and payout sequences (3367ms)
+
+  EventTicketNFTV3 wallet limits and escrow
+    √ bounds the configured limit and validates batch and payment (53ms)
+    √ counts purchases cumulatively across batches without charging transfers or other events
+    √ keeps the count and accounting consistent under concurrent purchase attempts
+    √ reverts a rejected batch callback without changing buyer count or token IDs (48ms)
+    √ retains nonce, check-in, cancellation and settlement behavior (43ms)
+    √ reconciles V3 escrow after 96 seeded purchase attempts, refunds and settlements (965ms)
+
+  Dispute policy prototype
+    √ holds revenue until filing closes and preserves the cancellation path (72ms)
+    √ reserves rounded refunds, scopes the dispute to one event and pays each eligible token once (50ms)
+    √ allows timeout only at the configured deadline and applies it once
+    √ uses ownership at event end and enforces exact filing boundaries and evidence commitment
+    √ balances reserves and payout at 0 basis points
+    √ balances reserves and payout at 1 basis points
+    √ balances reserves and payout at 3000 basis points
+    √ balances reserves and payout at 10000 basis points
+    √ rejects court decisions outside the dispute scope and above the gross price
+
+  NFTicket V4 / local Safe governance
+    √ binds each dispute to a paid entitlement at event end and locks transfer after cutoff (142ms)
+    √ requires two Safe signatures and retains rounded refunds after organizer withdrawal (93ms)
+    √ allows any caller to execute the 100% timeout only at the resolution deadline
+    √ keeps resolution authority at two current Safe owners after rotation (52ms)
+
+  NFTicket V4 / ticket, admission and accounting requirements
+    √ mints enumerable tokens and permits approved operator and safe transfers before cutoff (92ms)
+    √ preserves V4 ownership and accounting if an ERC-721 receiver declines the middle of a batch (66ms)
+    √ enforces cumulative wallet limits, exact payment, event capacity and independent inventories (86ms)
+    √ checks sale half-open bounds and stores free-ticket ownership without liability (50ms)
+    √ keeps organizer administration and staff assignments scoped to their event (73ms)
+    √ validates check-in time, signer, nonce, domain and staff assignment against V4 (74ms)
+    √ rolls back a failed refund and preserves the balance and claims of another event (61ms)
+    √ applies timeout to all paid entitlements even when only one of two buyers disputes
+
+  NFTicket V4 / concurrent capacity and Safe policy
+    √ admits only one of two simultaneous purchases for the last seat (39ms)
+    √ preserves one admission when two authorized staff submit the same proof in one block
+    √ rejects a resolution when the Safe threshold no longer meets V4 policy (40ms)
+    √ rejects a resolution when the Safe module no longer meets V4 policy (42ms)
+
+
+  71 passing (9s)
+
+
+> @nfticket/api@1.0.0 test
+> tsx --test test/*.test.ts
+
+▶ Express + real MongoDB + real Hardhat EVM
+  ✔ checks health/config without exposing private RPC configuration (85.5566ms)
+  ✔ requires a wallet session for protected data and metadata writes (37.9235ms)
+  ✔ isolates check-in quotas per authenticated wallet on the same network (918.141ms)
+  ✔ requires the deployment receipt to identify the configured contract (204.2071ms)
+JsonRpcProvider failed to detect network and cannot start up; retry in 1s (perhaps the URL is wrong or the node is not started)
+API dependency or internal operation failed
+API dependency or internal operation failed
+  ✔ keeps liveness and DB-only requests available while RPC is offline, then recovers using the same session (737.7959ms)
+  ✔ returns an empty first page for a new chain and a wallet without NFTs (104.7072ms)
+  ✔ rejects invalid page and limit on both public list endpoints (117.4736ms)
+  ✔ rejects a forged auth signature and consumes valid nonces once (269.6757ms)
+  ✔ atomically rejects parallel reuse of a login nonce (146.8399ms)
+  ✔ rejects expired login nonces even before Mongo TTL cleanup (50.8011ms)
+  ✔ rejects login challenges belonging to a different deployment scope (43.7027ms)
+  ✔ rejects untrusted origins and malformed inputs (83.1584ms)
+  ✔ uses current on-chain organizer permissions on every protected write (511.4294ms)
+  ✔ creates metadata, confirms EventCreated, and publishes the real event (773.7824ms)
+  ✔ does not allow another authenticated wallet to edit event metadata or read revenue (259.0287ms)
+  ✔ purchases real NFTs and reads ownership and exact revenue from chain (484.9121ms)
+  ✔ synchronizes chain events idempotently, including concurrent sync calls (218.7341ms)
+  ✔ validates a signed QR but does not mark a ticket used without a chain transaction (489.3465ms)
+  ✔ rejects wrong chain, expired proof, forged signature and unauthorized staff (454.4109ms)
+  ✔ records check-in only after a real confirmed staff transaction and rejects replay (829.1483ms)
+  ✔ invalidates old proofs after an NFT transfer (434.0595ms)
+  ✔ updates allowed metadata and revokes sessions on logout (312.4782ms)
+  ✔ rebuilds confirmed projections after an EVM reorg without duplicating or losing metadata (724.0536ms)
+  ✔ rejects malformed QR JSON/schema without consuming any ticket (59.9539ms)
+JsonRpcProvider failed to detect network and cannot start up; retry in 1s (perhaps the URL is wrong or the node is not started)
+  ✔ bounds RPC requests when an HTTP endpoint accepts but never responds (5032.7834ms)
+  ✔ paginates the unfiltered chain list without losing fallback metadata or totals (651.2721ms)
+  ✔ applies metadata and authority filters before slicing a page (297.5791ms)
+  ✔ returns stable first, middle and last pages in descending on-chain ID order (555.2305ms)
+  ✔ filters changed chain status and searchable fallback metadata before pagination (416.2578ms)
+  ✔ accepts search candidates only when their metadata owner and URI match the chain (207.4742ms)
+  ✔ groups NFT metadata across events while retaining live ownership, used flags and nonces (1144.0371ms)
+  ✔ returns fast 503 during a real MongoDB outage and recovers without losing records (3696.7012ms)
+  ✔ recovers the authenticated read path and replays events written during a database outage (5851.0285ms)
+  ✔ removes orphaned rows beyond a valid cursor after restart (797.5397ms)
+  ✔ confirms one admission and one projection for two simultaneous staff transactions (828.6321ms)
+  ✔ revalidates a verified admission after a staff revocation, transfer, nonce change or deadline (2092.7668ms)
+  ✔ recovers each durable boundary of projection cleanup while preserving drafts and other scopes (1620.8713ms)
+  ✔ shows admins system-wide event totals while organizers see only their own events (879.9809ms)
+✔ Express + real MongoDB + real Hardhat EVM (39464.3413ms)
+✔ validates deployment environment and rejects local defaults for production (11.9249ms)
+✔ loads rotated file-mounted credentials and rejects double configuration without disclosing values (13.9268ms)
+✔ session rotation changes the stored lookup key with deterministic scope separation (1.0226ms)
+✔ escrow reconciliation keeps refund reserves inside escrow, and checks the canonical block (11.2625ms)
+▶ EventService list uses a consistent block timestamp
+  ✔ shares concurrent RPC reads at the same block and fetches metadata per request (12.6107ms)
+  ✔ rejects a changed chain snapshot and allows a fresh listing on retry (3.5604ms)
+  ✔ reads only the requested ID range and returns an empty page beyond the end (2.1598ms)
+  ✔ shares event views within an owner response without caching ownership across requests (1.7052ms)
+✔ EventService list uses a consistent block timestamp (24.0365ms)
+✔ V2 exposes canonical financial receipts and rebuilds refund history after reorg (10054.0383ms)
+✔ rejects non-loopback endpoints and mismatched Hardhat instance without transmitting any transaction (7848.2499ms)
+✔ uses private committed evidence, Safe hash approvals, finalized projections, and partial refunds (4414.1822ms)
+{"test":"V4 encrypted evidence recovery","evidenceRestored":1,"recoveredTransactions":14,"rtoMs":1484,"recoveryPointAgeMs":9982}
+✔ restores V4 private evidence from an encrypted snapshot and reconstructs financial logs (20346.8437ms)
+✔ serializes ownership among independent indexers and resumes from a shared canonical cursor (945.7922ms)
+{"scopeDocuments":202,"examined":2,"matched":2}
+✔ uses a selective Mongo index and matches legacy substring results at the same block (2450.9593ms)
+✔ Mongo counters are atomic across stores, scope-isolated, self-resetting and fail closed (3014.6165ms)
+Shutdown started
+Shutdown completed cleanly
+Shutdown started
+✔ drains admitted HTTP work and the active sync before disconnecting even after a repeated signal (214.4485ms)
+Shutdown deadline exceeded during indexer
+Shutdown completed with errors
+✔ reports a deadline for stalled work and still cleans up after dependency errors (133.6087ms)
+ℹ tests 55
+ℹ suites 2
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50751.8336
+
+> @nfticket/web@1.0.0 test:unit
+> tsx --test test/*.test.ts
+
+✔ camera permission denial explains how to recover (2.7466ms)
+✔ missing camera is distinguished from denied permissions (0.5713ms)
+✔ busy camera retains manual JSON fallback (0.5186ms)
+✔ unknown camera error always explains the manual fallback (0.4002ms)
+✔ metadata validation errors are not mislabeled as QR errors (10.92ms)
+✔ proof schema failures retain the actionable QR explanation (5.4986ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2418.6391

@@ -1,0 +1,77 @@
+{
+  "environment": {
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "platform": "win32",
+    "arch": "x64",
+    "hardhat": "3.21.2",
+    "mongoSystemBinarySha256": "a8dd02ace2f649ff6cfd0b3ee3c6081b9e93b57fe5fc1719ba02252bca132111",
+    "usedSystemCertificateStore": true
+  },
+  "results": [
+    {
+      "name": "browser-dev",
+      "command": [
+        "npm",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V5.1-Baseline",
+      "startedAt": "2026-12-02T03:11:32.106Z",
+      "endedAt": "2026-12-02T03:13:29.047Z",
+      "durationMs": 116941,
+      "exitCode": 1,
+      "signal": null,
+      "source": {
+        "runtimeSource": "bb0e9160a0d0aae5a26ee71f3e7042b661af793e2db585c2099c537f706cdc66",
+        "dependencies": "9ed895f4ec6393ccf30eeb879fdc67c21e3a64ea831f646e308f7f5b5c7cb10b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": null,
+        "compilerConfiguration": "1bf4cb77574f4f5fc2d7e2298d8e2be0faade9300877e7fe1e67609aa70df260",
+        "testHarness": "916985725fc07f50facc195e5f83314a0faaf2d1eda47f201e0327a39b67eb9f"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-dev.stdout.log",
+          "sha256": "e414cba5e315e42248723cb7fabdd5ace33964e4142e7f7329ccaf220cebc077"
+        },
+        "stderr": {
+          "file": "browser-dev.stderr.log",
+          "sha256": "6a8acd8434f47919f66c48cf178d565d17903f7dd9f043f01ae4614dad422f36"
+        }
+      }
+    },
+    {
+      "name": "browser-built",
+      "command": [
+        "npm",
+        "run",
+        "test:browser:build"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V5.1-Baseline",
+      "startedAt": "2026-12-02T03:13:29.056Z",
+      "endedAt": "2026-12-02T03:15:02.713Z",
+      "durationMs": 93657,
+      "exitCode": 1,
+      "signal": null,
+      "source": {
+        "runtimeSource": "bb0e9160a0d0aae5a26ee71f3e7042b661af793e2db585c2099c537f706cdc66",
+        "dependencies": "9ed895f4ec6393ccf30eeb879fdc67c21e3a64ea831f646e308f7f5b5c7cb10b",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": null,
+        "compilerConfiguration": "1bf4cb77574f4f5fc2d7e2298d8e2be0faade9300877e7fe1e67609aa70df260",
+        "testHarness": "916985725fc07f50facc195e5f83314a0faaf2d1eda47f201e0327a39b67eb9f"
+      },
+      "logs": {
+        "stdout": {
+          "file": "browser-built.stdout.log",
+          "sha256": "7b8014da9b91458e5f8e9c94451170c5e92746d06b3e0bdbb9b4d80c05c18a46"
+        },
+        "stderr": {
+          "file": "browser-built.stderr.log",
+          "sha256": "6a8acd8434f47919f66c48cf178d565d17903f7dd9f043f01ae4614dad422f36"
+        }
+      }
+    }
+  ]
+}

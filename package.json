@@ -1,12 +1,23 @@
 {
-  "name": "nfticket", "version": "1.0.0", "private": true, "type": "module",
-  "workspaces": ["apps/*", "packages/*"],
-  "engines": { "node": ">=22.13.0" },
+  "name": "nfticket",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "chain": "npm run node -w @nfticket/contracts",
+    "start:local": "node scripts/start-local.mjs",
     "compile": "npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts",
     "deploy": "npm run deploy -w @nfticket/contracts",
-    "deploy:sepolia": "npm run deploy:sepolia -w @nfticket/contracts",
+    "deploy:v2": "npm run deploy:v2 -w @nfticket/contracts",
+    "deploy:v3": "npm run deploy:v3 -w @nfticket/contracts",
+    "deploy:v4": "npm run deploy:v4 -w @nfticket/contracts",
     "seed": "tsx scripts/seed.ts",
     "grant": "tsx scripts/grant-organizer.ts",
     "mongo": "tsx scripts/mongo.ts",
@@ -22,9 +33,15 @@
     "test": "npm run test -w @nfticket/contracts && npm run test -w @nfticket/api && npm run test:unit -w @nfticket/web",
     "test:integration": "tsx scripts/integration.ts",
     "test:browser": "tsx scripts/browser-test.ts",
+    "test:browser:v2": "tsx scripts/browser-financial.ts",
+    "test:browser:v4": "tsx scripts/browser-financial.ts --v4",
     "test:browser:build": "npm run build -w @nfticket/web && tsx scripts/browser-test.ts --built",
     "test:release": "python -m unittest discover -s scripts -p release_test.py",
     "benchmark": "tsx scripts/benchmark.ts",
+    "backup": "tsx scripts/backup.ts",
+    "backup:verify": "tsx scripts/verify-backup.ts",
+    "restore": "tsx scripts/restore.ts",
+    "test:recovery": "tsx scripts/v6-recovery-drill.ts",
     "verify:record": "node scripts/checks.mjs",
     "verify": "npm run compile && npm run typecheck && npm run lint && npm test && npm run build",
     "audit:checks": "node scripts/record-checks.mjs",
@@ -34,8 +51,32 @@
     "submission:verify": "python scripts/handoff.py verify"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.0", "@types/node": "^24.10.0", "concurrently": "^9.2.1",
-    "eslint": "^9.39.0", "globals": "^16.5.0", "mongodb-memory-server": "^10.3.0",
-    "playwright": "^1.56.1", "tsx": "^4.20.6", "typescript": "~5.9.3", "typescript-eslint": "^8.46.0"
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^24.10.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "mongodb-memory-server": "^12.0.0",
+    "playwright": "^1.56.1",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "8.23.0"
+    },
+    "eslint": {
+      "cross-spawn": "7.1.2"
+    },
+    "foreground-child": {
+      "cross-spawn": "7.1.2"
+    },
+    "mocha": {
+      "serialize-javascript": "7.1.4"
+    },
+    "solc": {
+      "tmp": "0.2.7"
+    }
   }
 }

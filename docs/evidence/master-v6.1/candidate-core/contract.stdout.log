@@ -1,0 +1,4 @@
+
+> @nfticket/contracts@1.0.0 test
+> node --import tsx scripts/hardhat-cli.cjs test test/EventTicketNFT.ts test/EventTicketNFTV2.ts
+

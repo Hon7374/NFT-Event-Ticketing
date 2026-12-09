@@ -1,0 +1,13 @@
+
+> nfticket@1.0.0 compile
+> npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts
+
+
+> @nfticket/contracts@1.0.0 compile
+> hardhat build
+
+Downloading solc 0.8.28
+Downloading solc 0.8.28 (WASM build)
+
+Compiled 2 Solidity files with solc 0.8.28 (evm target: cancun)
+ABI synchronized to @nfticket/shared

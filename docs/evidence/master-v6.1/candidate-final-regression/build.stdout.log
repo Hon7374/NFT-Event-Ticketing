@@ -1,0 +1,63 @@
+
+> nfticket@1.0.0 build
+> npm run compile && npm run build -w @nfticket/api && npm run build -w @nfticket/web
+
+
+> nfticket@1.0.0 compile
+> npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts
+
+
+> @nfticket/contracts@1.0.0 compile
+> hardhat compile
+
+Nothing to compile
+No need to generate any newer typings.
+ABI synchronized to @nfticket/shared
+
+> @nfticket/api@1.0.0 build
+> tsup
+
+CLI Building entry: src/server.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: D:\NFT-Event-Ticketing\apps\api\tsup.config.ts
+CLI Target: node22
+CLI Cleaning output folder
+ESM Build start
+ESM dist\server.js     121.62 KB
+ESM dist\server.js.map 231.41 KB
+ESM ⚡️ Build success in 60ms
+
+> @nfticket/web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 2008 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.94 kB │ gzip:  0.51 kB
+dist/assets/index-CR6aHu9s.css             35.72 kB │ gzip:  8.89 kB
+dist/assets/plus-C8O8pjYf.js                0.14 kB │ gzip:  0.14 kB
+dist/assets/arrow-left-DcYtfvVW.js          0.15 kB │ gzip:  0.15 kB
+dist/assets/clock-3-Cvt3cJqL.js             0.15 kB │ gzip:  0.16 kB
+dist/assets/scan-line-67WQHVFR.js           0.32 kB │ gzip:  0.21 kB
+dist/assets/useRemote-BBwQ-B7l.js           0.71 kB │ gzip:  0.41 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js    0.77 kB │ gzip:  0.44 kB
+dist/assets/financial-BH5hF7kV.js           0.95 kB │ gzip:  0.69 kB
+dist/assets/MetadataForm-k7T7tFAt.js        1.96 kB │ gzip:  0.86 kB
+dist/assets/useTransaction-BGX49S2u.js      2.38 kB │ gzip:  1.14 kB
+dist/assets/core-DGw0d0dl.js                2.91 kB │ gzip:  1.21 kB
+dist/assets/CreateEvent-Bx2hubeW.js         5.03 kB │ gzip:  2.20 kB
+dist/assets/EventDetail-C1n2WzGq.js         5.60 kB │ gzip:  2.24 kB
+dist/assets/Events-zKz9XTRG.js              7.98 kB │ gzip:  3.13 kB
+dist/assets/Admin-CMz-226J.js              12.65 kB │ gzip:  4.43 kB
+dist/assets/Checkin-BBh1BIv2.js            14.87 kB │ gzip:  5.98 kB
+dist/assets/MyTickets-BEm3KbpL.js          26.45 kB │ gzip: 10.04 kB
+dist/assets/index-BX9wHy_A.js              73.20 kB │ gzip: 17.00 kB
+dist/assets/validation-CdQAD83J.js         84.95 kB │ gzip: 24.19 kB
+dist/assets/react-Dl3QtPGo.js             256.32 kB │ gzip: 81.38 kB
+dist/assets/ethereum-DnkJKp-V.js          257.73 kB │ gzip: 95.04 kB
+dist/assets/code-decoder-DuQGACGK.js      295.36 kB │ gzip: 89.29 kB
+
+✓ built in 284ms

@@ -10,15 +10,17 @@ import { sessionAddress } from '../middlewares/auth.js';
 import { eventQuery, parseId } from '../validators/index.js';
 import { ApiError } from '../utils/errors.js';
 import { env } from '../config/index.js';
+import { financialLogTypes } from './financial.js';
+import { eventSearchFields } from '../services/event-search-index.js';
 
 export function eventController(chain: ChainService, events: EventService, indexer: Indexer): Record<'list' | 'detail' | 'create' | 'publish' | 'update' | 'metadata' | 'statistics' | 'overview', RequestHandler> {
   return {
     overview: async (_req, res) => {
       const address = sessionAddress(res);
-      const all = (await events.all()).filter(e => e.organizer === address);
-      await indexer.sync();
+      const [roles] = await Promise.all([chain.roles(address), indexer.sync()]);
+      const all = roles.admin ? await events.all() : await events.organized(address);
       const filter = { scope: chain.scope, eventId: { $in: all.map(e => e.eventId) } };
-      const [checkedIn, transactions] = await Promise.all([CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }), TransactionModel.find({ ...filter, type: { $in: ['TicketPurchased', 'RevenueWithdrawn'] } }).sort({ blockNumber: -1, logIndex: -1 }).limit(25).lean()]);
+      const [checkedIn, transactions] = await Promise.all([CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }), TransactionModel.find({ ...filter, type: { $in: financialLogTypes } }).sort({ blockNumber: -1, logIndex: -1 }).limit(25).lean()]);
       res.json({ totalEvents: all.length, sold: all.reduce((n, e) => n + e.sold, 0), revenue: all.reduce((n, e) => n + BigInt(e.revenue), 0n).toString(), withdrawable: all.reduce((n, e) => n + BigInt(e.withdrawable), 0n).toString(), checkedIn, transactions });
     },
     list: async (req, res) => {
@@ -28,22 +30,26 @@ export function eventController(chain: ChainService, events: EventService, index
       if (!query.managed && !query.staff && !query.search && !query.status && !query.category) {
         res.json(await events.page(query.page, query.limit)); return;
       }
-      let all = await events.all();
+      if (query.staff && !query.managed && !query.search && !query.status && !query.category) {
+        res.json(await events.staffPage(sessionAddress(res), query.page, query.limit)); return;
+      }
+      let all = query.search ? await events.search(query.search) : await events.all();
+      let managesEvents = false;
       if (query.managed) all = all.filter(e => e.organizer === sessionAddress(res));
       if (query.staff) {
         const address = sessionAddress(res);
+        managesEvents = all.some(event => event.organizer === address);
         const assigned = [];
         for (let offset = 0; offset < all.length; offset += 20) {
           const batch = all.slice(offset, offset + 20);
-          const allowed = await Promise.all(batch.map(event => chain.contract.getFunction('isCheckinStaff')(event.eventId, address)));
+          const allowed = await Promise.all(batch.map(event => event.organizer === address || chain.contract.getFunction('isCheckinStaff')(event.eventId, address)));
           assigned.push(...batch.filter((_event, i) => allowed[i]));
         }
         all = assigned;
       }
-      if (query.search) all = all.filter(e => `${e.name} ${e.description} ${e.location}`.toLocaleLowerCase('vi').includes(query.search!.toLocaleLowerCase('vi')));
       if (query.status) all = all.filter(e => e.status === query.status);
       if (query.category) all = all.filter(e => e.category === query.category);
-      res.json({ items: all.slice((query.page - 1) * query.limit, query.page * query.limit), total: all.length, page: query.page, limit: query.limit });
+      res.json({ items: all.slice((query.page - 1) * query.limit, query.page * query.limit), total: all.length, page: query.page, limit: query.limit, ...(query.staff ? { managesEvents } : {}) });
     },
     detail: async (req, res) => { res.json(await events.view(parseId(req.params.id))); },
     create: async (req, res) => {
@@ -68,14 +74,15 @@ export function eventController(chain: ChainService, events: EventService, index
       const id = String(created.args.eventId);
       await chain.requireOwner(id, address);
       await indexer.sync();
-      await EventModel.updateOne({ _id: draft._id }, { $set: { eventId: id, createdTx: transactionHash } });
+      const published = await EventModel.exists({ _id: draft._id, scope: chain.scope, eventId: id, createdTx: transactionHash });
+      if (!published) throw new ApiError(503, 'INDEXER_NOT_READY', 'Sự kiện đang chờ tiến trình đồng bộ.');
       res.json(await events.view(id));
     },
     update: async (req, res) => {
       const id = parseId(req.params.id);
       await chain.requireOwner(id, sessionAddress(res));
       const metadata = metadataSchema.parse(req.body);
-      const updated = await EventModel.findOneAndUpdate({ scope: chain.scope, eventId: id }, { $set: metadata });
+      const updated = await EventModel.findOneAndUpdate({ scope: chain.scope, eventId: id }, { $set: { ...metadata, ...eventSearchFields(metadata) } });
       if (!updated) throw new ApiError(404, 'METADATA_NOT_FOUND', 'Metadata không tồn tại trên máy chủ này.');
       res.json(await events.view(id));
     },
@@ -91,7 +98,7 @@ export function eventController(chain: ChainService, events: EventService, index
       await indexer.sync();
       const [checkedIn, transactions] = await Promise.all([
         CheckinLogModel.countDocuments({ scope: chain.scope, eventId: id, result: 'confirmed' }),
-        TransactionModel.find({ scope: chain.scope, eventId: id, type: { $in: ['TicketPurchased', 'RevenueWithdrawn'] } }).sort({ blockNumber: -1, logIndex: -1 }).limit(50).lean(),
+        TransactionModel.find({ scope: chain.scope, eventId: id, type: { $in: financialLogTypes } }).sort({ blockNumber: -1, logIndex: -1 }).limit(50).lean(),
       ]);
       res.json({ eventId: id, sold: e.sold, remaining: e.maxSupply - e.sold, revenue: e.revenue, withdrawable: e.withdrawable, checkedIn, transactions });
     },

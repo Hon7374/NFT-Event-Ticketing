@@ -5,13 +5,19 @@ import { createServer } from 'node:net';
 import { dirname, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { promisify } from 'node:util';
-import { createHardhatRuntimeEnvironment } from 'hardhat/hre';
+import { pathToFileURL } from 'node:url';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
+import { register } from 'tsx/esm/api';
 
 const run = promisify(execFile);
 const root = process.cwd();
+register();
+const { createTestRpc } = await import(pathToFileURL(resolve(root, 'packages/contracts/test-rpc.ts')).href);
+const version = process.argv.includes('--v4') ? 4
+  : process.argv.includes('--v3') || process.env.NFTICKET_VERIFY_V3 === '1' ? 3
+  : process.argv.includes('--v2') || process.env.NFTICKET_VERIFY_V2 === '1' ? 2 : 1;
 const npm = process.env.npm_execpath ?? process.env.NFTICKET_NPM_CLI ?? resolve(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
 const host = '127.0.0.1';
 async function freePort() {
@@ -27,10 +33,7 @@ try {
     binary: { version: '8.0.17', systemBinary: process.env.MONGOMS_SYSTEM_BINARY },
     instance: { ip: host, dbName: 'nfticket_zip_check', storageEngine: 'wiredTiger' },
   });
-  const hre = await createHardhatRuntimeEnvironment({ networks: {
-    isolated: { type: 'edr-simulated', chainType: 'l1', chainId: 31337, loggingEnabled: false }
-  } }, {}, resolve(root, 'packages/contracts'));
-  rpc = await hre.network.createServer('isolated', host, 0);
+  rpc = await createTestRpc();
   const rpcAddress = await rpc.listen();
   const rpcUrl = 'http://' + host + ':' + rpcAddress.port;
   const apiPort = await freePort();
@@ -42,9 +45,10 @@ try {
     ...process.env, NODE_ENV: 'development', PROJECT_ROOT: root, PORT: String(apiPort), WEB_ORIGIN: webUrl,
     PUBLIC_API_URL: apiUrl, RPC_URL: rpcUrl, CHAIN_ID: '31337', MONGODB_URI: mongo.getUri('nfticket_zip_check'),
     NFTICKET_API_URL: apiUrl, NFTICKET_WEB_URL: webUrl, NFTICKET_RPC_URL: rpcUrl,
+    CONTRACT_VERSION: String(version),
   };
   const script = (name) => run(process.execPath, [npm, 'run', name], { cwd: root, env, timeout: 120000, windowsHide: true });
-  await script('deploy');
+  await script(version > 1 ? `deploy:v${version}` : 'deploy');
   console.log('Compiled contract deployed from the extracted archive.');
   async function startApi() {
     const bridge = "process.once('message', () => { process.disconnect(); process.emit('SIGTERM'); process.emit('SIGINT'); });";
@@ -90,7 +94,7 @@ try {
   await page.goto(webUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.getByText(/EPU Web3 Summit/).first().waitFor({ state: 'visible', timeout: 45000 });
   assert.equal(await page.locator('.event-grid > *:visible').count(), 3);
-  console.log(JSON.stringify({ deploy: true, gracefulExitCode: exitCode, restartEvents: restored.total, apiReady: true, preflightPassed: 4, demoEvents: events.total,
+  console.log(JSON.stringify({ deploy: true, version, gracefulExitCode: exitCode, restartEvents: restored.total, apiReady: true, preflightPassed: 4, demoEvents: events.total,
     visibleCardsInBuiltWeb: 3, pageTitle: await page.title() }));
 } catch (err) {
   console.error(err.message);
@@ -98,7 +102,7 @@ try {
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close();
-  if (web) await web.close();
+  if (web) await new Promise(ok => web.httpServer.close(ok));
   if (api && api.exitCode === null && api.signalCode === null) {
     const end = once(api, 'exit');
     api.kill();

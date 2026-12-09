@@ -1,0 +1,115 @@
+{
+  "restore": {
+    "version": 1,
+    "createdAt": "2026-12-02T03:20:24.486Z",
+    "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3baefc58a369f36d6c5e0ebbe3193cba4fbee567e8f70bc2d3290bae0813133e",
+    "records": 1,
+    "restored": 1,
+    "linked": 1,
+    "cursor": 5,
+    "transactions": 10,
+    "rtoMs": 1412,
+    "recoveryPointAgeMs": 12058
+  },
+  "metadataWrittenAfterSnapshot": 1,
+  "confirmedRefundsRestored": 1,
+  "status": "PASS LOCAL",
+  "steps": [
+    {
+      "script": "backup",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-retry\\snapshot.enc"
+      ],
+      "startedAt": "2026-12-02T03:20:20.335Z",
+      "endedAt": "2026-12-02T03:20:24.602Z",
+      "durationMs": 4266.8865000000005,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T03:20:24.486Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3baefc58a369f36d6c5e0ebbe3193cba4fbee567e8f70bc2d3290bae0813133e",
+        "records": 1,
+        "sha256": "e9cd23da9fbad48e0e679b60b4d9d5f5be3ff7ff1badac630831177c7b89603b",
+        "durationMs": 388
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-retry\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3baefc58a369f36d6c5e0ebbe3193cba4fbee567e8f70bc2d3290bae0813133e"
+      ],
+      "startedAt": "2026-12-02T03:20:24.602Z",
+      "endedAt": "2026-12-02T03:20:25.508Z",
+      "durationMs": 906.1195000000007,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T03:20:24.486Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3baefc58a369f36d6c5e0ebbe3193cba4fbee567e8f70bc2d3290bae0813133e",
+        "records": 1,
+        "sha256": "e9cd23da9fbad48e0e679b60b4d9d5f5be3ff7ff1badac630831177c7b89603b",
+        "authenticated": true
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-retry\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3baefc58a369f36d6c5e0ebbe3193cba4fbee567e8f70bc2d3290bae0813133e-other"
+      ],
+      "startedAt": "2026-12-02T03:20:25.508Z",
+      "endedAt": "2026-12-02T03:20:26.467Z",
+      "durationMs": 959.206900000001,
+      "exitCode": 1,
+      "stderr": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:44\r\n  if (requiredScope && header.scope !== requiredScope) throw Error('Backup deployment scope mismatch.');\r\n                                                             ^\r\n\r\nError: Backup deployment scope mismatch.\r\n    at openBackup (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:44:62)\r\n    at async <anonymous> (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.14.1\r\n"
+    },
+    {
+      "script": "restore",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-retry\\corrupt.enc",
+        "nfticket_restore_corrupt"
+      ],
+      "startedAt": "2026-12-02T03:20:26.473Z",
+      "endedAt": "2026-12-02T03:20:30.838Z",
+      "durationMs": 4364.522799999999,
+      "exitCode": 1,
+      "stderr": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:40\r\n  if (!/^[a-f0-9]{64}$/.test(expected) || !timingSafeEqual(sha(raw), Buffer.from(expected, 'hex'))) throw Error('Backup checksum mismatch.');\r\n                                                                                                          ^\r\n\r\nError: Backup checksum mismatch.\r\n    at openBackup (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:40:107)\r\n    at async <anonymous> (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\restore.ts:18:33)\r\n\r\nNode.js v24.14.1\r\n"
+    },
+    {
+      "script": "restore",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-retry\\snapshot.enc",
+        "nfticket_restore_drill"
+      ],
+      "startedAt": "2026-12-02T03:20:30.849Z",
+      "endedAt": "2026-12-02T03:20:36.656Z",
+      "durationMs": 5807.5495999999985,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T03:20:24.486Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3baefc58a369f36d6c5e0ebbe3193cba4fbee567e8f70bc2d3290bae0813133e",
+        "records": 1,
+        "restored": 1,
+        "linked": 1,
+        "cursor": 5,
+        "transactions": 10,
+        "rtoMs": 1412,
+        "recoveryPointAgeMs": 12058
+      }
+    },
+    {
+      "script": "restore",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-retry\\snapshot.enc",
+        "nfticket_restore_drill"
+      ],
+      "startedAt": "2026-12-02T03:20:36.656Z",
+      "endedAt": "2026-12-02T03:20:40.445Z",
+      "durationMs": 3788.8776,
+      "exitCode": 1,
+      "stderr": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\restore.ts:25\r\n  if ((await mongoose.connection.db!.listCollections().toArray()).length) throw Error('Restore requires an empty target database.');\r\n                                                                                ^\r\n\r\nError: Restore requires an empty target database.\r\n    at <anonymous> (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\restore.ts:25:81)\r\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\r\n\r\nNode.js v24.14.1\r\n"
+    }
+  ]
+}

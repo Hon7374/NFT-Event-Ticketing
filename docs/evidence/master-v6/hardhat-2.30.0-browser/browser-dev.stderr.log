@@ -1,0 +1,12 @@
+C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH230\node_modules\vite\dist\node\chunks\node.js:14673
+			throw new Error(`Port ${port} is already in use`);
+			      ^
+
+Error: Port 5175 is already in use
+    at httpServerStart (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH230\node_modules\vite\dist\node\chunks\node.js:14673:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async startServer (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH230\node_modules\vite\dist\node\chunks\node.js:25081:30)
+    at async Object.listen (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH230\node_modules\vite\dist\node\chunks\node.js:24887:4)
+    at async <anonymous> (C:\Users\ADMIN\OneDrive\Desktop\Blockchain\NFTicket-V6-HH230\scripts\browser-test.ts:47:5)
+
+Node.js v24.14.1

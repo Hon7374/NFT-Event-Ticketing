@@ -1,0 +1,28 @@
+[profile.default]
+src = "packages/contracts/contracts"
+test = "tests/security/forge"
+out = ".cache/forge/out"
+cache_path = ".cache/forge/cache"
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+remappings = ["@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/"]
+
+[fuzz]
+runs = 128
+seed = "0x20261202"
+
+[invariant]
+runs = 64
+depth = 40
+fail_on_revert = true
+
+[profile.audit.fuzz]
+runs = 10000
+seed = "0x20261202"
+
+[profile.audit.invariant]
+runs = 1000
+depth = 100
+fail_on_revert = true

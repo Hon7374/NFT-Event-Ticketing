@@ -1,0 +1,90 @@
+
+> nfticket@1.0.0 typecheck
+> tsc --noEmit -p packages/shared && npm run typecheck -w @nfticket/contracts && npm run typecheck -w @nfticket/api && npm run typecheck -w @nfticket/web && tsc --noEmit -p scripts
+
+
+> @nfticket/contracts@1.0.0 typecheck
+> tsc --noEmit
+
+scripts/deploy-v2.ts(6,9): error TS2339: Property 'ethers' does not exist on type 'HardhatRuntimeEnvironment'.
+scripts/deploy-v2.ts(8,13): error TS2339: Property 'name' does not exist on type 'NetworkManager'.
+scripts/deploy-v2.ts(8,56): error TS2339: Property 'config' does not exist on type 'NetworkManager'.
+scripts/deploy-v2.ts(9,67): error TS2339: Property 'config' does not exist on type 'NetworkManager'.
+scripts/deploy.ts(6,9): error TS2339: Property 'ethers' does not exist on type 'HardhatRuntimeEnvironment'.
+test-rpc.ts(21,19): error TS2339: Property 'name' does not exist on type 'NetworkManager'.
+test-rpc.ts(21,41): error TS18048: 'hre.config.networks.hardhat' is possibly 'undefined'.
+test-rpc.ts(21,90): error TS18048: 'hre.config.networks.hardhat' is possibly 'undefined'.
+test-rpc.ts(21,118): error TS2339: Property 'forking' does not exist on type 'NetworkConfig'.
+  Property 'forking' does not exist on type 'HttpNetworkConfig'.
+test-rpc.ts(24,14): error TS2339: Property 'run' does not exist on type 'HardhatRuntimeEnvironment'.
+test-rpc.ts(24,96): error TS2339: Property 'provider' does not exist on type 'NetworkManager'.
+test/EventTicketNFT.ts(3,21): error TS2307: Cannot find module '@nomicfoundation/hardhat-chai-matchers' or its corresponding type declarations.
+test/EventTicketNFT.ts(5,21): error TS2307: Cannot find module '../types/hardhat.js' or its corresponding type declarations.
+test/EventTicketNFT.ts(6,10): error TS2614: Module '"@nomicfoundation/hardhat-network-helpers"' has no exported member 'loadFixture'. Did you mean to use 'import loadFixture from "@nomicfoundation/hardhat-network-helpers"' instead?
+test/EventTicketNFT.ts(6,23): error TS2614: Module '"@nomicfoundation/hardhat-network-helpers"' has no exported member 'time'. Did you mean to use 'import time from "@nomicfoundation/hardhat-network-helpers"' instead?
+test/EventTicketNFT.ts(9,9): error TS2339: Property 'ethers' does not exist on type 'HardhatRuntimeEnvironment'.
+test/EventTicketNFT.ts(39,85): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(40,68): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(51,60): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(74,99): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(78,86): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(79,81): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(89,75): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(90,75): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(95,70): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(99,52): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(100,53): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(105,52): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(109,70): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(114,67): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(115,79): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(117,37): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(122,28): error TS2339: Property 'emit' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(127,28): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(131,48): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(135,28): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(139,82): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(144,28): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(148,38): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(150,28): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(155,28): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(157,28): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(163,54): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(168,51): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(169,49): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(175,101): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(180,40): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(184,183): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+test/EventTicketNFT.ts(189,82): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(193,81): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(201,60): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFT.ts(205,74): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(4,21): error TS2307: Cannot find module '@nomicfoundation/hardhat-chai-matchers' or its corresponding type declarations.
+test/EventTicketNFTV2.ts(5,21): error TS2307: Cannot find module '../types/hardhat.js' or its corresponding type declarations.
+test/EventTicketNFTV2.ts(6,10): error TS2614: Module '"@nomicfoundation/hardhat-network-helpers"' has no exported member 'loadFixture'. Did you mean to use 'import loadFixture from "@nomicfoundation/hardhat-network-helpers"' instead?
+test/EventTicketNFTV2.ts(6,23): error TS2614: Module '"@nomicfoundation/hardhat-network-helpers"' has no exported member 'setBalance'. Did you mean to use 'import setBalance from "@nomicfoundation/hardhat-network-helpers"' instead?
+test/EventTicketNFTV2.ts(6,35): error TS2614: Module '"@nomicfoundation/hardhat-network-helpers"' has no exported member 'time'. Did you mean to use 'import time from "@nomicfoundation/hardhat-network-helpers"' instead?
+test/EventTicketNFTV2.ts(9,9): error TS2339: Property 'ethers' does not exist on type 'HardhatRuntimeEnvironment'.
+test/EventTicketNFTV2.ts(49,8): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(79,54): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(91,56): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(92,69): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(93,44): error TS2339: Property 'emit' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(94,53): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(95,75): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(96,91): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(97,88): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(98,43): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(99,69): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(109,71): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(110,71): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(112,78): error TS2339: Property 'emit' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(117,75): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(128,85): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(133,88): error TS2339: Property 'emit' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(150,52): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(152,65): error TS2339: Property 'emit' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(153,43): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(154,80): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(155,72): error TS2339: Property 'emit' does not exist on type 'Assertion'.
+test/EventTicketNFTV2.ts(156,69): error TS2339: Property 'revertedWithCustomError' does not exist on type 'Assertion'.

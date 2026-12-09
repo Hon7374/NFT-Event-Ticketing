@@ -1,0 +1,14 @@
+.git
+.cache
+.local
+**/node_modules
+**/artifacts
+**/dist
+**/types
+**/.env
+**/.env.*
+docs/evidence
+infra/secrets
+infra/run-config
+**/*.zip
+**/*.log

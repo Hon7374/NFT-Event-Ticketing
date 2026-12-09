@@ -1,0 +1,55 @@
+
+> nfticket@1.0.0 test:integration
+> tsx scripts/integration.ts
+
+▶ Express + real MongoDB + real Hardhat EVM
+  ✔ checks health/config without exposing private RPC configuration (95.0055ms)
+  ✔ requires a wallet session for protected data and metadata writes (37.1542ms)
+  ✔ isolates check-in quotas per authenticated wallet on the same network (807.7196ms)
+  ✔ requires the deployment receipt to identify the configured contract (156.3926ms)
+JsonRpcProvider failed to detect network and cannot start up; retry in 1s (perhaps the URL is wrong or the node is not started)
+API dependency or internal operation failed
+API dependency or internal operation failed
+  ✔ keeps liveness and DB-only requests available while RPC is offline, then recovers using the same session (492.4374ms)
+  ✔ returns an empty first page for a new chain and a wallet without NFTs (93.1827ms)
+  ✔ rejects invalid page and limit on both public list endpoints (86.1908ms)
+  ✔ rejects a forged auth signature and consumes valid nonces once (146.5539ms)
+  ✔ atomically rejects parallel reuse of a login nonce (136.4823ms)
+  ✔ rejects expired login nonces even before Mongo TTL cleanup (52.7957ms)
+  ✔ rejects login challenges belonging to a different deployment scope (44.3108ms)
+  ✔ rejects untrusted origins and malformed inputs (74.2497ms)
+  ✔ uses current on-chain organizer permissions on every protected write (544.8883ms)
+  ✔ creates metadata, confirms EventCreated, and publishes the real event (825.2881ms)
+  ✔ does not allow another authenticated wallet to edit event metadata or read revenue (232.3592ms)
+  ✔ purchases real NFTs and reads ownership and exact revenue from chain (457.0658ms)
+  ✔ synchronizes chain events idempotently, including concurrent sync calls (132.1505ms)
+  ✔ validates a signed QR but does not mark a ticket used without a chain transaction (418.5723ms)
+  ✔ rejects wrong chain, expired proof, forged signature and unauthorized staff (399.4163ms)
+  ✔ records check-in only after a real confirmed staff transaction and rejects replay (718.7685ms)
+  ✔ invalidates old proofs after an NFT transfer (401.2025ms)
+  ✔ updates allowed metadata and revokes sessions on logout (267.0699ms)
+  ✔ rebuilds confirmed projections after an EVM reorg without duplicating or losing metadata (633.461ms)
+  ✔ rejects malformed QR JSON/schema without consuming any ticket (43.3392ms)
+JsonRpcProvider failed to detect network and cannot start up; retry in 1s (perhaps the URL is wrong or the node is not started)
+  ✔ bounds RPC requests when an HTTP endpoint accepts but never responds (5011.6274ms)
+  ✔ paginates the unfiltered chain list without losing fallback metadata or totals (571.0465ms)
+  ✔ applies metadata and authority filters before slicing a page (252.6099ms)
+  ✔ returns stable first, middle and last pages in descending on-chain ID order (556.5063ms)
+  ✔ filters changed chain status and searchable fallback metadata before pagination (402.3762ms)
+  ✔ accepts search candidates only when their metadata owner and URI match the chain (210.6546ms)
+  ✔ groups NFT metadata across events while retaining live ownership, used flags and nonces (1022.4093ms)
+  ✔ returns fast 503 during a real MongoDB outage and recovers without losing records (1429.5174ms)
+  ✔ recovers the authenticated read path and replays events written during a database outage (3762.062ms)
+  ✔ removes orphaned rows beyond a valid cursor after restart (557.7165ms)
+  ✔ confirms one admission and one projection for two simultaneous staff transactions (575.2493ms)
+  ✔ revalidates a verified admission after a staff revocation, transfer, nonce change or deadline (2004.3556ms)
+  ✔ recovers each durable boundary of projection cleanup while preserving drafts and other scopes (1122.3034ms)
+✔ Express + real MongoDB + real Hardhat EVM (27999.7028ms)
+ℹ tests 37
+ℹ suites 1
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29972.3046

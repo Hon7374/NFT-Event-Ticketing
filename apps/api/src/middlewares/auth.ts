@@ -3,8 +3,13 @@ import type { RequestHandler, Response } from 'express';
 import { SessionModel } from '../models/index.js';
 import { ApiError } from '../utils/errors.js';
 import type { ChainService } from '../services/chain.js';
+import { env } from '../config/index.js';
 
-export const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
+export function hashToken(token: string, generation = env.SESSION_GENERATION) {
+  const hash = createHash('sha256');
+  if (generation) hash.update(`NFTicket:session:${generation}:`);
+  return hash.update(token).digest('hex');
+}
 export const sessionAddress = (res: Response): string => res.locals.walletAddress as string;
 export function requireSession(chain: ChainService): RequestHandler {
   return async (req, res, next) => {

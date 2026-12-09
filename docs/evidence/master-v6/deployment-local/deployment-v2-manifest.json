@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "chainId": 31337,
+  "blockNumber": 2,
+  "blockHash": "0x2d6028e92d0fcac56eacecd6bb47a355dd05e117c4929896383e2e535266886e",
+  "transactionHash": "0xe64e0eacf081d4052223592cac1c3d0c1cf763d8926ade8f98ae2e78e1be8ea2",
+  "genesisHash": "0x1601e7fc366c48aff6bb43c7a8e7f43d447cf11350a405eae93aabeb2c3cc40d",
+  "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "name": "NFTicket V2 · Hardhat Local",
+  "explorer": null
+}

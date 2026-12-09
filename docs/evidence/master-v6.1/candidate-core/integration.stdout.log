@@ -1,0 +1,4 @@
+
+> nfticket@1.0.0 test:integration
+> tsx scripts/integration.ts
+

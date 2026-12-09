@@ -1,0 +1,14 @@
+{
+  "deploymentScope": "31337:0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9:0xb07e5191b1023898874ea682127d8f2d877ad11254af0c99e4d39ff64bb82683",
+  "readerProcesses": 2,
+  "sharedLimitPassed": true,
+  "admitted": 37,
+  "rejected": 2,
+  "sessionCrossReplica": true,
+  "nonceReplayRejected": true,
+  "logoutCrossReplica": true,
+  "readerDidNotAdvanceCursor": true,
+  "writerRestartRecovered": true,
+  "cursorBefore": 5,
+  "cursorAfter": 6
+}

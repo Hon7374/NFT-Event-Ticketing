@@ -1,1 +1,1 @@
-{ "extends": "../../tsconfig.base.json", "compilerOptions": { "types": ["node", "mocha"] }, "include": ["hardhat.config.ts", "scripts", "test", "types"] }
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "types": ["node", "mocha"] }, "include": ["scripts", "test", "test-rpc.ts", "types"] }

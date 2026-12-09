@@ -1,5 +1,13 @@
 # REST API
 
+V6.1 trả HTTP 429 cho `POST /api/checkin/verify` khi vượt 600 yêu cầu/phút từ một mạng hoặc 60 yêu cầu/phút từ một ví đã xác thực. Hai phiên của cùng một ví dùng chung ngân sách. Quyền Staff và tính hợp lệ của QR vẫn được xác minh trên chain. [Giới hạn theo endpoint](performance/CAPACITY_ANALYSIS.md)
+
+## Tài chính V2
+
+`GET /api/events/:id/financials` trả lifecycle, gross, escrow, refundLiability, refunded, withdrawable, withdrawn và điều kiện quyết toán/hủy. Các giá trị ETH ở dạng chuỗi wei. `GET /api/tickets/:tokenId/refund` yêu cầu session và trả quyền claim theo chủ NFT trên chain. `GET /api/tickets/refunds/history` phân trang refund đã xác nhận theo scope và ví trong session.
+
+`POST /api/transactions/financial/verify` nhận `transactionHash`, `action` và `eventId` hoặc `tokenId`. API kiểm sender, contract, block canonical, confirmations và event log. Ví tự gửi giao dịch hủy, hoàn, quyết toán và rút. Trên V1, các API tài chính V2 trả `CONTRACT_VERSION_UNSUPPORTED`.
+
 V4 bổ sung `GET /api/live` trả 200 khi tiến trình Express nhận được request. `GET /api/health` kiểm tra MongoDB, deployment và lỗi sync gần nhất. Khi ngừng nhận việc, request mới trên kết nối còn mở nhận 503 `SERVICE_DRAINING`. Lịch sử và thống kê chờ sync trước khi trả kết quả. Xem [ma trận phụ thuộc](MASTER_V4_FINAL_REPORT.md).
 
 V3 kiểm tra cả lệnh MongoDB ping khi gọi GET /api/health. Khi Mongo hoặc indexer đang phục hồi, readiness có thể trả 503. Chỉ retry tác vụ đọc sau khi readiness thành công. Trang NFT theo ví lấy tokenURI từ metadataURI của sự kiện đọc trên chain.

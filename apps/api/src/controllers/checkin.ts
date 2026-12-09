@@ -20,6 +20,7 @@ export function checkinController(chain: ChainService, events: EventService, ind
       try {
         const ticket = await chain.verifyProof(proof, staff);
         const view = { ...ticket, event: await events.view(eventId) };
+        if (view.event.lifecycle === 'CANCELLED') throw new ApiError(409, 'EVENT_CANCELLED', 'Sự kiện đã hủy.');
         await CheckinLogModel.create({ scope: chain.scope, eventId, tokenId: proof.tokenId, staff, result });
         res.json({ valid: true, ticket: view, message: 'Vé hợp lệ. Cần gửi giao dịch để hoàn tất check-in.' });
       } catch (err) {
@@ -33,8 +34,12 @@ export function checkinController(chain: ChainService, events: EventService, ind
       await chain.requireStaff(eventId, sessionAddress(res));
       await indexer.sync();
       const filter = { scope: chain.scope, eventId };
-      const [items, total] = await Promise.all([CheckinLogModel.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(), CheckinLogModel.countDocuments(filter)]);
-      res.json({ items, total, page, limit });
+      const [items, total, confirmed] = await Promise.all([
+        CheckinLogModel.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+        CheckinLogModel.countDocuments(filter),
+        CheckinLogModel.countDocuments({ ...filter, result: 'confirmed' }),
+      ]);
+      res.json({ items, total, confirmed, page, limit });
     },
   };
 }

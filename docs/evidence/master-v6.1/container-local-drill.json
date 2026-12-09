@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-02T08:51:17.190Z",
+  "scope": "Linux containers, loopback HTTPS, isolated local EVM and MongoDB, development override",
+  "health": {
+    "ready": true,
+    "mongo": true,
+    "blockchain": true,
+    "indexer": "ready"
+  },
+  "containerSecurity": [
+    "\"node\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:07531cfaf15a46fec6168d5fb7b1f7a734d79a2c49f601de29517415fab5af1e",
+    "\"101\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:97286fe5dc9046a5085fd42d0d44530fd20c155104a88d4dc7ddb8c0d0f4ea9f"
+  ],
+  "status": "PASS LOCAL",
+  "tls": "verified, HTTPS liveness and readiness 200, public metrics 404",
+  "rotation": "old token 401 and current token 200 after API restart",
+  "persistence": "metadata survives API restart",
+  "endedAt": "2026-12-02T08:51:39.941Z"
+}

@@ -1,0 +1,276 @@
+{
+  "backupJob": {
+    "verifiedSnapshots": 2,
+    "observedFailureMetricInput": true,
+    "observedSuccessMetricInput": true,
+    "rotatedKey": true,
+    "previousKeyStillVerifies": true,
+    "overlapSkipped": true,
+    "retentionPlanPassed": true,
+    "periodicTicks": [
+      "2026-12-04T13:59:05.636Z",
+      "2026-12-04T14:00:07.674Z"
+    ]
+  },
+  "restoreMetricInputVerified": true,
+  "restore": {
+    "version": 1,
+    "createdAt": "2026-12-04T13:58:51.651Z",
+    "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d",
+    "records": 1000,
+    "restored": 1000,
+    "linked": 1,
+    "cursor": 5,
+    "transactions": 10,
+    "evidenceRestored": 0,
+    "rtoMs": 867,
+    "recoveryPointAgeMs": 78995
+  },
+  "metadataRecords": 1000,
+  "metadataWrittenAfterSnapshot": 1,
+  "confirmedRefundsRestored": 1,
+  "status": "PASS LOCAL",
+  "steps": [
+    {
+      "script": "backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\snapshot.enc"
+      ],
+      "startedAt": "2026-12-04T13:58:49.951Z",
+      "endedAt": "2026-12-04T13:58:51.739Z",
+      "durationMs": 1787.2875999999997,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-04T13:58:51.651Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d",
+        "records": 1000,
+        "sha256": "babd57d7b7ff30cd796827fc71f9d352eaa076258e02325a7520cc6aaf1b97f3",
+        "durationMs": 143
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:58:51.739Z",
+      "endedAt": "2026-12-04T13:58:52.031Z",
+      "durationMs": 292.7437,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-04T13:58:51.651Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d",
+        "records": 1000,
+        "sha256": "babd57d7b7ff30cd796827fc71f9d352eaa076258e02325a7520cc6aaf1b97f3",
+        "authenticated": true
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d-other"
+      ],
+      "startedAt": "2026-12-04T13:58:52.032Z",
+      "endedAt": "2026-12-04T13:58:52.315Z",
+      "durationMs": 283.5528999999997,
+      "exitCode": 1,
+      "stderr": "D:\\NFTicket-v63\\scripts\\backup-store.ts:44\r\n  if (requiredScope && header.scope !== requiredScope) throw Error('Backup deployment scope mismatch.');\r\n                                                             ^\r\n\r\nError: Backup deployment scope mismatch.\r\n    at openBackup (D:\\NFTicket-v63\\scripts\\backup-store.ts:44:62)\r\n    at async <anonymous> (D:\\NFTicket-v63\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:58:52.315Z",
+      "endedAt": "2026-12-04T13:58:52.621Z",
+      "durationMs": 305.3669,
+      "exitCode": 1,
+      "stderr": "node:internal/crypto/cipher:170\r\n  const ret = this[kHandle].final();\r\n                            ^\r\n\r\nError: Unsupported state or unable to authenticate data\r\n    at Decipheriv.final (node:internal/crypto/cipher:170:29)\r\n    at openBackup (D:\\NFTicket-v63\\scripts\\backup-store.ts:48:97)\r\n    at async <anonymous> (D:\\NFTicket-v63\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "backup-job",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:58:52.622Z",
+      "endedAt": "2026-12-04T13:58:54.157Z",
+      "durationMs": 1534.8994999999995,
+      "exitCode": 0,
+      "result": {
+        "status": "verified",
+        "timestamp": "2026-12-04T13:58:54.141Z",
+        "keyId": "fixture-a",
+        "retained": [
+          "80206846-fd0b-4a55-87da-142017578a85"
+        ],
+        "expired": [],
+        "quarantined": []
+      }
+    },
+    {
+      "script": "backup-job",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:58:54.157Z",
+      "endedAt": "2026-12-04T13:58:55.649Z",
+      "durationMs": 1492.1229999999996,
+      "exitCode": 0,
+      "result": {
+        "status": "verified",
+        "timestamp": "2026-12-04T13:58:55.635Z",
+        "keyId": "fixture-b",
+        "retained": [
+          "80206846-fd0b-4a55-87da-142017578a85",
+          "aaf0fe6c-dcc0-4d19-a769-e2c93e7b9256"
+        ],
+        "expired": [],
+        "quarantined": []
+      }
+    },
+    {
+      "script": "backup-job",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:58:55.652Z",
+      "endedAt": "2026-12-04T13:59:03.043Z",
+      "durationMs": 7390.723600000001,
+      "exitCode": 1,
+      "stderr": "{\"status\":\"backup-attempt-failed\",\"attempt\":1,\"timestamp\":\"2026-12-04T13:58:57.321Z\"}\n{\"status\":\"backup-attempt-failed\",\"attempt\":2,\"timestamp\":\"2026-12-04T13:58:59.502Z\"}\n{\"status\":\"backup-attempt-failed\",\"attempt\":3,\"timestamp\":\"2026-12-04T13:59:03.025Z\"}\n{\"status\":\"backup-job-failed\",\"timestamp\":\"2026-12-04T13:59:03.030Z\"}\n"
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool\\80206846-fd0b-4a55-87da-142017578a85\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:59:03.045Z",
+      "endedAt": "2026-12-04T13:59:03.285Z",
+      "durationMs": 240.04520000000048,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-04T13:58:54.041Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d",
+        "records": 1000,
+        "sha256": "bf30ca32f67fefd7c46a2625415cbd11520ab11de50ed1d2827f0c689fc4f89f",
+        "authenticated": true
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool\\80206846-fd0b-4a55-87da-142017578a85\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:59:03.285Z",
+      "endedAt": "2026-12-04T13:59:03.489Z",
+      "durationMs": 204.59930000000168,
+      "exitCode": 1,
+      "stderr": "node:internal/crypto/cipher:170\r\n  const ret = this[kHandle].final();\r\n                            ^\r\n\r\nError: Unsupported state or unable to authenticate data\r\n    at Decipheriv.final (node:internal/crypto/cipher:170:29)\r\n    at openBackup (D:\\NFTicket-v63\\scripts\\backup-store.ts:48:97)\r\n    at async <anonymous> (D:\\NFTicket-v63\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool\\aaf0fe6c-dcc0-4d19-a769-e2c93e7b9256\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:59:03.490Z",
+      "endedAt": "2026-12-04T13:59:03.696Z",
+      "durationMs": 206.4478999999992,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-04T13:58:55.523Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d",
+        "records": 1000,
+        "sha256": "4240f4ad7eac2fcb7cff4d62e44b276bb8b98049a5f83aa62f08e90980a1b15e",
+        "authenticated": true
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool\\aaf0fe6c-dcc0-4d19-a769-e2c93e7b9256\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:59:03.697Z",
+      "endedAt": "2026-12-04T13:59:03.934Z",
+      "durationMs": 237.14900000000125,
+      "exitCode": 1,
+      "stderr": "node:internal/crypto/cipher:170\r\n  const ret = this[kHandle].final();\r\n                            ^\r\n\r\nError: Unsupported state or unable to authenticate data\r\n    at Decipheriv.final (node:internal/crypto/cipher:170:29)\r\n    at openBackup (D:\\NFTicket-v63\\scripts\\backup-store.ts:48:97)\r\n    at async <anonymous> (D:\\NFTicket-v63\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "backup-job",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\scheduled-spool",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d"
+      ],
+      "startedAt": "2026-12-04T13:59:03.935Z",
+      "endedAt": "2026-12-04T13:59:04.169Z",
+      "durationMs": 234.4411,
+      "exitCode": 0,
+      "result": {
+        "status": "skipped-lock",
+        "timestamp": "2026-12-04T13:59:04.157Z"
+      }
+    },
+    {
+      "script": "restore",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\corrupt.enc",
+        "nfticket_restore_corrupt"
+      ],
+      "startedAt": "2026-12-04T14:00:07.696Z",
+      "endedAt": "2026-12-04T14:00:08.906Z",
+      "durationMs": 1209.613599999997,
+      "exitCode": 1,
+      "stderr": "D:\\NFTicket-v63\\scripts\\backup-store.ts:40\r\n  if (!/^[a-f0-9]{64}$/.test(expected) || !timingSafeEqual(sha(raw), Buffer.from(expected, 'hex'))) throw Error('Backup checksum mismatch.');\r\n                                                                                                          ^\r\n\r\nError: Backup checksum mismatch.\r\n    at openBackup (D:\\NFTicket-v63\\scripts\\backup-store.ts:40:107)\r\n    at async <anonymous> (D:\\NFTicket-v63\\scripts\\restore.ts:22:33)\r\n\r\nNode.js v24.12.0\r\n"
+    },
+    {
+      "script": "restore",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\snapshot.enc",
+        "nfticket_restore_drill"
+      ],
+      "startedAt": "2026-12-04T14:00:08.913Z",
+      "endedAt": "2026-12-04T14:00:10.702Z",
+      "durationMs": 1788.8042999999889,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-04T13:58:51.651Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0xe2bc7a99c17e46f96012e36268145718192c58b45ee66d62ece54085521a797d",
+        "records": 1000,
+        "restored": 1000,
+        "linked": 1,
+        "cursor": 5,
+        "transactions": 10,
+        "evidenceRestored": 0,
+        "rtoMs": 867,
+        "recoveryPointAgeMs": 78995
+      }
+    },
+    {
+      "script": "restore",
+      "args": [
+        "D:\\NFTicket-v63\\.local\\v631-completion-recovery\\snapshot.enc",
+        "nfticket_restore_drill"
+      ],
+      "startedAt": "2026-12-04T14:00:10.703Z",
+      "endedAt": "2026-12-04T14:00:11.871Z",
+      "durationMs": 1167.7076000000088,
+      "exitCode": 1,
+      "stderr": "D:\\NFTicket-v63\\scripts\\restore.ts:40\r\n  if ((await mongoose.connection.db!.listCollections().toArray()).length) throw Error('Restore requires an empty target database.');\r\n                                                                                ^\r\n\r\nError: Restore requires an empty target database.\r\n    at <anonymous> (D:\\NFTicket-v63\\scripts\\restore.ts:40:81)\r\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\r\n\r\nNode.js v24.12.0\r\n"
+    }
+  ]
+}

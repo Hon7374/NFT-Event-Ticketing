@@ -1,0 +1,66 @@
+{
+  "V1": {
+    "baseline": {
+      "sourceSha256": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+      "normalizedSourceSha256": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+      "abiSha256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+      "creationExecutableSha256": "f83a365ff53c1ee53f1cb408a190a65f4ebb668e3ce34c5df0a13d472a212094",
+      "runtimeExecutableSha256": "5ea3a4afe709a52651b0eeaa2e6012efeb59cd14f75f0e48640160c3aac0d0c4",
+      "creationBytecodeSha256": "8372b51c43309b99df12f6707260c7ee561e57b091ebac311570e58c2b813d9c",
+      "runtimeBytecodeSha256": "05347ee040bd5869b55178d9d29b1a9fcac043d2404946a70c5242b94c7b7281",
+      "solcVersion": "0.8.28+commit.7893614a",
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      }
+    },
+    "candidate": {
+      "sourceSha256": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+      "normalizedSourceSha256": "495f2b7d1b3ad675d4f1c3df5a9f9030b4ace680daf5684edae3227716d5c9ca",
+      "abiSha256": "3030b1ec212236d8238fffcc3e97cbf156b09e9376aa24c4c6b58bcfd5cee1d4",
+      "creationExecutableSha256": "f83a365ff53c1ee53f1cb408a190a65f4ebb668e3ce34c5df0a13d472a212094",
+      "runtimeExecutableSha256": "5ea3a4afe709a52651b0eeaa2e6012efeb59cd14f75f0e48640160c3aac0d0c4",
+      "creationBytecodeSha256": "ca984dc1199a7e07153a05cc0597d3543086114e2db06b34a5f4f42cb09c9231",
+      "runtimeBytecodeSha256": "bfd67ed5292d3dea5de1aee71b347d7da76b745da73cf0a5149cb9c0bb527eb9",
+      "solcVersion": "0.8.28+commit.7893614a",
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      }
+    }
+  },
+  "V2": {
+    "baseline": {
+      "sourceSha256": "1ee151917153c2504b302bc342ed16df4d1d66a414a59d637ad7a597803b8dce",
+      "normalizedSourceSha256": "2cc700dd6152df871b70fc8b990dfc7bbae4efded4044d7ef231c06911733159",
+      "abiSha256": "d3ec9cf9a61893a0602a7cd80578da231968f0f0a5aa8726f5748bded59f13a4",
+      "creationExecutableSha256": "dbbc0db3aacf2fdc54af8c8372d7e020697c41f3898b1002cc58b38269b87166",
+      "runtimeExecutableSha256": "6da69af0e8e48c3d8318cdacc60f519ec6a981ee435882058b0640310c5e617f",
+      "creationBytecodeSha256": "07e939e0b7ff906a3b4ad8f2243ada62f871435508cabf18cd93e59ed885d9cf",
+      "runtimeBytecodeSha256": "73fd91af420378a703d22449f7f2bb9ccc3262e5c65093ac4206c9f6391b99e7",
+      "solcVersion": "0.8.28+commit.7893614a",
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      }
+    },
+    "candidate": {
+      "sourceSha256": "76a98ee50ac5fdf7be5d541e78a9c813263e890f8ffd25cca1a88035e0476155",
+      "normalizedSourceSha256": "874a1c7387e3dce5fe1543ade20aab2974e08abcb597a01c20626b29fc772e17",
+      "abiSha256": "d3ec9cf9a61893a0602a7cd80578da231968f0f0a5aa8726f5748bded59f13a4",
+      "creationExecutableSha256": "e5190863e54757ff3e519402133936638620475178e481ce37de0ddb4505b35b",
+      "runtimeExecutableSha256": "bed4397c14cf1678b24ba7e6a3ed6a0f231837ca42e54f9b35777d8cfe16da54",
+      "creationBytecodeSha256": "516ce098a1ccd4f749e9d9e7103c61bbbe8de96b27a5f8ff153b58748d3ddb4a",
+      "runtimeBytecodeSha256": "db04fc34ea4e12ea80d1ccb6a6b9156c152c3e76feb537516a87bbdb2585871d",
+      "solcVersion": "0.8.28+commit.7893614a",
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      }
+    }
+  }
+}

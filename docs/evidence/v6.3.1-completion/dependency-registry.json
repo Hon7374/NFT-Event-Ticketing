@@ -1,0 +1,37 @@
+﻿[
+    {
+        "package":  "ethers@latest",
+        "exitCode":  0,
+        "result":  "{\r\n  \"version\": \"6.17.0\",\r\n  \"dependencies\": {\r\n    \"@adraffy/ens-normalize\": \"1.11.1\",\r\n    \"@noble/curves\": \"1.2.0\",\r\n    \"@noble/hashes\": \"1.3.2\",\r\n    \"@types/node\": \"22.7.5\",\r\n    \"aes-js\": \"4.0.0-beta.5\",\r\n    \"tslib\": \"2.7.0\",\r\n    \"ws\": \"8.21.0\"\r\n  }\r\n}"
+    },
+    {
+        "package":  "hardhat@hh2",
+        "exitCode":  0,
+        "result":  "{\r\n  \"version\": \"2.30.0\",\r\n  \"dependencies\": {\r\n    \"ws\": \"^7.4.6\",\r\n    \"solc\": \"0.8.26\",\r\n    \"boxen\": \"^5.1.2\",\r\n    \"debug\": \"^4.1.1\",\r\n    \"fp-ts\": \"1.19.3\",\r\n    \"io-ts\": \"1.10.4\",\r\n    \"mocha\": \"^11.1.0\",\r\n    \"p-map\": \"^4.0.0\",\r\n    \"tsort\": \"0.0.1\",\r\n    \"keccak\": \"^3.0.2\",\r\n    \"lodash\": \"^4.17.11\",\r\n    \"semver\": \"^6.3.0\",\r\n    \"undici\": \"^6.28.0\",\r\n    \"adm-zip\": \"^0.6.0\",\r\n    \"ci-info\": \"^2.0.0\",\r\n    \"find-up\": \"^5.0.0\",\r\n    \"resolve\": \"1.17.0\",\r\n    \"chokidar\": \"^4.0.0\",\r\n    \"enquirer\": \"^2.3.0\",\r\n    \"fs-extra\": \"^7.0.1\",\r\n    \"raw-body\": \"^2.4.1\",\r\n    \"env-paths\": \"^2.2.0\",\r\n    \"immutable\": \"^4.0.0-rc.12\",\r\n    \"mnemonist\": \"^0.38.0\",\r\n    \"picocolors\": \"^1.1.0\",\r\n    \"tinyglobby\": \"^0.2.6\",\r\n    \"@sentry/node\": \"^5.18.1\",\r\n    \"ansi-escapes\": \"^4.3.0\",\r\n    \"aggregate-error\": \"^3.0.0\",\r\n    \"@ethereumjs/util\": \"^9.1.0\",\r\n    \"micro-eth-signer\": \"^0.14.0\",\r\n    \"stacktrace-parser\": \"^0.1.10\",\r\n    \"@ethersproject/abi\": \"^5.1.2\",\r\n    \"source-map-support\": \"^0.5.13\",\r\n    \"@nomicfoundation/edr\": \"0.26.0\",\r\n    \"ethereum-cryptography\": \"^1.0.3\",\r\n    \"json-stream-stringify\": \"^3.1.4\",\r\n    \"@nomicfoundation/solidity-analyzer\": \"^0.1.0\"\r\n  },\r\n  \"peerDependencies\": {\r\n    \"ts-node\": \"*\",\r\n    \"typescript\": \"*\"\r\n  }\r\n}"
+    },
+    {
+        "package":  "mocha@latest",
+        "exitCode":  0,
+        "result":  "{\r\n  \"version\": \"12.0.3\",\r\n  \"dependencies\": {\r\n    \"ms\": \"^2.1.3\",\r\n    \"diff\": \"^9.0.0\",\r\n    \"glob\": \"^13.0.0\",\r\n    \"debug\": \"^4.3.5\",\r\n    \"js-yaml\": \"^5.0.0\",\r\n    \"chokidar\": \"^5.0.0\",\r\n    \"minimatch\": \"^10.2.2\",\r\n    \"picocolors\": \"^1.1.1\",\r\n    \"workerpool\": \"^10.0.0\",\r\n    \"browser-stdout\": \"^1.3.1\",\r\n    \"find-up-simple\": \"^1.0.1\",\r\n    \"is-path-inside\": \"^4.0.0\",\r\n    \"supports-color\": \"^8.1.1\",\r\n    \"strip-json-comments\": \"^5.0.3\",\r\n    \"is-unicode-supported\": \"^0.1.0\",\r\n    \"serialize-javascript\": \"^7.1.1\"\r\n  }\r\n}"
+    },
+    {
+        "package":  "solc@latest",
+        "exitCode":  0,
+        "result":  "{\r\n  \"version\": \"0.8.39\",\r\n  \"dependencies\": {\r\n    \"tmp\": \"0.2.6\",\r\n    \"semver\": \"^5.5.0\",\r\n    \"js-sha3\": \"0.8.0\",\r\n    \"commander\": \"^8.1.0\",\r\n    \"memorystream\": \"^0.3.1\",\r\n    \"command-exists\": \"^1.2.8\",\r\n    \"follow-redirects\": \"^1.12.1\"\r\n  }\r\n}"
+    },
+    {
+        "package":  "ws@latest",
+        "exitCode":  0,
+        "result":  "{\r\n  \"version\": \"8.23.1\",\r\n  \"peerDependencies\": {\r\n    \"bufferutil\": \"^4.0.1\",\r\n    \"utf-8-validate\": \"\u003e=5.0.2\"\r\n  }\r\n}"
+    },
+    {
+        "package":  "serialize-javascript@latest",
+        "exitCode":  0,
+        "result":  "\"7.1.4\""
+    },
+    {
+        "package":  "tmp@latest",
+        "exitCode":  0,
+        "result":  "{\r\n  \"version\": \"0.2.7\",\r\n  \"dependencies\": {}\r\n}"
+    }
+]

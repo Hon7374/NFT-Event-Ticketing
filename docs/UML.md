@@ -1,5 +1,51 @@
 # UML NFTicket
 
+## Snapshot tìm kiếm V6.1
+
+```mermaid
+sequenceDiagram
+    participant A as Yêu cầu A
+    participant B as Yêu cầu B
+    participant S as EventService
+    participant C as EVM RPC
+    participant M as MongoDB
+    A->>S: Lọc và phân trang
+    S->>C: Đọc hash, số và timestamp của head
+    S->>C: Đọc số event và các event tại block cố định
+    B->>S: Lọc và phân trang đồng thời
+    S->>C: Đọc head của yêu cầu B
+    Note over S,C: Cùng hash thì B chờ kết quả RPC của A
+    S->>C: Kiểm lại hash của block đã đọc
+    alt Hash thay đổi
+        S-->>A: HTTP 503 CHAIN_CHANGED
+        S-->>B: HTTP 503 CHAIN_CHANGED
+    else Hash khớp
+        S->>M: Đọc metadata cho A
+        S->>M: Đọc metadata cho B
+        S-->>A: Trang kết quả của A
+        S-->>B: Trang kết quả của B
+    end
+```
+
+V6 bổ sung [state machine](architecture/EVENT_LIFECYCLE.md) và [kế toán escrow](architecture/ESCROW_ACCOUNTING.md). Chuỗi bên dưới áp dụng cho hoàn tiền.
+
+```mermaid
+sequenceDiagram
+    participant Buyer
+    participant Wallet
+    participant V2 as EventTicketNFTV2
+    participant API
+    participant Indexer
+    Buyer->>API: Đọc quyền hoàn theo token
+    API->>V2: getTicketStatus
+    Buyer->>Wallet: Ký claimRefund
+    Wallet->>V2: claimRefund(tokenId, recipient)
+    V2-->>Wallet: Receipt và TicketRefunded
+    Indexer->>V2: Đọc log đã đủ confirmations
+    Indexer-->>API: Projection theo deployment scope
+    API-->>Buyer: Lịch sử refund
+```
+
 Bộ sơ đồ dùng **PlantUML**, không dùng flowchart thay cho UML Use Case. Actor và use case nằm ngoài/trong ranh giới hệ thống đúng vai trò; quan hệ include chỉ dùng cho hành vi cần thiết, extend có điều kiện cụ thể. Mỗi sơ đồ đều đối chiếu với React, REST API và EventTicketNFT hiện tại.
 
 ## Danh mục nguồn và ảnh cho báo cáo Word

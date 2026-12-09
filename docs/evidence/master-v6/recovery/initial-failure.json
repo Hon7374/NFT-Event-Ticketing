@@ -1,0 +1,66 @@
+{
+  "status": "FAIL",
+  "steps": [
+    {
+      "script": "backup",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-dec02\\snapshot.enc"
+      ],
+      "startedAt": "2026-12-02T02:57:29.827Z",
+      "endedAt": "2026-12-02T02:57:35.216Z",
+      "durationMs": 5388.918499999998,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T02:57:35.078Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3ce4dd745e066e0598f8cf7ba964e21e401041b86b2fd4f6c23b96075f34c74a",
+        "records": 1,
+        "sha256": "4159c8d33c412612fe61dfa5c96ec6ba39493bfdfc676aaf286f26eb6f75b186",
+        "durationMs": 365
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-dec02\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3ce4dd745e066e0598f8cf7ba964e21e401041b86b2fd4f6c23b96075f34c74a"
+      ],
+      "startedAt": "2026-12-02T02:57:35.216Z",
+      "endedAt": "2026-12-02T02:57:36.958Z",
+      "durationMs": 1742.1908000000003,
+      "exitCode": 0,
+      "result": {
+        "version": 1,
+        "createdAt": "2026-12-02T02:57:35.078Z",
+        "scope": "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3ce4dd745e066e0598f8cf7ba964e21e401041b86b2fd4f6c23b96075f34c74a",
+        "records": 1,
+        "sha256": "4159c8d33c412612fe61dfa5c96ec6ba39493bfdfc676aaf286f26eb6f75b186",
+        "authenticated": true
+      }
+    },
+    {
+      "script": "verify-backup",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-dec02\\snapshot.enc",
+        "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x3ce4dd745e066e0598f8cf7ba964e21e401041b86b2fd4f6c23b96075f34c74a-other"
+      ],
+      "startedAt": "2026-12-02T02:57:36.958Z",
+      "endedAt": "2026-12-02T02:57:38.016Z",
+      "durationMs": 1057.7106000000022,
+      "exitCode": 1,
+      "stderr": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:44\r\n  if (requiredScope && header.scope !== requiredScope) throw Error('Backup deployment scope mismatch.');\r\n                                                             ^\r\n\r\nError: Backup deployment scope mismatch.\r\n    at openBackup (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:44:62)\r\n    at async <anonymous> (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\verify-backup.ts:5:28)\r\n\r\nNode.js v24.14.1\r\n"
+    },
+    {
+      "script": "restore",
+      "args": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\.local\\recovery-drill-dec02\\corrupt.enc",
+        "nfticket_restore_corrupt"
+      ],
+      "startedAt": "2026-12-02T02:57:38.020Z",
+      "endedAt": "2026-12-02T02:57:42.020Z",
+      "durationMs": 4000.0110000000022,
+      "exitCode": 1,
+      "stderr": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:40\r\n  if (!/^[a-f0-9]{64}$/.test(expected) || !timingSafeEqual(sha(raw), Buffer.from(expected, 'hex'))) throw Error('Backup checksum mismatch.');\r\n                                                                                                          ^\r\n\r\nError: Backup checksum mismatch.\r\n    at openBackup (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\backup-store.ts:40:107)\r\n    at async <anonymous> (C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6\\scripts\\restore.ts:18:33)\r\n\r\nNode.js v24.14.1\r\n"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "url": "http://localhost:5173",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "skipLinkFocus": "main-content",
+  "contrast": [
+    {
+      "selector": ".home-hero-copy > p",
+      "foreground": [
+        102,
+        112,
+        133
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 4.974752735406439
+    },
+    {
+      "selector": ".home-hero-actions .btn.primary",
+      "foreground": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        85,
+        72,
+        217
+      ],
+      "ratio": 6.334544094500574
+    },
+    {
+      "selector": ".home-explorer .category.selected",
+      "foreground": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        85,
+        72,
+        217
+      ],
+      "ratio": 6.334544094500574
+    }
+  ],
+  "touch": [
+    {
+      "label": "Kết nối ví",
+      "width": 122.40625,
+      "height": 44
+    },
+    {
+      "label": "Tìm sự kiện",
+      "width": 137.203125,
+      "height": 44
+    }
+  ],
+  "status": "PASS"
+}

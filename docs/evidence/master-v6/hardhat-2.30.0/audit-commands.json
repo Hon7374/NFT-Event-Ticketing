@@ -1,0 +1,175 @@
+{
+  "environment": {
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "platform": "win32",
+    "arch": "x64",
+    "hardhat": "2.30.0"
+  },
+  "results": [
+    {
+      "name": "audit-full",
+      "command": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH230",
+      "startedAt": "2026-12-02T01:30:22.187Z",
+      "endedAt": "2026-12-02T01:35:58.488Z",
+      "durationMs": 336301,
+      "exitCode": 1,
+      "signal": null,
+      "source": {
+        "runtimeSource": "6e8552b534efeae5524ff61de4baef25b6562afd00e8ad9360370367852a0ccf",
+        "dependencies": "58cc66a680e182f3d7077dba1c839e159364145fe20ebe47668eac856a981e0c",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": null,
+        "compilerConfiguration": "1bf4cb77574f4f5fc2d7e2298d8e2be0faade9300877e7fe1e67609aa70df260",
+        "testHarness": "ecb1f908284150b3b13261eb957380453957f8ca668312490c41cc9e509ac45d"
+      },
+      "logs": {
+        "stdout": {
+          "file": "audit-full.stdout.log",
+          "sha256": "52354d9f56113cf5191375ae96c7699b9bd9f24fb2fcb75feca8aee36b844e5b"
+        },
+        "stderr": {
+          "file": "audit-full.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "audit-production",
+      "command": [
+        "npm",
+        "audit",
+        "--omit=dev",
+        "--json"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH230",
+      "startedAt": "2026-12-02T01:35:58.496Z",
+      "endedAt": "2026-12-02T01:36:03.635Z",
+      "durationMs": 5139,
+      "exitCode": 1,
+      "signal": null,
+      "source": {
+        "runtimeSource": "6e8552b534efeae5524ff61de4baef25b6562afd00e8ad9360370367852a0ccf",
+        "dependencies": "58cc66a680e182f3d7077dba1c839e159364145fe20ebe47668eac856a981e0c",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": null,
+        "compilerConfiguration": "1bf4cb77574f4f5fc2d7e2298d8e2be0faade9300877e7fe1e67609aa70df260",
+        "testHarness": "ecb1f908284150b3b13261eb957380453957f8ca668312490c41cc9e509ac45d"
+      },
+      "logs": {
+        "stdout": {
+          "file": "audit-production.stdout.log",
+          "sha256": "94a3dc18d35eae1c92185f2c0fc42c943baa471eb377c0305a06d4326502d3f1"
+        },
+        "stderr": {
+          "file": "audit-production.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "dependency-tree",
+      "command": [
+        "npm",
+        "ls",
+        "--all",
+        "--json"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH230",
+      "startedAt": "2026-12-02T01:36:03.636Z",
+      "endedAt": "2026-12-02T01:36:05.285Z",
+      "durationMs": 1649,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "6e8552b534efeae5524ff61de4baef25b6562afd00e8ad9360370367852a0ccf",
+        "dependencies": "58cc66a680e182f3d7077dba1c839e159364145fe20ebe47668eac856a981e0c",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": null,
+        "compilerConfiguration": "1bf4cb77574f4f5fc2d7e2298d8e2be0faade9300877e7fe1e67609aa70df260",
+        "testHarness": "ecb1f908284150b3b13261eb957380453957f8ca668312490c41cc9e509ac45d"
+      },
+      "logs": {
+        "stdout": {
+          "file": "dependency-tree.stdout.log",
+          "sha256": "0f5ef86b097494964e9fd1ceca6b727b824a47bed996df3eb6283fcf9f273ee4"
+        },
+        "stderr": {
+          "file": "dependency-tree.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "explain-hardhat",
+      "command": [
+        "npm",
+        "explain",
+        "hardhat",
+        "--json"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH230",
+      "startedAt": "2026-12-02T01:36:05.289Z",
+      "endedAt": "2026-12-02T01:36:06.763Z",
+      "durationMs": 1474,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "6e8552b534efeae5524ff61de4baef25b6562afd00e8ad9360370367852a0ccf",
+        "dependencies": "58cc66a680e182f3d7077dba1c839e159364145fe20ebe47668eac856a981e0c",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": null,
+        "compilerConfiguration": "1bf4cb77574f4f5fc2d7e2298d8e2be0faade9300877e7fe1e67609aa70df260",
+        "testHarness": "ecb1f908284150b3b13261eb957380453957f8ca668312490c41cc9e509ac45d"
+      },
+      "logs": {
+        "stdout": {
+          "file": "explain-hardhat.stdout.log",
+          "sha256": "a0500c14a35c70a729e87548f72a2030511220a771b8d42b7047e486c39f9140"
+        },
+        "stderr": {
+          "file": "explain-hardhat.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "explain-zod",
+      "command": [
+        "npm",
+        "explain",
+        "zod",
+        "--json"
+      ],
+      "cwd": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\Blockchain\\NFTicket-V6-HH230",
+      "startedAt": "2026-12-02T01:36:06.765Z",
+      "endedAt": "2026-12-02T01:36:08.475Z",
+      "durationMs": 1710,
+      "exitCode": 0,
+      "signal": null,
+      "source": {
+        "runtimeSource": "6e8552b534efeae5524ff61de4baef25b6562afd00e8ad9360370367852a0ccf",
+        "dependencies": "58cc66a680e182f3d7077dba1c839e159364145fe20ebe47668eac856a981e0c",
+        "contract": "43368dc430e00bde487efe1c6b014ca4f8b4c3adf23c01ffdf305c076f5b6e0b",
+        "contractV2": null,
+        "compilerConfiguration": "1bf4cb77574f4f5fc2d7e2298d8e2be0faade9300877e7fe1e67609aa70df260",
+        "testHarness": "ecb1f908284150b3b13261eb957380453957f8ca668312490c41cc9e509ac45d"
+      },
+      "logs": {
+        "stdout": {
+          "file": "explain-zod.stdout.log",
+          "sha256": "08ca5618a2f7fcfbcb375c6ee8904c2eae71e34329f9b1c86c45e64d60287883"
+        },
+        "stderr": {
+          "file": "explain-zod.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+@startuml v63-use-case
+left to right direction
+actor Buyer
+actor Organizer
+actor Staff
+actor Arbitrator
+actor Admin
+rectangle NFTicketV4 {
+  usecase "Buy NFT and file dispute" as Buy
+  usecase "Claim refund" as Refund
+  usecase "Create event and withdraw revenue" as Manage
+  usecase "Check in ticket" as Checkin
+  usecase "Review evidence and approve decision" as Resolve
+  usecase "Grant organizer role" as Grant
+}
+Buyer --> Buy
+Buyer --> Refund
+Organizer --> Manage
+Staff --> Checkin
+Arbitrator --> Resolve
+Admin --> Grant
+@enduml
+
+@startuml v63-class
+abstract class EventTicketDisputeCore {
+  +buyTicket()
+  +getEventFinancials()
+  +claimRefund()
+  +resolveTimedOutDispute()
+}
+class EventTicketNFTV4 {
+  +openDispute()
+  +resolveDispute()
+  +getGovernancePhase()
+}
+class Safe
+class ChainService
+class Indexer
+EventTicketDisputeCore <|-- EventTicketNFTV4
+Safe --> EventTicketNFTV4 : resolveDispute()
+ChainService --> EventTicketNFTV4 : verified RPC
+Indexer --> ChainService : confirmed logs
+@enduml
+
+@startuml v63-sequence
+actor Buyer
+participant "NFTicket API" as API
+database MongoDB
+participant "NFTicket V4" as V4
+participant "Safe 2/3" as Safe
+actor Arbitrators
+Buyer -> API : POST private evidence
+API -> V4 : read owner and filing window
+API -> MongoDB : store salted commitment and evidence
+API --> Buyer : commitment
+Buyer -> V4 : openDispute(eventId, tokenId, commitment)
+Arbitrators -> API : read confirmed private evidence
+Arbitrators -> Safe : two approvals for the same nonce
+Safe -> V4 : resolveDispute(eventId, bps, decisionHash)
+Buyer -> V4 : claimRefund(tokenId)
+@enduml
+
+@startuml v63-activity
+start
+:Hold sale payment in escrow;
+if (Event cancelled before admission?) then (yes)
+  :Make original price claimable;
+else (no)
+  :Open 72-hour filing window;
+  if (Paid NFT owner filed?) then (yes)
+    if (Safe resolves before deadline?) then (yes)
+      :Set refund reserve by basis points;
+    else (no)
+      :Permit permissionless 100% timeout;
+    endif
+  else (no)
+    :Permit settlement after filing closes;
+  endif
+endif
+:Allow eligible pull payouts;
+stop
+@enduml
+
+@startuml v63-state
+[*] --> Upcoming
+Upcoming --> SaleOpen
+SaleOpen --> SaleClosed
+SaleClosed --> Ongoing
+Upcoming --> Cancelled
+SaleOpen --> Cancelled
+Ongoing --> DisputeWindow : eventEnd
+DisputeWindow --> SettlementAvailable : expires / no dispute
+DisputeWindow --> Disputed : expires / filings exist
+Disputed --> RefundAvailable : positive refund or timeout
+Disputed --> Resolved : zero refund
+SettlementAvailable --> Finalized
+Resolved --> Finalized : proceeds withdrawn
+RefundAvailable --> Finalized : obligations discharged
+@enduml
+
+@startuml v63-component
+component "React / MetaMask" as Web
+component "Express API" as API
+component "Indexer" as IDX
+component "Escrow reconciler" as MON
+component "V4 and Safe" as Chain
+database "MongoDB" as DB
+Web --> API : HTTP / session
+Web --> Chain : wallet
+API --> Chain : verified loopback RPC
+API --> DB : metadata and evidence
+API --> IDX
+IDX --> Chain : confirmed event logs
+IDX --> DB : projections
+MON --> Chain : canonical block reads
+@enduml
+
+@startuml v63-deployment
+node "Isolated workstation" {
+  node "Browser / test wallet" as Browser
+  node "Node.js / API" as API
+  node "Hardhat 31337" as HH
+  node "MongoDB test database" as DB
+  artifact "Encrypted backup" as Backup
+  Browser --> API
+  Browser --> HH : MetaMask RPC
+  API --> HH : HTTP loopback
+  API --> DB
+  DB --> Backup : scoped snapshot
+}
+@enduml
+
+@startuml v63-database
+entity Event {
+  scope
+  eventId
+  metadataURI
+}
+entity SyncCursor {
+  scope
+  blockNumber
+  blockHash
+}
+entity TransactionLog {
+  scope
+  transactionHash
+  logIndex
+  eventId
+  tokenId
+}
+entity DisputeEvidence {
+  scope
+  eventId
+  tokenId
+  owner
+  commitment
+}
+Event ||..o{ TransactionLog : scope / eventId
+Event ||..o{ DisputeEvidence : scope / eventId
+SyncCursor ||..o{ TransactionLog : scope
+@enduml

@@ -1,5 +1,15 @@
 # NFTicket — hồ sơ khôi phục và bàn giao
 
+Tiến độ theo từng phase và các điều kiện nghiệm thu đang mở nằm trong [bảng V6.1](docs/MASTER_V6_1_TASKS.md).
+
+## Tiến độ V6
+
+- V6.0 · Git bundle, ZIP và SHA-256 V5.1, baseline từ archive, thử Hardhat 3.24.0 và 2.30.0. [So sánh](docs/security/HARDHAT_MIGRATION.md).
+- V6.1 · Kiểm cấu hình lúc khởi động, mount secret, log và đổi session generation. [Chính sách](docs/security/SECRET_MANAGEMENT.md).
+- V6.2–V6.3 · Hợp đồng V2 và tích hợp API, Indexer, React. Test Solidity, API tài chính và reorg có kết quả local. [Thiết kế](docs/architecture/SMART_CONTRACT_V2.md).
+- V6.4–V6.6 · CLI sao lưu và restore, cấu hình staging, metrics và các profile tải. [Phục hồi](docs/operations/RESTORE_RUNBOOK.md) và [phạm vi tải](docs/performance/CAPACITY_ANALYSIS.md).
+- V6.7–V6.9 · Xem các gate, kết quả công cụ, tình trạng manual/testnet và bàn giao ở [báo cáo V6](docs/MASTER_V6_FINAL_REPORT.md).
+
 ## V5.1 · QR ảnh và camera
 
 ### Theo dõi V5.1

@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-02T09:07:21.109Z",
+  "scope": "Linux containers, loopback HTTPS, isolated local EVM and MongoDB, development override",
+  "health": {
+    "ready": true,
+    "mongo": true,
+    "blockchain": true,
+    "indexer": "syncing"
+  },
+  "grafana": {
+    "panels": 6,
+    "uid": "nfticket-v6",
+    "value": 1
+  },
+  "containerSecurity": [
+    "\"65532\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7",
+    "\"nobody\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36",
+    "\"65532\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:a1bf51122d1e036deff8b4e051bfc46b1f3877eef56c13d655d9c20a6deea121",
+    "\"472\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
+    "\"nobody\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
+    "\"101\" true [\"ALL\"] [\"no-new-privileges:true\"] sha256:aa1ca760b2331dab5cb62033bec059bfd4b9e85687c6f6badc8fca04a4c6aa06"
+  ],
+  "alert": {
+    "firing": {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-02T09:09:48.384Z",
+      "name": "NFTicketAPIDown",
+      "status": "firing"
+    },
+    "resolved": {
+      "service": "nfticket-alert-receiver",
+      "timestamp": "2026-12-02T09:14:48.379Z",
+      "name": "NFTicketAPIDown",
+      "status": "resolved"
+    }
+  },
+  "status": "PASS LOCAL",
+  "tls": "verified, HTTPS liveness and readiness 200, public metrics 404",
+  "rotation": "old token 401 and current token 200 after API restart",
+  "persistence": "metadata survives API restart",
+  "endedAt": "2026-12-02T09:14:53.873Z"
+}

@@ -1,0 +1,201 @@
+{
+  "runtimeFingerprint": "a3ab423f1c80e444a8d9c0be3bebf33151a7e3034e29e4b9969384c5e5143036",
+  "durationMs": 1804808.8138000001,
+  "requests": 3583,
+  "workers": 2,
+  "errors": 0,
+  "rateLimited": 0,
+  "maxIdleGapMs": 1485.994699999923,
+  "eventLoopLagP95Ms": 32.636927,
+  "rpc": 52628,
+  "mongoQueries": 5072,
+  "escrowReconciliation": true,
+  "perEndpoint": [
+    {
+      "workload": "page",
+      "requests": 299,
+      "errors": 0,
+      "p95Ms": 173.09000000008382
+    },
+    {
+      "workload": "search",
+      "requests": 299,
+      "errors": 0,
+      "p95Ms": 241.92870000004768
+    },
+    {
+      "workload": "filter",
+      "requests": 299,
+      "errors": 0,
+      "p95Ms": 271.3019000000786
+    },
+    {
+      "workload": "event",
+      "requests": 299,
+      "errors": 0,
+      "p95Ms": 266.69919999991544
+    },
+    {
+      "workload": "wallet",
+      "requests": 299,
+      "errors": 0,
+      "p95Ms": 378.79370000003837
+    },
+    {
+      "workload": "nft",
+      "requests": 299,
+      "errors": 0,
+      "p95Ms": 296.47609999997076
+    },
+    {
+      "workload": "dashboard",
+      "requests": 299,
+      "errors": 0,
+      "p95Ms": 524.8301999999676
+    },
+    {
+      "workload": "staff",
+      "requests": 298,
+      "errors": 0,
+      "p95Ms": 267.3969999998808
+    },
+    {
+      "workload": "history",
+      "requests": 298,
+      "errors": 0,
+      "p95Ms": 374.687099999981
+    },
+    {
+      "workload": "health",
+      "requests": 298,
+      "errors": 0,
+      "p95Ms": 248.40489999996498
+    },
+    {
+      "workload": "escrow",
+      "requests": 298,
+      "errors": 0,
+      "p95Ms": 354.1754999998957
+    },
+    {
+      "workload": "governance",
+      "requests": 298,
+      "errors": 0,
+      "p95Ms": 269.51720000000205
+    }
+  ],
+  "latencyOverall": {
+    "p50Ms": 164.69139999999607,
+    "p95Ms": 352.28630000003614,
+    "p99Ms": 799.5038999998942
+  },
+  "latencyByWorkload": {
+    "page": {
+      "p50Ms": 61.53950000018813,
+      "p95Ms": 173.09000000008382,
+      "p99Ms": 504.50900000007823
+    },
+    "search": {
+      "p50Ms": 76.93379999999888,
+      "p95Ms": 241.92870000004768,
+      "p99Ms": 401.51209999993443
+    },
+    "filter": {
+      "p50Ms": 154.76270000007935,
+      "p95Ms": 271.3019000000786,
+      "p99Ms": 795.437200000044
+    },
+    "event": {
+      "p50Ms": 169.84820000000764,
+      "p95Ms": 266.69919999991544,
+      "p99Ms": 569.687099999981
+    },
+    "wallet": {
+      "p50Ms": 168.36609999998473,
+      "p95Ms": 378.79370000003837,
+      "p99Ms": 966.7641000000294
+    },
+    "nft": {
+      "p50Ms": 155.92820000008214,
+      "p95Ms": 296.47609999997076,
+      "p99Ms": 862.4964000000618
+    },
+    "dashboard": {
+      "p50Ms": 299.4399999999441,
+      "p95Ms": 524.8301999999676,
+      "p99Ms": 1602.8341999999247
+    },
+    "staff": {
+      "p50Ms": 162.9305999999633,
+      "p95Ms": 267.3969999998808,
+      "p99Ms": 715.7374999998137
+    },
+    "history": {
+      "p50Ms": 238.627000000095,
+      "p95Ms": 374.687099999981,
+      "p99Ms": 827.2503999997862
+    },
+    "health": {
+      "p50Ms": 162.90029999997932,
+      "p95Ms": 248.40489999996498,
+      "p99Ms": 770.062200000044
+    },
+    "escrow": {
+      "p50Ms": 203.1704000000027,
+      "p95Ms": 354.1754999998957,
+      "p99Ms": 989.5764999999665
+    },
+    "governance": {
+      "p50Ms": 160.1720000000205,
+      "p95Ms": 269.51720000000205,
+      "p99Ms": 640.4584999999497
+    }
+  },
+  "peakRssBytes": 366751744,
+  "lastCpuMicros": {
+    "user": 122562000,
+    "system": 28796000
+  },
+  "escrowBefore": {
+    "financials": {
+      "gross": "13000000000000000",
+      "escrow": "13000000000000000",
+      "refundLiability": "0",
+      "refunded": "0",
+      "withdrawable": "0",
+      "withdrawn": "0",
+      "finalized": false,
+      "cancellationAvailable": false,
+      "settlementAvailable": false,
+      "lifecycle": "SALE_OPEN"
+    },
+    "balance": "13000000000000000",
+    "liability": "13000000000000000"
+  },
+  "escrowAfter": {
+    "financials": {
+      "gross": "13000000000000000",
+      "escrow": "13000000000000000",
+      "refundLiability": "0",
+      "refunded": "0",
+      "withdrawable": "0",
+      "withdrawn": "0",
+      "finalized": false,
+      "cancellationAvailable": false,
+      "settlementAvailable": false,
+      "lifecycle": "SALE_OPEN"
+    },
+    "balance": "13000000000000000",
+    "liability": "13000000000000000"
+  },
+  "rawSha256": "befd7dfb418effd950305b8c9a639b1d9452ce261d49ef849ed58191942bba17",
+  "stressAndSpike": {
+    "limit": 146,
+    "unexpected": 0,
+    "recovery": [
+      200,
+      200,
+      200
+    ]
+  }
+}

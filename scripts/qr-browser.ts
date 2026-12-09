@@ -14,7 +14,14 @@ export async function qrFixture(name: string, data: Buffer | string) {
   await writeFile(resolve(dir,name),data);
 }
 export async function imageProof(page: Page, raw: string) {
-  const svg = renderToStaticMarkup(createElement(QRCodeSVG,{xmlns:'http://www.w3.org/2000/svg',value:raw,size:520,marginSize:4}));
+  const markup = renderToStaticMarkup(createElement(QRCodeSVG, {
+    xmlns: 'http://www.w3.org/2000/svg', value: raw, size: 1, level: 'M', marginSize: 4, shapeRendering: 'crispEdges',
+  }));
+  const viewBox = /viewBox="0 0 (\d+) \d+"/.exec(markup);
+  assert.ok(viewBox, 'Expected the QR module count in its SVG viewBox');
+  // Keep every QR module aligned to an integer pixel grid when Chromium converts the fixture to PNG.
+  const pixels = Number(viewBox[1]) * 8;
+  const svg = markup.replace(/\b(height|width)="1"/g, `$1="${pixels}"`);
   return convert(page,Buffer.from(svg),'image/svg+xml','image/png');
 }
 async function convert(page: Page, data: Buffer, source: string, mime: string, blank=false) {

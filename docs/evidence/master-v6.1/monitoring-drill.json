@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-02T08:37:57.041Z",
+  "target": "local EVM, MongoDB, and API",
+  "authenticatedScrapeAt": "2026-12-02T08:38:26.859Z",
+  "apiStoppedAt": "2026-12-02T08:38:26.859Z",
+  "firing": {
+    "service": "nfticket-alert-receiver",
+    "timestamp": "2026-12-02T08:40:12.315Z",
+    "name": "NFTicketAPIDown",
+    "status": "firing"
+  },
+  "resolved": {
+    "service": "nfticket-alert-receiver",
+    "timestamp": "2026-12-02T08:45:12.307Z",
+    "name": "NFTicketAPIDown",
+    "status": "resolved"
+  },
+  "status": "PASS LOCAL",
+  "endedAt": "2026-12-02T08:45:12.592Z"
+}

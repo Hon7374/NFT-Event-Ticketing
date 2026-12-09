@@ -1,0 +1,12 @@
+
+> nfticket@1.0.0 compile
+> npm run compile -w @nfticket/contracts && tsx scripts/sync-abi.ts
+
+
+> @nfticket/contracts@1.0.0 compile
+> hardhat compile
+
+Generating typings for: 37 artifacts in dir: types for target: ethers-v6
+Successfully generated 94 typings!
+Compiled 33 Solidity files successfully (evm target: cancun).
+ABI synchronized to @nfticket/shared

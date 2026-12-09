@@ -1,8 +1,41 @@
 # NFTicket — vé sự kiện ERC-721
 
+## V6.3.1 · Nghiệm thu học thuật trên Hardhat Local
+
+Dùng Node.js 22.13 trở lên. Từ thư mục gốc của kho mã trên Windows, chạy:
+
+```powershell
+npm.cmd ci
+$env:MONGODB_URI = 'mongodb://127.0.0.1:27017/nfticket_v631_demo'
+npm.cmd run start:local
+```
+
+Mở `http://localhost:5173`. MetaMask dùng RPC `http://127.0.0.1:8545`, chain ID `31337` và tài khoản Hardhat thử nghiệm. Chỉ thêm `-- --seed` vào lệnh khởi động khi tạo sandbox mới. Trình khởi động kiểm tra manifest V4 và các cổng trước khi dùng lại một phiên đang chạy.
+
+- [Hướng dẫn demo V4](docs/DEMO_V6_3.md)
+- [PDF nghiệm thu](docs/evidence/v6.3.1-academic/NFTicket-UI-UX-FINAL-REVIEW-V6.3.1.pdf) và [gói REVIEW](docs/evidence/v6.3.1-academic/NFTicket-V6.3.1-ACADEMIC-REVIEW.zip)
+- [Biên bản kiểm thử thiết bị](docs/evidence/v6.3.1-academic/MANUAL_ACCEPTANCE.md) và [các điều kiện triển khai còn mở](docs/MASTER_V6_3_1_FINAL_REPORT.md)
+
+Các hướng dẫn phiên bản trước được lưu bên dưới.
+
+
+## V6.3 · Demo tài chính Hardhat Local
+
+V6.3 dùng V4 và Safe 2/3 với ETH giả lập. Buyer gửi khiếu nại kèm bằng chứng riêng tư, hội đồng duyệt quyết định, và chủ vé tự nhận hoàn tiền theo tỷ lệ đã được chốt. Xem [hướng dẫn chạy](docs/DEMO_V6_3.md), [quản trị tài chính](docs/architecture/FINANCIAL_GOVERNANCE_V6_3.md) và [báo cáo nghiệm thu](docs/MASTER_V6_3_FINAL_REPORT.md).
+
+## V6.1 · Ứng viên kiểm toán
+
+V6.1 cập nhật thứ tự mint theo lô, chia sẻ lượt đọc dữ liệu sự kiện ở cùng block và thêm giới hạn check-in theo ví đã xác thực. Hồ sơ ghi phạm vi thực nghiệm và các điều kiện production còn mở. [Báo cáo V6.1](docs/MASTER_V6_1_FINAL_REPORT.md) · [Theo dõi nghiệm thu](docs/MASTER_V6_1_TASKS.md) · [Demo local](docs/DEMO_README.md)
+
+## V6 · Candidate
+
+V6 bổ sung hủy sự kiện, hoàn tiền cho chủ NFT và escrow chờ quyết toán trên một deployment riêng. V5.1 vẫn có tài liệu và nhánh bảo toàn độc lập. [Báo cáo và trạng thái nghiệm thu V6](docs/MASTER_V6_FINAL_REPORT.md).
+
+Với môi trường thử cô lập, chạy `npm ci`, `npm run compile`, `npm run chain` và `npm run deploy:v2`. Chọn `CONTRACT_VERSION=2` cho API rồi khởi động MongoDB và `npm run dev`. Trên Windows PowerShell có thể dùng `npm.cmd` cho các lệnh trực tiếp. CLI V2 yêu cầu chain localhost 31337 và ghi `.local/deployment-v2.json`.
+
 ## V5.1 · QR ảnh và camera
 
-Bản hiện hành: [nghiệm thu V5.1](docs/MASTER_V5_1_FINAL_REPORT.md). Bắt đầu bằng [hướng dẫn demo](docs/DEMO_README.md). Các báo cáo V5 và V5-QR ghi lại lần phát hành trước.
+Bản bảo toàn V5.1 có [báo cáo nghiệm thu riêng](docs/MASTER_V5_1_FINAL_REPORT.md). Xem [hướng dẫn demo](docs/DEMO_README.md). Các báo cáo V5 và V5-QR ghi lại lần phát hành trước.
 
 
 **Lịch sử V5-QR.** [Phạm vi và kết quả ở thời điểm đó](docs/REVIEW_V5_QR.md). Các mục V5 bên dưới thuộc lần đóng băng trước.

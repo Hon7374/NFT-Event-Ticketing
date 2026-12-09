@@ -1,0 +1,14 @@
+{
+  "scope": "isolated container pair with shared loopback, no published ports",
+  "status": "PASS LOCAL",
+  "startupScriptSha256": "ced74c3a534a7fd9fc1c5eb9e5353b4a8b3aa29c6614e17022ab58de56283cbb",
+  "concurrentStartupRejected": true,
+  "coldState": {
+    "ready": true,
+    "instance": "0x6d8ad42ee9c3218cca15c9a8ed3c586cead5f48d592eb24cc12cc8a54df132b6",
+    "chainId": 31337,
+    "version": 4,
+    "events": 3
+  },
+  "repeatedStartupReusedWithoutSeed": true
+}

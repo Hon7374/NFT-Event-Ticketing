@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+import { Contract, ContractFactory, JsonRpcProvider, parseEther } from 'ethers';
+import mongoose from 'mongoose';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import request from 'supertest';
+import { checkinTypes, proofDomain, type Deployment } from '@nfticket/shared';
+import { createTestRpc } from '../../../packages/contracts/test-rpc.js';
+import { createApp } from '../src/app.js';
+import { env, root } from '../src/config/index.js';
+import { initModels } from '../src/models/index.js';
+import { ChainService } from '../src/services/chain.js';
+
+test('V2 exposes canonical financial receipts and rebuilds refund history after reorg', { timeout: 120_000 }, async t => {
+  const mongo = await MongoMemoryServer.create({ binary: { version: '8.0.17', downloadDir: resolve(root, '.cache/mongodb') } });
+  t.after(async () => { await mongo.stop(); });
+  const rpc = await createTestRpc();
+  t.after(() => rpc.close());
+  const { port } = await rpc.listen();
+  const rpcUrl = `http://127.0.0.1:${port}`;
+  const provider = new JsonRpcProvider(rpcUrl, undefined, { cacheTimeout: -1 });
+  t.after(() => provider.destroy());
+  await mongoose.connect(mongo.getUri('nfticket_v2_finance_test'));
+  t.after(() => mongoose.disconnect());
+  await initModels();
+  const [organizer, buyer, other] = await Promise.all([0, 1, 2].map(index => provider.getSigner(index)));
+  const artifact = JSON.parse(await readFile(resolve(root, 'packages/contracts/artifacts/contracts/EventTicketNFTV2.sol/EventTicketNFTV2.json'), 'utf8'));
+  const factory = new ContractFactory(artifact.abi, artifact.bytecode, organizer);
+  const deployed = await factory.deploy(organizer!.address);
+  const deploymentReceipt = (await deployed.deploymentTransaction()!.wait())!;
+  const deployment: Deployment = { version: 2, address: await deployed.getAddress(), chainId: 31337,
+    blockNumber: deploymentReceipt.blockNumber, blockHash: deploymentReceipt.blockHash, transactionHash: deploymentReceipt.hash,
+    genesisHash: (await provider.getBlock(0))!.hash!, admin: organizer!.address, rpcUrl, name: 'V2 finance test', explorer: null };
+  const chain = new ChainService(deployment, rpcUrl);
+  t.after(() => chain.provider.destroy());
+  const client = request(createApp(chain).app);
+  const originalToken = env.METRICS_TOKEN;
+  const metricsToken = randomBytes(32).toString('hex');
+  env.METRICS_TOKEN = metricsToken;
+  t.after(() => { env.METRICS_TOKEN = originalToken; });
+  await client.get('/metrics').expect(401);
+  const health = await client.get('/api/health').expect(200);
+  assert.match(health.headers['x-request-id'] ?? '', /^[0-9a-f-]{36}$/);
+  const metrics = await client.get('/metrics').set('Authorization', `Bearer ${metricsToken}`).expect(200);
+  assert.match(metrics.text, /nfticket_mongo_connected 1/);
+  assert.match(metrics.text, /nfticket_chain_ready 1/);
+  assert.ok(!metrics.text.includes(metricsToken));
+  async function login(signer: typeof organizer) {
+    const address = await signer!.getAddress();
+    const nonce = (await client.post('/api/auth/nonce').send({ address }).expect(200)).body;
+    const result = await client.post('/api/auth/verify').send({ address, nonce: nonce.nonce, signature: await signer!.signMessage(nonce.message) }).expect(200);
+    return String(result.headers['set-cookie']?.[0]).split(';')[0]!;
+  }
+  const buyerCookie = await login(buyer), organizerCookie = await login(organizer), otherCookie = await login(other);
+  const contract = new Contract(deployment.address, artifact.abi, organizer);
+  const price = parseEther('0.03');
+  const now = (await provider.getBlock('latest'))!.timestamp, end = now + 7800;
+  async function write(method: string, ...args: unknown[]) {
+    return (await (await contract.getFunction(method)(...args)).wait())!;
+  }
+  await write('createEvent', price, 10, now - 10, now + 600, now + 7200, end, 'event-1');
+  await write('createEvent', price, 10, now - 10, now + 600, now + 7200, end, 'event-2');
+  const owned = contract.connect(buyer!);
+  await (await owned.getFunction('buyTicket')(1, 1, { value: price })).wait();
+  await (await owned.getFunction('buyTicket')(2, 1, { value: price })).wait();
+  assert.equal((await client.get('/api/events/1/financials').expect(200)).body.escrow, String(price));
+  const snapshot = await provider.send('evm_snapshot', []);
+  const cancellation = await write('cancelEvent', 1);
+  assert.equal((await client.get('/api/events/1').expect(200)).body.status, 'cancelled');
+  assert.equal((await client.get('/api/events/1/financials').expect(200)).body.refundLiability, String(price));
+  const proof = { version: 1, chainId: 31337, contract: deployment.address, tokenId: '1', eventId: '1', nonce: '0', deadline: now + 90 };
+  const signature = await buyer!.signTypedData(proofDomain(31337, deployment.address), checkinTypes, proof);
+  const checkin = await client.post('/api/checkin/verify').set('Cookie', organizerCookie).send({ eventId: '1', proof: { ...proof, signature } }).expect(409);
+  assert.equal(checkin.body.error.code, 'EVENT_CANCELLED');
+  assert.equal((await client.get('/api/tickets/1/refund').set('Cookie', buyerCookie).expect(200)).body.eligible, true);
+  assert.equal((await client.get('/api/tickets/1/refund').set('Cookie', otherCookie).expect(200)).body.eligible, false);
+  const refund = (await (await owned.getFunction('claimRefund')(1, buyer!.address)).wait())!;
+  const verify = { action: 'TicketRefunded', tokenId: '1', transactionHash: refund.hash };
+  await client.post('/api/transactions/financial/verify').set('Cookie', buyerCookie).send(verify).expect(200);
+  await client.post('/api/transactions/financial/verify').set('Cookie', otherCookie).send(verify).expect(409);
+  await client.post('/api/transactions/financial/verify').set('Cookie', buyerCookie).send({ ...verify, transactionHash: cancellation.hash }).expect(409);
+  const history = (await client.get('/api/tickets/refunds/history').set('Cookie', buyerCookie).expect(200)).body;
+  assert.equal(history.total, 1);
+  assert.equal(history.items[0].payload.amount, String(price));
+  assert.equal((await client.get('/api/tickets/1').expect(200)).body.refund.refunded, true);
+  assert.equal(await provider.send('evm_revert', [snapshot]), true);
+  await provider.send('evm_mine', []);
+  assert.equal((await client.get('/api/tickets/refunds/history').set('Cookie', buyerCookie).expect(200)).body.total, 0);
+  assert.equal((await client.get('/api/events/1').expect(200)).body.status, 'open');
+  await client.post('/api/transactions/financial/verify').set('Cookie', buyerCookie).send(verify).expect(409);
+
+  await provider.send('evm_setNextBlockTimestamp', [end + 1]);
+  await provider.send('evm_mine', []);
+  assert.equal((await client.get('/api/events/2/financials').expect(200)).body.settlementAvailable, true);
+  await write('finalizeEvent', 2);
+  assert.equal((await client.get('/api/events/2/financials').expect(200)).body.withdrawable, String(price));
+  await write('withdrawEventRevenue', 2, organizer!.address);
+  const summary = (await client.get('/api/events/2/financials').expect(200)).body;
+  assert.equal(summary.withdrawable, '0');
+  assert.equal(summary.withdrawn, String(price));
+  assert.equal((await client.get('/api/events/1/financials').expect(200)).body.escrow, String(price));
+});

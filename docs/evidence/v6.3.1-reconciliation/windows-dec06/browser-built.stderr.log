@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.focus: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('.owned-ticket').first().getByRole('button', { name: 'Tạo mã QR check-in', exact: true })
+
+    at <anonymous> (C:\Users\ADMIN\OneDrive\Desktop\NgoVanDuc\HỌC TẬP\Blockchain\NFTicket-V6.3.1-GitHub\scripts\browser-test.ts:209:84) {
+  log: [
+    "  - waiting for locator('.owned-ticket').first().getByRole('button', { name: 'Tạo mã QR check-in', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.14.1

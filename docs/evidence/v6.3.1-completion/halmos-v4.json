@@ -1,0 +1,109 @@
+{
+    "exitcode": 0,
+    "test_results": {
+        "tests/security/forge/GovernanceV4.t.sol:GovernanceV4AccountingTest": [
+            {
+                "name": "check_noDuplicateRefund(uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    7,
+                    3,
+                    0
+                ],
+                "time": [
+                    1.5284786999691278,
+                    1.5284297000034712,
+                    4.20999713242054e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_noPrematureSettlement(uint32)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    2,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.47660669998731464,
+                    0.4765723000164144,
+                    2.8199981898069382e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_oneEntitlementIsBacked(uint16)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    28,
+                    6,
+                    0
+                ],
+                "time": [
+                    7.292789700033609,
+                    6.78978420002386,
+                    0.5029989000177011
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_outsiderCannotWithdraw(uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    5,
+                    3,
+                    0
+                ],
+                "time": [
+                    1.6412219000048935,
+                    1.6411978999967687,
+                    1.810002140700817e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_policyBoundaryReserves(uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    4,
+                    3,
+                    0
+                ],
+                "time": [
+                    5.082511599990539,
+                    5.082406000001356,
+                    0.00010130001464858651
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_purchaseLimitIsCumulative(uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    5,
+                    3,
+                    0
+                ],
+                "time": [
+                    1.3934274999774061,
+                    1.393398199987132,
+                    2.19999928958714e-05
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

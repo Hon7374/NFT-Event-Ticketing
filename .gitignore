@@ -5,15 +5,24 @@ dist/
 .env
 .env.*
 !.env.example
+infra/secrets/
+infra/run-config/
 coverage/
 artifacts/
 cache/
 typechain-types/
 packages/contracts/types/
 *.log
+!docs/evidence/master-v6.1/**/*.log
 test-results/
 dist-submission/
 
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Local reports and editor caches
+playwright-report/
+.vite/
+.eslintcache
+.envrc.local

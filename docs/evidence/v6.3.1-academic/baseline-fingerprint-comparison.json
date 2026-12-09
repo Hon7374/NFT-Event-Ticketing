@@ -1,0 +1,10 @@
+{
+  "runtime": false,
+  "dependencies": true,
+  "harness": false,
+  "infrastructure": true,
+  "packaging": true,
+  "contracts": true,
+  "financialCoreSha256": true,
+  "safe": true
+}

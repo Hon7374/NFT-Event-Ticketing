@@ -1,0 +1,7 @@
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path D:\NFT-Event-Ticketing\packages\contracts
+npm error workspace @nfticket/contracts@1.0.0
+npm error location D:\NFT-Event-Ticketing\packages\contracts
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsc --noEmit

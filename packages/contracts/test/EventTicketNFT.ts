@@ -1,9 +1,12 @@
 import { expect } from 'chai';
-import { network } from 'hardhat';
+import hre from 'hardhat';
+import type {} from '@nomicfoundation/hardhat-chai-matchers';
+import type {} from '@nomicfoundation/hardhat-ethers';
+import type {} from '../types/hardhat.js';
+import { loadFixture, time } from '@nomicfoundation/hardhat-network-helpers';
 import { checkinTypes, proofDomain } from '../../shared/src/index.js';
 
-const { ethers, networkHelpers } = await network.create();
-const { loadFixture, time } = networkHelpers;
+const { ethers } = hre;
 
 async function fixture() {
   const accounts = await ethers.getSigners();

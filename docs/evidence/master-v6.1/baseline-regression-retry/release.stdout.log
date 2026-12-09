@@ -1,0 +1,4 @@
+
+> nfticket@1.0.0 test:release
+> python -m unittest discover -s scripts -p release_test.py
+
