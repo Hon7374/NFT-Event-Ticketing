@@ -532,6 +532,8 @@ try {
   assert.equal(await c.getFunction('isTicketUsed')(3),false);
   assert.equal(await page.getByRole('heading',{name:'Check-in thành công',exact:true}).count(),0);
   await (await staffContract(1,staffAddress,true)).wait();
+  await page.reload();
+  await page.getByLabel('Sự kiện check-in').selectOption('1');
   await ready('3');
   pass('Revoking staff permission after verification prevents check-in; reauthorization allows a fresh verify');
   rejectTx = true;

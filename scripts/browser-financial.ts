@@ -409,7 +409,10 @@ try {
     async function verifyTx(page: Page) {
       await page.locator('.tx-notice.wallet, .tx-notice.pending, .tx-notice.success, .tx-notice.error, .form-error').first().waitFor();
       const failure = page.locator('.tx-notice.error, .form-error').first();
-      assert.equal(await failure.count(), 0, `Wallet operation failed: ${await failure.innerText().catch(() => 'unknown error')}`);
+      if (await failure.count()) {
+        const message = await failure.innerText({ timeout: 1000 }).catch(() => 'unknown error');
+        assert.fail('Wallet operation failed: ' + message);
+      }
       try { await page.locator('.tx-notice.success').first().waitFor({ timeout: 8000 }); }
       catch (error) {
         const notices = await page.locator('.tx-notice, .form-error').allTextContents().catch(() => [] as string[]);
